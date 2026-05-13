@@ -1753,9 +1753,12 @@ function homeSimulate(){
   const amtRaw=document.getElementById('mobileAmt')?.value||document.getElementById('homeAmt')?.value||'';
   const durRaw=document.getElementById('mobileDur')?.value||document.getElementById('homeDur')?.value||'';
   const amt=+amtRaw;
-  const dur=durRaw?+durRaw:60;
+  const dur=+durRaw;
+  if(!type){showToast('Veuillez sélectionner un type de projet.');return;}
   if(!amtRaw||!amt||amt<1000){showToast('Veuillez entrer un montant (minimum 1 000 €).');return;}
   if(amt>200000){showToast('Montant maximum : 200 000 €.');return;}
+  if(!durRaw||!dur||dur<6){showToast('Veuillez entrer une durée (minimum 6 mois).');return;}
+  if(dur>300){showToast('Durée maximum : 300 mois.');return;}
   const r=calcLoan(amt,dur);
   const typeLbl=type||'Non précisé';
   // Remplir la page résultats
