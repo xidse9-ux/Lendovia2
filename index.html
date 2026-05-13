@@ -1307,12 +1307,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
       <div class="w-card">
         <div class="wizard-section-title">Vos coordonnées</div>
         <div class="field-row">
-          <div class="field-group"><label class="field-label">Nom <span>*</span></label><input class="field-input" id="fLn" placeholder="Dupont"></div>
-          <div class="field-group"><label class="field-label">Prénom <span>*</span></label><input class="field-input" id="fFn" placeholder="Jean"></div>
+          <div class="field-group"><label class="field-label">Nom <span>*</span></label><input class="field-input" id="fLn" placeholder="Dupont" autocomplete="off"></div>
+          <div class="field-group"><label class="field-label">Prénom <span>*</span></label><input class="field-input" id="fFn" placeholder="Jean" autocomplete="off"></div>
         </div>
         <div class="field-row">
-          <div class="field-group"><label class="field-label">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com"></div>
-          <div class="field-group"><label class="field-label">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00"></div>
+          <div class="field-group"><label class="field-label">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com" autocomplete="off"></div>
+          <div class="field-group"><label class="field-label">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00" autocomplete="off"></div>
         </div>
         <div class="field-row">
           <div class="field-group"><label class="field-label">Pays <span>*</span></label>
@@ -1682,6 +1682,30 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
 
 <!-- TOAST -->
 <div class="toast" id="toast"><span>✓</span><span id="toastMsg">Message envoyé.</span></div>
+
+<script>
+/* Reset all form fields on page load to prevent browser autofill restore */
+window.addEventListener('load',function(){
+  // Clear all text/number/email/tel inputs
+  document.querySelectorAll('input[type=text],input[type=number],input[type=email],input[type=tel]').forEach(function(el){
+    // Keep simulator default values
+    const keepDefaults=['wAmt','wDur','sAmt','sDur','wAmtNum','wDurNum','sAmtNum','sDurNum','homeAmt','homeDur','mobileAmt','mobileDur'];
+    if(!keepDefaults.includes(el.id)) el.value='';
+  });
+  // Reset selects to first option (except simulator)
+  document.querySelectorAll('select').forEach(function(el){
+    const keepSelects=['homeType','mobileType'];
+    if(!keepSelects.includes(el.id)) el.selectedIndex=0;
+  });
+  // Clear textareas
+  document.querySelectorAll('textarea').forEach(function(el){el.value='';});
+  // Reset simulator forms state
+  const hf=document.getElementById('homeForm');
+  const hr=document.getElementById('homeResult');
+  if(hf){hf.style.display='block';}
+  if(hr){hr.style.display='none';}
+});
+</script>
 
 <script>
 /* ── ROUTING ── */
