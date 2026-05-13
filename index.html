@@ -282,9 +282,10 @@ img{display:block;max-width:100%}
 /* ─── FULL SIMULATOR PAGE ─── */
 .sim-page{padding:0 0 60px}
 .sim-page-header{
-  background:var(--teal);padding:48px 24px 32px;
+  background:var(--teal);padding:48px 20px 32px;
   position:relative;overflow:hidden
 }
+.sim-page-header-inner{max-width:700px;margin:0 auto}
 .sim-page-header::after{
   content:'';position:absolute;right:-60px;top:-60px;
   width:240px;height:240px;border-radius:50%;
@@ -298,7 +299,7 @@ img{display:block;max-width:100%}
   font-family:var(--ffs);font-size:2rem;color:var(--white);margin-bottom:6px
 }
 .sim-page-header p{font-size:.88rem;color:rgba(255,255,255,.7)}
-.sim-body{padding:0 20px;max-width:700px;margin:0 auto}
+.sim-body{padding:0 16px;max-width:700px;margin:0 auto}
 .sim-panel{
   background:var(--white);border:1px solid var(--border);
   border-radius:var(--r-xl);overflow:hidden;
@@ -375,11 +376,37 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
 .btn-teal-outline:hover{background:var(--teal-l)}
 
 /* ─── APPLY PAGE (step wizard) ─── */
-.wizard{max-width:600px;margin:0 auto;padding:0 20px 60px}
+.wizard{max-width:640px;margin:0 auto;padding:0 16px 60px}
 .wizard-header{
-  background:var(--teal);padding:48px 24px 28px;margin-bottom:0;
+  background:var(--teal);padding:40px 20px 24px;margin-bottom:0;
   position:relative;overflow:hidden
 }
+/* Trust badges */
+.trust-strip{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  padding:14px 16px;background:var(--surface);
+  border-bottom:1px solid var(--border)
+}
+.trust-badge{
+  display:flex;align-items:center;gap:6px;
+  font-size:.75rem;font-weight:600;color:var(--ink-soft);
+  background:var(--white);border:1px solid var(--border);
+  border-radius:20px;padding:6px 12px
+}
+.trust-badge-icon{font-size:.85rem}
+/* Slider with number input */
+.slider-input-row{
+  display:flex;align-items:center;gap:10px;margin-bottom:8px
+}
+.slider-num{
+  width:100px;padding:7px 10px;
+  border:1.5px solid var(--border);border-radius:var(--r);
+  font-family:var(--ff);font-size:.88rem;font-weight:700;
+  color:var(--teal);text-align:right;outline:none;
+  transition:border-color .15s;flex-shrink:0
+}
+.slider-num:focus{border-color:var(--teal)}
+.slider-unit{font-size:.78rem;color:var(--slate);white-space:nowrap}
 .wizard-header::before{
   content:'';position:absolute;left:-40px;bottom:-40px;
   width:180px;height:180px;border-radius:50%;
@@ -413,15 +440,18 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
 .w-proj-card .lbl{font-size:.82rem;font-weight:500;color:var(--ink)}
 .w-proj-card.full-width{grid-column:1/-1}
 /* Form fields */
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.field-row{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
 .field-row.one{grid-template-columns:1fr}
+@media(min-width:600px){
+  .field-row{grid-template-columns:1fr 1fr}
+}
 .field-group{display:flex;flex-direction:column;gap:5px}
 .field-label{font-size:.75rem;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em}
 .field-label span{color:var(--coral)}
 .field-input,.field-select,.field-textarea{
-  padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--r);
-  font-family:var(--ff);font-size:.9rem;color:var(--ink);outline:none;
-  transition:border-color .15s
+  padding:13px 14px;border:1.5px solid var(--border);border-radius:var(--r);
+  font-family:var(--ff);font-size:1rem;color:var(--ink);outline:none;
+  transition:border-color .15s;width:100%
 }
 .field-input:focus,.field-select:focus,.field-textarea:focus{border-color:var(--teal)}
 .field-select{
@@ -432,18 +462,18 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
 /* Nav bottom */
 .wizard-nav{
   display:flex;justify-content:space-between;align-items:center;
-  margin-top:8px;gap:12px
+  margin-top:16px;gap:12px
 }
 .btn-back{
   background:var(--white);color:var(--coral);
-  border:2px solid var(--coral);padding:13px 24px;border-radius:var(--r);
-  font-size:.9rem;font-weight:700;transition:all .15s
+  border:2px solid var(--coral);padding:14px 20px;border-radius:var(--r);
+  font-size:.9rem;font-weight:700;transition:all .15s;white-space:nowrap
 }
 .btn-back:hover{background:#fff0f4}
 .btn-next{
   background:var(--teal);color:var(--white);
-  padding:13px 32px;border-radius:var(--r);
-  font-size:.9rem;font-weight:700;transition:background .15s;flex:1
+  padding:14px 32px;border-radius:var(--r);
+  font-size:.95rem;font-weight:700;transition:background .15s;flex:1
 }
 .btn-next:hover{background:var(--teal-d)}
 .btn-next:disabled{background:var(--mist);cursor:not-allowed}
@@ -906,7 +936,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
     <p class="sub">Des engagements concrets envers chaque client.</p>
     <div class="trust-grid">
       <div class="trust-item"><div class="trust-item-icon">🔒</div><div class="trust-item-title">Données sécurisées</div><div class="trust-item-body">Connexion SSL, données chiffrées, conformité RGPD totale.</div></div>
-      <div class="trust-item"><div class="trust-item-icon">⏱</div><div class="trust-item-title">Réponse sous 48 h</div><div class="trust-item-body">Après réception du dossier complet, réponse de principe rapide.</div></div>
+      <div class="trust-item"><div class="trust-item-icon">⚡</div><div class="trust-item-title">Réponse sous 24 h</div><div class="trust-item-body">Après réception du dossier complet, réponse de principe rapide.</div></div>
       <div class="trust-item"><div class="trust-item-icon">📋</div><div class="trust-item-title">Taux transparent</div><div class="trust-item-body">3,5 % fixe annuel, affiché dès le départ, sans frais cachés.</div></div>
       <div class="trust-item"><div class="trust-item-icon">🌍</div><div class="trust-item-title">9 langues</div><div class="trust-item-body">Service disponible en français, anglais, allemand, espagnol et plus.</div></div>
     </div>
@@ -967,9 +997,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
         <div class="range-field">
           <div class="range-row">
             <span class="range-name">Montant souhaité</span>
-            <span class="range-val" id="sAmtLbl">25 000 €</span>
           </div>
-          <input type="range" min="1000" max="200000" step="500" value="25000" id="sAmt" oninput="doSim()" style="--p:12%">
+          <div class="slider-input-row">
+            <input type="range" min="1000" max="200000" step="500" value="25000" id="sAmt" oninput="doSim()" style="--p:12%;flex:1">
+            <input type="number" class="slider-num" id="sAmtNum" min="1000" max="200000" step="500" value="25000" oninput="syncSAmt(this)">
+            <span class="slider-unit">€</span>
+          </div>
           <div class="range-meta"><span>1 000 €</span><span>200 000 €</span></div>
         </div>
       </div>
@@ -978,9 +1011,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
         <div class="range-field">
           <div class="range-row">
             <span class="range-name">Durée de remboursement</span>
-            <span class="range-val" id="sDurLbl">60 mois</span>
           </div>
-          <input type="range" min="6" max="300" step="6" value="60" id="sDur" oninput="doSim()" style="--p:18%">
+          <div class="slider-input-row">
+            <input type="range" min="6" max="300" step="6" value="60" id="sDur" oninput="doSim()" style="--p:18%;flex:1">
+            <input type="number" class="slider-num" id="sDurNum" min="6" max="300" step="6" value="60" oninput="syncSDur(this)">
+            <span class="slider-unit">mois</span>
+          </div>
           <div class="range-meta"><span>6 mois</span><span>300 mois</span></div>
         </div>
       </div>
@@ -1027,6 +1063,13 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
     <div class="progress-label" id="progLbl">Progression : <strong>10%</strong></div>
   </div>
 
+  <!-- Trust strip -->
+  <div class="trust-strip">
+    <div class="trust-badge"><span class="trust-badge-icon">⚡</span>Réponse sous 24h</div>
+    <div class="trust-badge"><span class="trust-badge-icon">✋</span>Sans engagement</div>
+    <div class="trust-badge"><span class="trust-badge-icon">🔒</span>Données sécurisées</div>
+  </div>
+
   <div class="wizard">
     <!-- STEP 1: project type -->
     <div id="step1" class="wizard-body">
@@ -1045,34 +1088,40 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
         <button class="btn-back" onclick="go('home')">Retour</button>
         <button class="btn-next" id="btnNext1" onclick="wNext(2)" disabled>Suivant</button>
       </div>
-      <p style="text-align:center;font-size:.72rem;color:var(--mist);margin-top:10px" id="progNote1">Progression : <strong>10%</strong></p>
     </div>
 
     <!-- STEP 2: amount + duration -->
     <div id="step2" class="wizard-body" style="display:none">
       <div class="w-card">
         <div class="wizard-section-title">Montant et durée</div>
-        <div class="range-field" style="margin-bottom:20px">
-          <div class="range-row"><span class="range-name">Montant souhaité</span><span class="range-val" id="wAmtLbl">25 000 €</span></div>
-          <input type="range" min="1000" max="200000" step="500" value="25000" id="wAmt" oninput="wCalc()" style="--p:12%">
+        <div class="range-field" style="margin-bottom:24px">
+          <div class="range-row"><span class="range-name">Montant souhaité</span></div>
+          <div class="slider-input-row">
+            <input type="range" min="1000" max="200000" step="500" value="25000" id="wAmt" oninput="wCalc()" style="--p:12%;flex:1">
+            <input type="number" class="slider-num" id="wAmtNum" min="1000" max="200000" step="500" value="25000" oninput="syncWAmt(this)">
+            <span class="slider-unit">€</span>
+          </div>
           <div class="range-meta"><span>1 000 €</span><span>200 000 €</span></div>
         </div>
-        <div class="range-field">
-          <div class="range-row"><span class="range-name">Durée souhaitée</span><span class="range-val" id="wDurLbl">60 mois</span></div>
-          <input type="range" min="6" max="300" step="6" value="60" id="wDur" oninput="wCalc()" style="--p:18%">
+        <div class="range-field" style="margin-bottom:20px">
+          <div class="range-row"><span class="range-name">Durée souhaitée</span></div>
+          <div class="slider-input-row">
+            <input type="range" min="6" max="300" step="6" value="60" id="wDur" oninput="wCalc()" style="--p:18%;flex:1">
+            <input type="number" class="slider-num" id="wDurNum" min="6" max="300" step="6" value="60" oninput="syncWDur(this)">
+            <span class="slider-unit">mois</span>
+          </div>
           <div class="range-meta"><span>6 mois</span><span>300 mois</span></div>
         </div>
         <!-- Mini result -->
-        <div style="background:var(--teal-l);border:1px solid rgba(26,122,114,.2);border-radius:var(--r);padding:14px 16px;margin-top:16px;display:flex;justify-content:space-between;align-items:center">
-          <span style="font-size:.8rem;color:var(--teal-d);font-weight:600">Mensualité estimée</span>
-          <span style="font-family:var(--ffs);font-size:1.4rem;color:var(--teal)" id="wMonthly">454 €/mois</span>
+        <div style="background:var(--teal-l);border:1px solid rgba(26,122,114,.2);border-radius:var(--r-lg);padding:16px 20px;margin-top:4px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:.85rem;color:var(--teal-d);font-weight:600">Mensualité estimée</span>
+          <span style="font-family:var(--ffs);font-size:1.5rem;color:var(--teal)" id="wMonthly">454 €/mois</span>
         </div>
       </div>
       <div class="wizard-nav">
         <button class="btn-back" onclick="wBack(1)">Retour</button>
         <button class="btn-next" onclick="wNext(3)">Suivant</button>
       </div>
-      <p style="text-align:center;font-size:.72rem;color:var(--mist);margin-top:10px">Progression : <strong>40%</strong></p>
     </div>
 
     <!-- STEP 3: personal info -->
@@ -1103,8 +1152,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
         <button class="btn-back" onclick="wBack(2)">Retour</button>
         <button class="btn-next" onclick="wSubmit()">Envoyer ma demande</button>
       </div>
-      <p style="text-align:center;font-size:.72rem;color:var(--mist);margin-top:10px">Progression : <strong>80%</strong></p>
-      <p style="font-size:.7rem;color:var(--mist);text-align:center;margin-top:8px;line-height:1.5;padding:0 8px">En soumettant ce formulaire, vous acceptez notre <a href="#" onclick="go('privacy')" style="color:var(--teal)">Politique de confidentialité</a>. Vos données ne sont jamais cédées à des tiers.</p>
+      <p style="font-size:.7rem;color:var(--mist);text-align:center;margin-top:12px;line-height:1.5;padding:0 8px">En soumettant ce formulaire, vous acceptez notre <a href="#" onclick="go('privacy')" style="color:var(--teal)">Politique de confidentialité</a>. Vos données ne sont jamais cédées à des tiers.</p>
     </div>
 
     <!-- STEP 4: success -->
@@ -1115,7 +1163,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
         <p>Votre demande a bien été reçue. Un conseiller Finooz analysera votre dossier et vous contactera sous <strong>48 heures ouvrées</strong> par email ou téléphone.</p>
         <button class="btn-coral" style="margin-top:24px;padding:14px 32px;border-radius:var(--r);display:inline-block;width:auto" onclick="go('home')">Retour à l'accueil</button>
       </div>
-      <p style="text-align:center;font-size:.72rem;color:var(--mist);margin-top:10px">Progression : <strong>100%</strong></p>
     </div>
   </div>
 </div>
@@ -1411,8 +1458,10 @@ function doSim(){
   const aEl=document.getElementById('sAmt'),dEl=document.getElementById('sDur');
   const a=+aEl.value,d=+dEl.value;
   pct(aEl);pct(dEl);
-  document.getElementById('sAmtLbl').textContent=eur(a);
-  document.getElementById('sDurLbl').textContent=d+' mois';
+  const sAmtNum=document.getElementById('sAmtNum');
+  const sDurNum=document.getElementById('sDurNum');
+  if(sAmtNum)sAmtNum.value=a;
+  if(sDurNum)sDurNum.value=d;
   const r=calcLoan(a,d);
   document.getElementById('rMonthly').innerHTML=eur(r.mo)+'<span style="font-size:1rem;opacity:.6"> / mois</span>';
   document.getElementById('rAmt').textContent=eur(a);
@@ -1439,17 +1488,37 @@ function wCalc(){
   const aEl=document.getElementById('wAmt'),dEl=document.getElementById('wDur');
   const a=+aEl.value,d=+dEl.value;
   pct(aEl);pct(dEl);
-  document.getElementById('wAmtLbl').textContent=eur(a);
-  document.getElementById('wDurLbl').textContent=d+' mois';
+  const wAmtNum=document.getElementById('wAmtNum');
+  const wDurNum=document.getElementById('wDurNum');
+  if(wAmtNum)wAmtNum.value=a;
+  if(wDurNum)wDurNum.value=d;
   const r=calcLoan(a,d);
   document.getElementById('wMonthly').textContent=Math.round(r.mo)+' €/mois';
 }
 wCalc();
+function syncWAmt(el){
+  const v=Math.min(Math.max(Math.round(+el.value/500)*500,1000),200000);
+  document.getElementById('wAmt').value=v;el.value=v;wCalc();
+}
+function syncWDur(el){
+  const v=Math.min(Math.max(Math.round(+el.value/6)*6,6),300);
+  document.getElementById('wDur').value=v;el.value=v;wCalc();
+}
+function syncSAmt(el){
+  const v=Math.min(Math.max(Math.round(+el.value/500)*500,1000),200000);
+  document.getElementById('sAmt').value=v;el.value=v;doSim();
+}
+function syncSDur(el){
+  const v=Math.min(Math.max(Math.round(+el.value/6)*6,6),300);
+  document.getElementById('sDur').value=v;el.value=v;doSim();
+}
 function wNext(step){
   for(let i=1;i<=4;i++)document.getElementById('step'+i).style.display='none';
   document.getElementById('step'+step).style.display='block';
   const pcts={1:10,2:40,3:80,4:100};
-  document.getElementById('progBar').style.width=pcts[step]+'%';
+  const p=pcts[step];
+  document.getElementById('progBar').style.width=p+'%';
+  document.getElementById('progLbl').innerHTML='Progression : <strong>'+p+'%</strong>';
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function wBack(step){wNext(step);}
