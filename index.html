@@ -978,8 +978,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
                   <svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg>
                 </div>
               </div>
-              <input class="sim-input" type="number" placeholder="Montant €" id="homeAmt" min="1000" max="200000" value="25000">
-              <input class="sim-input" type="number" placeholder="Durée (mois)" id="homeDur" min="6" max="300" value="60" style="width:120px">
+              <input class="sim-input" type="number" placeholder="Montant €" id="homeAmt" min="1000" max="200000" placeholder="25 000">
+              <input class="sim-input" type="number" placeholder="Durée (mois)" id="homeDur" min="6" max="300" placeholder="60" style="width:120px">
               <button class="sim-btn" onclick="homeSimulate()">Simuler →</button>
             </div>
           </div>
@@ -1013,9 +1013,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
             </select>
             <div class="sim-select-arrow"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg></div>
           </div>
-          <input class="sim-input" style="width:100%;margin-bottom:10px" type="number" id="mobileAmt" placeholder="Montant souhaité (€)" min="1000" max="200000" value="25000">
+          <input class="sim-input" style="width:100%;margin-bottom:10px" type="number" id="mobileAmt" placeholder="Montant souhaité (€)" min="1000" max="200000" placeholder="25 000">
           <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
-            <input class="sim-input" style="flex:1" type="number" id="mobileDur" placeholder="Durée (mois)" min="6" max="300" value="60">
+            <input class="sim-input" style="flex:1" type="number" id="mobileDur" placeholder="Durée (mois)" min="6" max="300" placeholder="60">
             <span style="font-size:.8rem;color:var(--slate);white-space:nowrap">mois</span>
           </div>
           <button class="sim-btn" style="width:100%" onclick="homeSimulate()">Simuler un projet</button>
@@ -1167,8 +1167,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
             <span class="range-name">Montant souhaité</span>
           </div>
           <div class="slider-input-row">
-            <input type="range" min="1000" max="200000" step="500" value="25000" id="sAmt" oninput="doSim()" style="--p:12%;flex:1">
-            <input type="number" class="slider-num" id="sAmtNum" min="1000" max="200000" step="500" value="25000" oninput="syncSAmt(this)">
+            <input type="range" min="1000" max="200000" step="500" placeholder="25 000" id="sAmt" oninput="doSim()" style="--p:12%;flex:1">
+            <input type="number" class="slider-num" id="sAmtNum" min="1000" max="200000" step="500" placeholder="25 000" oninput="syncSAmt(this)">
             <span class="slider-unit">€</span>
           </div>
           <div class="range-meta"><span>1 000 €</span><span>200 000 €</span></div>
@@ -1181,8 +1181,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
             <span class="range-name">Durée de remboursement</span>
           </div>
           <div class="slider-input-row">
-            <input type="range" min="6" max="300" step="6" value="60" id="sDur" oninput="doSim()" style="--p:18%;flex:1">
-            <input type="number" class="slider-num" id="sDurNum" min="6" max="300" step="6" value="60" oninput="syncSDur(this)">
+            <input type="range" min="6" max="300" step="6" placeholder="60" id="sDur" oninput="doSim()" style="--p:18%;flex:1">
+            <input type="number" class="slider-num" id="sDurNum" min="6" max="300" step="6" placeholder="60" oninput="syncSDur(this)">
             <span class="slider-unit">mois</span>
           </div>
           <div class="range-meta"><span>6 mois</span><span>300 mois</span></div>
@@ -1265,8 +1265,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
         <div class="range-field" style="margin-bottom:24px">
           <div class="range-row"><span class="range-name">Montant souhaité</span></div>
           <div class="slider-input-row">
-            <input type="range" min="1000" max="200000" step="500" value="25000" id="wAmt" oninput="wCalc()" style="--p:12%;flex:1">
-            <input type="number" class="slider-num" id="wAmtNum" min="1000" max="200000" step="500" value="25000" oninput="syncWAmt(this)">
+            <input type="range" min="1000" max="200000" step="500" placeholder="25 000" id="wAmt" oninput="wCalc()" style="--p:12%;flex:1">
+            <input type="number" class="slider-num" id="wAmtNum" min="1000" max="200000" step="500" placeholder="25 000" oninput="syncWAmt(this)">
             <span class="slider-unit">€</span>
           </div>
           <div class="range-meta"><span>1 000 €</span><span>200 000 €</span></div>
@@ -1274,8 +1274,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
         <div class="range-field" style="margin-bottom:20px">
           <div class="range-row"><span class="range-name">Durée souhaitée</span></div>
           <div class="slider-input-row">
-            <input type="range" min="6" max="300" step="6" value="60" id="wDur" oninput="wCalc()" style="--p:18%;flex:1">
-            <input type="number" class="slider-num" id="wDurNum" min="6" max="300" step="6" value="60" oninput="syncWDur(this)">
+            <input type="range" min="6" max="300" step="6" placeholder="60" id="wDur" oninput="wCalc()" style="--p:18%;flex:1">
+            <input type="number" class="slider-num" id="wDurNum" min="6" max="300" step="6" placeholder="60" oninput="syncWDur(this)">
             <span class="slider-unit">mois</span>
           </div>
           <div class="range-meta"><span>6 mois</span><span>300 mois</span></div>
@@ -1688,14 +1688,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
 window.addEventListener('load',function(){
   // Clear all text/number/email/tel inputs
   document.querySelectorAll('input[type=text],input[type=number],input[type=email],input[type=tel]').forEach(function(el){
-    // Keep simulator default values
-    const keepDefaults=['wAmt','wDur','sAmt','sDur','wAmtNum','wDurNum','sAmtNum','sDurNum','homeAmt','homeDur','mobileAmt','mobileDur'];
-    if(!keepDefaults.includes(el.id)) el.value='';
+    el.value='';
   });
-  // Reset selects to first option (except simulator)
   document.querySelectorAll('select').forEach(function(el){
-    const keepSelects=['homeType','mobileType'];
-    if(!keepSelects.includes(el.id)) el.selectedIndex=0;
+    el.selectedIndex=0;
   });
   // Clear textareas
   document.querySelectorAll('textarea').forEach(function(el){el.value='';});
