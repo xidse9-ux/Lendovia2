@@ -259,6 +259,26 @@ img{display:block;max-width:100%}
 .sim-btn:hover{background:var(--coral-d);transform:translateY(-1px);box-shadow:0 4px 14px rgba(232,54,93,.35)}
 .sim-btn:active{transform:translateY(0)}
 
+/* ─── HOME SIMULATOR RESULTS ─── */
+.home-result-main{
+  background:linear-gradient(135deg,var(--teal-d),var(--teal));
+  border-radius:var(--r-lg);padding:16px 18px;margin-bottom:12px;
+  display:flex;align-items:center;justify-content:space-between
+}
+.home-result-label{font-size:.74rem;font-weight:700;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.05em}
+.home-result-val{font-family:var(--ffs);font-size:1.8rem;color:var(--white);line-height:1}
+.home-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.home-result-item{background:var(--surface);border-radius:var(--r);padding:10px 12px}
+.home-result-item-lbl{font-size:.7rem;color:var(--slate);margin-bottom:2px}
+.home-result-item-val{font-size:.9rem;font-weight:700;color:var(--ink)}
+/* Desktop results */
+.home-desk-result{display:flex;flex-direction:column;gap:4px;width:100%}
+.home-desk-result-items{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap}
+.home-desk-item{display:flex;flex-direction:column;gap:1px}
+.home-desk-lbl{font-size:.68rem;color:var(--slate);text-transform:uppercase;letter-spacing:.04em}
+.home-desk-big{font-family:var(--ffs);font-size:1.4rem;color:var(--teal);font-weight:400}
+.home-desk-val{font-size:.9rem;font-weight:700;color:var(--ink)}
+
 /* ─── SECTION: PROJECT CHOICE (mobile style) ─── */
 .project-section{background:var(--white);padding:48px 20px}
 .project-section .section-top{
@@ -860,7 +880,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
             <p>Simulez, faites votre demande et obtenez une <a href="#" onclick="go('apply')">réponse rapide après analyse</a> de votre dossier.</p>
           </div>
           <!-- Inline sim form (desktop) -->
-          <div class="sim-inline">
+          <div class="sim-inline" id="homeFormDesktop">
             <div class="sim-form-row">
               <div class="sim-select-wrap">
                 <select class="sim-select" id="homeType">
@@ -877,16 +897,32 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
                   <svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg>
                 </div>
               </div>
-              <input class="sim-input" type="number" placeholder="Montant €" id="homeAmt" min="500" max="200000" value="25000">
-              <button class="sim-btn" onclick="go('simulator')">Simuler un projet</button>
+              <input class="sim-input" type="number" placeholder="Montant €" id="homeAmt" min="1000" max="200000" value="25000">
+              <input class="sim-input" type="number" placeholder="Durée (mois)" id="homeDur" min="6" max="300" value="60" style="width:120px">
+              <button class="sim-btn" onclick="homeSimulate()">Simuler →</button>
+            </div>
+          </div>
+          <!-- Résultats desktop inline -->
+          <div class="sim-inline" id="homeResultDesktop" style="display:none">
+            <div class="home-desk-result">
+              <div class="home-desk-result-items">
+                <div class="home-desk-item"><span class="home-desk-lbl">Mensualité</span><span class="home-desk-big" id="hDeskMonthly">—</span></div>
+                <div class="home-desk-item"><span class="home-desk-lbl">Montant</span><span class="home-desk-val" id="hDeskAmt">—</span></div>
+                <div class="home-desk-item"><span class="home-desk-lbl">Durée</span><span class="home-desk-val" id="hDeskDur">—</span></div>
+                <div class="home-desk-item"><span class="home-desk-lbl">Coût</span><span class="home-desk-val" id="hDeskCost">—</span></div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
+                <button class="sim-btn" onclick="go('apply')">Faire ma demande</button>
+                <button onclick="homeResetDesktop()" style="padding:10px 14px;border-radius:var(--r);font-size:.82rem;font-weight:600;color:var(--teal);border:1.5px solid var(--teal);background:transparent;cursor:pointer;white-space:nowrap;transition:background .15s" onmouseover="this.style.background='var(--teal-l)'" onmouseout="this.style.background='transparent'">Modifier</button>
+              </div>
             </div>
           </div>
         </div>
         <!-- Mobile: full sim form -->
-        <div class="sim-card-body">
+        <div class="sim-card-body" id="homeForm">
           <div class="sim-select-wrap" style="margin-bottom:10px">
-            <select class="sim-select">
-              <option>Votre projet</option>
+            <select class="sim-select" id="mobileType">
+              <option value="">Votre projet</option>
               <option>Famille &amp; loisirs</option>
               <option>Auto</option>
               <option>Travaux</option>
@@ -896,8 +932,28 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
             </select>
             <div class="sim-select-arrow"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg></div>
           </div>
-          <input class="sim-input" style="width:100%;margin-bottom:10px" type="number" placeholder="Votre montant (€)">
-          <button class="sim-btn" style="width:100%" onclick="go('simulator')">Simuler un projet</button>
+          <input class="sim-input" style="width:100%;margin-bottom:10px" type="number" id="mobileAmt" placeholder="Montant souhaité (€)" min="1000" max="200000" value="25000">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px">
+            <input class="sim-input" style="flex:1" type="number" id="mobileDur" placeholder="Durée (mois)" min="6" max="300" value="60">
+            <span style="font-size:.8rem;color:var(--slate);white-space:nowrap">mois</span>
+          </div>
+          <button class="sim-btn" style="width:100%" onclick="homeSimulate()">Simuler un projet</button>
+        </div>
+
+        <!-- Résultats inline -->
+        <div class="sim-card-body" id="homeResult" style="display:none">
+          <div class="home-result-main">
+            <div class="home-result-label">Mensualité estimée</div>
+            <div class="home-result-val" id="hResMonthly">—</div>
+          </div>
+          <div class="home-result-grid">
+            <div class="home-result-item"><div class="home-result-item-lbl">Projet</div><div class="home-result-item-val" id="hResType">—</div></div>
+            <div class="home-result-item"><div class="home-result-item-lbl">Montant</div><div class="home-result-item-val" id="hResAmt">—</div></div>
+            <div class="home-result-item"><div class="home-result-item-lbl">Durée</div><div class="home-result-item-val" id="hResDur">—</div></div>
+            <div class="home-result-item"><div class="home-result-item-lbl">Coût total</div><div class="home-result-item-val" id="hResCost">—</div></div>
+          </div>
+          <button class="sim-btn" style="width:100%;margin-top:14px" onclick="go('apply')">Faire ma demande →</button>
+          <button onclick="homeReset()" style="width:100%;margin-top:8px;padding:11px;border-radius:var(--r);font-size:.85rem;font-weight:600;color:var(--teal);border:1.5px solid var(--teal);background:transparent;cursor:pointer;transition:background .15s" onmouseover="this.style.background='var(--teal-l)'" onmouseout="this.style.background='transparent'">Modifier ma simulation</button>
         </div>
       </div>
     </div>
@@ -1463,11 +1519,50 @@ function showToast(msg){
   tt=setTimeout(()=>t.classList.remove('show'),3500);
 }
 
+/* ── HOME QUICK SIMULATOR ── */
+function homeSimulate(){
+  // Mobile
+  const type=document.getElementById('mobileType')?.value||document.getElementById('homeType')?.value||'';
+  const amt=+(document.getElementById('mobileAmt')?.value||document.getElementById('homeAmt')?.value||25000);
+  const dur=+(document.getElementById('mobileDur')?.value||document.getElementById('homeDur')?.value||60);
+  if(!amt||amt<1000){showToast('Veuillez entrer un montant valide (min. 1 000 €).');return;}
+  const r=calcLoan(amt,dur);
+  const typeLbl=type||'Non précisé';
+  // Mobile result
+  const hForm=document.getElementById('homeForm');
+  const hRes=document.getElementById('homeResult');
+  if(hForm&&hRes){
+    document.getElementById('hResMonthly').textContent=eur(r.mo)+' /mois';
+    document.getElementById('hResType').textContent=typeLbl;
+    document.getElementById('hResAmt').textContent=eur(amt);
+    document.getElementById('hResDur').textContent=dur+' mois';
+    document.getElementById('hResCost').textContent=eur(r.total);
+    hForm.style.display='none';hRes.style.display='block';
+  }
+  // Desktop result
+  const hFD=document.getElementById('homeFormDesktop');
+  const hRD=document.getElementById('homeResultDesktop');
+  if(hFD&&hRD){
+    document.getElementById('hDeskMonthly').textContent=eur(r.mo)+' /mois';
+    document.getElementById('hDeskAmt').textContent=eur(amt);
+    document.getElementById('hDeskDur').textContent=dur+' mois';
+    document.getElementById('hDeskCost').textContent=eur(r.total);
+    hFD.style.display='none';hRD.style.display='flex';
+  }
+}
+function homeReset(){
+  document.getElementById('homeForm').style.display='block';
+  document.getElementById('homeResult').style.display='none';
+}
+function homeResetDesktop(){
+  document.getElementById('homeFormDesktop').style.display='flex';
+  document.getElementById('homeResultDesktop').style.display='none';
+}
+
 /* ── PROJECT CARDS (home) ── */
 function selectProject(el,name){
   document.querySelectorAll('.project-card').forEach(c=>c.classList.remove('active'));
   el.classList.add('active');
-  // scroll to sim after short delay
   setTimeout(()=>go('apply'),300);
 }
 
