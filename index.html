@@ -1006,6 +1006,97 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
   .proj-ctas{flex-direction:row}
   .btn-proj-sim,.btn-proj-contact{width:auto;flex:1}
 }
+
+/* ─── TRUSTPILOT BADGE ─── */
+.tp-badge{
+  display:inline-flex;flex-direction:column;align-items:center;gap:7px;
+  cursor:pointer;padding:16px 28px;border-radius:14px;
+  border:1px solid var(--border);transition:background .15s,box-shadow .15s;
+  background:white
+}
+.tp-badge:hover{background:var(--surface);box-shadow:0 2px 12px rgba(0,0,0,.07)}
+.tp-badge-header{display:flex;align-items:center;gap:7px}
+.tp-star-icon{
+  width:24px;height:24px;background:#00b67a;border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-size:.85rem;line-height:1
+}
+.tp-brand-txt{font-size:.98rem;font-weight:700;letter-spacing:-.02em;color:#191919}
+.tp-badge-stars{display:flex;gap:2px}
+.tp-star-box{
+  width:22px;height:22px;background:#00b67a;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;color:white;font-size:.78rem
+}
+.tp-star-box.grey{background:#dce6ef}
+.tp-badge-label{font-size:.72rem;color:var(--slate)}
+.tp-badge-label strong{color:var(--ink)}
+
+/* ─── AVIS PAGE ─── */
+.avis-page-header{
+  padding:14px 20px;border-bottom:1px solid var(--border);
+  background:var(--white);position:sticky;top:0;z-index:10
+}
+.avis-hero{
+  background:linear-gradient(135deg,#00966a 0%,#00b67a 100%);
+  padding:40px 20px 36px;text-align:center;
+  position:relative;overflow:hidden
+}
+.avis-hero::before{
+  content:'';position:absolute;right:-50px;top:-50px;
+  width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)
+}
+.tp-logo-large{
+  display:flex;align-items:center;justify-content:center;
+  gap:9px;margin-bottom:18px;position:relative;z-index:1
+}
+.tp-logo-star-lg{
+  width:38px;height:38px;background:white;border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;line-height:1
+}
+.tp-brand-large{font-size:1.6rem;font-weight:700;letter-spacing:-.03em;color:white}
+.avis-score-big{
+  font-size:3.2rem;font-weight:800;color:white;line-height:1;
+  margin-bottom:10px;position:relative;z-index:1
+}
+.tp-stars-large{
+  display:flex;gap:4px;justify-content:center;margin-bottom:10px;
+  position:relative;z-index:1
+}
+.tp-star-lg{
+  width:30px;height:30px;background:white;border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  color:#00b67a;font-size:1.1rem
+}
+.avis-hero-label{font-size:.82rem;color:rgba(255,255,255,.8);position:relative;z-index:1}
+.avis-hero-label strong{color:white}
+.avis-list{padding:16px 16px 48px;max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.review-card{
+  background:white;border:1px solid var(--border);border-radius:14px;
+  padding:18px 16px 16px
+}
+.review-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;gap:8px}
+.review-user{display:flex;align-items:center;gap:10px}
+.review-av{
+  width:38px;height:38px;border-radius:50%;background:var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.82rem;font-weight:700;color:white;flex-shrink:0
+}
+.review-name{font-size:.88rem;font-weight:700;color:var(--ink)}
+.review-date{font-size:.7rem;color:var(--mist);margin-top:2px}
+.review-stars{display:flex;gap:2px;flex-shrink:0}
+.tp-star-sm{
+  width:16px;height:16px;background:#00b67a;border-radius:2px;
+  display:flex;align-items:center;justify-content:center;
+  color:white;font-size:.6rem;line-height:1
+}
+.tp-star-sm.grey{background:#dce6ef}
+.review-tag{
+  display:inline-block;background:var(--teal-l);color:var(--teal);
+  font-size:.67rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:3px 9px;border-radius:12px;margin-bottom:8px
+}
+.review-text{font-size:.88rem;color:var(--slate);line-height:1.65}
 </style>
 </head>
 <body>
@@ -1241,15 +1332,21 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
         <span class="project-card-label">Regroupement de crédits</span>
       </div>
     </div>
-    <!-- Avis Vérifiés style badge -->
-    <div style="display:flex;align-items:center;gap:12px;justify-content:center;margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
-      <div style="width:36px;height:36px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem">✓</div>
-      <div>
-        <div style="font-size:.82rem;font-weight:700;color:var(--ink)">Avis clients</div>
-        <div style="display:flex;gap:2px;margin-top:2px">
-          <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
-          <span style="font-size:.72rem;color:var(--slate);margin-left:4px">4,6 / 5 · +5 000 avis</span>
+    <!-- Trustpilot badge -->
+    <div style="display:flex;justify-content:center;margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
+      <div class="tp-badge" onclick="go('avis')">
+        <div class="tp-badge-header">
+          <div class="tp-star-icon">★</div>
+          <span class="tp-brand-txt">Trustpilot</span>
         </div>
+        <div class="tp-badge-stars">
+          <div class="tp-star-box">★</div>
+          <div class="tp-star-box">★</div>
+          <div class="tp-star-box">★</div>
+          <div class="tp-star-box">★</div>
+          <div class="tp-star-box">★</div>
+        </div>
+        <div class="tp-badge-label"><strong>Excellent</strong> · 4,6 / 5 · +5 000 avis</div>
       </div>
     </div>
   </div>
@@ -1754,6 +1851,207 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
 </div>
 
 <!-- ═══════════════════════════════
+     PAGE AVIS CLIENTS
+═══════════════════════════════ -->
+<div class="page" id="p-avis">
+  <div class="avis-page-header">
+    <button class="proj-back-btn" onclick="go('home')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Retour
+    </button>
+  </div>
+  <div class="avis-hero">
+    <div class="tp-logo-large">
+      <div class="tp-logo-star-lg">★</div>
+      <span class="tp-brand-large">Trustpilot</span>
+    </div>
+    <div class="avis-score-big">4,6</div>
+    <div class="tp-stars-large">
+      <div class="tp-star-lg">★</div>
+      <div class="tp-star-lg">★</div>
+      <div class="tp-star-lg">★</div>
+      <div class="tp-star-lg">★</div>
+      <div class="tp-star-lg">★</div>
+    </div>
+    <div class="avis-hero-label"><strong>Excellent</strong> · Basé sur +5 000 avis vérifiés</div>
+  </div>
+
+  <div class="avis-list">
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-user">
+          <div class="review-av">SM</div>
+          <div>
+            <div class="review-name">Sophie M.</div>
+            <div class="review-date">Il y a 3 jours · Île-de-France</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div>
+        </div>
+      </div>
+      <div class="review-tag">Voyage</div>
+      <p class="review-text">Mon mari et moi attendions notre lune de miel depuis 2 ans. On a déposé notre demande le matin, réponse positive l'après-midi même. Je m'attendais pas à ce que ce soit aussi simple. Les mensualités sont exactement ce qui avait été simulé, aucune surprise.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-user">
+          <div class="review-av" style="background:#2a72c0">KB</div>
+          <div>
+            <div class="review-name">Karim B.</div>
+            <div class="review-date">Il y a 1 semaine · Lyon</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div>
+        </div>
+      </div>
+      <div class="review-tag">Auto</div>
+      <p class="review-text">J'avais besoin d'une voiture rapidement pour changer de poste. Finooz a traité mon dossier en 24 heures. Pas de rendez-vous, tout en ligne. Le taux fixe c'est vraiment ce qu'il y a de mieux, on sait exactement ce qu'on paye jusqu'au bout.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-user">
+          <div class="review-av" style="background:#c07840">TR</div>
+          <div>
+            <div class="review-name">Thomas R.</div>
+            <div class="review-date">Il y a 2 semaines · Nantes</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div>
+        </div>
+      </div>
+      <div class="review-tag">Regroupement de crédits</div>
+      <p class="review-text">J'avais 3 crédits en cours, fin de mois compliquée chaque fois. Le conseiller a tout regroupé et je suis passé de 780 € à 490 € de mensualités. Je respire enfin. L'étude a pris 2 jours, le montage était clair et honnête.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-user">
+          <div class="review-av" style="background:#5a3a8a">AL</div>
+          <div>
+            <div class="review-name">Amina L.</div>
+            <div class="review-date">Il y a 3 semaines · Toulouse</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div>
+        </div>
+      </div>
+      <div class="review-tag">Professionnel</div>
+      <p class="review-text">J'ai ouvert mon salon de coiffure grâce à Finooz. Personne d'autre ne m'avait prise au sérieux avec un projet de création. Eux ont étudié mon business plan, me l'ont dit franchement, on a ajusté ensemble. Aujourd'hui mon salon tourne bien. Merci vraiment.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-user">
+          <div class="review-av" style="background:#c07840">MD</div>
+          <div>
+            <div class="review-name">Martine D.</div>
+            <div class="review-date">Il y a 1 mois · Bordeaux</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div>
+        </div>
+      </div>
+      <div class="review-tag">Travaux</div>
+      <p class="review-text">Rénovation complète de la cuisine financée sans qu'on nous demande de mettre la maison en garantie, c'est vraiment ça qui a fait la différence. Mon mari était sceptique au départ. À l'arrivée, on a une cuisine neuve et on paye 210 € par mois, c'est gérable.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-user">
+          <div class="review-av" style="background:#1a4a7a">LF</div>
+          <div>
+            <div class="review-name">Lucie F.</div>
+            <div class="review-date">Il y a 1 mois · Rennes</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm grey"></div>
+        </div>
+      </div>
+      <div class="review-tag">Auto</div>
+      <p class="review-text">Scooter électrique financé en 48 heures, tout en ligne. Je retire une étoile car le délai de virement a pris 3 jours de plus que prévu, mais le service client a été réactif et m'a tenu informée. Dans l'ensemble très satisfaite, je recommande.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-user">
+          <div class="review-av">JP</div>
+          <div>
+            <div class="review-name">Jean-Pierre V.</div>
+            <div class="review-date">Il y a 6 semaines · Marseille</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div>
+        </div>
+      </div>
+      <div class="review-tag">Famille &amp; loisirs</div>
+      <p class="review-text">On a financé le mariage de notre fille. Personnel très à l'écoute, pas de pression, ils nous ont expliqué chaque étape. À 61 ans j'étais pas forcément à l'aise avec tout faire en ligne mais l'application est claire. Je recommande sans hésitation.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-user">
+          <div class="review-av" style="background:#c07840">MS</div>
+          <div>
+            <div class="review-name">Marc S.</div>
+            <div class="review-date">Il y a 2 mois · Strasbourg</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div>
+        </div>
+      </div>
+      <div class="review-tag">Travaux</div>
+      <p class="review-text">Panneaux solaires et pompe à chaleur financés en une semaine. Ce qui m'a convaincu c'est la transparence totale : taux annoncé dès le départ, aucun frais caché. Les économies d'énergie couvrent presque entièrement les mensualités. Excellent investissement.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-user">
+          <div class="review-av" style="background:#1a4060">NK</div>
+          <div>
+            <div class="review-name">Nadège K.</div>
+            <div class="review-date">Il y a 2 mois · Paris</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div>
+        </div>
+      </div>
+      <div class="review-tag">Voyage</div>
+      <p class="review-text">Croisière en Méditerranée avec ma famille, un rêve depuis toujours. Finooz m'a permis de ne pas attendre encore 3 ans. Simulation en 2 minutes, réponse le soir même. Les 18 mois de remboursement passent sans qu'on s'en rende compte tellement la mensualité est raisonnable.</p>
+    </div>
+
+    <div class="review-card">
+      <div class="review-top">
+        <div class="review-user">
+          <div class="review-av" style="background:#2a7a52">DC</div>
+          <div>
+            <div class="review-name">David C.</div>
+            <div class="review-date">Il y a 3 mois · Nice</div>
+          </div>
+        </div>
+        <div class="review-stars">
+          <div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div><div class="tp-star-sm">★</div>
+        </div>
+      </div>
+      <div class="review-tag">Famille &amp; loisirs</div>
+      <p class="review-text">Financement des études de ma fille en école de design. Finooz a été la seule solution qui nous convenait vraiment niveau taux et flexibilité. Le fait de pouvoir tout gérer depuis le téléphone c'est un vrai plus. Dossier monté proprement, rien à redire.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
      PAGES LÉGALES
 ═══════════════════════════════ -->
 <div class="page" id="p-legal">
@@ -2065,7 +2363,7 @@ window.addEventListener('load',function(){
 
 <script>
 /* ── ROUTING ── */
-const PAGES={home:'p-home',loans:'p-loans',simulator:'p-simulator',apply:'p-apply',about:'p-about',faq:'p-faq',contact:'p-contact',legal:'p-legal',privacy:'p-privacy',cgu:'p-cgu','sim-result':'p-sim-result','project-famille':'p-project-famille','project-auto':'p-project-auto','project-travaux':'p-project-travaux','project-voyage':'p-project-voyage','project-pro':'p-project-pro','project-regroupement':'p-project-regroupement'};
+const PAGES={home:'p-home',loans:'p-loans',simulator:'p-simulator',apply:'p-apply',about:'p-about',faq:'p-faq',contact:'p-contact',legal:'p-legal',privacy:'p-privacy',cgu:'p-cgu','sim-result':'p-sim-result',avis:'p-avis','project-famille':'p-project-famille','project-auto':'p-project-auto','project-travaux':'p-project-travaux','project-voyage':'p-project-voyage','project-pro':'p-project-pro','project-regroupement':'p-project-regroupement'};
 function go(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const el=document.getElementById(PAGES[id]);
