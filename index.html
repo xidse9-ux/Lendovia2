@@ -230,7 +230,13 @@ img{display:block;max-width:100%}
 }
 .sim-field-label svg{color:var(--teal);flex-shrink:0}
 /* Inline sim row (desktop) */
-.sim-inline{display:none;flex:1;margin-top:16px}
+.sim-inline{display:none;flex:1;margin-top:16px;width:100%}
+.sim-desk-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;width:100%
+}
+.sim-desk-btn{grid-column:1/-1}
 .sim-form-row{
   display:flex;align-items:stretch;gap:8px;flex-wrap:wrap
 }
@@ -882,8 +888,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
     max-width:1100px;padding:0 40px 64px;gap:24px
   }
   .hero-float-inner{flex-direction:row;align-items:flex-start;gap:24px}
-  .promo-card{flex:1;min-width:0}
-  .sim-card{flex:1;min-width:0}
+  .promo-card{flex:0.85;min-width:0}
+  .sim-card{flex:1.15;min-width:0}
   .sim-card-body{display:none}
   .sim-inline{display:flex}
   .sim-card-head{
@@ -1009,7 +1015,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
           </div>
           <!-- Inline sim form (desktop) -->
           <div class="sim-inline" id="homeFormDesktop">
-            <div class="sim-form-row">
+            <div class="sim-desk-grid">
               <div class="sim-select-wrap">
                 <select class="sim-select" id="homeType">
                   <option value="">Votre projet</option>
@@ -1025,9 +1031,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
                   <svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg>
                 </div>
               </div>
-              <input class="sim-input" type="number" placeholder="Montant €" id="homeAmt" min="1000" max="200000" placeholder="25 000">
-              <input class="sim-input" type="number" placeholder="Durée (mois)" id="homeDur" min="6" max="300" placeholder="60" style="width:120px">
-              <button class="sim-btn" onclick="homeSimulate()">Simuler →</button>
+              <input class="sim-input" type="number" id="homeAmt" min="1000" max="200000" placeholder="Montant (€)" autocomplete="off">
+              <div class="sim-input-wrap">
+                <input class="sim-input" type="number" id="homeDur" min="6" max="300" placeholder="Durée" autocomplete="off">
+                <span class="sim-input-suffix">mois</span>
+              </div>
+              <button class="sim-btn sim-desk-btn" onclick="homeSimulate()">Simuler →</button>
             </div>
           </div>
           <!-- Résultats desktop inline -->
