@@ -1750,9 +1750,12 @@ function showToast(msg){
 /* ── HOME QUICK SIMULATOR ── */
 function homeSimulate(){
   const type=document.getElementById('mobileType')?.value||document.getElementById('homeType')?.value||'';
-  const amt=+(document.getElementById('mobileAmt')?.value||document.getElementById('homeAmt')?.value||25000);
-  const dur=+(document.getElementById('mobileDur')?.value||document.getElementById('homeDur')?.value||60);
-  if(!amt||amt<1000){showToast('Veuillez entrer un montant valide (min. 1 000 €).');return;}
+  const amtRaw=document.getElementById('mobileAmt')?.value||document.getElementById('homeAmt')?.value||'';
+  const durRaw=document.getElementById('mobileDur')?.value||document.getElementById('homeDur')?.value||'';
+  const amt=+amtRaw;
+  const dur=durRaw?+durRaw:60;
+  if(!amtRaw||!amt||amt<1000){showToast('Veuillez entrer un montant (minimum 1 000 €).');return;}
+  if(amt>200000){showToast('Montant maximum : 200 000 €.');return;}
   const r=calcLoan(amt,dur);
   const typeLbl=type||'Non précisé';
   // Remplir la page résultats
