@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finooz – Solutions de financement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ─── TOKENS ─── */
+:root{
+  --teal:#1a7a72;
+  --teal-d:#115e58;
+  --teal-l:#e8f5f4;
+  --teal-m:#2a9d93;
+  --coral:#e8365d;
+  --coral-d:#c52249;
+  --ink:#1a2332;
+  --ink-soft:#3d4f65;
+  --slate:#6b7f96;
+  --mist:#a8b8c8;
+  --border:#dce6ef;
+  --surface:#f5f8fb;
+  --white:#fff;
+  --warn-bg:#fff8f0;
+  --warn-text:#7a5520;
+  --ff:'DM Sans',system-ui,sans-serif;
+  --ffs:'DM Serif Display',Georgia,serif;
+  --r:10px;--r-lg:16px;--r-xl:22px;
+  --sh:0 4px 24px rgba(26,42,50,.1);
+  --sh-lg:0 8px 48px rgba(26,42,50,.16);
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff);font-size:16px;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--ff);cursor:pointer;border:none;background:none}
+ul{list-style:none}
+img{display:block;max-width:100%}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ─── PAGE ROUTER ─── */
+.page{display:none}
+.page.active{display:block}
+
+/* ─── LEGAL BANNER ─── */
+.legal-banner{
+  background:var(--warn-bg);
+  border-bottom:1px solid #f0d9b8;
+  padding:9px 20px;
+  text-align:center;
+  font-size:.75rem;
+  color:var(--warn-text);
+  line-height:1.4;
+  position:relative;z-index:1000
+}
+
+/* ─── NAVBAR ─── */
+.nav{
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:900;
+}
+.nav-top{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;height:60px;max-width:1280px;margin:0 auto;
+  gap:12px;
+}
+.nav-logo{
+  font-family:var(--ffs);font-size:1.7rem;color:var(--teal);
+  display:flex;align-items:center;gap:2px;letter-spacing:-.5px
+}
+.nav-logo .dot{
+  width:10px;height:10px;background:var(--coral);border-radius:50%;
+  margin-bottom:6px;display:inline-block
+}
+.nav-left{display:flex;align-items:center;gap:8px}
+.nav-icon-btn{
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:.68rem;font-weight:500;color:var(--slate);padding:6px 8px;
+  border-radius:8px;transition:background .15s;cursor:pointer
+}
+.nav-icon-btn:hover{background:var(--surface)}
+.nav-icon-btn svg{width:20px;height:20px}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-connect{
+  display:flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;
+  color:var(--teal);padding:8px 14px;border-radius:var(--r);
+  border:1.5px solid var(--teal);transition:all .15s
+}
+.nav-connect:hover{background:var(--teal-l)}
+.nav-connect svg{width:18px;height:18px}
+/* Desktop nav menu */
+.nav-menu{
+  display:none;border-top:1px solid var(--border);
+  padding:0 24px;max-width:1280px;margin:0 auto;
+  overflow-x:auto;white-space:nowrap;
+}
+.nav-menu-inner{display:flex;align-items:center;gap:0}
+.nav-menu-link{
+  padding:12px 16px;font-size:.85rem;font-weight:500;color:var(--ink-soft);
+  border-bottom:2px solid transparent;transition:all .15s;
+  display:inline-flex;align-items:center;gap:4px;white-space:nowrap
+}
+.nav-menu-link:hover{color:var(--teal);border-bottom-color:var(--teal)}
+.nav-menu-link svg{width:12px;height:12px}
+.hamburger{display:flex;flex-direction:column;gap:4px;padding:8px;cursor:pointer}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:.2s}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ─── MOBILE DRAWER ─── */
+.mobile-drawer{
+  display:none;position:fixed;inset:0;background:var(--white);z-index:800;
+  overflow-y:auto;padding:80px 24px 40px;flex-direction:column;gap:4px
+}
+.drawer-link{
+  padding:14px 16px;border-radius:var(--r);font-size:.95rem;font-weight:500;
+  color:var(--ink-soft);border-bottom:1px solid var(--border);display:block
+}
+.drawer-link:hover{color:var(--teal);background:var(--teal-l)}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;min-height:520px;overflow:hidden;
+  display:flex;flex-direction:column
+}
+.hero-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center 30%;
+  background:linear-gradient(135deg,#8bc4c0 0%,#a8d5b0 40%,#d4e8c0 100%)
+}
+/* SVG illustration fallback */
+.hero-img-fallback{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,#7eb8b4 0%,#9fcfb0 35%,#c8dfa8 65%,#dde8c0 100%)
+}
+.hero-img-fallback::after{
+  content:'';position:absolute;
+  bottom:0;left:0;right:0;height:60%;
+  background:linear-gradient(to top,rgba(0,0,0,.35) 0%,transparent 100%)
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,.0) 0%,rgba(0,0,0,.38) 100%)
+}
+.hero-text{
+  position:relative;z-index:1;
+  padding:44px 24px 180px;
+  max-width:540px
+}
+.hero-text h1{
+  font-family:var(--ffs);font-size:clamp(1.6rem,5vw,2.4rem);
+  font-weight:400;color:var(--white);line-height:1.22;
+  text-shadow:0 2px 12px rgba(0,0,0,.25)
+}
+/* ─── HERO FLOAT CARD ─── */
+.hero-float{
+  position:relative;z-index:2;
+  margin:-140px 16px 0;
+  display:flex;flex-direction:column;gap:16px
+}
+.promo-card{
+  background:var(--teal);border-radius:var(--r-xl);
+  padding:22px 24px;color:var(--white);box-shadow:var(--sh-lg)
+}
+.promo-card-tag{
+  font-size:.72rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;opacity:.75;margin-bottom:6px
+}
+.promo-card-date{font-size:.78rem;opacity:.65;margin-bottom:10px}
+.promo-card-rate{
+  display:flex;align-items:flex-start;gap:2px;line-height:1;margin-bottom:4px
+}
+.promo-card-rate .big{font-family:var(--ffs);font-size:3.6rem;font-weight:400}
+.promo-card-rate .dec{font-family:var(--ffs);font-size:2rem;font-weight:400;margin-top:4px}
+.promo-card-rate .pct{font-size:1.1rem;font-weight:700;align-self:flex-end;margin-bottom:4px}
+.promo-card-taeg{font-size:.8rem;font-weight:600;margin-bottom:4px}
+.promo-card-range{font-size:.76rem;opacity:.75}
+.promo-cta{
+  background:var(--white);color:var(--teal);
+  width:100%;padding:13px;border-radius:var(--r);
+  font-size:.9rem;font-weight:700;margin-top:16px;
+  transition:background .15s
+}
+.promo-cta:hover{background:#f0faf9}
+.promo-card-legal{font-size:.68rem;opacity:.6;margin-top:10px;line-height:1.5}
+/* Simulator card */
+.sim-card{
+  background:var(--white);border-radius:var(--r-xl);
+  box-shadow:var(--sh-lg);overflow:hidden
+}
+.sim-card-head{
+  padding:18px 20px 14px;
+  border-bottom:1px solid var(--border)
+}
+.sim-card-head h2{
+  font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:4px
+}
+.sim-card-head p{font-size:.8rem;color:var(--slate);line-height:1.4}
+.sim-card-head p a{color:var(--teal);font-weight:600}
+.sim-card-body{padding:16px 20px}
+/* Inline sim row (desktop) */
+.sim-inline{display:none;flex:1}
+.sim-form-row{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap
+}
+.sim-select-wrap{
+  position:relative;flex:1;min-width:140px
+}
+.sim-select{
+  width:100%;padding:13px 36px 13px 14px;
+  border:1.5px solid var(--border);border-radius:var(--r);
+  font-family:var(--ff);font-size:.88rem;color:var(--ink);
+  background:var(--white);appearance:none;cursor:pointer;outline:none;
+  transition:border-color .15s
+}
+.sim-select:focus{border-color:var(--teal)}
+.sim-select-arrow{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);
+  pointer-events:none;color:var(--teal)
+}
+.sim-input{
+  padding:13px 14px;border:1.5px solid var(--border);border-radius:var(--r);
+  font-family:var(--ff);font-size:.88rem;color:var(--ink);outline:none;
+  width:140px;transition:border-color .15s
+}
+.sim-input:focus{border-color:var(--teal)}
+.sim-btn{
+  background:var(--coral);color:var(--white);
+  padding:13px 22px;border-radius:var(--r);
+  font-size:.9rem;font-weight:700;white-space:nowrap;
+  transition:background .15s
+}
+.sim-btn:hover{background:var(--coral-d)}
+
+/* ─── SECTION: PROJECT CHOICE (mobile style) ─── */
+.project-section{background:var(--white);padding:32px 20px}
+.project-section .section-top{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:6px
+}
+.project-section h2{
+  font-family:var(--ffs);font-size:1.8rem;color:var(--teal);
+  text-align:center;margin-bottom:6px
+}
+.project-section .sub{
+  text-align:center;font-size:.9rem;font-weight:600;color:var(--ink);margin-bottom:24px
+}
+.project-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  max-width:560px;margin:0 auto
+}
+.project-card{
+  background:var(--white);border:2px solid var(--border);
+  border-radius:var(--r-lg);padding:20px 14px;
+  text-align:center;cursor:pointer;
+  transition:all .2s var(--ease);
+  display:flex;flex-direction:column;align-items:center;gap:10px
+}
+.project-card:hover,.project-card.active{
+  border-color:var(--teal);box-shadow:0 4px 20px rgba(26,122,114,.15)
+}
+.project-card.active{background:var(--teal-l)}
+.project-icon{
+  width:60px;height:60px;
+  display:flex;align-items:center;justify-content:center;font-size:2.2rem
+}
+.project-card-label{font-size:.88rem;font-weight:500;color:var(--ink)}
+.project-card.wide{grid-column:1/-1}
+.project-card.half{grid-column:auto}
+
+/* ─── FULL SIMULATOR PAGE ─── */
+.sim-page{padding:0 0 60px}
+.sim-page-header{
+  background:var(--teal);padding:48px 24px 32px;
+  position:relative;overflow:hidden
+}
+.sim-page-header::after{
+  content:'';position:absolute;right:-60px;top:-60px;
+  width:240px;height:240px;border-radius:50%;
+  background:rgba(255,255,255,.06)
+}
+.sim-page-header .label{
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);margin-bottom:8px
+}
+.sim-page-header h1{
+  font-family:var(--ffs);font-size:2rem;color:var(--white);margin-bottom:6px
+}
+.sim-page-header p{font-size:.88rem;color:rgba(255,255,255,.7)}
+.sim-body{padding:0 20px;max-width:700px;margin:0 auto}
+.sim-panel{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-xl);overflow:hidden;
+  margin-top:-16px;box-shadow:var(--sh-lg)
+}
+.sim-panel-section{padding:20px 24px;border-bottom:1px solid var(--border)}
+.sim-panel-section:last-child{border-bottom:none}
+.sim-section-label{
+  font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:14px
+}
+/* Step cards for project type */
+.sim-project-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px
+}
+.sim-proj-card{
+  border:1.5px solid var(--border);border-radius:var(--r);
+  padding:14px 12px;text-align:center;cursor:pointer;
+  transition:all .18s;display:flex;flex-direction:column;align-items:center;gap:6px
+}
+.sim-proj-card:hover,.sim-proj-card.active{
+  border-color:var(--teal);background:var(--teal-l)
+}
+.sim-proj-card .picon{font-size:1.6rem}
+.sim-proj-card .plabel{font-size:.8rem;font-weight:600;color:var(--ink)}
+/* Range slider */
+.range-field{margin-bottom:4px}
+.range-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
+.range-name{font-size:.82rem;font-weight:600;color:var(--ink-soft)}
+.range-val{font-size:1.1rem;font-weight:700;color:var(--teal);font-family:var(--ffs)}
+input[type=range]{
+  width:100%;height:5px;border-radius:3px;appearance:none;outline:none;cursor:pointer;
+  background:linear-gradient(to right,var(--teal) 0%,var(--teal) var(--p,30%),var(--border) var(--p,30%),var(--border) 100%)
+}
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:20px;height:20px;border-radius:50%;
+  background:var(--white);border:2.5px solid var(--teal);
+  box-shadow:0 2px 8px rgba(26,122,114,.3);transition:transform .15s
+}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
+.range-meta{display:flex;justify-content:space-between;margin-top:4px}
+.range-meta span{font-size:.7rem;color:var(--mist)}
+/* Results box */
+.results-box{
+  background:var(--teal);border-radius:var(--r-lg);
+  padding:20px 24px;margin:20px 24px 0
+}
+.results-main-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:6px}
+.results-main-val{
+  font-family:var(--ffs);font-size:2.8rem;color:var(--white);line-height:1;margin-bottom:2px
+}
+.results-main-sub{font-size:.75rem;color:rgba(255,255,255,.55);margin-bottom:16px}
+.results-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.results-item{background:rgba(255,255,255,.12);border-radius:var(--r);padding:12px 14px}
+.results-item-label{font-size:.7rem;color:rgba(255,255,255,.55);margin-bottom:4px}
+.results-item-val{font-size:.95rem;font-weight:700;color:var(--white)}
+.results-item-val.rate{color:#7fffd4}
+.disc{
+  font-size:.68rem;color:var(--slate);padding:12px 24px 0;line-height:1.55
+}
+.sim-cta-row{padding:20px 24px;display:flex;flex-direction:column;gap:10px}
+.btn-coral{
+  background:var(--coral);color:var(--white);
+  padding:15px;border-radius:var(--r);font-size:.95rem;font-weight:700;
+  width:100%;transition:background .15s
+}
+.btn-coral:hover{background:var(--coral-d)}
+.btn-teal-outline{
+  background:transparent;color:var(--teal);
+  border:2px solid var(--teal);
+  padding:13px;border-radius:var(--r);font-size:.9rem;font-weight:600;
+  width:100%;transition:all .15s
+}
+.btn-teal-outline:hover{background:var(--teal-l)}
+
+/* ─── APPLY PAGE (step wizard) ─── */
+.wizard{max-width:600px;margin:0 auto;padding:0 20px 60px}
+.wizard-header{
+  background:var(--teal);padding:48px 24px 28px;margin-bottom:0;
+  position:relative;overflow:hidden
+}
+.wizard-header::before{
+  content:'';position:absolute;left:-40px;bottom:-40px;
+  width:180px;height:180px;border-radius:50%;
+  background:rgba(255,255,255,.06)
+}
+.wizard-header h1{font-family:var(--ffs);font-size:1.8rem;color:var(--white)}
+.wizard-header p{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:6px}
+.progress-bar-wrap{background:rgba(255,255,255,.2);border-radius:4px;height:4px;margin-top:20px;overflow:hidden}
+.progress-bar-fill{background:var(--white);height:100%;border-radius:4px;transition:width .4s var(--ease)}
+.progress-label{font-size:.72rem;color:rgba(255,255,255,.6);margin-top:6px}
+.wizard-body{padding:20px 0}
+.wizard-section-title{
+  font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:14px
+}
+.w-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:24px;box-shadow:0 2px 12px rgba(26,42,50,.06);
+  margin-bottom:16px
+}
+/* Project picker for wizard */
+.w-proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.w-proj-card{
+  border:2px solid var(--border);border-radius:var(--r-lg);
+  padding:16px 10px;text-align:center;cursor:pointer;
+  transition:all .18s;display:flex;flex-direction:column;align-items:center;gap:8px
+}
+.w-proj-card:hover,.w-proj-card.sel{border-color:var(--teal)}
+.w-proj-card.sel{background:var(--teal-l)}
+.w-proj-card .ico{font-size:2rem}
+.w-proj-card .lbl{font-size:.82rem;font-weight:500;color:var(--ink)}
+.w-proj-card.full-width{grid-column:1/-1}
+/* Form fields */
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.field-row.one{grid-template-columns:1fr}
+.field-group{display:flex;flex-direction:column;gap:5px}
+.field-label{font-size:.75rem;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em}
+.field-label span{color:var(--coral)}
+.field-input,.field-select,.field-textarea{
+  padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--r);
+  font-family:var(--ff);font-size:.9rem;color:var(--ink);outline:none;
+  transition:border-color .15s
+}
+.field-input:focus,.field-select:focus,.field-textarea:focus{border-color:var(--teal)}
+.field-select{
+  appearance:none;cursor:pointer;
+  background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%231a7a72'/%3E%3C/svg%3E") no-repeat right 13px center
+}
+.field-textarea{resize:vertical;min-height:90px;line-height:1.6}
+/* Nav bottom */
+.wizard-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;gap:12px
+}
+.btn-back{
+  background:var(--white);color:var(--coral);
+  border:2px solid var(--coral);padding:13px 24px;border-radius:var(--r);
+  font-size:.9rem;font-weight:700;transition:all .15s
+}
+.btn-back:hover{background:#fff0f4}
+.btn-next{
+  background:var(--teal);color:var(--white);
+  padding:13px 32px;border-radius:var(--r);
+  font-size:.9rem;font-weight:700;transition:background .15s;flex:1
+}
+.btn-next:hover{background:var(--teal-d)}
+.btn-next:disabled{background:var(--mist);cursor:not-allowed}
+.step-indicator{
+  display:flex;align-items:center;gap:4px;font-size:.75rem;color:var(--slate)
+}
+/* Success state */
+.success-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:40px 24px;text-align:center;
+  box-shadow:var(--sh)
+}
+.success-icon{
+  width:64px;height:64px;border-radius:50%;
+  background:#ebf9f4;border:2px solid #1a7a72;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;margin:0 auto 20px
+}
+.success-card h2{font-family:var(--ffs);font-size:1.5rem;color:var(--ink);margin-bottom:10px}
+.success-card p{font-size:.88rem;color:var(--slate);line-height:1.7;max-width:340px;margin:0 auto}
+
+/* ─── SECTIONS: HOME ─── */
+.section{padding:40px 20px}
+.section.gray{background:var(--surface)}
+.section h2{font-family:var(--ffs);font-size:1.7rem;color:var(--ink);margin-bottom:6px}
+.section .sub{font-size:.9rem;color:var(--slate);margin-bottom:24px;line-height:1.6}
+/* Process steps */
+.steps{display:flex;flex-direction:column;gap:16px}
+.step-item{
+  display:flex;gap:14px;align-items:flex-start;padding:16px;
+  background:var(--white);border-radius:var(--r-lg);border:1px solid var(--border)
+}
+.step-num{
+  width:36px;height:36px;border-radius:50%;background:var(--teal);
+  color:var(--white);font-size:.85rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0
+}
+.step-text h4{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px}
+.step-text p{font-size:.8rem;color:var(--slate);line-height:1.5}
+/* Testimonials */
+.testi-list{display:flex;flex-direction:column;gap:14px}
+.testi-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:18px
+}
+.testi-stars{display:flex;gap:2px;margin-bottom:10px}
+.star{
+  width:13px;height:13px;background:#f59e0b;
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)
+}
+.testi-quote{font-size:.84rem;line-height:1.65;color:var(--slate);font-style:italic;margin-bottom:12px}
+.testi-meta{display:flex;align-items:center;gap:10px}
+.testi-av{
+  width:32px;height:32px;border-radius:50%;
+  background:var(--teal-l);border:1.5px solid var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.72rem;font-weight:700;color:var(--teal)
+}
+.testi-name{font-size:.8rem;font-weight:600;color:var(--ink)}
+.testi-loc{font-size:.72rem;color:var(--mist)}
+/* Trust items */
+.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trust-item{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:8px
+}
+.trust-item-icon{font-size:1.4rem}
+.trust-item-title{font-size:.85rem;font-weight:700;color:var(--ink)}
+.trust-item-body{font-size:.76rem;color:var(--slate);line-height:1.5}
+
+/* ─── LEGAL/PRIVACY/CGU ─── */
+.legal-page{padding:0 0 60px}
+.legal-page-header{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:44px 24px 24px
+}
+.legal-page-header .chip{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--teal-l);color:var(--teal);
+  font-size:.72rem;font-weight:700;padding:5px 12px;border-radius:20px;
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px
+}
+.legal-page-header h1{font-family:var(--ffs);font-size:1.8rem;color:var(--ink)}
+.legal-content{
+  padding:24px 20px;max-width:720px;margin:0 auto
+}
+.legal-content h3{
+  font-family:var(--ffs);font-size:1.05rem;color:var(--ink);
+  margin:24px 0 8px;padding-bottom:6px;border-bottom:1px solid var(--border)
+}
+.legal-content h3:first-child{margin-top:0}
+.legal-content p,.legal-content li{font-size:.84rem;line-height:1.8;color:var(--slate);margin-bottom:8px}
+.legal-content ul{padding-left:16px;list-style:disc}
+.legal-intro-box{
+  background:var(--teal-l);border:1px solid rgba(26,122,114,.2);
+  border-radius:var(--r);padding:14px 18px;
+  font-size:.82rem;color:var(--teal-d);margin-bottom:24px;line-height:1.6
+}
+
+/* ─── FAQ ─── */
+.faq-page-header{
+  background:var(--teal);padding:48px 24px 28px
+}
+.faq-page-header h1{font-family:var(--ffs);font-size:1.8rem;color:var(--white)}
+.faq-page-header p{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:8px}
+.faq-list{max-width:680px;margin:24px auto 0;padding:0 20px}
+.faq-item{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-lg);margin-bottom:10px;overflow:hidden
+}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 18px;cursor:pointer;gap:14px;transition:background .15s
+}
+.faq-q:hover{background:var(--surface)}
+.faq-q-text{font-size:.88rem;font-weight:600;color:var(--ink);line-height:1.4}
+.faq-toggle{
+  width:26px;height:26px;border-radius:50%;
+  border:1.5px solid var(--border);display:flex;align-items:center;
+  justify-content:center;flex-shrink:0;font-size:.9rem;
+  transition:all .2s;color:var(--slate)
+}
+.faq-item.open .faq-toggle{background:var(--teal);border-color:var(--teal);color:var(--white);transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
+.faq-a p{padding:0 18px 16px;font-size:.83rem;line-height:1.75;color:var(--slate)}
+.faq-item.open .faq-a{max-height:280px}
+
+/* ─── CONTACT PAGE ─── */
+.contact-header{background:var(--teal);padding:48px 24px 28px}
+.contact-header h1{font-family:var(--ffs);font-size:1.8rem;color:var(--white)}
+.contact-header p{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:8px}
+.contact-channels{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:24px 20px;max-width:640px;margin:0 auto}
+.ch-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:20px;text-align:center
+}
+.ch-icon{font-size:1.6rem;margin-bottom:10px}
+.ch-name{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.ch-val{font-size:.82rem;color:var(--teal);font-weight:600}
+.ch-hours{font-size:.72rem;color:var(--mist);margin-top:3px}
+.contact-form-wrap{padding:0 20px 40px;max-width:560px;margin:0 auto}
+.contact-form{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--sh)
+}
+.cf-head{padding:18px 20px;border-bottom:1px solid var(--border);background:var(--surface)}
+.cf-head-title{font-size:.9rem;font-weight:700;color:var(--ink)}
+.cf-body{padding:20px}
+.cf-footer{padding:16px 20px;border-top:1px solid var(--border);background:var(--surface)}
+
+/* ─── ABOUT ─── */
+.about-header{background:var(--teal);padding:48px 24px 28px}
+.about-header h1{font-family:var(--ffs);font-size:1.8rem;color:var(--white)}
+.about-header p{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:8px}
+.about-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:var(--border);border:1px solid var(--border);
+  border-radius:var(--r-xl);overflow:hidden;margin:24px 20px
+}
+.about-stat{
+  background:var(--white);padding:20px;text-align:center
+}
+.about-stat-num{font-family:var(--ffs);font-size:1.8rem;color:var(--teal)}
+.about-stat-label{font-size:.74rem;color:var(--slate);margin-top:2px}
+
+/* ─── FOOTER ─── */
+footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
+.footer-logo{
+  font-family:var(--ffs);font-size:1.5rem;color:var(--white);margin-bottom:10px
+}
+.footer-logo span{color:var(--teal-m)}
+.footer-tagline{font-size:.78rem;line-height:1.6;margin-bottom:24px;max-width:260px}
+.footer-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:28px}
+.footer-col h5{
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.3);margin-bottom:12px
+}
+.footer-col ul{display:flex;flex-direction:column;gap:8px}
+.footer-link{font-size:.8rem;transition:color .15s}
+.footer-link:hover{color:var(--white)}
+.footer-warn{
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+  border-radius:var(--r);padding:12px 14px;
+  font-size:.7rem;line-height:1.6;margin-bottom:20px
+}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.07);padding-top:16px;
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px
+}
+.footer-bottom span,.footer-bottom a{font-size:.72rem}
+
+/* ─── TOAST ─── */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--ink);color:var(--white);
+  padding:12px 20px;border-radius:var(--r);font-size:.84rem;
+  z-index:9999;opacity:0;pointer-events:none;
+  transition:all .25s var(--ease);white-space:nowrap;
+  box-shadow:var(--sh-lg);display:flex;align-items:center;gap:8px
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ─── LANG BAR (mobile) ─── */
+.lang-bar{
+  border-top:1px solid var(--border);padding:12px 20px;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface)
+}
+.lang-btn{
+  padding:6px 12px;border-radius:20px;font-size:.75rem;font-weight:600;
+  border:1.5px solid var(--border);color:var(--slate);cursor:pointer;
+  transition:all .15s;background:var(--white)
+}
+.lang-btn:hover,.lang-btn.active{
+  border-color:var(--teal);color:var(--teal);background:var(--teal-l)
+}
+
+/* ─── DESKTOP ─── */
+@media(min-width:768px){
+  .nav-menu{display:block}
+  .nav-icon-btn.menu-icon{display:none}
+  .hamburger{display:none}
+  .hero-text{padding:64px 40px 220px;max-width:600px}
+  .hero-text h1{font-size:2.6rem}
+  .hero-float{
+    flex-direction:row;align-items:flex-start;
+    margin:-160px 40px 0;gap:20px
+  }
+  .promo-card{width:280px;flex-shrink:0}
+  .sim-card{flex:1}
+  .sim-card-body{display:none}
+  .sim-inline{display:flex}
+  .sim-card-head{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:20px
+  }
+  .sim-card-head-text{flex:1}
+  .project-grid{grid-template-columns:1fr 1fr 1fr;max-width:760px}
+  .steps{display:grid;grid-template-columns:1fr 1fr}
+  .testi-list{display:grid;grid-template-columns:1fr 1fr}
+  .trust-grid{grid-template-columns:repeat(4,1fr)}
+  .w-proj-grid{grid-template-columns:1fr 1fr 1fr}
+  .contact-channels{grid-template-columns:repeat(3,1fr)}
+  .about-stats{grid-template-columns:repeat(4,1fr)}
+  footer{padding:56px 48px 32px}
+  .footer-cols{grid-template-columns:2fr 1fr 1fr 1fr}
+}
+@media(min-width:1024px){
+  .sim-form-row{flex-wrap:nowrap}
+  .section{padding:60px 48px;max-width:1280px;margin:0 auto}
+  .project-section{padding:60px 48px}
+  .project-grid{grid-template-columns:repeat(5,1fr);max-width:none}
+  .sim-page,.wizard,.faq-list,.contact-form-wrap,.legal-content{padding-inline:48px}
+  .hero-float{margin-left:80px;margin-right:80px}
+}
+</style>
+</head>
+<body>
+
+<!-- LEGAL BANNER -->
+<div class="legal-banner">
+  Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav" id="navbar">
+  <div class="nav-top">
+    <div class="nav-left">
+      <div class="nav-icon-btn menu-icon hamburger" id="hb" onclick="toggleDrawer()">
+        <span></span><span></span><span></span>
+        <span style="font-size:.68rem;color:var(--slate);margin-top:2px">Menu</span>
+      </div>
+    </div>
+
+    <a class="nav-logo" href="#" onclick="go('home')">
+      Fin<span class="dot"></span>oz
+    </a>
+
+    <div class="nav-right">
+      <button class="nav-connect" onclick="showToast('Espace client bientôt disponible')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Se connecter</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Desktop menu bar -->
+  <div class="nav-menu">
+    <div class="nav-menu-inner">
+      <a class="nav-menu-link" href="#" onclick="go('loans')">
+        Prêt personnel <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4l4 4 4-4"/></svg>
+      </a>
+      <a class="nav-menu-link" href="#" onclick="go('simulator')">Simulateur</a>
+      <a class="nav-menu-link" href="#" onclick="go('apply')">Faire une demande</a>
+      <a class="nav-menu-link" href="#" onclick="go('about')">Nous découvrir</a>
+      <a class="nav-menu-link" href="#" onclick="go('contact')">Aide & Contact</a>
+      <a class="nav-menu-link" href="#" onclick="go('faq')">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-drawer" id="drawer">
+  <a class="drawer-link" href="#" onclick="go('home');closeDrawer()">Accueil</a>
+  <a class="drawer-link" href="#" onclick="go('loans');closeDrawer()">Nos prêts</a>
+  <a class="drawer-link" href="#" onclick="go('simulator');closeDrawer()">Simulateur</a>
+  <a class="drawer-link" href="#" onclick="go('apply');closeDrawer()">Faire une demande</a>
+  <a class="drawer-link" href="#" onclick="go('about');closeDrawer()">À propos</a>
+  <a class="drawer-link" href="#" onclick="go('faq');closeDrawer()">FAQ</a>
+  <a class="drawer-link" href="#" onclick="go('contact');closeDrawer()">Contact</a>
+  <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border)">
+    <button class="btn-coral" onclick="go('apply');closeDrawer()">Simuler un projet</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : HOME
+═══════════════════════════════ -->
+<div class="page active" id="p-home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <!-- Photo placeholder – real image would go here -->
+    <div class="hero-img-fallback"></div>
+    <!-- SVG person illustration for demo -->
+    <svg style="position:absolute;right:10%;bottom:0;height:85%;opacity:.25;pointer-events:none" viewBox="0 0 200 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="100" cy="90" rx="38" ry="42" fill="white"/>
+      <rect x="55" y="140" width="90" height="130" rx="20" fill="white"/>
+      <rect x="30" y="150" width="30" height="90" rx="15" fill="white"/>
+      <rect x="140" y="150" width="30" height="90" rx="15" fill="white"/>
+      <rect x="65" y="270" width="28" height="110" rx="14" fill="white"/>
+      <rect x="107" y="270" width="28" height="110" rx="14" fill="white"/>
+    </svg>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-text">
+      <h1>Financez vos projets,<br><em style="font-style:italic;color:#b2ead8">en toute sérénité.</em></h1>
+    </div>
+
+    <!-- FLOATING CARDS -->
+    <div class="hero-float">
+      <!-- Promo card (taux) -->
+      <div class="promo-card">
+        <div class="promo-card-tag">Prêt Finooz</div>
+        <div class="promo-card-date">Taux en vigueur</div>
+        <div class="promo-card-rate">
+          <span class="big">3</span>
+          <span class="dec">,5</span>
+          <span class="pct">%</span>
+        </div>
+        <div class="promo-card-taeg">TAEG fixe annuel</div>
+        <div class="promo-card-range">Sur tous types de prêts</div>
+        <button class="promo-cta" onclick="go('apply')">Je fais ma demande</button>
+        <p class="promo-card-legal">Pour 25 000 € sur 60 mois, mensualité de 454,20 € et montant total dû de 27 252 €. Simulation indicative, offre soumise à étude de dossier.</p>
+      </div>
+
+      <!-- Simulator card -->
+      <div class="sim-card">
+        <div class="sim-card-head">
+          <div class="sim-card-head-text">
+            <h2>Financez vos projets avec Finooz</h2>
+            <p>Simulez, faites votre demande et obtenez une <a href="#" onclick="go('apply')">réponse rapide après analyse</a> de votre dossier.</p>
+          </div>
+          <!-- Inline sim form (desktop) -->
+          <div class="sim-inline">
+            <div class="sim-form-row">
+              <div class="sim-select-wrap">
+                <select class="sim-select" id="homeType">
+                  <option value="">Votre projet</option>
+                  <option>Famille &amp; loisirs</option>
+                  <option>Auto</option>
+                  <option>Travaux</option>
+                  <option>Voyage</option>
+                  <option>Professionnel</option>
+                  <option>Regroupement de crédits</option>
+                  <option>Autre</option>
+                </select>
+                <div class="sim-select-arrow">
+                  <svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg>
+                </div>
+              </div>
+              <input class="sim-input" type="number" placeholder="Votre montant" id="homeAmt" min="500" max="200000">
+              <button class="sim-btn" onclick="go('simulator')">Simuler un projet</button>
+            </div>
+          </div>
+        </div>
+        <!-- Mobile: full sim form -->
+        <div class="sim-card-body">
+          <div class="sim-select-wrap" style="margin-bottom:10px">
+            <select class="sim-select">
+              <option>Votre projet</option>
+              <option>Famille &amp; loisirs</option>
+              <option>Auto</option>
+              <option>Travaux</option>
+              <option>Voyage</option>
+              <option>Professionnel</option>
+              <option>Regroupement de crédits</option>
+            </select>
+            <div class="sim-select-arrow"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg></div>
+          </div>
+          <input class="sim-input" style="width:100%;margin-bottom:10px" type="number" placeholder="Votre montant (€)">
+          <button class="sim-btn" style="width:100%" onclick="go('simulator')">Simuler un projet</button>
+        </div>
+      </div>
+    </div>
+  </div><!-- /hero -->
+
+  <!-- SECTION: PROJECT CHOICE -->
+  <div class="project-section">
+    <h2>Un crédit pour tous vos projets</h2>
+    <p class="sub">Sélectionnez votre projet pour simuler en quelques clics</p>
+    <div class="project-grid">
+      <div class="project-card" onclick="selectProject(this,'Famille &amp; loisirs')">
+        <div class="project-icon">👨‍👩‍👦</div>
+        <span class="project-card-label">Famille &amp; loisirs</span>
+      </div>
+      <div class="project-card" onclick="selectProject(this,'Auto')">
+        <div class="project-icon">🚗</div>
+        <span class="project-card-label">Auto</span>
+      </div>
+      <div class="project-card" onclick="selectProject(this,'Travaux')">
+        <div class="project-icon">🏠</div>
+        <span class="project-card-label">Travaux</span>
+      </div>
+      <div class="project-card" onclick="selectProject(this,'Voyage')">
+        <div class="project-icon">✈️</div>
+        <span class="project-card-label">Voyage</span>
+      </div>
+      <div class="project-card half" onclick="selectProject(this,'Professionnel')">
+        <div class="project-icon">💼</div>
+        <span class="project-card-label">Professionnel</span>
+      </div>
+      <div class="project-card half" onclick="selectProject(this,'Regroupement')">
+        <div class="project-icon">📊</div>
+        <span class="project-card-label">Regroupement de crédits</span>
+      </div>
+    </div>
+    <!-- Avis Vérifiés style badge -->
+    <div style="display:flex;align-items:center;gap:12px;justify-content:center;margin-top:28px;padding-top:24px;border-top:1px solid var(--border)">
+      <div style="width:36px;height:36px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem">✓</div>
+      <div>
+        <div style="font-size:.82rem;font-weight:700;color:var(--ink)">Avis clients</div>
+        <div style="display:flex;gap:2px;margin-top:2px">
+          <div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div>
+          <span style="font-size:.72rem;color:var(--slate);margin-left:4px">4,6 / 5 · +5 000 avis</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS -->
+  <div class="section gray">
+    <h2>Comment ça fonctionne ?</h2>
+    <p class="sub">Un processus clair et transparent, de la simulation au versement des fonds.</p>
+    <div class="steps">
+      <div class="step-item"><div class="step-num">1</div><div class="step-text"><h4>Simulez</h4><p>Estimez vos mensualités en quelques secondes. Sans engagement, sans impact sur votre dossier.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div class="step-text"><h4>Soumettez votre demande</h4><p>Remplissez notre formulaire sécurisé en moins de 5 minutes avec vos coordonnées.</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div class="step-text"><h4>Analyse du dossier</h4><p>Nos conseillers étudient votre demande et vous adressent une réponse sous 48 h ouvrées.</p></div></div>
+      <div class="step-item"><div class="step-num">4</div><div class="step-text"><h4>Versement des fonds</h4><p>Après acceptation et délai légal de réflexion, les fonds sont versés directement sur votre compte.</p></div></div>
+    </div>
+    <div style="text-align:center;margin-top:28px">
+      <button class="btn-coral" style="padding:14px 36px;border-radius:var(--r);display:inline-block;width:auto" onclick="go('simulator')">Simuler mon prêt</button>
+    </div>
+  </div>
+
+  <!-- TRUST -->
+  <div class="section">
+    <h2>Pourquoi choisir Finooz ?</h2>
+    <p class="sub">Des engagements concrets envers chaque client.</p>
+    <div class="trust-grid">
+      <div class="trust-item"><div class="trust-item-icon">🔒</div><div class="trust-item-title">Données sécurisées</div><div class="trust-item-body">Connexion SSL, données chiffrées, conformité RGPD totale.</div></div>
+      <div class="trust-item"><div class="trust-item-icon">⏱</div><div class="trust-item-title">Réponse sous 48 h</div><div class="trust-item-body">Après réception du dossier complet, réponse de principe rapide.</div></div>
+      <div class="trust-item"><div class="trust-item-icon">📋</div><div class="trust-item-title">Taux transparent</div><div class="trust-item-body">3,5 % fixe annuel, affiché dès le départ, sans frais cachés.</div></div>
+      <div class="trust-item"><div class="trust-item-icon">🌍</div><div class="trust-item-title">9 langues</div><div class="trust-item-body">Service disponible en français, anglais, allemand, espagnol et plus.</div></div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <div class="section gray">
+    <h2>L'avis de nos clients</h2>
+    <p class="sub" style="margin-bottom:20px"></p>
+    <div class="testi-list">
+      <div class="testi-card"><div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="testi-quote">"Processus clair et bien expliqué. Mon conseiller a répondu à toutes mes questions. Proposition reçue en moins de 48 heures."</p><div class="testi-meta"><div class="testi-av">ML</div><div><div class="testi-name">Marie L.</div><div class="testi-loc">Paris · Prêt immobilier</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="testi-quote">"Clear and professional service. The rate was transparent from the start, no hidden surprises. Highly recommended."</p><div class="testi-meta"><div class="testi-av">JB</div><div><div class="testi-name">James B.</div><div class="testi-loc">London · Personal loan</div></div></div></div>
+      <div class="testi-card"><div class="testi-stars"><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div><div class="star"></div></div><p class="testi-quote">"Muy profesional. Las condiciones estaban bien detalladas y el asesor me guió paso a paso."</p><div class="testi-meta"><div class="testi-av">CS</div><div><div class="testi-name">Carlos S.</div><div class="testi-loc">Madrid · Préstamo viaje</div></div></div></div>
+    </div>
+  </div>
+
+  <!-- LANG BAR -->
+  <div class="lang-bar" id="langBar">
+    <span style="font-size:.75rem;font-weight:600;color:var(--slate);margin-right:4px">Langue :</span>
+    <button class="lang-btn active" onclick="setLang('fr',this)">🇫🇷 FR</button>
+    <button class="lang-btn" onclick="setLang('en',this)">🇬🇧 EN</button>
+    <button class="lang-btn" onclick="setLang('de',this)">🇩🇪 DE</button>
+    <button class="lang-btn" onclick="setLang('es',this)">🇪🇸 ES</button>
+    <button class="lang-btn" onclick="setLang('it',this)">🇮🇹 IT</button>
+    <button class="lang-btn" onclick="setLang('pt',this)">🇵🇹 PT</button>
+    <button class="lang-btn" onclick="setLang('sv',this)">🇸🇪 SV</button>
+    <button class="lang-btn" onclick="setLang('fi',this)">🇫🇮 FI</button>
+    <button class="lang-btn" onclick="setLang('sk',this)">🇸🇰 SK</button>
+  </div>
+
+</div><!-- /home -->
+
+<!-- ═══════════════════════════════
+     PAGE : SIMULATOR
+═══════════════════════════════ -->
+<div class="page" id="p-simulator">
+  <div class="sim-page-header">
+    <div class="label">Outil de calcul</div>
+    <h1>Simulateur de prêt</h1>
+    <p>Estimez vos mensualités en temps réel. Taux fixe annuel de 3,5 %.</p>
+  </div>
+  <div class="sim-body">
+    <div class="sim-panel">
+      <!-- Type de projet -->
+      <div class="sim-panel-section">
+        <div class="sim-section-label">Quel est votre projet ?</div>
+        <div class="sim-project-grid">
+          <div class="sim-proj-card active" onclick="simSelectProj(this)"><div class="picon">👨‍👩‍👦</div><div class="plabel">Famille &amp; loisirs</div></div>
+          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon">🚗</div><div class="plabel">Auto</div></div>
+          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon">🏠</div><div class="plabel">Travaux</div></div>
+          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon">✈️</div><div class="plabel">Voyage</div></div>
+          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon">💼</div><div class="plabel">Professionnel</div></div>
+          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon">📊</div><div class="plabel">Regroupement</div></div>
+        </div>
+      </div>
+      <!-- Montant -->
+      <div class="sim-panel-section">
+        <div class="range-field">
+          <div class="range-row">
+            <span class="range-name">Montant souhaité</span>
+            <span class="range-val" id="sAmtLbl">25 000 €</span>
+          </div>
+          <input type="range" min="1000" max="200000" step="500" value="25000" id="sAmt" oninput="doSim()" style="--p:12%">
+          <div class="range-meta"><span>1 000 €</span><span>200 000 €</span></div>
+        </div>
+      </div>
+      <!-- Durée -->
+      <div class="sim-panel-section">
+        <div class="range-field">
+          <div class="range-row">
+            <span class="range-name">Durée de remboursement</span>
+            <span class="range-val" id="sDurLbl">60 mois</span>
+          </div>
+          <input type="range" min="6" max="300" step="6" value="60" id="sDur" oninput="doSim()" style="--p:18%">
+          <div class="range-meta"><span>6 mois</span><span>300 mois</span></div>
+        </div>
+      </div>
+      <!-- Taux -->
+      <div class="sim-panel-section">
+        <div class="range-row" style="margin-bottom:0">
+          <span class="range-name">Taux annuel fixe</span>
+          <span class="range-val" style="color:var(--teal)">3,5 %</span>
+        </div>
+        <div style="font-size:.74rem;color:var(--mist);margin-top:4px">Taux fixe garanti pendant toute la durée du prêt</div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div class="results-box">
+      <div class="results-main-label">Mensualité estimée</div>
+      <div class="results-main-val" id="rMonthly">454,20 €<span style="font-size:1rem;opacity:.6"> / mois</span></div>
+      <div class="results-main-sub">Remboursement mensuel constant</div>
+      <div class="results-grid">
+        <div class="results-item"><div class="results-item-label">Montant emprunté</div><div class="results-item-val" id="rAmt">25 000 €</div></div>
+        <div class="results-item"><div class="results-item-label">Durée</div><div class="results-item-val" id="rDur">60 mois</div></div>
+        <div class="results-item"><div class="results-item-label">Taux fixe</div><div class="results-item-val rate">3,5 %</div></div>
+        <div class="results-item"><div class="results-item-label">Coût du crédit</div><div class="results-item-val" id="rCost">2 252 €</div></div>
+        <div class="results-item" style="grid-column:1/-1"><div class="results-item-label">Total à rembourser</div><div class="results-item-val" id="rTotal" style="font-size:1.15rem">27 252 €</div></div>
+      </div>
+    </div>
+    <p class="disc">Simulation indicative, calculée sur la base d'un taux annuel fixe de 3,5 %. Le TAEG définitif sera précisé dans votre offre personnalisée après étude du dossier. Un crédit vous engage et doit être remboursé.</p>
+
+    <div class="sim-cta-row">
+      <button class="btn-coral" onclick="go('apply')">Faire ma demande →</button>
+      <button class="btn-teal-outline" onclick="go('contact')">Parler à un conseiller</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : APPLY (wizard)
+═══════════════════════════════ -->
+<div class="page" id="p-apply">
+  <div class="wizard-header">
+    <h1>Quel est votre projet ?</h1>
+    <p>Tous les champs sont obligatoires</p>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progBar" style="width:10%"></div></div>
+    <div class="progress-label" id="progLbl">Progression : <strong>10%</strong></div>
+  </div>
+
+  <div class="wizard">
+    <!-- STEP 1: project type -->
+    <div id="step1" class="wizard-body">
+      <div class="w-card">
+        <div class="wizard-section-title">Sélectionnez votre projet</div>
+        <div class="w-proj-grid">
+          <div class="w-proj-card" onclick="wSelectProj(this,'Famille & loisirs')"><div class="ico">👨‍👩‍👦</div><div class="lbl">Famille &amp; loisirs</div></div>
+          <div class="w-proj-card" onclick="wSelectProj(this,'Auto')"><div class="ico">🚗</div><div class="lbl">Auto</div></div>
+          <div class="w-proj-card" onclick="wSelectProj(this,'Travaux')"><div class="ico">🏠</div><div class="lbl">Travaux</div></div>
+          <div class="w-proj-card" onclick="wSelectProj(this,'Voyage')"><div class="ico">✈️</div><div class="lbl">Voyage</div></div>
+          <div class="w-proj-card" onclick="wSelectProj(this,'Professionnel')"><div class="ico">💼</div><div class="lbl">Professionnel</div></div>
+          <div class="w-proj-card full-width" onclick="wSelectProj(this,'Regroupement de crédits')"><div class="ico">📊</div><div class="lbl">Regroupement de crédits</div></div>
+        </div>
+      </div>
+      <div class="wizard-nav">
+        <button class="btn-back" onclick="go('home')">Retour</button>
+        <button class="btn-next" id="btnNext1" onclick="wNext(2)" disabled>Suivant</button>
+      </div>
+      <p style="text-align:center;font-size:.72rem;color:var(--mist);margin-top:10px" id="progNote1">Progression : <strong>10%</strong></p>
+    </div>
+
+    <!-- STEP 2: amount + duration -->
+    <div id="step2" class="wizard-body" style="display:none">
+      <div class="w-card">
+        <div class="wizard-section-title">Montant et durée</div>
+        <div class="range-field" style="margin-bottom:20px">
+          <div class="range-row"><span class="range-name">Montant souhaité</span><span class="range-val" id="wAmtLbl">25 000 €</span></div>
+          <input type="range" min="1000" max="200000" step="500" value="25000" id="wAmt" oninput="wCalc()" style="--p:12%">
+          <div class="range-meta"><span>1 000 €</span><span>200 000 €</span></div>
+        </div>
+        <div class="range-field">
+          <div class="range-row"><span class="range-name">Durée souhaitée</span><span class="range-val" id="wDurLbl">60 mois</span></div>
+          <input type="range" min="6" max="300" step="6" value="60" id="wDur" oninput="wCalc()" style="--p:18%">
+          <div class="range-meta"><span>6 mois</span><span>300 mois</span></div>
+        </div>
+        <!-- Mini result -->
+        <div style="background:var(--teal-l);border:1px solid rgba(26,122,114,.2);border-radius:var(--r);padding:14px 16px;margin-top:16px;display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:.8rem;color:var(--teal-d);font-weight:600">Mensualité estimée</span>
+          <span style="font-family:var(--ffs);font-size:1.4rem;color:var(--teal)" id="wMonthly">454 €/mois</span>
+        </div>
+      </div>
+      <div class="wizard-nav">
+        <button class="btn-back" onclick="wBack(1)">Retour</button>
+        <button class="btn-next" onclick="wNext(3)">Suivant</button>
+      </div>
+      <p style="text-align:center;font-size:.72rem;color:var(--mist);margin-top:10px">Progression : <strong>40%</strong></p>
+    </div>
+
+    <!-- STEP 3: personal info -->
+    <div id="step3" class="wizard-body" style="display:none">
+      <div class="w-card">
+        <div class="wizard-section-title">Vos coordonnées</div>
+        <div class="field-row">
+          <div class="field-group"><label class="field-label">Nom <span>*</span></label><input class="field-input" id="fLn" placeholder="Dupont"></div>
+          <div class="field-group"><label class="field-label">Prénom <span>*</span></label><input class="field-input" id="fFn" placeholder="Jean"></div>
+        </div>
+        <div class="field-row">
+          <div class="field-group"><label class="field-label">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com"></div>
+          <div class="field-group"><label class="field-label">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00"></div>
+        </div>
+        <div class="field-row">
+          <div class="field-group"><label class="field-label">Pays <span>*</span></label>
+            <select class="field-select" id="fCo"><option value="">Sélectionner…</option><option>France</option><option>Belgique</option><option>Suisse</option><option>Luxembourg</option><option>Allemagne</option><option>Espagne</option><option>Italie</option><option>Portugal</option><option>Suède</option><option>Finlande</option><option>Slovaquie</option><option>Autre</option></select>
+          </div>
+          <div class="field-group"><label class="field-label">Situation <span>*</span></label>
+            <select class="field-select"><option value="">Sélectionner…</option><option>Salarié(e)</option><option>Indépendant(e)</option><option>Retraité(e)</option><option>Autre</option></select>
+          </div>
+        </div>
+        <div class="field-row one">
+          <div class="field-group"><label class="field-label">Message / Détails du projet</label><textarea class="field-textarea" placeholder="Décrivez brièvement votre projet et votre situation…"></textarea></div>
+        </div>
+      </div>
+      <div class="wizard-nav">
+        <button class="btn-back" onclick="wBack(2)">Retour</button>
+        <button class="btn-next" onclick="wSubmit()">Envoyer ma demande</button>
+      </div>
+      <p style="text-align:center;font-size:.72rem;color:var(--mist);margin-top:10px">Progression : <strong>80%</strong></p>
+      <p style="font-size:.7rem;color:var(--mist);text-align:center;margin-top:8px;line-height:1.5;padding:0 8px">En soumettant ce formulaire, vous acceptez notre <a href="#" onclick="go('privacy')" style="color:var(--teal)">Politique de confidentialité</a>. Vos données ne sont jamais cédées à des tiers.</p>
+    </div>
+
+    <!-- STEP 4: success -->
+    <div id="step4" class="wizard-body" style="display:none">
+      <div class="success-card">
+        <div class="success-icon">✓</div>
+        <h2>Demande enregistrée !</h2>
+        <p>Votre demande a bien été reçue. Un conseiller Finooz analysera votre dossier et vous contactera sous <strong>48 heures ouvrées</strong> par email ou téléphone.</p>
+        <button class="btn-coral" style="margin-top:24px;padding:14px 32px;border-radius:var(--r);display:inline-block;width:auto" onclick="go('home')">Retour à l'accueil</button>
+      </div>
+      <p style="text-align:center;font-size:.72rem;color:var(--mist);margin-top:10px">Progression : <strong>100%</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : LOANS
+═══════════════════════════════ -->
+<div class="page" id="p-loans">
+  <div class="sim-page-header">
+    <div class="label">Nos produits</div>
+    <h1>Solutions de financement</h1>
+    <p>Taux annuel fixe de 3,5 % sur tous nos produits.</p>
+  </div>
+  <div style="padding:24px 20px;max-width:840px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+    <!-- loan cards -->
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(26,42,50,.07)">
+      <div style="background:var(--teal);padding:18px 22px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:1.4rem">🏠</span>
+        <div><div style="font-size:.9rem;font-weight:700;color:var(--white)">Prêt Immobilier</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
+      </div>
+      <div style="padding:18px 22px">
+        <p style="font-size:.84rem;color:var(--slate);line-height:1.7;margin-bottom:14px">Acquisition de résidence principale, secondaire ou investissement locatif. Étude personnalisée de chaque dossier.</p>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px">
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Jusqu'à 200 000 € · Durée jusqu'à 25 ans</div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Mensualités fixes et prévisibles</div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Remboursement anticipé possible</div>
+        </div>
+        <button class="btn-coral" style="width:100%;padding:12px;border-radius:var(--r)" onclick="go('apply')">Faire une demande</button>
+      </div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(26,42,50,.07)">
+      <div style="background:var(--teal-d);padding:18px 22px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:1.4rem">💳</span>
+        <div><div style="font-size:.9rem;font-weight:700;color:var(--white)">Prêt Personnel</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
+      </div>
+      <div style="padding:18px 22px">
+        <p style="font-size:.84rem;color:var(--slate);line-height:1.7;margin-bottom:14px">Financement flexible pour tous vos besoins personnels : véhicule, équipement, famille, loisirs.</p>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px">
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>De 1 000 € à 75 000 € · 6 à 120 mois</div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Pas de justificatif d'utilisation</div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Réponse sous 48 h ouvrées</div>
+        </div>
+        <button class="btn-coral" style="width:100%;padding:12px;border-radius:var(--r)" onclick="go('apply')">Faire une demande</button>
+      </div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(26,42,50,.07)">
+      <div style="background:#2a6e8a;padding:18px 22px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:1.4rem">✈️</span>
+        <div><div style="font-size:.9rem;font-weight:700;color:var(--white)">Prêt Voyage</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
+      </div>
+      <div style="padding:18px 22px">
+        <p style="font-size:.84rem;color:var(--slate);line-height:1.7;margin-bottom:14px">Financez votre projet de voyage avec des mensualités adaptées à votre budget.</p>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px">
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>De 500 € à 30 000 € · 6 à 60 mois</div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Déblocage rapide des fonds</div>
+        </div>
+        <button class="btn-coral" style="width:100%;padding:12px;border-radius:var(--r)" onclick="go('apply')">Faire une demande</button>
+      </div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(26,42,50,.07)">
+      <div style="background:#3a5a7a;padding:18px 22px;display:flex;align-items:center;gap:12px">
+        <span style="font-size:1.4rem">💼</span>
+        <div><div style="font-size:.9rem;font-weight:700;color:var(--white)">Prêt Professionnel</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
+      </div>
+      <div style="padding:18px 22px">
+        <p style="font-size:.84rem;color:var(--slate);line-height:1.7;margin-bottom:14px">Financement dédié au développement de votre activité : équipement, trésorerie, expansion.</p>
+        <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px">
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>De 5 000 € à 200 000 € · 12 à 120 mois</div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Adapté aux indépendants et PME</div>
+        </div>
+        <button class="btn-coral" style="width:100%;padding:12px;border-radius:var(--r)" onclick="go('apply')">Faire une demande</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : ABOUT
+═══════════════════════════════ -->
+<div class="page" id="p-about">
+  <div class="about-header">
+    <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px">Qui sommes-nous</div>
+    <h1 style="font-family:var(--ffs);font-size:2rem;color:var(--white)">À propos de Finooz</h1>
+    <p style="font-size:.88rem;color:rgba(255,255,255,.7);margin-top:8px">Un établissement de financement fondé sur la transparence et la responsabilité.</p>
+  </div>
+  <div class="about-stats">
+    <div class="about-stat"><div class="about-stat-num">15 000+</div><div class="about-stat-label">Clients accompagnés</div></div>
+    <div class="about-stat"><div class="about-stat-num">9</div><div class="about-stat-label">Pays couverts</div></div>
+    <div class="about-stat"><div class="about-stat-num">3,5%</div><div class="about-stat-label">Taux annuel fixe</div></div>
+    <div class="about-stat"><div class="about-stat-num">48h</div><div class="about-stat-label">Délai de réponse</div></div>
+  </div>
+  <div style="padding:0 20px 40px;max-width:680px;margin:0 auto">
+    <h2 style="font-family:var(--ffs);font-size:1.5rem;color:var(--ink);margin-bottom:12px">Notre mission</h2>
+    <p style="font-size:.88rem;line-height:1.8;color:var(--slate);margin-bottom:14px">Finooz est une plateforme de financement en ligne dont la mission est de rendre l'accès au crédit plus simple, transparent et équitable pour tous les particuliers et professionnels en Europe.</p>
+    <p style="font-size:.88rem;line-height:1.8;color:var(--slate);margin-bottom:24px">Notre équipe multiculturelle, disponible en 9 langues, accompagne chaque client de manière personnalisée, de la simulation jusqu'au versement des fonds.</p>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--surface);border-radius:var(--r-lg)"><div style="width:8px;height:8px;background:var(--teal);border-radius:50%;margin-top:8px;flex-shrink:0"></div><div><div style="font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px">Transparence</div><div style="font-size:.8rem;color:var(--slate);line-height:1.55">Taux affiché dès le départ, conditions lisibles, aucun frais caché.</div></div></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--surface);border-radius:var(--r-lg)"><div style="width:8px;height:8px;background:var(--teal);border-radius:50%;margin-top:8px;flex-shrink:0"></div><div><div style="font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px">Responsabilité</div><div style="font-size:.8rem;color:var(--slate);line-height:1.55">Nous n'accordons que des financements adaptés à votre capacité réelle de remboursement.</div></div></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--surface);border-radius:var(--r-lg)"><div style="width:8px;height:8px;background:var(--teal);border-radius:50%;margin-top:8px;flex-shrink:0"></div><div><div style="font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px">Protection des données</div><div style="font-size:.8rem;color:var(--slate);line-height:1.55">Toutes les données sont chiffrées et traitées conformément au RGPD.</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : FAQ
+═══════════════════════════════ -->
+<div class="page" id="p-faq">
+  <div class="faq-page-header">
+    <h1>Questions fréquentes</h1>
+    <p>Retrouvez les réponses aux questions les plus courantes sur nos services.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item open"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Quel est le taux appliqué ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Finooz applique un taux annuel fixe de 3,5 % sur l'ensemble de ses produits. Ce taux est garanti pendant toute la durée du remboursement. Le TAEG définitif sera précisé dans votre offre personnalisée après étude du dossier.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Combien de temps dure l'étude d'un dossier ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Après réception du dossier complet, vous recevez une réponse de principe sous 48 heures ouvrées. En cas de dossier incomplet, un conseiller vous contacte rapidement.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">La simulation crée-t-elle un engagement ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Non. Le simulateur est un outil indicatif, sans aucun engagement de votre part. Il ne génère pas de contrat et n'impacte pas votre score de crédit.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Puis-je rembourser par anticipation ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Oui, le remboursement anticipé est possible à tout moment. Des indemnités peuvent s'appliquer dans les limites réglementaires. Les conditions exactes sont précisées dans votre contrat.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Mes données sont-elles sécurisées ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Oui. Toutes vos données sont transmises via une connexion chiffrée SSL et traitées conformément au RGPD. Vos informations ne sont jamais cédées à des tiers à des fins commerciales.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Dans quels pays Finooz opère-t-il ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Finooz est disponible en France, Belgique, Allemagne, Espagne, Italie, Portugal, Suède, Finlande et Slovaquie. Notre équipe est disponible dans chacune de ces langues.</p></div></div>
+  </div>
+  <div style="padding:24px 20px;text-align:center">
+    <p style="font-size:.88rem;color:var(--slate);margin-bottom:14px">Vous n'avez pas trouvé votre réponse ?</p>
+    <button class="btn-coral" style="padding:13px 28px;border-radius:var(--r);display:inline-block;width:auto" onclick="go('contact')">Nous contacter</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : CONTACT
+═══════════════════════════════ -->
+<div class="page" id="p-contact">
+  <div class="contact-header">
+    <h1>Nous contacter</h1>
+    <p>Notre équipe multilingue est disponible pour répondre à toutes vos questions.</p>
+  </div>
+  <div class="contact-channels">
+    <div class="ch-card"><div class="ch-icon">📧</div><div class="ch-name">Email</div><div class="ch-val">contact@finooz.com</div><div class="ch-hours">Réponse sous 24 h</div></div>
+    <div class="ch-card"><div class="ch-icon">📞</div><div class="ch-name">Téléphone</div><div class="ch-val">+33 0 00 00 00 00</div><div class="ch-hours">Lun–Ven 9h–18h</div></div>
+    <div class="ch-card"><div class="ch-icon">💬</div><div class="ch-name">Chat en ligne</div><div class="ch-val">Support multilingue</div><div class="ch-hours">Disponible</div></div>
+  </div>
+  <div class="contact-form-wrap">
+    <div class="contact-form">
+      <div class="cf-head"><div class="cf-head-title">Envoyer un message</div></div>
+      <div class="cf-body">
+        <div class="field-row"><div class="field-group"><label class="field-label">Nom</label><input class="field-input" placeholder="Votre nom"></div><div class="field-group"><label class="field-label">Email</label><input class="field-input" type="email" placeholder="votre@email.com"></div></div>
+        <div class="field-row one"><div class="field-group"><label class="field-label">Message</label><textarea class="field-textarea" placeholder="Votre message…"></textarea></div></div>
+      </div>
+      <div class="cf-footer"><button class="btn-coral" style="width:100%;padding:13px;border-radius:var(--r)" onclick="showToast('Message envoyé. Nous vous répondrons sous 24 h.')">Envoyer</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGES LÉGALES
+═══════════════════════════════ -->
+<div class="page" id="p-legal">
+  <div class="legal-page-header"><div class="chip">📋 Légal</div><h1>Mentions légales</h1></div>
+  <div class="legal-content">
+    <div class="legal-intro-box">Dernière mise à jour : mai 2025. Ces mentions légales s'appliquent à l'ensemble du site Finooz.com.</div>
+    <h3>1. Éditeur du site</h3><p><strong>Finooz SAS</strong> — Capital de 500 000 € — RCS XXXX XXX XXX<br>Siège social : [Adresse], France — Email : contact@finooz.com</p>
+    <h3>2. Activité réglementée</h3><p>Finooz exerce une activité de crédit soumise à la réglementation applicable aux établissements financiers et aux organismes de financement.</p>
+    <h3>3. Propriété intellectuelle</h3><p>Tous les éléments du site sont la propriété exclusive de Finooz SAS. Toute reproduction sans autorisation est interdite.</p>
+    <h3>4. Responsabilité</h3><p>Les informations publiées sont fournies à titre informatif et ne constituent pas un conseil financier. Un crédit vous engage et doit être remboursé.</p>
+  </div>
+</div>
+
+<div class="page" id="p-privacy">
+  <div class="legal-page-header"><div class="chip">🔒 Données</div><h1>Politique de confidentialité</h1></div>
+  <div class="legal-content">
+    <div class="legal-intro-box">Finooz traite vos données conformément au RGPD (UE 2016/679).</div>
+    <h3>1. Responsable du traitement</h3><p>Finooz SAS — DPO : dpo@finooz.com</p>
+    <h3>2. Données collectées</h3><p>Nom, prénom, email, téléphone, pays, informations relatives à votre demande de financement.</p>
+    <h3>3. Finalités</h3><ul><li>Traitement de votre demande de prêt</li><li>Communication relative à votre dossier</li><li>Amélioration de nos services</li></ul>
+    <h3>4. Vos droits</h3><p>Accès, rectification, effacement, portabilité : dpo@finooz.com</p>
+    <h3>5. Sécurité</h3><p>Données chiffrées en transit (TLS), accès contrôlés, audits réguliers.</p>
+  </div>
+</div>
+
+<div class="page" id="p-cgu">
+  <div class="legal-page-header"><div class="chip">📄 Contractuel</div><h1>Conditions générales d'utilisation</h1></div>
+  <div class="legal-content">
+    <div class="legal-intro-box">En utilisant ce site, vous acceptez les présentes CGU.</div>
+    <h3>1. Objet</h3><p>Les présentes CGU définissent les modalités d'accès et d'utilisation du site Finooz.com.</p>
+    <h3>2. Simulation</h3><p>Les résultats du simulateur sont indicatifs et ne constituent pas une offre de crédit ni un engagement contractuel.</p>
+    <h3>3. Obligations</h3><p>L'utilisateur s'engage à fournir des informations exactes et complètes lors de toute demande.</p>
+    <h3>4. Droit applicable</h3><p>Les présentes CGU sont régies par le droit français.</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     FOOTER
+═══════════════════════════════ -->
+<footer>
+  <div class="footer-logo">Fin<span>oz</span></div>
+  <p class="footer-tagline">Solution de financement transparente et sécurisée. Taux fixe 3,5 %. 9 langues. Europe.</p>
+  <div class="footer-cols">
+    <div class="footer-col">
+      <h5>Navigation</h5>
+      <ul>
+        <li><a class="footer-link" href="#" onclick="go('home')">Accueil</a></li>
+        <li><a class="footer-link" href="#" onclick="go('loans')">Nos prêts</a></li>
+        <li><a class="footer-link" href="#" onclick="go('simulator')">Simulateur</a></li>
+        <li><a class="footer-link" href="#" onclick="go('apply')">Demande</a></li>
+        <li><a class="footer-link" href="#" onclick="go('about')">À propos</a></li>
+        <li><a class="footer-link" href="#" onclick="go('contact')">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Prêts</h5>
+      <ul>
+        <li><a class="footer-link" href="#" onclick="go('loans')">Immobilier</a></li>
+        <li><a class="footer-link" href="#" onclick="go('loans')">Personnel</a></li>
+        <li><a class="footer-link" href="#" onclick="go('loans')">Voyage</a></li>
+        <li><a class="footer-link" href="#" onclick="go('loans')">Professionnel</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Informations</h5>
+      <ul>
+        <li><a class="footer-link" href="#" onclick="go('faq')">FAQ</a></li>
+        <li><a class="footer-link" href="#" onclick="go('legal')">Mentions légales</a></li>
+        <li><a class="footer-link" href="#" onclick="go('privacy')">Confidentialité</a></li>
+        <li><a class="footer-link" href="#" onclick="go('cgu')">CGU</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-warn">⚠️ Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Finooz n'accorde aucun prêt sans analyse préalable du dossier.</div>
+  <div class="footer-bottom">
+    <span>© 2025 Finooz SAS – Tous droits réservés</span>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a class="footer-link" href="#" onclick="go('legal')">Mentions légales</a>
+      <a class="footer-link" href="#" onclick="go('privacy')">Confidentialité</a>
+      <a class="footer-link" href="#" onclick="go('cgu')">CGU</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span>✓</span><span id="toastMsg">Message envoyé.</span></div>
+
+<script>
+/* ── ROUTING ── */
+const PAGES={home:'p-home',loans:'p-loans',simulator:'p-simulator',apply:'p-apply',about:'p-about',faq:'p-faq',contact:'p-contact',legal:'p-legal',privacy:'p-privacy',cgu:'p-cgu'};
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById(PAGES[id]);
+  if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+  if(id==='simulator')doSim();
+}
+
+/* ── DRAWER ── */
+let drawerOpen=false;
+function toggleDrawer(){
+  drawerOpen=!drawerOpen;
+  const d=document.getElementById('drawer');
+  const hb=document.getElementById('hb');
+  d.style.display=drawerOpen?'flex':'none';
+  hb.classList.toggle('open',drawerOpen);
+}
+function closeDrawer(){drawerOpen=false;document.getElementById('drawer').style.display='none';document.getElementById('hb').classList.remove('open');}
+
+/* ── TOAST ── */
+let tt;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  clearTimeout(tt);
+  tt=setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+/* ── PROJECT CARDS (home) ── */
+function selectProject(el,name){
+  document.querySelectorAll('.project-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  // scroll to sim after short delay
+  setTimeout(()=>go('apply'),300);
+}
+
+/* ── SIMULATOR ── */
+function pct(inp){
+  const p=((+inp.value-+inp.min)/(+inp.max-+inp.min)*100).toFixed(1);
+  inp.style.setProperty('--p',p+'%');
+}
+function eur(n){return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(n);}
+const RATE=3.5;
+function calcLoan(a,m){
+  if(!a||!m)return{mo:0,total:0,cost:0};
+  const r=RATE/100/12;
+  const mo=a*(r*Math.pow(1+r,m))/(Math.pow(1+r,m)-1);
+  return{mo,total:mo*m,cost:mo*m-a};
+}
+
+function doSim(){
+  const aEl=document.getElementById('sAmt'),dEl=document.getElementById('sDur');
+  const a=+aEl.value,d=+dEl.value;
+  pct(aEl);pct(dEl);
+  document.getElementById('sAmtLbl').textContent=eur(a);
+  document.getElementById('sDurLbl').textContent=d+' mois';
+  const r=calcLoan(a,d);
+  document.getElementById('rMonthly').innerHTML=eur(r.mo)+'<span style="font-size:1rem;opacity:.6"> / mois</span>';
+  document.getElementById('rAmt').textContent=eur(a);
+  document.getElementById('rDur').textContent=d+' mois';
+  document.getElementById('rCost').textContent=eur(r.cost);
+  document.getElementById('rTotal').textContent=eur(r.total);
+}
+doSim();
+
+function simSelectProj(el){
+  document.querySelectorAll('.sim-proj-card').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ── WIZARD ── */
+let wProjSelected='';
+function wSelectProj(el,name){
+  document.querySelectorAll('.w-proj-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  wProjSelected=name;
+  document.getElementById('btnNext1').disabled=false;
+}
+function wCalc(){
+  const aEl=document.getElementById('wAmt'),dEl=document.getElementById('wDur');
+  const a=+aEl.value,d=+dEl.value;
+  pct(aEl);pct(dEl);
+  document.getElementById('wAmtLbl').textContent=eur(a);
+  document.getElementById('wDurLbl').textContent=d+' mois';
+  const r=calcLoan(a,d);
+  document.getElementById('wMonthly').textContent=Math.round(r.mo)+' €/mois';
+}
+wCalc();
+function wNext(step){
+  for(let i=1;i<=4;i++)document.getElementById('step'+i).style.display='none';
+  document.getElementById('step'+step).style.display='block';
+  const pcts={1:10,2:40,3:80,4:100};
+  document.getElementById('progBar').style.width=pcts[step]+'%';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function wBack(step){wNext(step);}
+function wSubmit(){
+  const req=['fLn','fFn','fEm','fPh','fCo'];
+  if(req.some(id=>!document.getElementById(id)?.value.trim())){showToast('Veuillez remplir tous les champs obligatoires.');return;}
+  wNext(4);
+}
+
+/* ── FAQ ── */
+function toggleFaq(btn){btn.parentElement.classList.toggle('open');}
+
+/* ── LANG (stub) ── */
+function setLang(lang,btn){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  showToast('Langue sélectionnée : '+lang.toUpperCase()+'. Traduction disponible sur la version complète.');
+}
+</script>
+</body>
+</html>
