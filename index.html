@@ -32,8 +32,8 @@
   --ease:cubic-bezier(.4,0,.2,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--ff);font-size:16px;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:hidden;width:100%}
+body{font-family:var(--ff);font-size:16px;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden;width:100%}
 a{text-decoration:none;color:inherit}
 button{font-family:var(--ff);cursor:pointer;border:none;background:none}
 ul{list-style:none}
@@ -111,6 +111,11 @@ img{display:block;max-width:100%}
 .hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .hamburger.open span:nth-child(2){opacity:0}
 .hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* iOS auto-zoom fix : font-size min 16px sur tous les champs */
+@media(max-width:767px){
+  input,select,textarea{font-size:16px !important}
+}
 
 /* ─── MOBILE DRAWER ─── */
 .mobile-drawer{
