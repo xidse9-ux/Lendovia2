@@ -1295,6 +1295,16 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
 
     <!-- STEP 3: personal info -->
     <div id="step3" class="wizard-body" style="display:none">
+      <!-- Récap simulation (affiché si venu de la page résultats) -->
+      <div id="wSimRecap" style="display:none;background:var(--teal-l);border:1px solid rgba(26,122,114,.2);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:16px">
+        <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin-bottom:8px">Votre simulation</div>
+        <div style="display:flex;flex-wrap:wrap;gap:12px">
+          <div><div style="font-size:.68rem;color:var(--slate)">Projet</div><div style="font-size:.88rem;font-weight:700;color:var(--ink)" id="wRecapType">—</div></div>
+          <div><div style="font-size:.68rem;color:var(--slate)">Montant</div><div style="font-size:.88rem;font-weight:700;color:var(--ink)" id="wRecapAmt">—</div></div>
+          <div><div style="font-size:.68rem;color:var(--slate)">Durée</div><div style="font-size:.88rem;font-weight:700;color:var(--ink)" id="wRecapDur">—</div></div>
+          <div><div style="font-size:.68rem;color:var(--slate)">Mensualité</div><div style="font-size:.88rem;font-weight:700;color:var(--teal)" id="wRecapMonthly">—</div></div>
+        </div>
+      </div>
       <div class="w-card">
         <div class="wizard-section-title">Vos coordonnées</div>
         <div class="field-row">
@@ -1522,7 +1532,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
 
       <!-- CTAs -->
       <div class="sr-ctas">
-        <button class="btn-coral" onclick="go('apply')">Faire ma demande →</button>
+        <button class="btn-coral" onclick="goApplyFromSim()">Faire ma demande →</button>
         <button class="btn-teal-outline" onclick="toggleSrEdit()">Modifier ma simulation</button>
       </div>
 
@@ -1748,6 +1758,24 @@ function toggleSrEdit(){
   const isOpen=p.style.display!=='none';
   p.style.display=isOpen?'none':'block';
   r.style.display=isOpen?'block':'none';
+}
+function goApplyFromSim(){
+  const type=document.getElementById('srEditType')?.value||'';
+  const amt=+(document.getElementById('srEditAmt')?.value||25000);
+  const dur=+(document.getElementById('srEditDur')?.value||60);
+  const r=calcLoan(amt,dur);
+  // Afficher le récap dans step3
+  const recap=document.getElementById('wSimRecap');
+  if(recap){
+    recap.style.display='block';
+    document.getElementById('wRecapType').textContent=type||'Non précisé';
+    document.getElementById('wRecapAmt').textContent=eur(amt);
+    document.getElementById('wRecapDur').textContent=dur+' mois';
+    document.getElementById('wRecapMonthly').textContent=eur(r.mo)+'/mois';
+  }
+  // Aller directement au step 3 (coordonnées)
+  go('apply');
+  wNext(3);
 }
 
 /* ── PROJECT CARDS (home) ── */
