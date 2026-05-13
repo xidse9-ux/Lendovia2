@@ -936,36 +936,50 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
   cursor:pointer;padding:6px 0;transition:opacity .15s
 }
 .proj-back-btn:hover{opacity:.7}
-.proj-hero{width:100%;height:220px;overflow:hidden;position:relative}
-.proj-hero img{width:100%;height:100%;object-fit:cover}
-.proj-hero-overlay{
-  position:absolute;inset:0;
-  background:linear-gradient(to bottom,rgba(0,0,0,.08),rgba(0,0,0,.35))
+.proj-hero-grad{
+  padding:44px 24px 36px;text-align:center;
+  background:linear-gradient(140deg,var(--teal-d) 0%,var(--teal-m) 100%);
+  position:relative;overflow:hidden
 }
-.proj-content{padding:26px 20px 48px;max-width:720px;margin:0 auto}
-.proj-tag{
-  display:inline-block;background:var(--teal-l);color:var(--teal);
-  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  padding:4px 12px;border-radius:20px;margin-bottom:14px
+.proj-hero-grad::before{
+  content:'';position:absolute;right:-60px;top:-60px;
+  width:220px;height:220px;border-radius:50%;
+  background:rgba(255,255,255,.07)
 }
-.proj-title{
-  font-family:var(--ffs);font-size:1.9rem;color:var(--ink);
-  margin-bottom:14px;line-height:1.2
+.proj-hero-grad::after{
+  content:'';position:absolute;left:-40px;bottom:-40px;
+  width:160px;height:160px;border-radius:50%;
+  background:rgba(255,255,255,.05)
 }
+.proj-hero-icon{
+  width:68px;height:68px;border-radius:18px;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 18px;color:var(--white);position:relative;z-index:1
+}
+.proj-hero-tag{
+  font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:rgba(255,255,255,.6);margin-bottom:10px;position:relative;z-index:1
+}
+.proj-hero-title{
+  font-family:var(--ffs);font-size:2rem;color:var(--white);
+  line-height:1.2;position:relative;z-index:1
+}
+.proj-content{padding:28px 20px 52px;max-width:680px;margin:0 auto}
 .proj-desc{
-  font-size:.94rem;color:var(--slate);line-height:1.75;margin-bottom:22px
+  font-size:.96rem;color:var(--slate);line-height:1.8;margin-bottom:28px
 }
 .proj-features-title{
-  font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
-  color:var(--mist);margin-bottom:12px
+  font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  color:var(--mist);margin-bottom:14px
 }
-.proj-features{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.proj-features{display:flex;flex-direction:column;gap:12px;margin-bottom:36px}
 .proj-features li{
-  display:flex;align-items:flex-start;gap:10px;
-  font-size:.88rem;color:var(--ink-soft);line-height:1.5
+  display:flex;align-items:flex-start;gap:12px;
+  font-size:.9rem;color:var(--ink-soft);line-height:1.5
 }
 .proj-feat-check{
-  width:20px;height:20px;border-radius:50%;background:var(--teal-l);
+  width:22px;height:22px;border-radius:50%;background:var(--teal-l);
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;margin-top:1px
 }
@@ -986,9 +1000,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
 }
 .btn-proj-contact:hover{background:var(--teal-l)}
 @media(min-width:768px){
-  .proj-hero{height:320px}
-  .proj-content{padding:36px 48px 64px}
-  .proj-title{font-size:2.4rem}
+  .proj-hero-grad{padding:60px 48px 48px}
+  .proj-hero-title{font-size:2.6rem}
+  .proj-content{padding:40px 48px 64px}
   .proj-ctas{flex-direction:row}
   .btn-proj-sim,.btn-proj-contact{width:auto;flex:1}
 }
@@ -1788,25 +1802,26 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
       Retour
     </button>
   </div>
-  <div class="proj-hero">
-    <img src="https://images.unsplash.com/photo-1511895426328-dc8714191011?w=900&q=80" alt="Famille et loisirs" loading="lazy">
-    <div class="proj-hero-overlay"></div>
+  <div class="proj-hero-grad">
+    <div class="proj-hero-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    </div>
+    <div class="proj-hero-tag">Crédit personnel</div>
+    <h1 class="proj-hero-title">Famille &amp; loisirs</h1>
   </div>
   <div class="proj-content">
-    <div class="proj-tag">Crédit personnel</div>
-    <h1 class="proj-title">Famille &amp; loisirs</h1>
-    <p class="proj-desc">Financez les moments qui comptent vraiment : vacances, mariage, équipements sportifs, instruments de musique, études de vos enfants ou simplement ce projet qui vous tient à cœur depuis longtemps. Finooz vous accompagne avec un financement rapide, transparent et sans frais cachés.</p>
+    <p class="proj-desc">Votre vie mérite d'être vécue pleinement. Que ce soit pour un mariage dont vous rêvez depuis des années, des vacances en famille qui tardent, ou offrir à vos enfants une belle expérience — Finooz vous avance les fonds simplement, rapidement, sans tracas administratif.</p>
     <div class="proj-features-title">Ce que vous pouvez financer</div>
     <ul class="proj-features">
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Vacances en famille et séjours</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Mariage, PACS et événements familiaux</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Équipements sportifs et loisirs</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Instruments de musique, cours, formations</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Vacances, séjours et sorties en famille</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Mariage, PACS et grandes célébrations</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Équipements sportifs et activités de loisirs</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Études, formations et projets des enfants</li>
       <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>De 1 000 € à 200 000 € — taux fixe 3,5 %</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Réponse sous 24 h, sans engagement</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Réponse sous 24 h, sans engagement, 100 % en ligne</li>
     </ul>
     <div class="proj-ctas">
-      <button class="btn-proj-sim" onclick="go('apply')">Faire ma simulation</button>
+      <button class="btn-proj-sim" onclick="goToApply('Famille & loisirs')">Faire ma simulation</button>
       <button class="btn-proj-contact" onclick="go('contact')">Nous contacter pour en savoir plus</button>
     </div>
   </div>
@@ -1820,25 +1835,26 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
       Retour
     </button>
   </div>
-  <div class="proj-hero">
-    <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900&q=80" alt="Crédit auto" loading="lazy">
-    <div class="proj-hero-overlay"></div>
+  <div class="proj-hero-grad" style="background:linear-gradient(140deg,#1a4a7a 0%,#2a72c0 100%)">
+    <div class="proj-hero-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3a2 2 0 0 1-2-2V9l3-6h14l3 6v6a2 2 0 0 1-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+    </div>
+    <div class="proj-hero-tag">Crédit auto</div>
+    <h1 class="proj-hero-title">Financement Auto</h1>
   </div>
   <div class="proj-content">
-    <div class="proj-tag">Crédit auto</div>
-    <h1 class="proj-title">Financement Auto</h1>
-    <p class="proj-desc">Roulez enfin dans le véhicule de vos rêves grâce à un financement adapté à votre budget. Voiture neuve ou d'occasion, moto, camping-car ou utilitaire — Finooz vous propose un prêt au taux fixe avec des mensualités prévisibles et sans mauvaise surprise.</p>
-    <div class="proj-features-title">Nos financements auto</div>
+    <p class="proj-desc">Vous méritez de rouler dans le véhicule qui vous convient vraiment, sans compromise sur le modèle. Pas besoin d'attendre des années pour avoir tout épargné : Finooz vous finance votre voiture neuve ou d'occasion dès aujourd'hui, avec une mensualité fixe qui ne vous surprendra jamais.</p>
+    <div class="proj-features-title">Véhicules financés</div>
     <ul class="proj-features">
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Voiture neuve ou d'occasion</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Voiture neuve ou d'occasion, toutes marques</li>
       <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Moto, scooter et deux-roues</li>
       <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Camping-car, caravane et van aménagé</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Véhicule électrique ou hybride</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Taux fixe 3,5 % — durée jusqu'à 84 mois</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Pas de frais de dossier, décision rapide</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Véhicule électrique ou hybride rechargeable</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Taux fixe 3,5 % — sans frais de dossier</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Décision rapide, fonds versés directement</li>
     </ul>
     <div class="proj-ctas">
-      <button class="btn-proj-sim" onclick="go('apply')">Faire ma simulation</button>
+      <button class="btn-proj-sim" onclick="goToApply('Auto')">Faire ma simulation</button>
       <button class="btn-proj-contact" onclick="go('contact')">Nous contacter pour en savoir plus</button>
     </div>
   </div>
@@ -1852,25 +1868,26 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
       Retour
     </button>
   </div>
-  <div class="proj-hero">
-    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&q=80" alt="Travaux et rénovation" loading="lazy">
-    <div class="proj-hero-overlay"></div>
+  <div class="proj-hero-grad" style="background:linear-gradient(140deg,#5a3a1a 0%,#c07840 100%)">
+    <div class="proj-hero-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    </div>
+    <div class="proj-hero-tag">Crédit travaux</div>
+    <h1 class="proj-hero-title">Financement Travaux</h1>
   </div>
   <div class="proj-content">
-    <div class="proj-tag">Crédit travaux</div>
-    <h1 class="proj-title">Financement Travaux</h1>
-    <p class="proj-desc">Transformez votre habitat sans puiser dans votre épargne. Rénovation, extension, isolation thermique, panneaux solaires ou simple coup de peinture — Finooz finance votre projet de A à Z avec un prêt simple et sans garantie hypothécaire.</p>
+    <p class="proj-desc">La maison dans laquelle vous vivez chaque jour mérite d'être celle que vous voulez vraiment. Cuisine refaite à neuf, salle de bain modernisée, isolation pour payer moins de chauffage — Finooz finance vos travaux sans vous demander de mettre votre bien en garantie.</p>
     <div class="proj-features-title">Travaux pris en charge</div>
     <ul class="proj-features">
       <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Cuisine, salle de bain, aménagement intérieur</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Isolation, chauffage, économies d'énergie</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Panneaux solaires et énergies renouvelables</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Extension, véranda, piscine et jardin</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Sans hypothèque, sans caution immobilière</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Isolation thermique et économies d'énergie</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Panneaux solaires et pompe à chaleur</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Extension, véranda, piscine et aménagement extérieur</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Sans hypothèque ni caution immobilière</li>
       <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Jusqu'à 200 000 € — taux fixe 3,5 %</li>
     </ul>
     <div class="proj-ctas">
-      <button class="btn-proj-sim" onclick="go('apply')">Faire ma simulation</button>
+      <button class="btn-proj-sim" onclick="goToApply('Travaux')">Faire ma simulation</button>
       <button class="btn-proj-contact" onclick="go('contact')">Nous contacter pour en savoir plus</button>
     </div>
   </div>
@@ -1884,25 +1901,26 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
       Retour
     </button>
   </div>
-  <div class="proj-hero">
-    <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=900&q=80" alt="Voyage" loading="lazy">
-    <div class="proj-hero-overlay"></div>
+  <div class="proj-hero-grad" style="background:linear-gradient(140deg,#1a4060 0%,#2a8090 100%)">
+    <div class="proj-hero-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+    </div>
+    <div class="proj-hero-tag">Crédit voyage</div>
+    <h1 class="proj-hero-title">Financement Voyage</h1>
   </div>
   <div class="proj-content">
-    <div class="proj-tag">Crédit voyage</div>
-    <h1 class="proj-title">Financement Voyage</h1>
-    <p class="proj-desc">Le monde vous attend — ne laissez pas le budget vous retenir. Voyage de noces, tour du monde, croisière en famille ou aventure solo : Finooz finance votre projet de voyage avec une réponse en 24 heures et des mensualités adaptées à votre rythme.</p>
+    <p class="proj-desc">Certains voyages, on y pense depuis longtemps. La lune de miel, le tour du monde, la croisière avec les enfants. Ne les remettez plus à plus tard — Finooz vous donne les moyens de partir maintenant, avec des mensualités que vous remboursez tranquillement à votre retour.</p>
     <div class="proj-features-title">Vos projets de voyage</div>
     <ul class="proj-features">
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Voyage de noces et lune de miel</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Voyage de noces et lune de miel inoubliable</li>
       <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Croisières, circuits et voyages organisés</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Tour du monde et aventure longue durée</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Séjours linguistiques et immersions culturelles</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>De 1 000 € à 200 000 € selon votre projet</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Financement en quelques heures, 100 % en ligne</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Tour du monde et aventures longue durée</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Séjours linguistiques et immersions à l'étranger</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>De 1 000 € à 200 000 € selon votre destination</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Réponse sous 24 h — partez l'esprit libre</li>
     </ul>
     <div class="proj-ctas">
-      <button class="btn-proj-sim" onclick="go('apply')">Faire ma simulation</button>
+      <button class="btn-proj-sim" onclick="goToApply('Voyage')">Faire ma simulation</button>
       <button class="btn-proj-contact" onclick="go('contact')">Nous contacter pour en savoir plus</button>
     </div>
   </div>
@@ -1916,25 +1934,26 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
       Retour
     </button>
   </div>
-  <div class="proj-hero">
-    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=80" alt="Financement professionnel" loading="lazy">
-    <div class="proj-hero-overlay"></div>
+  <div class="proj-hero-grad" style="background:linear-gradient(140deg,#2a1a4a 0%,#5a3a8a 100%)">
+    <div class="proj-hero-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+    </div>
+    <div class="proj-hero-tag">Crédit professionnel</div>
+    <h1 class="proj-hero-title">Financement Professionnel</h1>
   </div>
   <div class="proj-content">
-    <div class="proj-tag">Crédit professionnel</div>
-    <h1 class="proj-title">Financement Professionnel</h1>
-    <p class="proj-desc">Développez votre activité avec un financement structuré pensé pour les entrepreneurs et indépendants. Achat de matériel, fonds de roulement, création ou reprise d'entreprise — Finooz vous offre un accompagnement personnalisé et des conditions adaptées à votre situation.</p>
-    <div class="proj-features-title">Solutions professionnelles</div>
+    <p class="proj-desc">Votre activité a du potentiel — parfois, il lui manque juste les fonds pour passer à la vitesse supérieure. Que vous démarriez, que vous vous développiez ou que vous repreniez une affaire, Finooz vous accompagne avec un financement taillé pour les vrais entrepreneurs.</p>
+    <div class="proj-features-title">Solutions pour votre activité</div>
     <ul class="proj-features">
       <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Achat de matériel et équipements professionnels</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Fonds de roulement et trésorerie</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Fonds de roulement et trésorerie d'urgence</li>
       <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Création ou reprise d'entreprise</li>
       <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Rachat de parts sociales et transmission</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Formation professionnelle et développement des compétences</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Conseiller dédié, étude personnalisée gratuite</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Formation et développement des compétences</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Un conseiller dédié — étude gratuite et sur mesure</li>
     </ul>
     <div class="proj-ctas">
-      <button class="btn-proj-sim" onclick="go('apply')">Faire ma simulation</button>
+      <button class="btn-proj-sim" onclick="goToApply('Professionnel')">Faire ma simulation</button>
       <button class="btn-proj-contact" onclick="go('contact')">Nous contacter pour en savoir plus</button>
     </div>
   </div>
@@ -1948,25 +1967,26 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
       Retour
     </button>
   </div>
-  <div class="proj-hero">
-    <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=900&q=80" alt="Regroupement de crédits" loading="lazy">
-    <div class="proj-hero-overlay"></div>
+  <div class="proj-hero-grad" style="background:linear-gradient(140deg,#1a3a2a 0%,#2a7a52 100%)">
+    <div class="proj-hero-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+    </div>
+    <div class="proj-hero-tag">Regroupement</div>
+    <h1 class="proj-hero-title">Regroupement de crédits</h1>
   </div>
   <div class="proj-content">
-    <div class="proj-tag">Regroupement</div>
-    <h1 class="proj-title">Regroupement de crédits</h1>
-    <p class="proj-desc">Simplifiez votre gestion financière en regroupant tous vos crédits en un seul prêt avec une mensualité unique, souvent réduite. Retrouvez une visibilité claire sur votre budget et respirez à nouveau, grâce à une étude personnalisée et gratuite.</p>
+    <p class="proj-desc">Quand les mensualités s'accumulent, la fin du mois devient stressante. Le regroupement de crédits, c'est simple : on rassemble tout en un seul prêt, une seule mensualité — souvent plus basse qu'avant. Vous retrouvez de la clarté, de la sérénité, et du souffle.</p>
     <div class="proj-features-title">Ce que nous regroupons</div>
     <ul class="proj-features">
       <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Crédits à la consommation et crédits renouvelables</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Prêt immobilier et crédit travaux</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Une seule mensualité, souvent plus faible</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Taux fixe négocié, sans surprise</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Durée adaptée à votre capacité de remboursement</li>
-      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Étude personnalisée gratuite et sans engagement</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Prêt immobilier et crédit travaux existants</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Une seule mensualité, souvent réduite</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Taux fixe négocié — zéro mauvaise surprise</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Durée ajustée à ce que vous pouvez vraiment rembourser</li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>Étude gratuite, personnalisée et sans engagement</li>
     </ul>
     <div class="proj-ctas">
-      <button class="btn-proj-sim" onclick="go('apply')">Faire ma simulation</button>
+      <button class="btn-proj-sim" onclick="goToApply('Regroupement de crédits')">Faire ma simulation</button>
       <button class="btn-proj-contact" onclick="go('contact')">Nous contacter pour en savoir plus</button>
     </div>
   </div>
@@ -2169,6 +2189,22 @@ function selectProject(el,name){
   };
   const dest=projMap[name]||'apply';
   setTimeout(()=>go(dest),200);
+}
+function goToApply(projName){
+  go('apply');
+  setTimeout(function(){
+    document.querySelectorAll('.w-proj-card').forEach(function(card){
+      const lbl=card.querySelector('.lbl');
+      if(lbl&&lbl.textContent.trim()===projName){
+        wSelectProj(card,projName);
+      }
+    });
+    setTimeout(function(){
+      if(document.getElementById('btnNext1')&&!document.getElementById('btnNext1').disabled){
+        wNext(2);
+      }
+    },120);
+  },80);
 }
 
 /* ── SIMULATOR ── */
