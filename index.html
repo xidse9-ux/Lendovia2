@@ -261,83 +261,109 @@ img{display:block;max-width:100%}
 
 /* ─── PAGE RÉSULTATS SIMULATION ─── */
 .sr-header{
-  background:linear-gradient(145deg,var(--teal-d),var(--teal));
-  padding:48px 24px 28px;
+  background:var(--white);
+  padding:14px 20px 16px;
+  border-bottom:1px solid var(--border);
+  position:sticky;top:0;z-index:10;
+  backdrop-filter:blur(8px)
 }
 .sr-back{
-  display:inline-flex;align-items:center;gap:6px;
-  color:rgba(255,255,255,.75);font-size:.82rem;font-weight:600;
-  background:rgba(255,255,255,.12);border:none;border-radius:20px;
-  padding:6px 14px;cursor:pointer;margin-bottom:16px;
-  transition:background .15s
+  display:inline-flex;align-items:center;gap:5px;
+  color:var(--slate);font-size:.82rem;font-weight:500;
+  background:none;border:none;padding:4px 0;cursor:pointer;
+  transition:color .15s
 }
-.sr-back:hover{background:rgba(255,255,255,.2)}
+.sr-back:hover{color:var(--teal)}
 .sr-header-label{
-  font-family:var(--ffs);font-size:1.7rem;color:var(--white);
-  font-weight:400;line-height:1.2;margin-bottom:4px
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--slate);margin-top:10px
 }
-.sr-header-sub{font-size:.78rem;color:rgba(255,255,255,.6)}
+.sr-header-sub{display:none}
 .sr-body{
-  padding:24px 16px 60px;
-  max-width:600px;margin:0 auto;
+  padding:24px 20px 80px;
+  max-width:500px;margin:0 auto;
   display:flex;flex-direction:column;gap:16px
 }
 .sr-monthly-card{
-  background:var(--teal);border-radius:var(--r-xl);
-  padding:28px 24px;color:var(--white);
-  box-shadow:0 8px 32px rgba(26,122,114,.25);
-  text-align:center
+  background:var(--white);
+  border-radius:var(--r-xl);
+  padding:36px 28px 28px;
+  border:1px solid var(--border);
+  box-shadow:0 2px 20px rgba(26,42,50,.07);
+  text-align:center;
+  position:relative;overflow:hidden
+}
+.sr-monthly-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--teal-d),var(--teal-m))
 }
 .sr-monthly-label{
-  font-size:.72rem;font-weight:700;letter-spacing:.08em;
-  text-transform:uppercase;opacity:.7;margin-bottom:8px
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--slate);margin-bottom:14px
 }
 .sr-monthly-val{
-  font-family:var(--ffs);font-size:clamp(1.8rem,7vw,2.6rem);line-height:1;
-  margin-bottom:8px
+  font-family:var(--ffs);font-size:clamp(2.6rem,11vw,3.8rem);
+  line-height:1;color:var(--ink);margin-bottom:2px
 }
-.sr-monthly-unit{font-size:clamp(.9rem,3vw,1.1rem);opacity:.7}
-.sr-monthly-note{font-size:.74rem;opacity:.6}
+.sr-monthly-unit{
+  font-size:clamp(.9rem,3.5vw,1.1rem);
+  color:var(--slate);font-family:var(--ff);font-weight:400
+}
+.sr-monthly-note{font-size:.7rem;color:var(--mist);margin-top:12px;line-height:1.6}
 .sr-recap-card{
   background:var(--white);border:1px solid var(--border);
-  border-radius:var(--r-xl);padding:22px 20px;
-  box-shadow:0 4px 16px rgba(26,42,50,.06)
+  border-radius:var(--r-xl);overflow:hidden;
+  box-shadow:0 2px 12px rgba(26,42,50,.04)
 }
 .sr-recap-title{
-  font-size:.72rem;font-weight:700;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--teal);margin-bottom:16px
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--slate);
+  padding:16px 20px 14px;border-bottom:1px solid var(--border)
 }
-.sr-recap-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.sr-recap-item{background:var(--surface);border-radius:var(--r);padding:12px 14px}
-.sr-recap-item.full{grid-column:1/-1}
-.sr-recap-item.accent{background:var(--teal-l);border:1px solid rgba(26,122,114,.15)}
-.sr-recap-lbl{font-size:.7rem;color:var(--slate);margin-bottom:3px}
-.sr-recap-val{font-size:1rem;font-weight:700;color:var(--ink)}
+.sr-recap-grid{display:flex;flex-direction:column}
+.sr-recap-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 20px;border-bottom:1px solid var(--border)
+}
+.sr-recap-item:last-child{border-bottom:none}
+.sr-recap-item.full{display:flex}
+.sr-recap-item.accent{background:rgba(26,122,114,.05)}
+.sr-recap-lbl{font-size:.84rem;color:var(--slate);font-weight:400}
+.sr-recap-val{font-size:.9rem;font-weight:600;color:var(--ink);text-align:right}
 .sr-recap-val.teal{color:var(--teal)}
 .sr-trust{
-  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
-  padding:4px 0
+  display:flex;gap:20px;justify-content:center;flex-wrap:wrap;
+  padding:2px 0
 }
 .sr-trust-item{
   display:flex;align-items:center;gap:5px;
-  font-size:.74rem;font-weight:600;color:var(--ink-soft);
-  background:var(--white);border:1px solid var(--border);
-  border-radius:20px;padding:6px 12px
+  font-size:.71rem;font-weight:500;color:var(--mist);
+  background:none;border:none;padding:0
 }
 .sr-ctas{display:flex;flex-direction:column;gap:10px}
 .sr-legal{
-  font-size:.67rem;color:var(--mist);line-height:1.6;
+  font-size:.63rem;color:var(--mist);line-height:1.7;
   text-align:center;padding:0 4px
 }
 .sr-modify-card{
   background:var(--white);border:1px solid var(--border);
   border-radius:var(--r-xl);padding:22px 20px;
-  box-shadow:0 4px 16px rgba(26,42,50,.06);
+  box-shadow:0 2px 12px rgba(26,42,50,.04);
   display:flex;flex-direction:column;gap:0
 }
+.btn-dark{
+  display:block;width:100%;
+  background:var(--ink);color:var(--white);
+  border:none;border-radius:var(--r);
+  padding:17px 24px;font-size:1rem;font-weight:600;
+  cursor:pointer;letter-spacing:.01em;text-align:center;
+  transition:background .18s var(--ease),transform .1s var(--ease)
+}
+.btn-dark:hover{background:#0f1a26;transform:translateY(-1px)}
+.btn-dark:active{transform:translateY(0)}
 @media(min-width:768px){
   .sr-ctas{flex-direction:row}
-  .sr-ctas .btn-coral,.sr-ctas .btn-teal-outline{flex:1}
+  .sr-ctas .btn-dark,.sr-ctas .btn-teal-outline{flex:1}
 }
 
 /* ─── HOME SIMULATOR RESULTS ─── */
@@ -1470,72 +1496,81 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
      PAGE : SIM RESULT
 ═══════════════════════════════ -->
 <div class="page" id="p-sim-result">
-  <!-- Header -->
+  <!-- Header sticky minimaliste -->
   <div class="sr-header">
     <button class="sr-back" onclick="go('home');homeReset()">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       Retour
     </button>
-    <div class="sr-header-label">Résultat de votre simulation</div>
-    <div class="sr-header-sub">Taux fixe annuel 3,5 % · Simulation indicative</div>
+    <div class="sr-header-label">Votre simulation</div>
   </div>
 
   <div class="sr-body">
 
     <!-- Panel résultats -->
     <div id="srResultPanel">
+
       <!-- Mensualité hero -->
       <div class="sr-monthly-card">
         <div class="sr-monthly-label">Mensualité estimée</div>
-        <div class="sr-monthly-val"><span id="srMonthly">—</span><span class="sr-monthly-unit"> / mois</span></div>
-        <div class="sr-monthly-note">Remboursement mensuel constant, taux fixe garanti</div>
+        <div class="sr-monthly-val"><span id="srMonthly">—</span><span class="sr-monthly-unit"> /mois</span></div>
+        <div class="sr-monthly-note">Remboursement mensuel constant · Taux fixe garanti</div>
       </div>
 
-      <!-- Récap -->
+      <!-- Récap liste -->
       <div class="sr-recap-card">
-        <div class="sr-recap-title">Récapitulatif de votre demande</div>
+        <div class="sr-recap-title">Détail de la simulation</div>
         <div class="sr-recap-grid">
           <div class="sr-recap-item">
-            <div class="sr-recap-lbl">Projet</div>
-            <div class="sr-recap-val" id="srType">—</div>
+            <span class="sr-recap-lbl">Projet</span>
+            <span class="sr-recap-val" id="srType">—</span>
           </div>
           <div class="sr-recap-item">
-            <div class="sr-recap-lbl">Montant souhaité</div>
-            <div class="sr-recap-val" id="srAmt">—</div>
+            <span class="sr-recap-lbl">Montant</span>
+            <span class="sr-recap-val" id="srAmt">—</span>
           </div>
           <div class="sr-recap-item">
-            <div class="sr-recap-lbl">Durée</div>
-            <div class="sr-recap-val" id="srDur">—</div>
+            <span class="sr-recap-lbl">Durée</span>
+            <span class="sr-recap-val" id="srDur">—</span>
           </div>
           <div class="sr-recap-item">
-            <div class="sr-recap-lbl">Taux fixe</div>
-            <div class="sr-recap-val teal" id="srRate">3,5 %</div>
+            <span class="sr-recap-lbl">Taux annuel fixe</span>
+            <span class="sr-recap-val teal" id="srRate">3,5 %</span>
           </div>
-          <div class="sr-recap-item full">
-            <div class="sr-recap-lbl">Coût total du crédit</div>
-            <div class="sr-recap-val" id="srCost">—</div>
+          <div class="sr-recap-item">
+            <span class="sr-recap-lbl">Coût total du crédit</span>
+            <span class="sr-recap-val" id="srCost">—</span>
           </div>
-          <div class="sr-recap-item full accent">
-            <div class="sr-recap-lbl">Total à rembourser</div>
-            <div class="sr-recap-val" id="srTotal">—</div>
+          <div class="sr-recap-item accent">
+            <span class="sr-recap-lbl">Total à rembourser</span>
+            <span class="sr-recap-val" id="srTotal">—</span>
           </div>
         </div>
       </div>
 
-      <!-- Trust badges -->
+      <!-- Trust discret -->
       <div class="sr-trust">
-        <div class="sr-trust-item"><span>⚡</span>Réponse sous 24h</div>
-        <div class="sr-trust-item"><span>✋</span>Sans engagement</div>
-        <div class="sr-trust-item"><span>🔒</span>Données sécurisées</div>
+        <div class="sr-trust-item">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Réponse sous 24h
+        </div>
+        <div class="sr-trust-item">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Sans engagement
+        </div>
+        <div class="sr-trust-item">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          Données sécurisées
+        </div>
       </div>
 
       <!-- CTAs -->
       <div class="sr-ctas">
-        <button class="btn-coral" onclick="goApplyFromSim()">Faire ma demande →</button>
-        <button class="btn-teal-outline" onclick="toggleSrEdit()">Modifier ma simulation</button>
+        <button class="btn-dark" onclick="goApplyFromSim()">Faire ma demande</button>
+        <button class="btn-teal-outline" onclick="toggleSrEdit()">Modifier</button>
       </div>
 
-      <p class="sr-legal">Simulation indicative calculée sur la base d'un TAEG fixe de 3,5 %. Le taux définitif sera précisé dans l'offre personnalisée après étude du dossier. Un crédit vous engage et doit être remboursé.</p>
+      <p class="sr-legal">Simulation indicative sur la base d'un TAEG fixe de 3,5 %. Le taux définitif sera précisé dans l'offre personnalisée. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
     </div>
 
     <!-- Panel modification -->
@@ -1562,7 +1597,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
           <label class="field-label">Durée de remboursement (mois)</label>
           <input class="field-input" type="number" id="srEditDur" min="6" max="300" placeholder="Ex: 60">
         </div>
-        <button class="btn-coral" onclick="srModify()">Recalculer →</button>
+        <button class="btn-dark" onclick="srModify()">Recalculer</button>
         <button class="btn-teal-outline" style="margin-top:10px" onclick="toggleSrEdit()">Annuler</button>
       </div>
     </div>
