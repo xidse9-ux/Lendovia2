@@ -1857,6 +1857,18 @@ function syncSDur(el){
   const v=Math.min(Math.max(Math.round(+el.value/6)*6,6),300);
   document.getElementById('sDur').value=v;el.value=v;doSim();
 }
+const STEP_TITLES={
+  1:'Quel est votre projet ?',
+  2:'Montant et durée',
+  3:'Vos coordonnées',
+  4:'Demande enregistrée !'
+};
+const STEP_SUBS={
+  1:'Tous les champs sont obligatoires',
+  2:'Ajustez votre simulation',
+  3:'Renseignez vos informations',
+  4:''
+};
 function wNext(step){
   for(let i=1;i<=4;i++)document.getElementById('step'+i).style.display='none';
   document.getElementById('step'+step).style.display='block';
@@ -1864,6 +1876,11 @@ function wNext(step){
   const p=pcts[step];
   document.getElementById('progBar').style.width=p+'%';
   document.getElementById('progLbl').innerHTML='Progression : <strong>'+p+'%</strong>';
+  // Mettre à jour le titre du header
+  const h=document.querySelector('#p-apply .wizard-header h1');
+  const sub=document.querySelector('#p-apply .wizard-header p');
+  if(h)h.textContent=STEP_TITLES[step]||'';
+  if(sub)sub.textContent=STEP_SUBS[step]||'';
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function wBack(step){wNext(step);}
