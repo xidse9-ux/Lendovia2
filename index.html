@@ -259,6 +259,88 @@ img{display:block;max-width:100%}
 .sim-btn:hover{background:var(--coral-d);transform:translateY(-1px);box-shadow:0 4px 14px rgba(232,54,93,.35)}
 .sim-btn:active{transform:translateY(0)}
 
+/* ─── PAGE RÉSULTATS SIMULATION ─── */
+.sr-header{
+  background:linear-gradient(145deg,var(--teal-d),var(--teal));
+  padding:48px 24px 28px;
+}
+.sr-back{
+  display:inline-flex;align-items:center;gap:6px;
+  color:rgba(255,255,255,.75);font-size:.82rem;font-weight:600;
+  background:rgba(255,255,255,.12);border:none;border-radius:20px;
+  padding:6px 14px;cursor:pointer;margin-bottom:16px;
+  transition:background .15s
+}
+.sr-back:hover{background:rgba(255,255,255,.2)}
+.sr-header-label{
+  font-family:var(--ffs);font-size:1.7rem;color:var(--white);
+  font-weight:400;line-height:1.2;margin-bottom:4px
+}
+.sr-header-sub{font-size:.78rem;color:rgba(255,255,255,.6)}
+.sr-body{
+  padding:24px 16px 60px;
+  max-width:600px;margin:0 auto;
+  display:flex;flex-direction:column;gap:16px
+}
+.sr-monthly-card{
+  background:var(--teal);border-radius:var(--r-xl);
+  padding:28px 24px;color:var(--white);
+  box-shadow:0 8px 32px rgba(26,122,114,.25);
+  text-align:center
+}
+.sr-monthly-label{
+  font-size:.72rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;opacity:.7;margin-bottom:8px
+}
+.sr-monthly-val{
+  font-family:var(--ffs);font-size:3rem;line-height:1;
+  margin-bottom:8px
+}
+.sr-monthly-unit{font-size:1.2rem;opacity:.7}
+.sr-monthly-note{font-size:.74rem;opacity:.6}
+.sr-recap-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:22px 20px;
+  box-shadow:0 4px 16px rgba(26,42,50,.06)
+}
+.sr-recap-title{
+  font-size:.72rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:16px
+}
+.sr-recap-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sr-recap-item{background:var(--surface);border-radius:var(--r);padding:12px 14px}
+.sr-recap-item.full{grid-column:1/-1}
+.sr-recap-item.accent{background:var(--teal-l);border:1px solid rgba(26,122,114,.15)}
+.sr-recap-lbl{font-size:.7rem;color:var(--slate);margin-bottom:3px}
+.sr-recap-val{font-size:1rem;font-weight:700;color:var(--ink)}
+.sr-recap-val.teal{color:var(--teal)}
+.sr-trust{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  padding:4px 0
+}
+.sr-trust-item{
+  display:flex;align-items:center;gap:5px;
+  font-size:.74rem;font-weight:600;color:var(--ink-soft);
+  background:var(--white);border:1px solid var(--border);
+  border-radius:20px;padding:6px 12px
+}
+.sr-ctas{display:flex;flex-direction:column;gap:10px}
+.sr-legal{
+  font-size:.67rem;color:var(--mist);line-height:1.6;
+  text-align:center;padding:0 4px
+}
+.sr-modify-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r-xl);padding:22px 20px;
+  box-shadow:0 4px 16px rgba(26,42,50,.06);
+  display:flex;flex-direction:column;gap:0
+}
+@media(min-width:768px){
+  .sr-monthly-val{font-size:3.5rem}
+  .sr-ctas{flex-direction:row}
+  .sr-ctas .btn-coral,.sr-ctas .btn-teal-outline{flex:1}
+}
+
 /* ─── HOME SIMULATOR RESULTS ─── */
 .home-result-main{
   background:linear-gradient(135deg,var(--teal-d),var(--teal));
@@ -1376,6 +1458,110 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
 </div>
 
 <!-- ═══════════════════════════════
+     PAGE : SIM RESULT
+═══════════════════════════════ -->
+<div class="page" id="p-sim-result">
+  <!-- Header -->
+  <div class="sr-header">
+    <button class="sr-back" onclick="go('home')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Retour
+    </button>
+    <div class="sr-header-label">Résultat de votre simulation</div>
+    <div class="sr-header-sub">Taux fixe annuel 3,5 % · Simulation indicative</div>
+  </div>
+
+  <div class="sr-body">
+
+    <!-- Panel résultats -->
+    <div id="srResultPanel">
+      <!-- Mensualité hero -->
+      <div class="sr-monthly-card">
+        <div class="sr-monthly-label">Mensualité estimée</div>
+        <div class="sr-monthly-val"><span id="srMonthly">—</span><span class="sr-monthly-unit"> / mois</span></div>
+        <div class="sr-monthly-note">Remboursement mensuel constant, taux fixe garanti</div>
+      </div>
+
+      <!-- Récap -->
+      <div class="sr-recap-card">
+        <div class="sr-recap-title">Récapitulatif de votre demande</div>
+        <div class="sr-recap-grid">
+          <div class="sr-recap-item">
+            <div class="sr-recap-lbl">Projet</div>
+            <div class="sr-recap-val" id="srType">—</div>
+          </div>
+          <div class="sr-recap-item">
+            <div class="sr-recap-lbl">Montant souhaité</div>
+            <div class="sr-recap-val" id="srAmt">—</div>
+          </div>
+          <div class="sr-recap-item">
+            <div class="sr-recap-lbl">Durée</div>
+            <div class="sr-recap-val" id="srDur">—</div>
+          </div>
+          <div class="sr-recap-item">
+            <div class="sr-recap-lbl">Taux fixe</div>
+            <div class="sr-recap-val teal" id="srRate">3,5 %</div>
+          </div>
+          <div class="sr-recap-item full">
+            <div class="sr-recap-lbl">Coût total du crédit</div>
+            <div class="sr-recap-val" id="srCost">—</div>
+          </div>
+          <div class="sr-recap-item full accent">
+            <div class="sr-recap-lbl">Total à rembourser</div>
+            <div class="sr-recap-val" id="srTotal">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="sr-trust">
+        <div class="sr-trust-item"><span>⚡</span>Réponse sous 24h</div>
+        <div class="sr-trust-item"><span>✋</span>Sans engagement</div>
+        <div class="sr-trust-item"><span>🔒</span>Données sécurisées</div>
+      </div>
+
+      <!-- CTAs -->
+      <div class="sr-ctas">
+        <button class="btn-coral" onclick="go('apply')">Faire ma demande →</button>
+        <button class="btn-teal-outline" onclick="toggleSrEdit()">Modifier ma simulation</button>
+      </div>
+
+      <p class="sr-legal">Simulation indicative calculée sur la base d'un TAEG fixe de 3,5 %. Le taux définitif sera précisé dans l'offre personnalisée après étude du dossier. Un crédit vous engage et doit être remboursé.</p>
+    </div>
+
+    <!-- Panel modification -->
+    <div id="srModifyPanel" style="display:none">
+      <div class="sr-modify-card">
+        <div class="sr-recap-title">Ajuster votre simulation</div>
+        <div class="field-group" style="margin-bottom:14px">
+          <label class="field-label">Projet</label>
+          <select class="field-select" id="srEditType">
+            <option value="">Non précisé</option>
+            <option>Famille &amp; loisirs</option>
+            <option>Auto</option>
+            <option>Travaux</option>
+            <option>Voyage</option>
+            <option>Professionnel</option>
+            <option>Regroupement de crédits</option>
+          </select>
+        </div>
+        <div class="field-group" style="margin-bottom:14px">
+          <label class="field-label">Montant souhaité (€)</label>
+          <input class="field-input" type="number" id="srEditAmt" min="1000" max="200000" placeholder="Ex: 25000">
+        </div>
+        <div class="field-group" style="margin-bottom:20px">
+          <label class="field-label">Durée de remboursement (mois)</label>
+          <input class="field-input" type="number" id="srEditDur" min="6" max="300" placeholder="Ex: 60">
+        </div>
+        <button class="btn-coral" onclick="srModify()">Recalculer →</button>
+        <button class="btn-teal-outline" style="margin-top:10px" onclick="toggleSrEdit()">Annuler</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
      PAGE : CONTACT
 ═══════════════════════════════ -->
 <div class="page" id="p-contact">
@@ -1490,7 +1676,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
 
 <script>
 /* ── ROUTING ── */
-const PAGES={home:'p-home',loans:'p-loans',simulator:'p-simulator',apply:'p-apply',about:'p-about',faq:'p-faq',contact:'p-contact',legal:'p-legal',privacy:'p-privacy',cgu:'p-cgu'};
+const PAGES={home:'p-home',loans:'p-loans',simulator:'p-simulator',apply:'p-apply',about:'p-about',faq:'p-faq',contact:'p-contact',legal:'p-legal',privacy:'p-privacy',cgu:'p-cgu','sim-result':'p-sim-result'};
 function go(id){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const el=document.getElementById(PAGES[id]);
@@ -1521,42 +1707,47 @@ function showToast(msg){
 
 /* ── HOME QUICK SIMULATOR ── */
 function homeSimulate(){
-  // Mobile
   const type=document.getElementById('mobileType')?.value||document.getElementById('homeType')?.value||'';
   const amt=+(document.getElementById('mobileAmt')?.value||document.getElementById('homeAmt')?.value||25000);
   const dur=+(document.getElementById('mobileDur')?.value||document.getElementById('homeDur')?.value||60);
   if(!amt||amt<1000){showToast('Veuillez entrer un montant valide (min. 1 000 €).');return;}
   const r=calcLoan(amt,dur);
   const typeLbl=type||'Non précisé';
-  // Mobile result
-  const hForm=document.getElementById('homeForm');
-  const hRes=document.getElementById('homeResult');
-  if(hForm&&hRes){
-    document.getElementById('hResMonthly').textContent=eur(r.mo)+' /mois';
-    document.getElementById('hResType').textContent=typeLbl;
-    document.getElementById('hResAmt').textContent=eur(amt);
-    document.getElementById('hResDur').textContent=dur+' mois';
-    document.getElementById('hResCost').textContent=eur(r.total);
-    hForm.style.display='none';hRes.style.display='block';
-  }
-  // Desktop result
-  const hFD=document.getElementById('homeFormDesktop');
-  const hRD=document.getElementById('homeResultDesktop');
-  if(hFD&&hRD){
-    document.getElementById('hDeskMonthly').textContent=eur(r.mo)+' /mois';
-    document.getElementById('hDeskAmt').textContent=eur(amt);
-    document.getElementById('hDeskDur').textContent=dur+' mois';
-    document.getElementById('hDeskCost').textContent=eur(r.total);
-    hFD.style.display='none';hRD.style.display='flex';
-  }
+  // Remplir la page résultats
+  document.getElementById('srType').textContent=typeLbl;
+  document.getElementById('srAmt').textContent=eur(amt);
+  document.getElementById('srDur').textContent=dur+' mois';
+  document.getElementById('srMonthly').textContent=eur(r.mo);
+  document.getElementById('srTotal').textContent=eur(r.total);
+  document.getElementById('srCost').textContent=eur(r.cost);
+  document.getElementById('srRate').textContent='3,5 %';
+  // Pré-remplir les champs pour "modifier"
+  document.getElementById('srEditType').value=type;
+  document.getElementById('srEditAmt').value=amt;
+  document.getElementById('srEditDur').value=dur;
+  go('sim-result');
 }
-function homeReset(){
-  document.getElementById('homeForm').style.display='block';
-  document.getElementById('homeResult').style.display='none';
+function srModify(){
+  const type=document.getElementById('srEditType').value;
+  const amt=+document.getElementById('srEditAmt').value;
+  const dur=+document.getElementById('srEditDur').value;
+  if(!amt||amt<1000){showToast('Montant invalide (min. 1 000 €).');return;}
+  const r=calcLoan(amt,dur);
+  document.getElementById('srType').textContent=type||'Non précisé';
+  document.getElementById('srAmt').textContent=eur(amt);
+  document.getElementById('srDur').textContent=dur+' mois';
+  document.getElementById('srMonthly').textContent=eur(r.mo);
+  document.getElementById('srTotal').textContent=eur(r.total);
+  document.getElementById('srCost').textContent=eur(r.cost);
+  document.getElementById('srModifyPanel').style.display='none';
+  document.getElementById('srResultPanel').style.display='block';
 }
-function homeResetDesktop(){
-  document.getElementById('homeFormDesktop').style.display='flex';
-  document.getElementById('homeResultDesktop').style.display='none';
+function toggleSrEdit(){
+  const p=document.getElementById('srModifyPanel');
+  const r=document.getElementById('srResultPanel');
+  const isOpen=p.style.display!=='none';
+  p.style.display=isOpen?'none':'block';
+  r.style.display=isOpen?'block':'none';
 }
 
 /* ── PROJECT CARDS (home) ── */
