@@ -1491,16 +1491,28 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
 ═══════════════════════════════ -->
 <div class="page" id="p-simulator">
   <div class="sim-page-header">
-    <div class="label">Outil de calcul</div>
-    <h1>Simulateur de prêt</h1>
-    <p>Estimez vos mensualités en temps réel. Taux fixe annuel de 3,5 %.</p>
+    <div class="sim-page-header-inner">
+      <div class="label">Outil de calcul</div>
+      <h1>Simulateur de prêt</h1>
+      <p>Estimez vos mensualités en quelques secondes.</p>
+      <!-- Step progress -->
+      <div style="display:flex;gap:8px;margin-top:20px;align-items:center">
+        <div id="spDot1" style="width:28px;height:28px;border-radius:50%;background:white;color:var(--teal);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
+        <div id="spLine1" style="flex:1;height:2px;background:rgba(255,255,255,.25);border-radius:1px"></div>
+        <div id="spDot2" style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);color:rgba(255,255,255,.6);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
+        <div id="spLine2" style="flex:1;height:2px;background:rgba(255,255,255,.25);border-radius:1px"></div>
+        <div id="spDot3" style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);color:rgba(255,255,255,.6);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
+      </div>
+    </div>
   </div>
   <div class="sim-body">
     <div class="sim-panel">
-      <!-- Type de projet -->
-      <div class="sim-panel-section">
-        <div class="sim-section-label">Quel est votre projet ?</div>
-        <div class="sim-project-grid">
+
+      <!-- STEP 1 : Projet -->
+      <div id="simStep1">
+        <div class="sim-panel-section">
+          <div class="sim-section-label">Quel est votre projet ?</div>
+          <div class="sim-project-grid">
           <div class="sim-proj-card active" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="plabel">Famille &amp; loisirs</div></div>
           <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="plabel">Auto</div></div>
           <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div class="plabel">Travaux</div></div>
@@ -1508,63 +1520,77 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
           <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><div class="plabel">Professionnel</div></div>
           <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></div><div class="plabel">Regroupement</div></div>
         </div>
-      </div>
-      <!-- Montant -->
-      <div class="sim-panel-section">
-        <div class="range-field">
-          <div class="range-row">
-            <span class="range-name">Montant souhaité</span>
-          </div>
-          <div class="slider-input-row">
-            <input type="range" min="1000" max="200000" step="500" placeholder="25 000" id="sAmt" oninput="doSim()" style="--p:12%;flex:1">
-            <input type="number" class="slider-num" id="sAmtNum" min="1000" max="200000" step="500" placeholder="25 000" oninput="syncSAmt(this)">
-            <span class="slider-unit">€</span>
-          </div>
-          <div class="range-meta"><span>1 000 €</span><span>200 000 €</span></div>
+        </div>
+        <div class="sim-panel-section" style="border-bottom:none">
+          <button class="sim-btn" onclick="simGoStep(2)">Continuer →</button>
         </div>
       </div>
-      <!-- Durée -->
-      <div class="sim-panel-section">
-        <div class="range-field">
-          <div class="range-row">
-            <span class="range-name">Durée de remboursement</span>
-          </div>
-          <div class="slider-input-row">
-            <input type="range" min="6" max="300" step="6" placeholder="60" id="sDur" oninput="doSim()" style="--p:18%;flex:1">
-            <input type="number" class="slider-num" id="sDurNum" min="6" max="300" step="6" placeholder="60" oninput="syncSDur(this)">
-            <span class="slider-unit">mois</span>
-          </div>
-          <div class="range-meta"><span>6 mois</span><span>300 mois</span></div>
-        </div>
-      </div>
-      <!-- Taux -->
-      <div class="sim-panel-section">
-        <div class="range-row" style="margin-bottom:0">
-          <span class="range-name">Taux annuel fixe</span>
-          <span class="range-val" style="color:var(--teal)">3,5 %</span>
-        </div>
-        <div style="font-size:.74rem;color:var(--mist);margin-top:4px">Taux fixe garanti pendant toute la durée du prêt</div>
-      </div>
-    </div>
 
-    <!-- Results -->
-    <div class="results-box">
-      <div class="results-main-label">Mensualité estimée</div>
-      <div class="results-main-val" id="rMonthly">454,20 €<span style="font-size:1rem;opacity:.6"> / mois</span></div>
-      <div class="results-main-sub">Remboursement mensuel constant</div>
-      <div class="results-grid">
-        <div class="results-item"><div class="results-item-label">Montant emprunté</div><div class="results-item-val" id="rAmt">25 000 €</div></div>
-        <div class="results-item"><div class="results-item-label">Durée</div><div class="results-item-val" id="rDur">60 mois</div></div>
-        <div class="results-item"><div class="results-item-label">Taux fixe</div><div class="results-item-val rate">3,5 %</div></div>
-        <div class="results-item"><div class="results-item-label">Coût du crédit</div><div class="results-item-val" id="rCost">2 252 €</div></div>
-        <div class="results-item" style="grid-column:1/-1"><div class="results-item-label">Total à rembourser</div><div class="results-item-val" id="rTotal" style="font-size:1.15rem">27 252 €</div></div>
+      <!-- STEP 2 : Montant & Durée -->
+      <div id="simStep2" style="display:none">
+        <div class="sim-panel-section">
+          <button style="display:inline-flex;align-items:center;gap:5px;font-size:.8rem;color:var(--slate);background:none;border:none;cursor:pointer;margin-bottom:16px" onclick="simGoStep(1)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Retour</button>
+          <div class="range-field">
+            <div class="range-row">
+              <span class="range-name">Montant souhaité</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" min="1000" max="200000" step="500" value="1000" id="sAmt" oninput="doSim()" style="--p:0%;flex:1">
+              <input type="number" class="slider-num" id="sAmtNum" min="1000" max="200000" step="500" value="1000" oninput="syncSAmt(this)">
+              <span class="slider-unit">€</span>
+            </div>
+            <div class="range-meta"><span>1 000 €</span><span>200 000 €</span></div>
+          </div>
+        </div>
+        <div class="sim-panel-section">
+          <div class="range-field">
+            <div class="range-row">
+              <span class="range-name">Durée de remboursement</span>
+            </div>
+            <div class="slider-input-row">
+              <input type="range" min="6" max="300" step="6" value="6" id="sDur" oninput="doSim()" style="--p:0%;flex:1">
+              <input type="number" class="slider-num" id="sDurNum" min="6" max="300" step="6" value="6" oninput="syncSDur(this)">
+              <span class="slider-unit">mois</span>
+            </div>
+            <div class="range-meta"><span>6 mois</span><span>300 mois</span></div>
+          </div>
+        </div>
+        <div class="sim-panel-section">
+          <div class="range-row" style="margin-bottom:0">
+            <span class="range-name">Taux annuel fixe</span>
+            <span class="range-val" style="color:var(--teal)">3,5 %</span>
+          </div>
+          <div style="font-size:.74rem;color:var(--mist);margin-top:4px">Taux fixe garanti pendant toute la durée du prêt</div>
+        </div>
+        <div class="sim-panel-section" style="border-bottom:none">
+          <button class="sim-btn" onclick="simGoStep(3);doSim()">Voir ma simulation →</button>
+        </div>
       </div>
-    </div>
-    <p class="disc">Simulation indicative, calculée sur la base d'un taux annuel fixe de 3,5 %. Le TAEG définitif sera précisé dans votre offre personnalisée après étude du dossier. Un crédit vous engage et doit être remboursé.</p>
 
-    <div class="sim-cta-row">
-      <button class="btn-coral" onclick="go('apply')">Faire ma demande →</button>
-      <button class="btn-teal-outline" onclick="go('contact')">Parler à un conseiller</button>
+      <!-- STEP 3 : Résultats -->
+      <div id="simStep3" style="display:none">
+        <div class="sim-panel-section" style="border-bottom:none">
+          <button style="display:inline-flex;align-items:center;gap:5px;font-size:.8rem;color:var(--slate);background:none;border:none;cursor:pointer;margin-bottom:16px" onclick="simGoStep(2)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Modifier</button>
+          <div class="results-box" style="margin:0 0 16px">
+            <div class="results-main-label">Mensualité estimée</div>
+            <div class="results-main-val" id="rMonthly">—<span style="font-size:1rem;opacity:.6"> / mois</span></div>
+            <div class="results-main-sub">Remboursement mensuel constant</div>
+            <div class="results-grid">
+              <div class="results-item"><div class="results-item-label">Montant emprunté</div><div class="results-item-val" id="rAmt">—</div></div>
+              <div class="results-item"><div class="results-item-label">Durée</div><div class="results-item-val" id="rDur">—</div></div>
+              <div class="results-item"><div class="results-item-label">Taux fixe</div><div class="results-item-val rate">3,5 %</div></div>
+              <div class="results-item"><div class="results-item-label">Coût du crédit</div><div class="results-item-val" id="rCost">—</div></div>
+              <div class="results-item" style="grid-column:1/-1"><div class="results-item-label">Total à rembourser</div><div class="results-item-val" id="rTotal" style="font-size:1.15rem">—</div></div>
+            </div>
+          </div>
+          <p class="disc" style="margin:0 0 16px">Simulation indicative, calculée sur la base d'un taux annuel fixe de 3,5 %. Le TAEG définitif sera précisé dans votre offre personnalisée après étude du dossier. Un crédit vous engage et doit être remboursé.</p>
+          <div class="sim-cta-row" style="padding:0">
+            <button class="btn-coral" onclick="go('apply')">Faire ma demande →</button>
+            <button class="btn-teal-outline" onclick="go('contact')">Parler à un conseiller</button>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
@@ -4382,6 +4408,27 @@ doSim();
 function simSelectProj(el){
   document.querySelectorAll('.sim-proj-card').forEach(c=>c.classList.remove('active'));
   el.classList.add('active');
+}
+function simGoStep(n){
+  [1,2,3].forEach(i=>{
+    document.getElementById('simStep'+i).style.display=i===n?'block':'none';
+  });
+  const dots=['spDot1','spDot2','spDot3'];
+  const lines=['spLine1','spLine2'];
+  dots.forEach((id,idx)=>{
+    const dot=document.getElementById(id);
+    if(!dot)return;
+    const active=idx+1<=n;
+    dot.style.background=active?'white':'rgba(255,255,255,.25)';
+    dot.style.color=active?'var(--teal)':'rgba(255,255,255,.5)';
+    dot.style.fontWeight=active?'700':'400';
+  });
+  lines.forEach((id,idx)=>{
+    const line=document.getElementById(id);
+    if(!line)return;
+    line.style.background=idx+2<=n?'white':'rgba(255,255,255,.25)';
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
 }
 
 /* ── WIZARD ── */
