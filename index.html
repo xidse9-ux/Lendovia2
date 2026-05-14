@@ -9,10 +9,10 @@
 <style>
 /* ─── TOKENS ─── */
 :root{
-  --teal:#1a7a72;
-  --teal-d:#115e58;
-  --teal-l:#e8f5f4;
-  --teal-m:#2a9d93;
+  --teal:#166d66;
+  --teal-d:#0e5550;
+  --teal-l:#eaf4f3;
+  --teal-m:#1f9088;
   --coral:#e8365d;
   --coral-d:#c52249;
   --ink:#1a2332;
@@ -498,36 +498,51 @@ img{display:block;max-width:100%}
   display:grid;grid-template-columns:1fr 1fr;gap:10px
 }
 .sim-proj-card{
-  border:1.5px solid var(--border);border-radius:var(--r);
-  padding:14px 12px;text-align:center;cursor:pointer;
-  transition:all .18s;display:flex;flex-direction:column;align-items:center;gap:6px
+  border:1.5px solid #e4ecf2;border-radius:12px;
+  padding:14px 10px;text-align:center;cursor:pointer;
+  transition:all .2s var(--ease);display:flex;flex-direction:column;align-items:center;gap:8px;
+  box-shadow:0 1px 3px rgba(26,42,50,.04)
 }
-.sim-proj-card:hover,.sim-proj-card.active{
-  border-color:var(--teal);background:var(--teal-l)
+.sim-proj-card:hover{border-color:var(--teal);box-shadow:0 4px 16px rgba(22,109,102,.12);transform:translateY(-1px)}
+.sim-proj-card.active{border-color:var(--teal);background:var(--teal-l);box-shadow:0 4px 16px rgba(22,109,102,.14)}
+.sim-proj-card .picon{
+  width:38px;height:38px;border-radius:10px;background:var(--teal-l);
+  display:flex;align-items:center;justify-content:center;color:var(--teal);
+  transition:background .2s
 }
-.sim-proj-card .picon{font-size:1.6rem}
-.sim-proj-card .plabel{font-size:.8rem;font-weight:600;color:var(--ink)}
+.sim-proj-card.active .picon,.sim-proj-card:hover .picon{background:rgba(22,109,102,.16)}
+.sim-proj-card .plabel{font-size:.78rem;font-weight:600;color:var(--ink);line-height:1.3}
 /* Range slider */
 .range-field{margin-bottom:4px}
 .range-row{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px}
 .range-name{font-size:.82rem;font-weight:600;color:var(--ink-soft)}
 .range-val{font-size:1.1rem;font-weight:700;color:var(--teal);font-family:var(--ffs)}
 input[type=range]{
-  width:100%;height:5px;border-radius:3px;appearance:none;outline:none;cursor:pointer;
-  background:linear-gradient(to right,var(--teal) 0%,var(--teal) var(--p,30%),var(--border) var(--p,30%),var(--border) 100%)
+  width:100%;height:4px;border-radius:2px;appearance:none;outline:none;cursor:pointer;
+  background:linear-gradient(to right,var(--teal) 0%,var(--teal) var(--p,30%),#dde6ee var(--p,30%),#dde6ee 100%)
 }
 input[type=range]::-webkit-slider-thumb{
-  appearance:none;width:20px;height:20px;border-radius:50%;
+  appearance:none;width:22px;height:22px;border-radius:50%;
   background:var(--white);border:2.5px solid var(--teal);
-  box-shadow:0 2px 8px rgba(26,122,114,.3);transition:transform .15s
+  box-shadow:0 2px 10px rgba(22,109,102,.32),0 0 0 3px rgba(22,109,102,.08);
+  transition:transform .15s,box-shadow .15s
 }
-input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
+input[type=range]::-webkit-slider-thumb:hover{
+  transform:scale(1.12);
+  box-shadow:0 3px 14px rgba(22,109,102,.4),0 0 0 5px rgba(22,109,102,.1)
+}
+input[type=range]::-moz-range-thumb{
+  width:20px;height:20px;border-radius:50%;border:2.5px solid var(--teal);
+  background:var(--white);box-shadow:0 2px 10px rgba(22,109,102,.3);cursor:pointer
+}
 .range-meta{display:flex;justify-content:space-between;margin-top:4px}
 .range-meta span{font-size:.7rem;color:var(--mist)}
 /* Results box */
 .results-box{
-  background:var(--teal);border-radius:var(--r-lg);
-  padding:20px 24px;margin:20px 24px 0
+  background:linear-gradient(145deg,var(--teal-d) 0%,var(--teal) 100%);
+  border-radius:var(--r-xl);
+  padding:22px 24px;margin:20px 24px 0;
+  box-shadow:0 8px 32px rgba(14,85,80,.38),inset 0 1px 0 rgba(255,255,255,.1)
 }
 .results-main-label{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:6px}
 .results-main-val{
@@ -535,7 +550,7 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
 }
 .results-main-sub{font-size:.75rem;color:rgba(255,255,255,.55);margin-bottom:16px}
 .results-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.results-item{background:rgba(255,255,255,.12);border-radius:var(--r);padding:12px 14px}
+.results-item{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;border:1px solid rgba(255,255,255,.08)}
 .results-item-label{font-size:.7rem;color:rgba(255,255,255,.55);margin-bottom:4px}
 .results-item-val{font-size:.95rem;font-weight:700;color:var(--white)}
 .results-item-val.rate{color:#7fffd4}
@@ -615,15 +630,21 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
 /* Project picker for wizard */
 .w-proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
 .w-proj-card{
-  border:2px solid var(--border);border-radius:var(--r-lg);
-  padding:18px 12px;text-align:center;cursor:pointer;
+  border:1.5px solid #e4ecf2;border-radius:14px;
+  padding:16px 10px;text-align:center;cursor:pointer;
   transition:all .2s var(--ease);display:flex;flex-direction:column;align-items:center;gap:8px;
-  min-height:90px;justify-content:center
+  min-height:84px;justify-content:center;
+  box-shadow:0 1px 3px rgba(26,42,50,.04)
 }
 .w-proj-card:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 6px 18px rgba(26,122,114,.12)}
 .w-proj-card.sel{border-color:var(--teal);background:var(--teal-l);transform:translateY(-2px);box-shadow:0 6px 18px rgba(26,122,114,.16)}
-.w-proj-card .ico{font-size:2rem}
-.w-proj-card .lbl{font-size:.82rem;font-weight:500;color:var(--ink)}
+.w-proj-card .ico{
+  width:40px;height:40px;border-radius:11px;background:var(--teal-l);
+  display:flex;align-items:center;justify-content:center;color:var(--teal);
+  transition:background .2s
+}
+.w-proj-card:hover .ico,.w-proj-card.sel .ico{background:rgba(22,109,102,.18)}
+.w-proj-card .lbl{font-size:.8rem;font-weight:600;color:var(--ink);line-height:1.3}
 .w-proj-card.full-width{grid-column:1/-1}
 /* Form fields */
 .field-row{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:16px}
@@ -1480,12 +1501,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
       <div class="sim-panel-section">
         <div class="sim-section-label">Quel est votre projet ?</div>
         <div class="sim-project-grid">
-          <div class="sim-proj-card active" onclick="simSelectProj(this)"><div class="picon">👨‍👩‍👦</div><div class="plabel">Famille &amp; loisirs</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon">🚗</div><div class="plabel">Auto</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon">🏠</div><div class="plabel">Travaux</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon">✈️</div><div class="plabel">Voyage</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon">💼</div><div class="plabel">Professionnel</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon">📊</div><div class="plabel">Regroupement</div></div>
+          <div class="sim-proj-card active" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="plabel">Famille &amp; loisirs</div></div>
+          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="plabel">Auto</div></div>
+          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div class="plabel">Travaux</div></div>
+          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="plabel">Voyage</div></div>
+          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><div class="plabel">Professionnel</div></div>
+          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></div><div class="plabel">Regroupement</div></div>
         </div>
       </div>
       <!-- Montant -->
@@ -1566,11 +1587,11 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
         <div class="wizard-section-title">Sélectionnez votre projet</div>
         <div class="w-proj-grid">
           <div class="w-proj-card" onclick="wSelectProj(this,'Famille & loisirs')"><div class="ico">👨‍👩‍👦</div><div class="lbl">Famille &amp; loisirs</div></div>
-          <div class="w-proj-card" onclick="wSelectProj(this,'Auto')"><div class="ico">🚗</div><div class="lbl">Auto</div></div>
-          <div class="w-proj-card" onclick="wSelectProj(this,'Travaux')"><div class="ico">🏠</div><div class="lbl">Travaux</div></div>
-          <div class="w-proj-card" onclick="wSelectProj(this,'Voyage')"><div class="ico">✈️</div><div class="lbl">Voyage</div></div>
-          <div class="w-proj-card" onclick="wSelectProj(this,'Professionnel')"><div class="ico">💼</div><div class="lbl">Professionnel</div></div>
-          <div class="w-proj-card full-width" onclick="wSelectProj(this,'Regroupement de crédits')"><div class="ico">📊</div><div class="lbl">Regroupement de crédits</div></div>
+          <div class="w-proj-card" onclick="wSelectProj(this,'Auto')"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div class="lbl">Auto</div></div>
+          <div class="w-proj-card" onclick="wSelectProj(this,'Travaux')"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div class="lbl">Travaux</div></div>
+          <div class="w-proj-card" onclick="wSelectProj(this,'Voyage')"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="lbl">Voyage</div></div>
+          <div class="w-proj-card" onclick="wSelectProj(this,'Professionnel')"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><div class="lbl">Professionnel</div></div>
+          <div class="w-proj-card full-width" onclick="wSelectProj(this,'Regroupement de crédits')"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></div><div class="lbl">Regroupement de crédits</div></div>
         </div>
       </div>
       <div class="wizard-nav">
@@ -1679,7 +1700,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
     <!-- loan cards -->
     <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(26,42,50,.07)">
       <div style="background:var(--teal);padding:18px 22px;display:flex;align-items:center;gap:12px">
-        <span style="font-size:1.4rem">🏠</span>
+        <span style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;color:white;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
         <div><div style="font-size:.9rem;font-weight:700;color:var(--white)">Prêt Immobilier</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
       </div>
       <div style="padding:18px 22px">
@@ -1694,7 +1715,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
     </div>
     <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(26,42,50,.07)">
       <div style="background:var(--teal-d);padding:18px 22px;display:flex;align-items:center;gap:12px">
-        <span style="font-size:1.4rem">💳</span>
+        <span style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;color:white;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
         <div><div style="font-size:.9rem;font-weight:700;color:var(--white)">Prêt Personnel</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
       </div>
       <div style="padding:18px 22px">
@@ -1709,7 +1730,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
     </div>
     <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(26,42,50,.07)">
       <div style="background:#2a6e8a;padding:18px 22px;display:flex;align-items:center;gap:12px">
-        <span style="font-size:1.4rem">✈️</span>
+        <span style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;color:white;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
         <div><div style="font-size:.9rem;font-weight:700;color:var(--white)">Prêt Voyage</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
       </div>
       <div style="padding:18px 22px">
@@ -1723,7 +1744,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
     </div>
     <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(26,42,50,.07)">
       <div style="background:#3a5a7a;padding:18px 22px;display:flex;align-items:center;gap:12px">
-        <span style="font-size:1.4rem">💼</span>
+        <span style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;color:white;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
         <div><div style="font-size:.9rem;font-weight:700;color:var(--white)">Prêt Professionnel</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
       </div>
       <div style="padding:18px 22px">
