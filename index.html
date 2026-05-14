@@ -19,8 +19,8 @@
   --ink-soft:#3d4f65;
   --slate:#6b7f96;
   --mist:#a8b8c8;
-  --border:#dce6ef;
-  --surface:#f5f8fb;
+  --border:#e4ecf2;
+  --surface:#f7f9fc;
   --white:#fff;
   --warn-bg:#fff8f0;
   --warn-text:#7a5520;
@@ -30,6 +30,7 @@
   --sh:0 4px 24px rgba(26,42,50,.1);
   --sh-lg:0 8px 48px rgba(26,42,50,.16);
   --ease:cubic-bezier(.4,0,.2,1);
+  --sh-card:0 1px 4px rgba(26,42,50,.05),0 4px 20px rgba(26,42,50,.06);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:hidden;width:100%}
@@ -543,12 +544,12 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
 }
 .sim-cta-row{padding:20px 24px;display:flex;flex-direction:column;gap:10px}
 .btn-coral{
-  background:var(--coral);color:var(--white);
+  background:var(--ink);color:var(--white);
   padding:15px;border-radius:var(--r);font-size:.95rem;font-weight:700;
   width:100%;transition:all .2s var(--ease);
-  box-shadow:0 2px 10px rgba(232,54,93,.22)
+  box-shadow:0 2px 12px rgba(26,35,50,.18)
 }
-.btn-coral:hover{background:var(--coral-d);transform:translateY(-1px);box-shadow:0 6px 18px rgba(232,54,93,.32)}
+.btn-coral:hover{background:#0a1628;transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,35,50,.28)}
 .btn-coral:active{transform:translateY(0)}
 .btn-teal-outline{
   background:transparent;color:var(--teal);
@@ -686,25 +687,27 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
 
 /* ─── SECTIONS: HOME ─── */
 .section{padding:40px 20px}
-.section.gray{background:var(--surface)}
+.section.gray{background:#f4f7fb}
 .section h2{font-family:var(--ffs);font-size:1.7rem;color:var(--ink);margin-bottom:6px}
 .section .sub{font-size:.9rem;color:var(--slate);margin-bottom:24px;line-height:1.6}
 /* Process steps */
 .steps{display:flex;flex-direction:column;gap:16px}
 .step-item{
-  display:flex;gap:16px;align-items:flex-start;padding:20px;
+  display:flex;gap:16px;align-items:flex-start;padding:18px 20px;
   background:var(--white);border-radius:var(--r-lg);
-  border:1px solid var(--border);
-  transition:box-shadow .2s var(--ease)
+  border:1px solid #edf0f5;
+  box-shadow:0 1px 3px rgba(26,42,50,.04);
+  transition:box-shadow .2s var(--ease),transform .2s var(--ease),border-color .2s
 }
-.step-item:hover{box-shadow:var(--sh)}
+.step-item:hover{box-shadow:0 6px 24px rgba(26,42,50,.09);transform:translateY(-2px);border-color:#d4dde8}
 .step-num{
-  width:36px;height:36px;border-radius:50%;background:var(--teal);
-  color:var(--white);font-size:.85rem;font-weight:700;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0
+  width:32px;height:32px;border-radius:10px;background:var(--teal-d);
+  color:var(--white);font-size:.8rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 2px 8px rgba(17,94,88,.3)
 }
 .step-text h4{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px}
-.step-text p{font-size:.8rem;color:var(--slate);line-height:1.5}
+.step-text p{font-size:.8rem;color:var(--slate);line-height:1.55}
 /* Testimonials */
 .testi-list{display:flex;flex-direction:column;gap:14px}
 .testi-card{
@@ -727,17 +730,21 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
 .testi-name{font-size:.8rem;font-weight:600;color:var(--ink)}
 .testi-loc{font-size:.72rem;color:var(--mist)}
 /* Trust items */
-.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .trust-item{
-  background:var(--white);border:1px solid var(--border);
-  border-radius:var(--r-lg);padding:20px 16px;
-  display:flex;flex-direction:column;gap:8px;
+  background:var(--white);border:1px solid #edf0f5;
+  border-radius:var(--r-lg);padding:16px 14px;
+  display:flex;flex-direction:column;gap:7px;
+  box-shadow:0 1px 3px rgba(26,42,50,.04);
   transition:all .2s var(--ease)
 }
-.trust-item:hover{border-color:var(--teal-m);box-shadow:0 6px 20px rgba(26,122,114,.1);transform:translateY(-2px)}
-.trust-item-icon{font-size:1.4rem}
-.trust-item-title{font-size:.85rem;font-weight:700;color:var(--ink)}
-.trust-item-body{font-size:.76rem;color:var(--slate);line-height:1.5}
+.trust-item:hover{border-color:#c8d8e8;box-shadow:0 6px 22px rgba(26,42,50,.09);transform:translateY(-2px)}
+.trust-item-icon{
+  width:34px;height:34px;border-radius:9px;background:var(--teal-l);
+  display:flex;align-items:center;justify-content:center;color:var(--teal)
+}
+.trust-item-title{font-size:.82rem;font-weight:700;color:var(--ink)}
+.trust-item-body{font-size:.72rem;color:var(--slate);line-height:1.52}
 
 /* ─── LEGAL/PRIVACY/CGU ─── */
 .legal-page{padding:0 0 60px}
@@ -805,7 +812,7 @@ input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.1)}
   background:var(--white);border:1px solid var(--border);
   border-radius:var(--r-lg);padding:20px;text-align:center
 }
-.ch-icon{font-size:1.6rem;margin-bottom:10px}
+.ch-icon{width:44px;height:44px;border-radius:12px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);margin:0 auto 10px}
 .ch-name{font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:4px}
 .ch-val{font-size:.82rem;color:var(--teal);font-weight:600}
 .ch-hours{font-size:.72rem;color:var(--mist);margin-top:3px}
@@ -873,17 +880,30 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
 
 /* ─── LANG BAR (mobile) ─── */
 .lang-bar{
-  border-top:1px solid var(--border);padding:12px 20px;
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--surface)
+  border-top:1px solid #edf0f5;padding:10px 16px;
+  display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:var(--white)
 }
 .lang-btn{
-  padding:6px 12px;border-radius:20px;font-size:.75rem;font-weight:600;
-  border:1.5px solid var(--border);color:var(--slate);cursor:pointer;
-  transition:all .15s;background:var(--white)
+  padding:5px 9px;border-radius:7px;font-size:.7rem;font-weight:600;
+  border:none;color:var(--mist);cursor:pointer;
+  transition:all .15s;background:transparent;letter-spacing:.01em
 }
-.lang-btn:hover,.lang-btn.active{
-  border-color:var(--teal);color:var(--teal);background:var(--teal-l)
-}
+.lang-btn:hover{background:var(--surface);color:var(--slate)}
+.lang-btn.active{background:var(--ink);color:var(--white)}
+
+/* ─── MICRO-ANIMATIONS ─── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.step-item{animation:fadeUp .4s cubic-bezier(.4,0,.2,1) both}
+.step-item:nth-child(1){animation-delay:.04s}
+.step-item:nth-child(2){animation-delay:.1s}
+.step-item:nth-child(3){animation-delay:.16s}
+.step-item:nth-child(4){animation-delay:.22s}
+.trust-item{animation:fadeUp .4s cubic-bezier(.4,0,.2,1) both}
+.trust-item:nth-child(1){animation-delay:.04s}
+.trust-item:nth-child(2){animation-delay:.1s}
+.trust-item:nth-child(3){animation-delay:.16s}
+.trust-item:nth-child(4){animation-delay:.22s}
+.project-card{animation:fadeUp .3s cubic-bezier(.4,0,.2,1) both}
 
 /* ─── DESKTOP ─── */
 @media(min-width:768px){
@@ -1410,17 +1430,33 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
     <h2>Pourquoi choisir Finooz ?</h2>
     <p class="sub">Des engagements concrets envers chaque client.</p>
     <div class="trust-grid">
-      <div class="trust-item"><div class="trust-item-icon">🔒</div><div class="trust-item-title">Données sécurisées</div><div class="trust-item-body">Connexion SSL, données chiffrées, conformité RGPD totale.</div></div>
-      <div class="trust-item"><div class="trust-item-icon">⚡</div><div class="trust-item-title">Réponse sous 24 h</div><div class="trust-item-body">Après réception du dossier complet, réponse de principe rapide.</div></div>
-      <div class="trust-item"><div class="trust-item-icon">📋</div><div class="trust-item-title">Taux transparent</div><div class="trust-item-body">3,5 % fixe annuel, affiché dès le départ, sans frais cachés.</div></div>
-      <div class="trust-item"><div class="trust-item-icon">🌍</div><div class="trust-item-title">9 langues</div><div class="trust-item-body">Service disponible en français, anglais, allemand, espagnol et plus.</div></div>
+      <div class="trust-item">
+        <div class="trust-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="trust-item-title">Données sécurisées</div>
+        <div class="trust-item-body">Connexion SSL, données chiffrées, conformité RGPD totale.</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="trust-item-title">Réponse sous 24 h</div>
+        <div class="trust-item-body">Après réception du dossier complet, réponse de principe rapide.</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="trust-item-title">Taux transparent</div>
+        <div class="trust-item-body">3,5 % fixe annuel, affiché dès le départ, sans frais cachés.</div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-item-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div class="trust-item-title">9 langues</div>
+        <div class="trust-item-body">Service disponible en français, anglais, allemand, espagnol et plus.</div>
+      </div>
     </div>
   </div>
 
 
   <!-- LANG BAR -->
   <div class="lang-bar" id="langBar">
-    <span style="font-size:.75rem;font-weight:600;color:var(--slate);margin-right:4px">Langue :</span>
+    <span style="font-size:.68rem;font-weight:700;color:var(--mist);letter-spacing:.05em;text-transform:uppercase;margin-right:6px">Langue</span>
     <button class="lang-btn active" onclick="setLang('fr',this)">🇫🇷 FR</button>
     <button class="lang-btn" onclick="setLang('en',this)">🇬🇧 EN</button>
     <button class="lang-btn" onclick="setLang('de',this)">🇩🇪 DE</button>
@@ -1863,9 +1899,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
     <p>Notre équipe multilingue est disponible pour répondre à toutes vos questions.</p>
   </div>
   <div class="contact-channels">
-    <div class="ch-card"><div class="ch-icon">📧</div><div class="ch-name">Email</div><div class="ch-val">contact@finooz.com</div><div class="ch-hours">Réponse sous 24 h</div></div>
-    <div class="ch-card"><div class="ch-icon">📞</div><div class="ch-name">Téléphone</div><div class="ch-val">+33 0 00 00 00 00</div><div class="ch-hours">Lun–Ven 9h–18h</div></div>
-    <div class="ch-card"><div class="ch-icon">💬</div><div class="ch-name">Chat en ligne</div><div class="ch-val">Support multilingue</div><div class="ch-hours">Disponible</div></div>
+    <div class="ch-card"><div class="ch-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="ch-name">Email</div><div class="ch-val">contact@finooz.com</div><div class="ch-hours">Réponse sous 24 h</div></div>
+    <div class="ch-card"><div class="ch-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.54a16 16 0 0 0 6.29 6.29l.92-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><div class="ch-name">Téléphone</div><div class="ch-val">+33 0 00 00 00 00</div><div class="ch-hours">Lun–Ven 9h–18h</div></div>
+    <div class="ch-card"><div class="ch-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="ch-name">Chat en ligne</div><div class="ch-val">Support multilingue</div><div class="ch-hours">Disponible</div></div>
   </div>
   <div class="contact-form-wrap">
     <div class="contact-form">
