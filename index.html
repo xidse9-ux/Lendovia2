@@ -1608,6 +1608,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
           <div class="w-proj-card" onclick="wSelectProj(this,'Travaux')"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div class="lbl">Travaux</div></div>
           <div class="w-proj-card" onclick="wSelectProj(this,'Voyage')"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="lbl">Voyage</div></div>
           <div class="w-proj-card" onclick="wSelectProj(this,'Professionnel')"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><div class="lbl">Professionnel</div></div>
+          <div class="w-proj-card" onclick="wSelectProj(this,'Autre')"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg></div><div class="lbl">Autre</div></div>
           <div class="w-proj-card full-width" onclick="wSelectProj(this,'Regroupement de crédits')"><div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></div><div class="lbl">Regroupement de crédits</div></div>
         </div>
       </div>
@@ -4477,11 +4478,25 @@ function wNext(step){
   const p=pcts[step];
   document.getElementById('progBar').style.width=p+'%';
   document.getElementById('progLbl').innerHTML='Progression : <strong>'+p+'%</strong>';
-  // Mettre à jour le titre du header
   const h=document.querySelector('#p-apply .wizard-header h1');
   const sub=document.querySelector('#p-apply .wizard-header p');
   if(h)h.textContent=STEP_TITLES[step]||'';
   if(sub)sub.textContent=STEP_SUBS[step]||'';
+  if(step===3){
+    const aEl=document.getElementById('wAmt'),dEl=document.getElementById('wDur');
+    if(aEl&&dEl){
+      const a=+aEl.value||25000,d=+dEl.value||60;
+      const r=calcLoan(a,d);
+      const recap=document.getElementById('wSimRecap');
+      if(recap){
+        recap.style.display='block';
+        document.getElementById('wRecapType').textContent=wProjSelected||'Non précisé';
+        document.getElementById('wRecapAmt').textContent=eur(a);
+        document.getElementById('wRecapDur').textContent=d+' mois';
+        document.getElementById('wRecapMonthly').textContent=eur(r.mo)+'/mois';
+      }
+    }
+  }
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function wBack(step){wNext(step);}
