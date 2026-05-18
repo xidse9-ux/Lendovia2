@@ -183,36 +183,39 @@ img{display:block;max-width:100%}
 .promo-card{
   background:linear-gradient(150deg,var(--teal-d) 0%,var(--teal) 60%,var(--teal-m) 100%);
   border-radius:var(--r-xl);
-  padding:24px 26px;color:var(--white);
+  padding:28px 26px 22px;color:var(--white);
   box-shadow:0 12px 40px rgba(12,76,71,.38),inset 0 1px 0 rgba(255,255,255,.08);
-  border:1px solid rgba(255,255,255,.08)
+  border:1px solid rgba(255,255,255,.08);
+  text-align:center
 }
 .promo-card-tag{
-  display:inline-flex;align-items:center;gap:5px;
-  font-size:.68rem;font-weight:700;letter-spacing:.08em;
+  display:inline-block;
+  font-size:.72rem;font-weight:700;letter-spacing:.07em;
   text-transform:uppercase;
-  background:rgba(255,255,255,.15);
-  border-radius:20px;padding:4px 10px;margin-bottom:14px
+  background:rgba(0,0,0,.28);
+  border-radius:8px;padding:6px 14px;margin-bottom:10px;
+  color:rgba(255,255,255,.95)
 }
-.promo-card-date{font-size:.76rem;opacity:.6;margin-bottom:8px}
+.promo-card-date{font-size:.84rem;opacity:.75;margin-bottom:14px;font-weight:400}
 .promo-card-rate{
-  display:flex;align-items:flex-start;gap:1px;line-height:1;margin-bottom:6px
+  display:flex;align-items:flex-start;gap:1px;line-height:1;margin-bottom:10px;
+  justify-content:center
 }
-.promo-card-rate .big{font-family:var(--ffs);font-size:4rem;font-weight:400;letter-spacing:-2px}
-.promo-card-rate .dec{font-family:var(--ffs);font-size:2.2rem;font-weight:400;margin-top:6px}
-.promo-card-rate .pct{font-size:1.15rem;font-weight:700;align-self:flex-end;margin-bottom:6px;margin-left:2px}
-.promo-card-taeg{font-size:.82rem;font-weight:700;margin-bottom:2px}
-.promo-card-range{font-size:.74rem;opacity:.65;margin-bottom:4px}
+.promo-card-rate .big{font-family:var(--ffs);font-size:4.8rem;font-weight:400;letter-spacing:-2px}
+.promo-card-rate .dec{font-family:var(--ffs);font-size:2.6rem;font-weight:400;margin-top:8px}
+.promo-card-rate .pct{font-size:1.4rem;font-weight:700;align-self:flex-end;margin-bottom:10px;margin-left:3px}
+.promo-card-taeg{font-size:1rem;font-weight:700;margin-bottom:3px}
+.promo-card-range{font-size:.88rem;font-weight:700;opacity:.85;margin-bottom:0}
 .promo-cta{
   background:var(--white);color:var(--teal);
-  width:100%;padding:14px;border-radius:var(--r);
-  font-size:.9rem;font-weight:700;margin-top:18px;
+  width:100%;padding:17px;border-radius:50px;
+  font-size:1rem;font-weight:700;margin-top:20px;
   transition:all .2s var(--ease);
-  box-shadow:0 2px 8px rgba(0,0,0,.1)
+  box-shadow:0 2px 8px rgba(0,0,0,.12)
 }
-.promo-cta:hover{background:#f0faf9;transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.promo-cta:hover{background:#f0faf9;transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.18)}
 .promo-cta:active{transform:translateY(0)}
-.promo-card-legal{font-size:.66rem;opacity:.55;margin-top:12px;line-height:1.5}
+.promo-card-legal{font-size:.76rem;opacity:.7;margin-top:18px;line-height:1.65;text-align:center}
 /* Simulator card */
 .sim-card{
   background:var(--white);border-radius:18px;
@@ -1276,7 +1279,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
           <span class="pct">%</span>
         </div>
         <div class="promo-card-taeg">TAEG fixe annuel</div>
-        <div class="promo-card-range">Sur tous types de prêts</div>
+        <div class="promo-card-range">Pour 1 000 € à 200 000 €</div>
         <button class="promo-cta" onclick="scrollToSim()">Je fais ma demande</button>
         <p class="promo-card-legal">Pour 25 000 € sur 60 mois, mensualité de 454,20 € et montant total dû de 27 252 €. Simulation indicative, offre soumise à étude de dossier.</p>
       </div>
