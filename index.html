@@ -858,32 +858,25 @@ input[type=range]::-moz-range-thumb{
 }
 
 /* ─── FAQ ─── */
-.faq-page-header{
-  background:var(--teal);padding:48px 24px 28px
-}
+.faq-page-header{background:var(--teal);padding:48px 24px 32px}
 .faq-page-header h1{font-family:var(--ffs);font-size:1.8rem;color:var(--white)}
 .faq-page-header p{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:8px}
-.faq-list{max-width:680px;margin:24px auto 0;padding:0 20px}
-.faq-item{
-  background:var(--white);border:1px solid var(--border);
-  border-radius:var(--r-lg);margin-bottom:10px;overflow:hidden
-}
-.faq-q{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:16px 18px;cursor:pointer;gap:14px;transition:background .15s
-}
+.faq-list{max-width:680px;margin:0 auto;padding:0}
+.faq-item{background:var(--white);border:none;border-radius:0;margin-bottom:0;overflow:hidden;border-bottom:1px solid var(--border)}
+.faq-item:first-child{border-top:1px solid var(--border)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:22px 20px;cursor:pointer;gap:14px;transition:background .15s}
 .faq-q:hover{background:var(--surface)}
-.faq-q-text{font-size:.88rem;font-weight:600;color:var(--ink);line-height:1.4}
-.faq-toggle{
-  width:26px;height:26px;border-radius:50%;
-  border:1.5px solid var(--border);display:flex;align-items:center;
-  justify-content:center;flex-shrink:0;font-size:.9rem;
-  transition:all .2s;color:var(--slate)
-}
-.faq-item.open .faq-toggle{background:var(--teal);border-color:var(--teal);color:var(--white);transform:rotate(45deg)}
-.faq-a{max-height:0;overflow:hidden;transition:max-height .35s var(--ease)}
-.faq-a p{padding:0 18px 16px;font-size:.83rem;line-height:1.75;color:var(--slate)}
-.faq-item.open .faq-a{max-height:280px}
+.faq-q-text{font-size:.92rem;font-weight:700;color:var(--ink);line-height:1.4}
+.faq-toggle{width:32px;height:32px;border-radius:50%;border:none;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.1rem;font-weight:300;transition:all .25s var(--ease);color:white;line-height:1;cursor:pointer}
+.faq-item.open .faq-toggle{background:var(--teal);transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
+.faq-a p{padding:0 20px 22px;font-size:.88rem;line-height:1.85;color:var(--slate)}
+.faq-item.open .faq-a{max-height:400px}
+
+/* ─── GLOBAL STICKY CTA ─── */
+.global-sim-cta{position:fixed;bottom:0;left:0;right:0;z-index:150;padding:10px 16px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border);display:none}
+.global-sim-btn{width:100%;padding:15px;border-radius:50px;background:var(--teal);color:white;font-size:.97rem;font-weight:700;border:none;cursor:pointer;transition:all .2s var(--ease);letter-spacing:.01em}
+.global-sim-btn:hover{background:var(--teal-d)}
 
 /* ─── CONTACT PAGE ─── */
 .contact-header{background:var(--teal);padding:48px 24px 28px}
@@ -922,6 +915,18 @@ input[type=range]::-moz-range-thumb{
 }
 .about-stat-num{font-family:var(--ffs);font-size:1.8rem;color:var(--teal)}
 .about-stat-label{font-size:.74rem;color:var(--slate);margin-top:2px}
+
+/* ─── CONTENT PAGES ─── */
+.content-section{padding:28px 20px;max-width:680px;margin:0 auto}
+.content-hero-block{border-radius:var(--r-xl);padding:36px 24px;text-align:center;margin-bottom:24px;color:white;position:relative;overflow:hidden}
+.content-hero-icon{font-size:3.2rem;margin-bottom:14px}
+.content-hero-title{font-family:var(--ffs);font-size:1.4rem;line-height:1.25;margin-bottom:10px}
+.content-hero-sub{font-size:.85rem;opacity:.82;line-height:1.65}
+.content-body{font-size:.9rem;line-height:1.85;color:var(--slate);margin-bottom:16px}
+.content-highlights{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.content-highlight{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface);border-radius:var(--r);font-size:.87rem;font-weight:600;color:var(--ink)}
+.content-highlight-ico{font-size:1.3rem;flex-shrink:0}
+.content-section-bg{background:var(--surface)}
 
 /* ─── FOOTER ─── */
 footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
@@ -1891,6 +1896,61 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
 </div>
 
 <!-- ═══════════════════════════════
+     PAGE : ENGAGEMENT
+═══════════════════════════════ -->
+<div class="page" id="p-engagement">
+  <div class="about-header">
+    <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px">Notre engagement</div>
+    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)">Finooz, partenaire de confiance pour votre crédit</h1>
+    <p style="font-size:.85rem;color:rgba(255,255,255,.7);margin-top:8px">Un établissement reconnu pour la qualité de son service client.</p>
+  </div>
+
+  <div class="content-section">
+    <div class="content-hero-block" style="background:linear-gradient(135deg,var(--teal-d) 0%,var(--teal) 60%,var(--teal-m) 100%)">
+      <div class="content-hero-icon">🏆</div>
+      <div class="content-hero-title">Finooz réinvente l'expérience du crédit</div>
+      <div class="content-hero-sub">Un parcours 100 % digital, instantané, intelligent et pédagogique — de la simulation au versement.</div>
+    </div>
+    <p class="content-body">Avec plus de 15 000 clients accompagnés en Europe, Finooz s'impose comme une référence du crédit en ligne. Notre technologie propriétaire garantit un traitement sécurisé, transparent et rapide de chaque dossier.</p>
+    <p class="content-body"><strong>Notre proposition repose sur trois engagements :</strong></p>
+    <div class="content-highlights">
+      <div class="content-highlight"><span class="content-highlight-ico">⚡</span>100 % digital — de la simulation au versement en quelques jours</div>
+      <div class="content-highlight"><span class="content-highlight-ico">🔒</span>Données chiffrées SSL, conformes au RGPD européen</div>
+      <div class="content-highlight"><span class="content-highlight-ico">💬</span>Conseillers disponibles dans 9 langues européennes</div>
+      <div class="content-highlight"><span class="content-highlight-ico">✅</span>Réponse de principe sous 48 heures ouvrées</div>
+    </div>
+    <button class="btn-dark" onclick="go('simulator')" style="margin-bottom:80px">Simuler mon prêt gratuitement</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : OFFRE PRO
+═══════════════════════════════ -->
+<div class="page" id="p-pro-offer">
+  <div class="about-header" style="background:linear-gradient(135deg,var(--ink) 0%,#2d4a6b 100%)">
+    <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:8px">Offre professionnelle</div>
+    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)">Vous êtes professionnel ?</h1>
+    <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-top:8px">Découvrez nos solutions de financement dédiées aux entreprises et indépendants.</p>
+  </div>
+
+  <div class="content-section">
+    <div class="content-hero-block" style="background:linear-gradient(135deg,var(--ink) 0%,#1e3a5f 100%)">
+      <div class="content-hero-icon">🏗️</div>
+      <div class="content-hero-title">Financement professionnel sur mesure</div>
+      <div class="content-hero-sub">Équipements, véhicules, travaux, trésorerie — nous finançons votre activité rapidement et sans garantie immobilière.</div>
+    </div>
+    <p class="content-body">Pour entreprendre vos projets professionnels, Finooz propose des financements adaptés à votre activité. Un dossier en ligne, une réponse rapide, des fonds versés en quelques jours.</p>
+    <div class="content-highlights">
+      <div class="content-highlight"><span class="content-highlight-ico">🚀</span>Dossier 100 % en ligne, sans déplacement</div>
+      <div class="content-highlight"><span class="content-highlight-ico">💰</span>De 5 000 € à 200 000 € selon votre besoin</div>
+      <div class="content-highlight"><span class="content-highlight-ico">📋</span>Taux fixe garanti, sans frais cachés</div>
+      <div class="content-highlight"><span class="content-highlight-ico">🤝</span>Conseiller dédié tout au long du parcours</div>
+    </div>
+    <button class="btn-dark" onclick="go('apply')" style="margin-bottom:80px">Faire une demande professionnelle</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
      PAGE : FAQ
 ═══════════════════════════════ -->
 <div class="page" id="p-faq">
@@ -1899,14 +1959,18 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
     <p>Retrouvez les réponses aux questions les plus courantes sur nos services.</p>
   </div>
   <div class="faq-list">
-    <div class="faq-item open"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Quel est le taux appliqué ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Finooz applique un taux annuel fixe de 3,5 % sur l'ensemble de ses produits. Ce taux est garanti pendant toute la durée du remboursement. Le TAEG définitif sera précisé dans votre offre personnalisée après étude du dossier.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Combien de temps dure l'étude d'un dossier ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Après réception du dossier complet, vous recevez une réponse de principe sous 48 heures ouvrées. En cas de dossier incomplet, un conseiller vous contacte rapidement.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Quels types de prêts propose Finooz ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Finooz propose des prêts personnels, des financements auto, travaux, voyage et professionnel, ainsi que du regroupement de crédits. Tous nos prêts sont à taux fixe de 3,5 % annuel, pour des montants de 1 000 € à 200 000 € sur 6 à 300 mois.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Quel est le taux annuel appliqué ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Finooz applique un taux annuel fixe de 3,5 % sur l'ensemble de ses produits. Ce taux est garanti pendant toute la durée du remboursement. Le TAEG définitif sera précisé dans votre offre personnalisée après étude du dossier.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Quel délai entre l'accord et le versement des fonds ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Après acceptation de votre offre et expiration du délai légal de rétractation (14 jours), les fonds sont versés sur votre compte bancaire sous 24 à 48 heures ouvrées.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Comment effectuer ma demande de crédit ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Tout se fait en ligne, en quelques minutes. Simulez votre prêt, choisissez votre offre, remplissez le formulaire et téléchargez vos pièces justificatives. Vous recevrez une réponse de principe sous 48 heures ouvrées.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Quels documents dois-je fournir ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>En général : une pièce d'identité valide, un justificatif de domicile récent, vos 3 derniers bulletins de salaire ou avis d'imposition, et un RIB. Des documents complémentaires peuvent être demandés selon votre profil.</p></div></div>
     <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">La simulation crée-t-elle un engagement ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Non. Le simulateur est un outil indicatif, sans aucun engagement de votre part. Il ne génère pas de contrat et n'impacte pas votre score de crédit.</p></div></div>
     <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Puis-je rembourser par anticipation ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Oui, le remboursement anticipé est possible à tout moment. Des indemnités peuvent s'appliquer dans les limites réglementaires. Les conditions exactes sont précisées dans votre contrat.</p></div></div>
+    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Jusqu'à quel âge peut-on emprunter ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Il n'y a pas de limite d'âge fixe pour emprunter avec Finooz. L'étude de dossier prend en compte votre situation financière globale. Des conditions spécifiques peuvent s'appliquer selon l'âge pour les prêts assurés.</p></div></div>
     <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Mes données sont-elles sécurisées ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Oui. Toutes vos données sont transmises via une connexion chiffrée SSL et traitées conformément au RGPD. Vos informations ne sont jamais cédées à des tiers à des fins commerciales.</p></div></div>
     <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text">Dans quels pays Finooz opère-t-il ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p>Finooz est disponible en France, Belgique, Allemagne, Espagne, Italie, Portugal, Suède, Finlande et Slovaquie. Notre équipe est disponible dans chacune de ces langues.</p></div></div>
   </div>
-  <div style="padding:24px 20px;text-align:center">
+  <div style="padding:28px 20px;text-align:center;padding-bottom:80px">
     <p style="font-size:.88rem;color:var(--slate);margin-bottom:14px">Vous n'avez pas trouvé votre réponse ?</p>
     <button class="btn-coral" style="padding:13px 28px;border-radius:var(--r);display:inline-block;width:auto" onclick="go('contact')">Nous contacter</button>
   </div>
@@ -4248,6 +4312,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
         <li><a class="footer-link" href="#" onclick="go('simulator')">Simulateur</a></li>
         <li><a class="footer-link" href="#" onclick="go('apply')">Demande</a></li>
         <li><a class="footer-link" href="#" onclick="go('about')">À propos</a></li>
+        <li><a class="footer-link" href="#" onclick="go('engagement')">Notre engagement</a></li>
+        <li><a class="footer-link" href="#" onclick="go('pro-offer')">Offre professionnelle</a></li>
         <li><a class="footer-link" href="#" onclick="go('contact')">Contact</a></li>
       </ul>
     </div>
@@ -4306,7 +4372,7 @@ window.addEventListener('load',function(){
 
 <script>
 /* ── ROUTING ── */
-const PAGES={home:'p-home',loans:'p-loans',simulator:'p-simulator',apply:'p-apply',about:'p-about',faq:'p-faq',contact:'p-contact',legal:'p-legal',privacy:'p-privacy',cgu:'p-cgu','sim-result':'p-sim-result',avis:'p-avis','project-famille':'p-project-famille','project-auto':'p-project-auto','project-travaux':'p-project-travaux','project-voyage':'p-project-voyage','project-pro':'p-project-pro','project-regroupement':'p-project-regroupement'};
+const PAGES={home:'p-home',loans:'p-loans',simulator:'p-simulator',apply:'p-apply',about:'p-about',faq:'p-faq',contact:'p-contact',legal:'p-legal',privacy:'p-privacy',cgu:'p-cgu','sim-result':'p-sim-result',avis:'p-avis','project-famille':'p-project-famille','project-auto':'p-project-auto','project-travaux':'p-project-travaux','project-voyage':'p-project-voyage','project-pro':'p-project-pro','project-regroupement':'p-project-regroupement','engagement':'p-engagement','pro-offer':'p-pro-offer'};
 
 function go(id, push=true){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
@@ -4318,7 +4384,15 @@ function go(id, push=true){
     const s=document.getElementById('sim3StickyCta');
     if(s)s.style.display='none';
   }
+  const HIDE_GCTA=['sim-result','simulator','apply'];
+  const gCta=document.getElementById('globalSimCta');
+  if(gCta)gCta.style.display=HIDE_GCTA.includes(id)?'none':'block';
   if(push) history.pushState({page:id},'','#'+id);
+}
+
+function globalSimAction(){
+  const onHome=document.getElementById('p-home')?.classList.contains('active');
+  if(onHome)scrollToSim();else go('simulator');
 }
 
 window.addEventListener('popstate',function(e){
@@ -4331,6 +4405,8 @@ window.addEventListener('popstate',function(e){
 
 // État initial
 history.replaceState({page:'home'},'','#home');
+const _gc=document.getElementById('globalSimCta');
+if(_gc)_gc.style.display='block';
 
 /* ── DRAWER ── */
 let drawerOpen=false;
@@ -4716,5 +4792,9 @@ function setLang(lang,btn){
   showToast('Langue sélectionnée : '+lang.toUpperCase()+'. Traduction disponible sur la version complète.');
 }
 </script>
+<!-- CTA sticky global -->
+<div id="globalSimCta" class="global-sim-cta">
+  <button class="global-sim-btn" onclick="globalSimAction()">Simuler mon prêt</button>
+</div>
 </body>
 </html>
