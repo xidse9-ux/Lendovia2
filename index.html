@@ -1277,12 +1277,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
         </div>
         <div class="promo-card-taeg">TAEG fixe annuel</div>
         <div class="promo-card-range">Sur tous types de prêts</div>
-        <button class="promo-cta" onclick="go('apply')">Je fais ma demande</button>
+        <button class="promo-cta" onclick="scrollToSim()">Je fais ma demande</button>
         <p class="promo-card-legal">Pour 25 000 € sur 60 mois, mensualité de 454,20 € et montant total dû de 27 252 €. Simulation indicative, offre soumise à étude de dossier.</p>
       </div>
 
       <!-- Simulator card -->
-      <div class="sim-card">
+      <div class="sim-card" id="simulation-form">
         <div class="sim-card-head">
           <div class="sim-card-head-text">
             <h2>Simulation de financement</h2>
@@ -4524,6 +4524,16 @@ function wSubmit(){
   const req=['fLn','fFn','fEm','fPh','fCo'];
   if(req.some(id=>!document.getElementById(id)?.value.trim())){showToast('Veuillez remplir tous les champs obligatoires.');return;}
   wNext(4);
+}
+
+/* ── SCROLL TO SIM ── */
+function scrollToSim(){
+  const el=document.getElementById('simulation-form');
+  if(!el)return;
+  const nav=document.querySelector('.nav');
+  const offset=(nav?nav.offsetHeight:64)+12;
+  const top=el.getBoundingClientRect().top+window.scrollY-offset;
+  window.scrollTo({top,behavior:'smooth'});
 }
 
 /* ── FAQ ── */
