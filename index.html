@@ -384,7 +384,7 @@ img{display:block;max-width:100%}
 /* ─── STEP 3 FINTECH PREMIUM ─── */
 .sim3-header{padding:22px 20px 18px;text-align:center;background:var(--teal-l)}
 .sim3-header-sub{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-d);margin-bottom:8px}
-.sim3-header-title{font-family:var(--ffs);font-size:1.5rem;font-weight:400;color:var(--ink);margin:0 0 8px;line-height:1.2}
+.sim3-header-title{font-family:var(--ff);font-size:.95rem;font-weight:700;color:var(--ink);margin:0 0 6px;line-height:1.3}
 .sim3-header-hint{font-size:.82rem;font-weight:400;color:var(--slate);margin:0}
 .sim3-tabs{display:flex;margin:0 20px;border-radius:var(--r);overflow:visible;border:1.5px solid rgba(18,94,88,.28)}
 .sim3-tab{flex:1;padding:15px 6px;text-align:center;cursor:pointer;background:rgba(230,242,241,.5);transition:all .22s var(--ease);position:relative}
@@ -1623,8 +1623,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
   <!-- STEP 3 : Résultats style Sofinco -->
   <div id="simStep3" style="display:none;padding-bottom:90px;max-width:500px;margin:0 auto;background:var(--teal-l)">
     <div class="sim3-header">
-      <div class="sim3-header-sub">Prêt Finooz de <span id="sim3LoanAmt">—</span></div>
-      <h2 class="sim3-header-title">Choisissez l'offre<br>la plus adaptée</h2>
+      <div class="sim3-header-sub" id="sim3HeaderSub">—</div>
+      <h2 class="sim3-header-title">Choisissez l'offre la plus adaptée</h2>
       <p class="sim3-header-hint">Choisissez parmi 3 offres :</p>
     </div>
     <div class="sim3-tabs">
@@ -1928,8 +1928,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
   <!-- Panel résultats style Sofinco -->
   <div id="srResultPanel" style="padding-bottom:90px;max-width:500px;margin:0 auto">
     <div class="sim3-header">
-      <div class="sim3-header-sub">Prêt Finooz de <span id="sr3LoanAmt">—</span></div>
-      <h2 class="sim3-header-title">Choisissez l'offre<br>la plus adaptée</h2>
+      <div class="sim3-header-sub" id="sr3HeaderSub">—</div>
+      <h2 class="sim3-header-title">Choisissez l'offre la plus adaptée</h2>
       <p class="sim3-header-hint">Choisissez parmi 3 offres :</p>
     </div>
     <div class="sim3-tabs">
@@ -4338,17 +4338,16 @@ function showToast(msg){
 /* ── SIM-RESULT SOFINCO ── */
 let sr3Durations=[12,24,36],sr3Amt=0,sr3SelIdx=1;
 
-function srInit(a,d){
+function srInit(a,d,type){
   sr3Amt=a;
   let dS=Math.max(6,d-12),dM=d,dL=Math.min(300,d+12);
   if(dS===dM)dS=Math.max(6,d-24);
   if(dL===dM)dL=Math.min(300,d+24);
   if(dS===dM){dM=dS+12;dL=dS+24;}
-  // Ordre Sofinco : gauche=long(moins cher) → droite=court(plus cher)
   sr3Durations=[dL,dM,dS];
   sr3SelIdx=1;
-  const amtEl=document.getElementById('sr3LoanAmt');
-  if(amtEl)amtEl.textContent=eurInt(a);
+  const sub=document.getElementById('sr3HeaderSub');
+  if(sub)sub.textContent=type?`${type} · ${eurInt(a)}`:eurInt(a);
   for(let i=0;i<3;i++){
     const r=calcLoan(a,sr3Durations[i]);
     const mo=document.getElementById('sr3TabMo'+i);
@@ -4398,8 +4397,9 @@ function homeSimulate(){
   // Pré-remplir les champs pour "modifier"
   document.getElementById('srEditType').value=type;
   document.getElementById('srEditAmt').value=amt;
+
   document.getElementById('srEditDur').value=dur;
-  srInit(amt,dur);
+  srInit(amt,dur,type||'');
   const sticky=document.getElementById('sr3StickyCta');
   if(sticky)sticky.style.display='block';
   go('sim-result');
@@ -4421,7 +4421,7 @@ function srModify(){
   const amt=+document.getElementById('srEditAmt').value;
   const dur=+document.getElementById('srEditDur').value;
   if(!amt||amt<1000){showToast('Montant invalide (min. 1 000 €).');return;}
-  srInit(amt,dur);
+  srInit(amt,dur,type||'');
   document.getElementById('srModifyPanel').style.display='none';
   document.getElementById('srResultPanel').style.display='block';
   const sticky=document.getElementById('sr3StickyCta');
@@ -4510,9 +4510,11 @@ function doSim(){
 }
 doSim();
 
+let simProjLabel='';
 function simSelectProj(el){
   document.querySelectorAll('.sim-proj-card').forEach(c=>c.classList.remove('active'));
   el.classList.add('active');
+  simProjLabel=el.querySelector('.plabel')?.textContent.trim()||'';
 }
 
 /* ── SIM STEP 3 ── */
@@ -4527,8 +4529,8 @@ function sim3Init(a,d){
   // Ordre Sofinco : gauche=long(moins cher) → droite=court(plus cher)
   sim3Durations=[dL,dM,dS];
   sim3SelIdx=1;
-  const amtEl=document.getElementById('sim3LoanAmt');
-  if(amtEl)amtEl.textContent=eurInt(a);
+  const sub=document.getElementById('sim3HeaderSub');
+  if(sub)sub.textContent=simProjLabel?`${simProjLabel} · ${eurInt(a)}`:eurInt(a);
   for(let i=0;i<3;i++){
     const r=calcLoan(a,sim3Durations[i]);
     const mo=document.getElementById('sim3TabMo'+i);
