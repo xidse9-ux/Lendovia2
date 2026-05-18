@@ -1909,7 +1909,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
      PAGE : SIM RESULT
 ═══════════════════════════════ -->
 <div class="page" id="p-sim-result">
-  <!-- Header sticky minimaliste -->
+  <!-- Header sticky -->
   <div class="sr-header">
     <button class="sr-back" onclick="go('home');homeReset()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
@@ -1918,88 +1918,84 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
     <div class="sr-header-label">Votre simulation</div>
   </div>
 
-  <div class="sr-body">
-
-    <!-- Panel résultats -->
-    <div id="srResultPanel">
-
-      <!-- Mensualité hero -->
-      <div class="sr-monthly-card">
-        <div class="sr-monthly-label">Mensualité estimée</div>
-        <div class="sr-monthly-val"><span id="srMonthly">—</span><span class="sr-monthly-unit"> /mois</span></div>
-        <div class="sr-monthly-note">Remboursement mensuel constant · Taux fixe garanti</div>
-      </div>
-
-      <!-- Récap liste -->
-      <div class="sr-recap-card">
-        <div class="sr-recap-title">Détail de la simulation</div>
-        <div class="sr-recap-grid">
-          <div class="sr-recap-item">
-            <span class="sr-recap-lbl">Projet</span>
-            <span class="sr-recap-val" id="srType">—</span>
-          </div>
-          <div class="sr-recap-item">
-            <span class="sr-recap-lbl">Montant</span>
-            <span class="sr-recap-val" id="srAmt">—</span>
-          </div>
-          <div class="sr-recap-item">
-            <span class="sr-recap-lbl">Durée</span>
-            <span class="sr-recap-val" id="srDur">—</span>
-          </div>
-          <div class="sr-recap-item">
-            <span class="sr-recap-lbl">Taux annuel fixe</span>
-            <span class="sr-recap-val teal" id="srRate">3,5 %</span>
-          </div>
-          <div class="sr-recap-item">
-            <span class="sr-recap-lbl">Coût total du crédit</span>
-            <span class="sr-recap-val" id="srCost">—</span>
-          </div>
-          <div class="sr-recap-item accent">
-            <span class="sr-recap-lbl">Total à rembourser</span>
-            <span class="sr-recap-val" id="srTotal">—</span>
-          </div>
-        </div>
-      </div>
-
-
-      <!-- CTAs -->
-      <div class="sr-ctas">
-        <button class="btn-dark" onclick="goApplyFromSim()">Faire ma demande</button>
-        <button class="btn-teal-outline" onclick="toggleSrEdit()">Modifier</button>
-      </div>
-
-      <p class="sr-legal">Simulation indicative sur la base d'un TAEG fixe de 3,5 %. Le taux définitif sera précisé dans l'offre personnalisée. Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.</p>
+  <!-- Panel résultats style Sofinco -->
+  <div id="srResultPanel" style="padding-bottom:90px;max-width:500px;margin:0 auto">
+    <div class="sim3-header">
+      <div class="sim3-header-sub">Prêt Finooz de <span id="sr3LoanAmt">—</span></div>
+      <h2 class="sim3-header-title">Choisissez l'offre<br>la plus adaptée</h2>
+      <p class="sim3-header-hint">Choisissez parmi 3 offres :</p>
     </div>
-
-    <!-- Panel modification -->
-    <div id="srModifyPanel" style="display:none">
-      <div class="sr-modify-card">
-        <div class="sr-recap-title">Ajuster votre simulation</div>
-        <div class="field-group" style="margin-bottom:14px">
-          <label class="field-label">Projet</label>
-          <select class="field-select" id="srEditType">
-            <option value="">Non précisé</option>
-            <option>Famille &amp; loisirs</option>
-            <option>Auto</option>
-            <option>Travaux</option>
-            <option>Voyage</option>
-            <option>Professionnel</option>
-            <option>Regroupement de crédits</option>
-          </select>
-        </div>
-        <div class="field-group" style="margin-bottom:14px">
-          <label class="field-label">Montant souhaité (€)</label>
-          <input class="field-input" type="number" id="srEditAmt" min="1000" max="200000" placeholder="Ex: 25000">
-        </div>
-        <div class="field-group" style="margin-bottom:20px">
-          <label class="field-label">Durée de remboursement (mois)</label>
-          <input class="field-input" type="number" id="srEditDur" min="6" max="300" placeholder="Ex: 60">
-        </div>
-        <button class="btn-dark" onclick="srModify()">Recalculer</button>
-        <button class="btn-teal-outline" style="margin-top:10px" onclick="toggleSrEdit()">Annuler</button>
+    <div class="sim3-tabs">
+      <div class="sim3-tab" id="sr3Tab0" onclick="sr3Select(0)">
+        <div class="sim3-tab-mo" id="sr3TabMo0">—</div>
+        <div class="sim3-tab-dur" id="sr3TabDur0">—</div>
+      </div>
+      <div class="sim3-tab" id="sr3Tab1" onclick="sr3Select(1)">
+        <div class="sim3-tab-mo" id="sr3TabMo1">—</div>
+        <div class="sim3-tab-dur" id="sr3TabDur1">—</div>
+      </div>
+      <div class="sim3-tab" id="sr3Tab2" onclick="sr3Select(2)">
+        <div class="sim3-tab-mo" id="sr3TabMo2">—</div>
+        <div class="sim3-tab-dur" id="sr3TabDur2">—</div>
       </div>
     </div>
+    <div class="sim3-result-card">
+      <div class="sim3-result-title">Votre simulation personnalisée</div>
+      <div class="sim3-result-mo" id="sr3ResMo">—</div>
+      <div class="sim3-result-cols">
+        <div class="sim3-result-col sim3-result-col-accent">
+          <div class="sim3-result-lbl">Durée</div>
+          <div class="sim3-result-val" id="sr3ResDur">—</div>
+        </div>
+        <div class="sim3-result-col">
+          <div class="sim3-result-lbl">TAEG fixe</div>
+          <div class="sim3-result-val">3,500 %</div>
+        </div>
+      </div>
+      <div class="sim3-total-row">
+        <span class="sim3-total-lbl">Montant total dû <sup style="font-size:.65em">1</sup></span>
+        <span class="sim3-total-val" id="sr3ResTotal">—</span>
+      </div>
+    </div>
+    <div class="sim3-actions">
+      <button class="btn-teal-outline" onclick="toggleSrEdit()">Modifier mes critères</button>
+    </div>
+    <p class="sim3-note">Notre proposition de prêt est modifiable</p>
+    <p class="sr-legal" style="padding:0 20px"><sup>1</sup> Hors assurance facultative. Simulation indicative, calculée sur la base d'un TAEG fixe de 3,500 %. Un crédit vous engage et doit être remboursé.</p>
+  </div>
 
+  <!-- Panel modification -->
+  <div id="srModifyPanel" style="display:none;padding:20px;max-width:500px;margin:0 auto">
+    <div class="sr-modify-card">
+      <div class="sr-recap-title">Ajuster votre simulation</div>
+      <div class="field-group" style="margin-bottom:14px">
+        <label class="field-label">Projet</label>
+        <select class="field-select" id="srEditType">
+          <option value="">Non précisé</option>
+          <option>Famille &amp; loisirs</option>
+          <option>Auto</option>
+          <option>Travaux</option>
+          <option>Voyage</option>
+          <option>Professionnel</option>
+          <option>Regroupement de crédits</option>
+        </select>
+      </div>
+      <div class="field-group" style="margin-bottom:14px">
+        <label class="field-label">Montant souhaité (€)</label>
+        <input class="field-input" type="number" id="srEditAmt" min="1000" max="200000" placeholder="Ex: 25000">
+      </div>
+      <div class="field-group" style="margin-bottom:20px">
+        <label class="field-label">Durée de remboursement (mois)</label>
+        <input class="field-input" type="number" id="srEditDur" min="6" max="300" placeholder="Ex: 60">
+      </div>
+      <button class="btn-dark" onclick="srModify()">Recalculer</button>
+      <button class="btn-teal-outline" style="margin-top:10px" onclick="toggleSrEdit()">Annuler</button>
+    </div>
+  </div>
+
+  <!-- Sticky CTA -->
+  <div class="sim3-sticky" id="sr3StickyCta">
+    <button class="sim3-sticky-btn" onclick="goApplyFromSim()">Faire ma demande</button>
   </div>
 </div>
 
@@ -4332,6 +4328,53 @@ function showToast(msg){
   tt=setTimeout(()=>t.classList.remove('show'),3500);
 }
 
+/* ── SIM-RESULT SOFINCO ── */
+let sr3Durations=[12,24,36],sr3Amt=0,sr3SelIdx=1;
+
+function srInit(a,d){
+  sr3Amt=a;
+  let d0=Math.max(6,d-12),d1=d,d2=Math.min(300,d+12);
+  if(d0===d1)d0=Math.max(6,d-24);
+  if(d2===d1)d2=Math.min(300,d+24);
+  if(d0===d1){d1=d0+12;d2=d0+24;}
+  sr3Durations=[d0,d1,d2];
+  sr3SelIdx=1;
+  const amtEl=document.getElementById('sr3LoanAmt');
+  if(amtEl)amtEl.textContent=eur(a);
+  for(let i=0;i<3;i++){
+    const r=calcLoan(a,sr3Durations[i]);
+    const mo=document.getElementById('sr3TabMo'+i);
+    const dur=document.getElementById('sr3TabDur'+i);
+    const tab=document.getElementById('sr3Tab'+i);
+    if(mo)mo.textContent=eur(r.mo)+' /mois';
+    if(dur)dur.textContent=sr3Durations[i]+' mois';
+    if(tab)tab.classList.toggle('sim3-tab-sel',i===1);
+  }
+  sr3UpdateResult();
+}
+
+function sr3Select(idx){
+  sr3SelIdx=idx;
+  for(let i=0;i<3;i++){
+    const tab=document.getElementById('sr3Tab'+i);
+    if(tab)tab.classList.toggle('sim3-tab-sel',i===idx);
+  }
+  sr3UpdateResult();
+  const durEl=document.getElementById('srEditDur');
+  if(durEl)durEl.value=sr3Durations[idx];
+}
+
+function sr3UpdateResult(){
+  const d=sr3Durations[sr3SelIdx];
+  const r=calcLoan(sr3Amt,d);
+  const mo=document.getElementById('sr3ResMo');
+  const dur=document.getElementById('sr3ResDur');
+  const total=document.getElementById('sr3ResTotal');
+  if(mo)mo.textContent=eur(r.mo)+' /mois';
+  if(dur)dur.textContent=d+' mois';
+  if(total)total.textContent=eur(r.total);
+}
+
 /* ── HOME QUICK SIMULATOR ── */
 function homeSimulate(){
   const type=document.getElementById('mobileType')?.value||document.getElementById('homeType')?.value||'';
@@ -4344,20 +4387,13 @@ function homeSimulate(){
   if(amt>200000){showToast('Montant maximum : 200 000 €.');return;}
   if(!durRaw||!dur||dur<6){showToast('Veuillez entrer une durée (minimum 6 mois).');return;}
   if(dur>300){showToast('Durée maximum : 300 mois.');return;}
-  const r=calcLoan(amt,dur);
-  const typeLbl=type||'Non précisé';
-  // Remplir la page résultats
-  document.getElementById('srType').textContent=typeLbl;
-  document.getElementById('srAmt').textContent=eur(amt);
-  document.getElementById('srDur').textContent=dur+' mois';
-  document.getElementById('srMonthly').textContent=eur(r.mo);
-  document.getElementById('srTotal').textContent=eur(r.total);
-  document.getElementById('srCost').textContent=eur(r.cost);
-  document.getElementById('srRate').textContent='3,5 %';
   // Pré-remplir les champs pour "modifier"
   document.getElementById('srEditType').value=type;
   document.getElementById('srEditAmt').value=amt;
   document.getElementById('srEditDur').value=dur;
+  srInit(amt,dur);
+  const sticky=document.getElementById('sr3StickyCta');
+  if(sticky)sticky.style.display='block';
   go('sim-result');
 }
 function homeReset(){
@@ -4377,15 +4413,11 @@ function srModify(){
   const amt=+document.getElementById('srEditAmt').value;
   const dur=+document.getElementById('srEditDur').value;
   if(!amt||amt<1000){showToast('Montant invalide (min. 1 000 €).');return;}
-  const r=calcLoan(amt,dur);
-  document.getElementById('srType').textContent=type||'Non précisé';
-  document.getElementById('srAmt').textContent=eur(amt);
-  document.getElementById('srDur').textContent=dur+' mois';
-  document.getElementById('srMonthly').textContent=eur(r.mo);
-  document.getElementById('srTotal').textContent=eur(r.total);
-  document.getElementById('srCost').textContent=eur(r.cost);
+  srInit(amt,dur);
   document.getElementById('srModifyPanel').style.display='none';
   document.getElementById('srResultPanel').style.display='block';
+  const sticky=document.getElementById('sr3StickyCta');
+  if(sticky)sticky.style.display='block';
 }
 function toggleSrEdit(){
   const p=document.getElementById('srModifyPanel');
@@ -4393,11 +4425,14 @@ function toggleSrEdit(){
   const isOpen=p.style.display!=='none';
   p.style.display=isOpen?'none':'block';
   r.style.display=isOpen?'block':'none';
+  const sticky=document.getElementById('sr3StickyCta');
+  if(sticky)sticky.style.display=isOpen?'block':'none';
 }
 function goApplyFromSim(){
   const type=document.getElementById('srEditType')?.value||'';
   const amt=+(document.getElementById('srEditAmt')?.value||25000);
-  const dur=+(document.getElementById('srEditDur')?.value||60);
+  // Use the tab-selected duration if available
+  const dur=typeof sr3Durations!=='undefined'?sr3Durations[sr3SelIdx]:(+(document.getElementById('srEditDur')?.value||60));
   // Synchronise les variables du wizard pour que wNext(3) lise les bonnes valeurs
   wProjSelected=type;
   const wAmtEl=document.getElementById('wAmt');
