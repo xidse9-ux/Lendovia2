@@ -382,24 +382,24 @@ img{display:block;max-width:100%}
   text-align:center;padding:0 4px
 }
 /* ─── STEP 3 SOFINCO STYLE ─── */
-.sim3-header{padding:20px 20px 14px;text-align:center;background:var(--surface)}
-.sim3-header-sub{font-size:.78rem;font-weight:600;color:var(--slate);letter-spacing:.02em;margin-bottom:4px}
-.sim3-header-title{font-family:var(--ffs);font-size:1.4rem;color:var(--ink);margin:0 0 6px;line-height:1.25}
-.sim3-header-hint{font-size:.82rem;color:var(--slate);margin:0}
-.sim3-tabs{display:flex;margin:16px 20px 0;border-radius:var(--r);overflow:visible;border:1.5px solid var(--teal)}
-.sim3-tab{flex:1;padding:13px 6px;text-align:center;cursor:pointer;background:var(--teal-l);transition:background .2s var(--ease);position:relative}
-.sim3-tab+.sim3-tab{border-left:1.5px solid var(--teal)}
+.sim3-header{padding:22px 20px 16px;text-align:center;background:var(--teal-l)}
+.sim3-header-sub{font-size:.8rem;font-weight:600;color:var(--teal-d);letter-spacing:.02em;margin-bottom:6px}
+.sim3-header-title{font-family:var(--ffs);font-size:1.5rem;color:var(--ink);margin:0 0 8px;line-height:1.2}
+.sim3-header-hint{font-size:.84rem;color:var(--slate);margin:0}
+.sim3-tabs{display:flex;margin:0 20px;border-radius:var(--r);overflow:visible;border:2px solid var(--teal);background:var(--teal-l)}
+.sim3-tab{flex:1;padding:16px 6px;text-align:center;cursor:pointer;background:var(--teal-l);transition:background .2s var(--ease);position:relative}
+.sim3-tab+.sim3-tab{border-left:2px solid var(--teal)}
 .sim3-tab:first-child{border-radius:calc(var(--r) - 2px) 0 0 calc(var(--r) - 2px)}
 .sim3-tab:last-child{border-radius:0 calc(var(--r) - 2px) calc(var(--r) - 2px) 0}
 .sim3-tab-sel{background:var(--teal)!important}
-.sim3-tab-sel::after{content:'';position:absolute;bottom:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:9px solid var(--teal);z-index:2}
-.sim3-tab-mo{font-size:.84rem;font-weight:700;color:var(--teal);line-height:1.3}
+.sim3-tab-sel::after{content:'';position:absolute;bottom:-11px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:11px solid var(--teal);z-index:2}
+.sim3-tab-mo{font-size:.93rem;font-weight:700;color:var(--teal);line-height:1.3}
 .sim3-tab-sel .sim3-tab-mo{color:white}
-.sim3-tab-dur{font-size:.74rem;font-weight:500;color:var(--teal);opacity:.8}
+.sim3-tab-dur{font-size:.8rem;font-weight:600;color:var(--teal);opacity:.8}
 .sim3-tab-sel .sim3-tab-dur{color:rgba(255,255,255,.9);opacity:1}
-.sim3-result-card{background:var(--white);border-radius:var(--r-lg);padding:20px 18px 0;margin:22px 20px 16px;box-shadow:0 1px 4px rgba(26,42,50,.06),0 4px 20px rgba(26,42,50,.07);border:1px solid var(--border)}
-.sim3-result-title{font-size:.9rem;font-weight:700;color:var(--ink);margin-bottom:6px;text-align:center}
-.sim3-result-mo{font-size:1.8rem;font-weight:700;color:var(--teal);text-align:center;margin-bottom:16px;font-family:var(--ffs)}
+.sim3-result-card{background:var(--white);border-radius:var(--r-lg);padding:22px 18px 0;margin:20px 20px 16px;box-shadow:0 2px 12px rgba(18,94,88,.1),0 1px 3px rgba(18,94,88,.06);border:1px solid rgba(18,94,88,.12)}
+.sim3-result-title{font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:6px;text-align:center}
+.sim3-result-mo{font-size:2rem;font-weight:700;color:var(--teal);text-align:center;margin-bottom:18px;font-family:var(--ffs)}
 .sim3-result-cols{display:flex;border:1.5px solid var(--border);border-radius:var(--r);overflow:hidden}
 .sim3-result-col{flex:1;padding:13px 14px}
 .sim3-result-col+.sim3-result-col{border-left:1.5px solid var(--border)}
@@ -411,6 +411,7 @@ img{display:block;max-width:100%}
 .sim3-total-val{font-size:.95rem;font-weight:700;color:var(--ink)}
 .sim3-actions{padding:0 20px;display:flex;flex-direction:column;gap:10px;margin:16px 0 8px}
 .sim3-note{text-align:center;font-size:.78rem;color:var(--mist);padding:0 20px 16px;margin:0}
+#p-sim-result{background:var(--teal-l)}
 .sim3-sticky{position:fixed;bottom:0;left:0;right:0;padding:12px 20px;padding-bottom:max(12px,env(safe-area-inset-bottom));background:white;box-shadow:0 -2px 16px rgba(26,42,50,.1);z-index:200;display:none}
 .sim3-sticky-btn{width:100%;padding:18px;border-radius:50px;background:var(--coral);color:white;font-size:1.05rem;font-weight:700;border:none;cursor:pointer;transition:background .2s var(--ease)}
 .sim3-sticky-btn:hover{background:var(--coral-d)}
@@ -1614,7 +1615,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
   </div>
 
   <!-- STEP 3 : Résultats style Sofinco -->
-  <div id="simStep3" style="display:none;padding-bottom:90px;max-width:500px;margin:0 auto">
+  <div id="simStep3" style="display:none;padding-bottom:90px;max-width:500px;margin:0 auto;background:var(--teal-l)">
     <div class="sim3-header">
       <div class="sim3-header-sub">Prêt Finooz de <span id="sim3LoanAmt">—</span></div>
       <h2 class="sim3-header-title">Choisissez l'offre<br>la plus adaptée</h2>
@@ -4333,14 +4334,15 @@ let sr3Durations=[12,24,36],sr3Amt=0,sr3SelIdx=1;
 
 function srInit(a,d){
   sr3Amt=a;
-  let d0=Math.max(6,d-12),d1=d,d2=Math.min(300,d+12);
-  if(d0===d1)d0=Math.max(6,d-24);
-  if(d2===d1)d2=Math.min(300,d+24);
-  if(d0===d1){d1=d0+12;d2=d0+24;}
-  sr3Durations=[d0,d1,d2];
+  let dS=Math.max(6,d-12),dM=d,dL=Math.min(300,d+12);
+  if(dS===dM)dS=Math.max(6,d-24);
+  if(dL===dM)dL=Math.min(300,d+24);
+  if(dS===dM){dM=dS+12;dL=dS+24;}
+  // Ordre Sofinco : gauche=long(moins cher) → droite=court(plus cher)
+  sr3Durations=[dL,dM,dS];
   sr3SelIdx=1;
   const amtEl=document.getElementById('sr3LoanAmt');
-  if(amtEl)amtEl.textContent=eur(a);
+  if(amtEl)amtEl.textContent=eurInt(a);
   for(let i=0;i<3;i++){
     const r=calcLoan(a,sr3Durations[i]);
     const mo=document.getElementById('sr3TabMo'+i);
@@ -4481,6 +4483,7 @@ function pct(inp){
   inp.style.setProperty('--p',p+'%');
 }
 function eur(n){return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(n);}
+function eurInt(n){return new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(Math.round(n));}
 const RATE=3.5;
 function calcLoan(a,m){
   if(!a||!m)return{mo:0,total:0,cost:0};
@@ -4511,14 +4514,15 @@ let sim3Durations=[12,24,36],sim3Amt=0,sim3SelIdx=1;
 
 function sim3Init(a,d){
   sim3Amt=a;
-  let d0=Math.max(6,d-12),d1=d,d2=Math.min(300,d+12);
-  if(d0===d1)d0=Math.max(6,d-24);
-  if(d2===d1)d2=Math.min(300,d+24);
-  if(d0===d1){d1=d0+12;d2=d0+24;}
-  sim3Durations=[d0,d1,d2];
+  let dS=Math.max(6,d-12),dM=d,dL=Math.min(300,d+12);
+  if(dS===dM)dS=Math.max(6,d-24);
+  if(dL===dM)dL=Math.min(300,d+24);
+  if(dS===dM){dM=dS+12;dL=dS+24;}
+  // Ordre Sofinco : gauche=long(moins cher) → droite=court(plus cher)
+  sim3Durations=[dL,dM,dS];
   sim3SelIdx=1;
   const amtEl=document.getElementById('sim3LoanAmt');
-  if(amtEl)amtEl.textContent=eur(a);
+  if(amtEl)amtEl.textContent=eurInt(a);
   for(let i=0;i<3;i++){
     const r=calcLoan(a,sim3Durations[i]);
     const mo=document.getElementById('sim3TabMo'+i);
