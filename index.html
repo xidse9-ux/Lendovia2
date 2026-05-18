@@ -1506,7 +1506,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
     </div>
   </div>
   <div class="sim-body">
-    <div class="sim-panel">
+    <div class="sim-panel" id="simPanel">
 
       <!-- STEP 1 : Projet -->
       <div id="simStep1">
@@ -1558,32 +1558,34 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:40px 24px 28px}
         </div>
       </div>
 
-      <!-- STEP 3 : Résultats -->
-      <div id="simStep3" style="display:none">
-        <div class="sim-panel-section" style="border-bottom:none;padding-top:20px">
-          <button style="display:inline-flex;align-items:center;gap:5px;font-size:.8rem;color:var(--slate);background:none;border:none;cursor:pointer;margin-bottom:20px" onclick="simGoStep(2)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Modifier</button>
-          <div class="results-box" style="margin:0 0 20px">
-            <div class="results-main-label">Mensualité estimée</div>
-            <div class="results-main-val" id="rMonthly">—<span style="font-size:1rem;opacity:.6"> / mois</span></div>
-            <div class="results-main-sub">Remboursement mensuel constant</div>
-            <div class="results-grid">
-              <div class="results-item"><div class="results-item-label">Montant emprunté</div><div class="results-item-val" id="rAmt">—</div></div>
-              <div class="results-item"><div class="results-item-label">Durée</div><div class="results-item-val" id="rDur">—</div></div>
-              <div class="results-item"><div class="results-item-label">Taux fixe</div><div class="results-item-val rate">3,5 %</div></div>
-              <div class="results-item"><div class="results-item-label">Coût du crédit</div><div class="results-item-val" id="rCost">—</div></div>
-              <div class="results-item" style="grid-column:1/-1"><div class="results-item-label">Total à rembourser</div><div class="results-item-val" id="rTotal" style="font-size:1.15rem">—</div></div>
-            </div>
-          </div>
-          <div class="sim-cta-row" style="padding:0;margin-bottom:16px">
-            <button class="btn-coral" onclick="go('apply')">Faire ma demande →</button>
-            <button class="btn-teal-outline" onclick="go('contact')">Parler à un conseiller</button>
-          </div>
-          <p class="disc" style="margin:0">Simulation indicative, calculée sur la base d'un taux annuel fixe de 3,5 %. Le TAEG définitif sera précisé dans votre offre personnalisée après étude du dossier. Un crédit vous engage et doit être remboursé.</p>
-        </div>
-      </div>
-
     </div>
   </div>
+
+  <!-- STEP 3 : Résultats (outside panel, full-width sr design) -->
+  <div id="simStep3" style="display:none;padding:0 20px 60px;max-width:500px;margin:0 auto">
+    <button style="display:inline-flex;align-items:center;gap:5px;font-size:.82rem;color:var(--slate);background:none;border:none;cursor:pointer;padding:16px 0 18px;font-weight:500" onclick="simGoStep(2)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>Retour</button>
+    <div class="sr-monthly-card" style="margin-bottom:14px">
+      <div class="sr-monthly-label">Mensualité estimée</div>
+      <div class="sr-monthly-val"><span id="rMonthly">—</span><span class="sr-monthly-unit"> /mois</span></div>
+      <div class="sr-monthly-note">Remboursement mensuel constant · Taux fixe garanti</div>
+    </div>
+    <div class="sr-recap-card" style="margin-bottom:20px">
+      <div class="sr-recap-title">Détail de la simulation</div>
+      <div class="sr-recap-grid">
+        <div class="sr-recap-item"><span class="sr-recap-lbl">Montant emprunté</span><span class="sr-recap-val" id="rAmt">—</span></div>
+        <div class="sr-recap-item"><span class="sr-recap-lbl">Durée</span><span class="sr-recap-val" id="rDur">—</span></div>
+        <div class="sr-recap-item"><span class="sr-recap-lbl">Taux annuel fixe</span><span class="sr-recap-val teal">3,5 %</span></div>
+        <div class="sr-recap-item"><span class="sr-recap-lbl">Coût total du crédit</span><span class="sr-recap-val" id="rCost">—</span></div>
+        <div class="sr-recap-item"><span class="sr-recap-lbl">Total à rembourser</span><span class="sr-recap-val" id="rTotal">—</span></div>
+      </div>
+    </div>
+    <div class="sr-ctas" style="margin-bottom:16px">
+      <button class="btn-dark" onclick="go('apply')">Faire ma demande</button>
+      <button class="btn-teal-outline" onclick="simGoStep(2)">Modifier</button>
+    </div>
+    <p class="sr-legal">Simulation indicative, calculée sur la base d'un taux annuel fixe de 3,5 %. Le TAEG définitif sera précisé dans votre offre personnalisée après étude du dossier. Un crédit vous engage et doit être remboursé.</p>
+  </div>
+
 </div>
 
 <!-- ═══════════════════════════════
@@ -4389,7 +4391,7 @@ function doSim(){
   if(sAmtNum)sAmtNum.value=a;
   if(sDurNum)sDurNum.value=d;
   const r=calcLoan(a,d);
-  document.getElementById('rMonthly').innerHTML=eur(r.mo)+'<span style="font-size:1rem;opacity:.6"> / mois</span>';
+  document.getElementById('rMonthly').textContent=eur(r.mo);
   document.getElementById('rAmt').textContent=eur(a);
   document.getElementById('rDur').textContent=d+' mois';
   document.getElementById('rCost').textContent=eur(r.cost);
@@ -4402,9 +4404,12 @@ function simSelectProj(el){
   el.classList.add('active');
 }
 function simGoStep(n){
-  [1,2,3].forEach(i=>{
+  [1,2].forEach(i=>{
     document.getElementById('simStep'+i).style.display=i===n?'block':'none';
   });
+  document.getElementById('simStep3').style.display=n===3?'block':'none';
+  const panel=document.getElementById('simPanel');
+  if(panel)panel.style.display=n===3?'none':'block';
   const dots=['spDot1','spDot2','spDot3'];
   const lines=['spLine1','spLine2'];
   dots.forEach((id,idx)=>{
