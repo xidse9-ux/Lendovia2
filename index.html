@@ -4307,12 +4307,30 @@ window.addEventListener('load',function(){
 <script>
 /* ── ROUTING ── */
 const PAGES={home:'p-home',loans:'p-loans',simulator:'p-simulator',apply:'p-apply',about:'p-about',faq:'p-faq',contact:'p-contact',legal:'p-legal',privacy:'p-privacy',cgu:'p-cgu','sim-result':'p-sim-result',avis:'p-avis','project-famille':'p-project-famille','project-auto':'p-project-auto','project-travaux':'p-project-travaux','project-voyage':'p-project-voyage','project-pro':'p-project-pro','project-regroupement':'p-project-regroupement'};
-function go(id){
+
+function go(id, push=true){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const el=document.getElementById(PAGES[id]);
   if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
   if(id==='simulator')doSim();
+  // Masque le CTA sticky du simulateur (hors .page) quand on quitte la page
+  if(id!=='simulator'){
+    const s=document.getElementById('sim3StickyCta');
+    if(s)s.style.display='none';
+  }
+  if(push) history.pushState({page:id},'','#'+id);
 }
+
+window.addEventListener('popstate',function(e){
+  const id=(e.state&&e.state.page)||'home';
+  const dest=PAGES[id]?id:'home';
+  // Nettoyages spécifiques à certaines pages
+  if(dest==='home'){homeReset&&homeReset();}
+  go(dest,false);
+});
+
+// État initial
+history.replaceState({page:'home'},'','#home');
 
 /* ── DRAWER ── */
 let drawerOpen=false;
