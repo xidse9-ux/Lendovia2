@@ -4321,17 +4321,12 @@ function goApplyFromSim(){
   const type=document.getElementById('srEditType')?.value||'';
   const amt=+(document.getElementById('srEditAmt')?.value||25000);
   const dur=+(document.getElementById('srEditDur')?.value||60);
-  const r=calcLoan(amt,dur);
-  // Afficher le récap dans step3
-  const recap=document.getElementById('wSimRecap');
-  if(recap){
-    recap.style.display='block';
-    document.getElementById('wRecapType').textContent=type||'Non précisé';
-    document.getElementById('wRecapAmt').textContent=eur(amt);
-    document.getElementById('wRecapDur').textContent=dur+' mois';
-    document.getElementById('wRecapMonthly').textContent=eur(r.mo)+'/mois';
-  }
-  // Aller directement au step 3 (coordonnées)
+  // Synchronise les variables du wizard pour que wNext(3) lise les bonnes valeurs
+  wProjSelected=type;
+  const wAmtEl=document.getElementById('wAmt');
+  const wDurEl=document.getElementById('wDur');
+  if(wAmtEl){wAmtEl.value=amt;pct(wAmtEl);}
+  if(wDurEl){wDurEl.value=dur;pct(wDurEl);}
   go('apply');
   wNext(3);
 }
