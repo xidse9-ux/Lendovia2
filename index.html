@@ -5064,6 +5064,13 @@ function simGoStep(n){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+function toggleSimFaq(btn){
+  var item=btn.parentElement;
+  var wasOpen=item.classList.contains('open');
+  document.querySelectorAll('.sim-faq-item').forEach(function(i){i.classList.remove('open');});
+  if(!wasOpen)item.classList.add('open');
+}
+
 /* ── WIZARD ── */
 let wProjSelected='';
 function wSelectProj(el,name){
