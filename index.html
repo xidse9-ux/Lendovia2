@@ -1265,6 +1265,32 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
   padding:3px 9px;cursor:pointer;transition:background .15s
 }
 .review-action-btn:hover{background:#f5f5f5}
+
+/* ─── SIMULATOR PREMIUM MOBILE ─── */
+.sim-trust-item{display:inline-flex;align-items:center;gap:4px;font-weight:500}
+@media(max-width:767px){
+  .sim-page-header{padding:26px 20px 14px}
+  .sim-page-header .label{font-size:.67rem;margin-bottom:4px}
+  .sim-page-header h1{font-size:1.55rem;margin-bottom:3px}
+  .sim-page-header p{font-size:.8rem}
+  .sim-body{padding:0 14px}
+  .sim-panel{
+    margin-top:-22px;border-radius:16px;
+    box-shadow:0 10px 36px rgba(26,42,50,.14),0 2px 6px rgba(26,42,50,.06)
+  }
+  .sim-panel-section{padding:14px 16px}
+  .sim-field-group{margin-bottom:9px}
+  .sim-field-label{font-size:.62rem;letter-spacing:.05em;margin-bottom:4px}
+  .sim-select,.sim-input{height:44px;padding:9px 14px;border-width:1px;font-size:.87rem}
+  .sim-select{padding:9px 32px 9px 12px}
+  .sim-input::placeholder{color:rgba(94,114,137,.45);font-size:.85rem}
+  .sim-btn{
+    padding:11px 20px;font-size:.88rem;
+    box-shadow:0 4px 18px rgba(18,94,88,.26),0 1px 3px rgba(18,94,88,.14)
+  }
+  .sim-trust-line{font-size:.65rem;margin-top:8px;gap:5px;color:var(--slate)}
+  .sim-trust-dot{color:rgba(94,114,137,.4)}
+}
 </style>
 </head>
 <body>
@@ -1443,9 +1469,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
           </div>
           <button class="sim-btn" onclick="homeSimulate()">Simuler mon financement</button>
           <div class="sim-trust-line">
-            <span>✔ Réponse rapide</span>
-            <span class="sim-trust-dot">•</span>
-            <span>✔ Sans engagement</span>
+            <span class="sim-trust-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="rgba(18,94,88,.1)"/><path d="M3.5 6l1.5 1.5 3.5-3" stroke="var(--teal)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Réponse rapide</span>
+            <span class="sim-trust-dot">·</span>
+            <span class="sim-trust-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="rgba(18,94,88,.1)"/><path d="M3.5 6l1.5 1.5 3.5-3" stroke="var(--teal)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sans engagement</span>
           </div>
         </div>
 
@@ -1606,10 +1632,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
       <h1>Simulateur de prêt</h1>
       <p>Estimez vos mensualités en quelques secondes.</p>
       <!-- Step progress -->
-      <div style="display:flex;gap:8px;margin-top:20px;align-items:center">
-        <div id="spDot1" style="width:28px;height:28px;border-radius:50%;background:white;color:var(--teal);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
-        <div id="spLine1" style="flex:1;height:2px;background:rgba(255,255,255,.25);border-radius:1px"></div>
-        <div id="spDot2" style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);color:rgba(255,255,255,.6);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
+      <div style="display:flex;gap:6px;margin-top:14px;align-items:center">
+        <div id="spDot1" style="width:22px;height:22px;border-radius:50%;background:white;color:var(--teal);font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;letter-spacing:0">1</div>
+        <div id="spLine1" style="flex:1;height:2px;background:rgba(255,255,255,.2);border-radius:1px"></div>
+        <div id="spDot2" style="width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.15);color:rgba(255,255,255,.5);font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;letter-spacing:0">2</div>
       </div>
     </div>
   </div>
@@ -1663,9 +1689,9 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <div class="sim-panel-section" style="border-bottom:none">
           <button class="sim-btn" onclick="simFormSubmit()">Simuler mon financement</button>
           <div class="sim-trust-line">
-            <span>✔ Réponse rapide</span>
-            <span class="sim-trust-dot">•</span>
-            <span>✔ Sans engagement</span>
+            <span class="sim-trust-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="rgba(18,94,88,.1)"/><path d="M3.5 6l1.5 1.5 3.5-3" stroke="var(--teal)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Réponse rapide</span>
+            <span class="sim-trust-dot">·</span>
+            <span class="sim-trust-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="rgba(18,94,88,.1)"/><path d="M3.5 6l1.5 1.5 3.5-3" stroke="var(--teal)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sans engagement</span>
           </div>
         </div>
       </div>
