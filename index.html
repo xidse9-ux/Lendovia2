@@ -4415,7 +4415,7 @@ window.addEventListener('popstate',function(e){
 });
 
 // État initial
-history.replaceState({page:'home'},'','#home');
+history.replaceState({page:'home'},'',location.pathname);
 window.addEventListener('DOMContentLoaded',function(){
   var gc=document.getElementById('globalSimCta');
   if(gc)gc.style.display='block';
