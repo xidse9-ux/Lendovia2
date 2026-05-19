@@ -5196,8 +5196,13 @@ window.addEventListener('popstate',function(e){
   go(dest,false);
 });
 
-// État initial
-history.replaceState({page:'home'},'',location.pathname);
+// État initial — restaure la page depuis le hash si présent
+(function(){
+  const h=location.hash.replace('#','');
+  const dest=PAGES[h]?h:'home';
+  history.replaceState({page:dest},'',dest==='home'?location.pathname:'#'+dest);
+  if(dest!=='home') go(dest,false);
+}());
 
 /* ── DRAWER ── */
 let drawerOpen=false;
