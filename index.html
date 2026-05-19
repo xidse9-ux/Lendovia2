@@ -5615,31 +5615,39 @@ sk:{'nav-sim':'Simulátor','nav-about':'O nás','nav-contact':'Pomoc a kontakt',
 
 var currentLang='fr';
 
-/* ── AUTO-DETECT BROWSER LANGUAGE ── */
+/* ── LANGUAGE INIT: URL param → browser detection → default fr ── */
 (function(){
-  var map={'fr':'fr','en':'en','de':'de','es':'es','it':'it','pt':'pt','sv':'sv','fi':'fi','sk':'sk',
-           'en-gb':'en','en-us':'en','en-au':'en','en-ca':'en',
+  var supported={'fr':1,'en':1,'de':1,'es':1,'it':1,'pt':1,'sv':1,'fi':1,'sk':1};
+  var map={'en-gb':'en','en-us':'en','en-au':'en','en-ca':'en',
            'fr-be':'fr','fr-ch':'fr','fr-ca':'fr',
            'de-at':'de','de-ch':'de',
            'es-mx':'es','es-ar':'es','es-co':'es','es-cl':'es',
            'pt-br':'pt','pt-pt':'pt',
            'sv-se':'sv','fi-fi':'fi','sk-sk':'sk'};
-  var langs=(navigator.languages||[navigator.language||'fr']);
-  var detected='fr';
-  for(var i=0;i<langs.length;i++){
-    var code=langs[i].toLowerCase();
-    if(map[code]){detected=map[code];break;}
-    var short=code.split('-')[0];
-    if(map[short]){detected=map[short];break;}
+
+  /* 1 — check ?lang= in URL */
+  var urlLang=(new URLSearchParams(location.search)).get('lang');
+  var detected=supported[urlLang]?urlLang:null;
+
+  /* 2 — fall back to browser preferences */
+  if(!detected){
+    var langs=navigator.languages||[navigator.language||'fr'];
+    for(var i=0;i<langs.length;i++){
+      var code=langs[i].toLowerCase();
+      if(supported[code]){detected=code;break;}
+      if(map[code]){detected=map[code];break;}
+      var short=code.split('-')[0];
+      if(supported[short]){detected=short;break;}
+      if(map[short]){detected=map[short];break;}
+    }
   }
-  if(detected!=='fr'){
-    currentLang=detected;
-    document.querySelectorAll('.lang-btn').forEach(function(b){
-      var onclick=b.getAttribute('onclick')||'';
-      if(onclick.indexOf("'"+detected+"'")!==-1){b.classList.add('active');}
-      else{b.classList.remove('active');}
-    });
-  }
+
+  currentLang=detected||'fr';
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    var oc=b.getAttribute('onclick')||'';
+    if(oc.indexOf("'"+currentLang+"'")!==-1)b.classList.add('active');
+    else b.classList.remove('active');
+  });
   applyLang(currentLang);
 }());
 
@@ -5663,6 +5671,11 @@ function setLang(lang,btn){
   btn.classList.add('active');
   currentLang=lang;
   applyLang(lang);
+  /* update URL so the link is shareable */
+  var sp=new URLSearchParams(location.search);
+  sp.set('lang',lang);
+  var hash=location.hash;
+  history.replaceState(null,'',location.pathname+'?'+sp.toString()+(hash||''));
 }
 
 /* ── NAV SCROLL EFFECT ── */
