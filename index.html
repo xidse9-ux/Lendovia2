@@ -326,6 +326,166 @@ img{display:block;max-width:100%}
 }
 .sim-trust-dot{color:var(--border)}
 
+/* ─── SIM REASSURANCE ─── */
+.sim-reassurance{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  margin-top:12px
+}
+.sim-reas-item{
+  display:flex;flex-direction:column;align-items:center;gap:5px;
+  background:var(--teal-l);border-radius:10px;padding:10px 8px;
+  font-size:.65rem;color:#64748b;text-align:center
+}
+.sim-reas-item svg{color:var(--teal);flex-shrink:0}
+
+/* ─── SIM STEPPER ─── */
+.sim-stepper{
+  display:flex;align-items:flex-start;gap:0;margin-top:16px
+}
+.sim-step{
+  display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0
+}
+.sim-step-dot{
+  width:24px;height:24px;border-radius:50%;
+  background:rgba(255,255,255,.2);color:rgba(255,255,255,.5);
+  font-size:.72rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center
+}
+.sim-step.sim-step-active .sim-step-dot{background:white;color:var(--teal)}
+.sim-step.sim-step-done .sim-step-dot{background:rgba(255,255,255,.9);color:var(--teal)}
+.sim-step-label{
+  font-size:.58rem;font-weight:600;color:rgba(255,255,255,.5);
+  letter-spacing:.02em;white-space:nowrap;text-align:center
+}
+.sim-step.sim-step-active .sim-step-label{color:white}
+.sim-step.sim-step-done .sim-step-label{color:rgba(255,255,255,.8)}
+.sim-step-line{
+  flex:1;height:2px;background:rgba(255,255,255,.2);
+  margin-top:11px;border-radius:1px
+}
+.sim-step-line.done{background:rgba(255,255,255,.7)}
+
+/* ─── SIM STATS BAR ─── */
+.sim-stats-bar{
+  display:flex;justify-content:center;align-items:center;gap:0;
+  background:white;padding:14px 20px;border-bottom:1px solid var(--border)
+}
+.sim-stat{
+  display:flex;flex-direction:column;align-items:center;flex:1
+}
+.sim-stat-val{
+  font-size:1.1rem;font-weight:800;color:var(--teal);font-family:var(--ffs)
+}
+.sim-stat-lbl{
+  font-size:.6rem;color:#64748b;text-align:center;margin-top:2px
+}
+.sim-stat-sep{
+  width:1px;height:28px;background:var(--border);flex-shrink:0
+}
+
+/* ─── SIM FAQ ─── */
+.sim-faq{max-width:700px;margin:0 auto;padding:24px 14px 32px}
+.sim-faq-title{
+  font-size:.72rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:14px
+}
+.sim-faq-item{border-bottom:1px solid var(--border);overflow:hidden}
+.sim-faq-item:first-of-type{border-top:1px solid var(--border)}
+.sim-faq-q{
+  width:100%;display:flex;justify-content:space-between;align-items:center;
+  padding:14px 0;background:none;border:none;cursor:pointer;
+  font-family:var(--ff);font-size:.88rem;font-weight:600;
+  color:var(--ink);text-align:left;gap:12px
+}
+.sim-faq-q span{flex:1}
+.sim-faq-arrow{
+  flex-shrink:0;color:var(--teal);transition:transform .25s ease
+}
+.sim-faq-a{
+  font-size:.83rem;color:#64748b;line-height:1.6;padding:0 0 14px;display:none
+}
+.sim-faq-item.open .sim-faq-a{display:block}
+.sim-faq-item.open .sim-faq-arrow{transform:rotate(180deg)}
+
+/* ─── MICRO-ANIMATIONS ─── */
+.sim-input,.sim-select{
+  transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease
+}
+.sim-input:focus,.sim-select:focus{
+  transform:translateY(-1px);
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(18,94,88,.1),0 2px 8px rgba(18,94,88,.08)
+}
+.sim-btn{
+  position:relative;overflow:hidden
+}
+.sim-btn::after{
+  content:'';position:absolute;inset:0;
+  background:rgba(255,255,255,0);transition:background .15s
+}
+.sim-btn:active::after{background:rgba(255,255,255,.08)}
+@keyframes simFieldIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+#simStep1 .sim-field-group{animation:simFieldIn .3s ease both}
+#simStep1 .sim-field-group:nth-child(1){animation-delay:.05s}
+#simStep1 .sim-field-group:nth-child(2){animation-delay:.1s}
+#simStep1 .sim-field-group:nth-child(3){animation-delay:.15s}
+
+/* ─── FOOTER PREMIUM ─── */
+.footer-top{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  flex-wrap:wrap;gap:16px;margin-bottom:28px
+}
+.footer-brand{}
+.footer-brand-logo{
+  font-family:var(--ffs);font-size:1.6rem;color:white;margin-bottom:6px
+}
+.footer-brand-logo .dot{
+  display:inline-block;width:7px;height:7px;border-radius:50%;
+  background:var(--coral);margin:0 1px 4px
+}
+.footer-brand-tagline{
+  font-size:.75rem;color:rgba(255,255,255,.5);line-height:1.5;max-width:220px
+}
+.footer-socials{display:flex;gap:10px;margin-top:12px}
+.footer-social-btn{
+  width:34px;height:34px;border-radius:8px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.6);transition:background .15s,color .15s;cursor:pointer
+}
+.footer-social-btn:hover{background:rgba(255,255,255,.15);color:white}
+.footer-cols{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:28px}
+.footer-col h5{
+  font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(255,255,255,.35);margin-bottom:12px
+}
+.footer-col ul{display:flex;flex-direction:column;gap:8px}
+.footer-badges{
+  display:flex;flex-wrap:wrap;gap:8px;
+  padding:16px 0;border-top:1px solid rgba(255,255,255,.07);
+  border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:20px
+}
+.footer-badge{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:20px;padding:5px 11px;
+  font-size:.67rem;font-weight:600;color:rgba(255,255,255,.65)
+}
+.footer-badge svg{color:var(--teal-m);flex-shrink:0}
+
+@media(max-width:767px){
+  .sim-reassurance{grid-template-columns:1fr 1fr}
+  .sim-stats-bar{flex-wrap:wrap;gap:12px 0}
+  .footer-cols{grid-template-columns:1fr 1fr;gap:20px}
+  .footer-top{flex-direction:column}
+}
+@media(min-width:768px){
+  .sim-reassurance{grid-template-columns:repeat(4,1fr)}
+}
+
 /* ─── PAGE RÉSULTATS SIMULATION ─── */
 .sr-header{
   background:var(--white);
@@ -1632,12 +1792,37 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
       <h1>Simulateur de prêt</h1>
       <p>Estimez vos mensualités en quelques secondes.</p>
       <!-- Step progress -->
-      <div style="display:flex;gap:6px;margin-top:14px;align-items:center">
-        <div id="spDot1" style="width:22px;height:22px;border-radius:50%;background:white;color:var(--teal);font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;letter-spacing:0">1</div>
-        <div id="spLine1" style="flex:1;height:2px;background:rgba(255,255,255,.2);border-radius:1px"></div>
-        <div id="spDot2" style="width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.15);color:rgba(255,255,255,.5);font-size:.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;letter-spacing:0">2</div>
+      <div class="sim-stepper">
+        <div class="sim-step sim-step-active" id="sstep1">
+          <div class="sim-step-dot">1</div>
+          <div class="sim-step-label">Projet</div>
+        </div>
+        <div class="sim-step-line" id="sline1"></div>
+        <div class="sim-step" id="sstep2">
+          <div class="sim-step-dot">2</div>
+          <div class="sim-step-label">Simulation</div>
+        </div>
+        <div class="sim-step-line" id="sline2"></div>
+        <div class="sim-step" id="sstep3">
+          <div class="sim-step-dot">3</div>
+          <div class="sim-step-label">Coordonnées</div>
+        </div>
+        <div class="sim-step-line" id="sline3"></div>
+        <div class="sim-step" id="sstep4">
+          <div class="sim-step-dot">4</div>
+          <div class="sim-step-label">Validation</div>
+        </div>
       </div>
     </div>
+  </div>
+  <div class="sim-stats-bar">
+    <div class="sim-stat"><span class="sim-stat-val">12 000+</span><span class="sim-stat-lbl">clients satisfaits</span></div>
+    <div class="sim-stat-sep"></div>
+    <div class="sim-stat"><span class="sim-stat-val">4,8/5</span><span class="sim-stat-lbl">note moyenne</span></div>
+    <div class="sim-stat-sep"></div>
+    <div class="sim-stat"><span class="sim-stat-val">3,5%</span><span class="sim-stat-lbl">TAEG fixe</span></div>
+    <div class="sim-stat-sep"></div>
+    <div class="sim-stat"><span class="sim-stat-val">100%</span><span class="sim-stat-lbl">en ligne</span></div>
   </div>
   <div class="sim-body">
     <div class="sim-panel" id="simPanel">
@@ -1688,10 +1873,23 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         </div>
         <div class="sim-panel-section" style="border-bottom:none">
           <button class="sim-btn" onclick="simFormSubmit()">Simuler mon financement</button>
-          <div class="sim-trust-line">
-            <span class="sim-trust-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="rgba(18,94,88,.1)"/><path d="M3.5 6l1.5 1.5 3.5-3" stroke="var(--teal)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Réponse rapide</span>
-            <span class="sim-trust-dot">·</span>
-            <span class="sim-trust-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="rgba(18,94,88,.1)"/><path d="M3.5 6l1.5 1.5 3.5-3" stroke="var(--teal)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Sans engagement</span>
+          <div class="sim-reassurance">
+            <div class="sim-reas-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>SSL sécurisé</span>
+            </div>
+            <div class="sim-reas-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>Sans engagement</span>
+            </div>
+            <div class="sim-reas-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Conforme RGPD</span>
+            </div>
+            <div class="sim-reas-item">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+              <span>Réponse rapide</span>
+            </div>
           </div>
         </div>
       </div>
@@ -1728,6 +1926,39 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         </div>
       </div>
 
+    </div>
+  </div>
+
+  <!-- FAQ MINI -->
+  <div class="sim-faq" id="simFaq">
+    <div class="sim-faq-title">Questions fréquentes</div>
+    <div class="sim-faq-item">
+      <button class="sim-faq-q" onclick="toggleSimFaq(this)">
+        <span>Votre simulateur est-il gratuit ?</span>
+        <svg class="sim-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="sim-faq-a">Oui, notre simulateur est 100% gratuit et sans engagement. Vous pouvez simuler autant de fois que vous le souhaitez.</div>
+    </div>
+    <div class="sim-faq-item">
+      <button class="sim-faq-q" onclick="toggleSimFaq(this)">
+        <span>Combien de temps pour obtenir une réponse ?</span>
+        <svg class="sim-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="sim-faq-a">Vous recevez une réponse de principe sous 24h. Le versement des fonds intervient sous 7 jours ouvrés après signature.</div>
+    </div>
+    <div class="sim-faq-item">
+      <button class="sim-faq-q" onclick="toggleSimFaq(this)">
+        <span>Quels montants pouvez-vous financer ?</span>
+        <svg class="sim-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="sim-faq-a">Lendovia finance de 1 000 € à 200 000 € sur 6 à 300 mois, à un TAEG fixe de 3,5%.</div>
+    </div>
+    <div class="sim-faq-item">
+      <button class="sim-faq-q" onclick="toggleSimFaq(this)">
+        <span>Mes données sont-elles protégées ?</span>
+        <svg class="sim-faq-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="sim-faq-a">Toutes vos données sont chiffrées SSL et traitées conformément au RGPD. Nous ne revendons jamais vos informations.</div>
     </div>
   </div>
 
@@ -4795,32 +5026,39 @@ function sim3UpdateResult(){
 }
 
 function simGoStep(n){
-  [1,2].forEach(i=>{
+  [1,2].forEach(function(i){
     document.getElementById('simStep'+i).style.display=i===n?'block':'none';
   });
   document.getElementById('simStep3').style.display=n===3?'block':'none';
-  const panel=document.getElementById('simPanel');
+  var panel=document.getElementById('simPanel');
   if(panel)panel.style.display=n===3?'none':'block';
-  const sticky=document.getElementById('sim3StickyCta');
+  var sticky=document.getElementById('sim3StickyCta');
   if(sticky)sticky.style.display=n===3?'block':'none';
-  const dots=['spDot1','spDot2','spDot3'];
-  const lines=['spLine1','spLine2'];
-  dots.forEach((id,idx)=>{
-    const dot=document.getElementById(id);
-    if(!dot)return;
-    const active=idx+1<=n;
-    dot.style.background=active?'white':'rgba(255,255,255,.25)';
-    dot.style.color=active?'var(--teal)':'rgba(255,255,255,.5)';
-    dot.style.fontWeight=active?'700':'400';
+  var faq=document.getElementById('simFaq');
+  if(faq)faq.style.display=n===3?'none':'';
+  /* Stepper 4 étapes */
+  var steps=['sstep1','sstep2','sstep3','sstep4'];
+  var stepLines=['sline1','sline2','sline3'];
+  steps.forEach(function(id,idx){
+    var el=document.getElementById(id);
+    if(!el)return;
+    el.classList.remove('sim-step-active','sim-step-done');
+    if(n===1){
+      if(idx===0)el.classList.add('sim-step-active');
+    } else if(n===3){
+      if(idx===0)el.classList.add('sim-step-done');
+      if(idx===1)el.classList.add('sim-step-active');
+    }
   });
-  lines.forEach((id,idx)=>{
-    const line=document.getElementById(id);
-    if(!line)return;
-    line.style.background=idx+2<=n?'white':'rgba(255,255,255,.25)';
+  stepLines.forEach(function(id,idx){
+    var el=document.getElementById(id);
+    if(!el)return;
+    el.classList.remove('done');
+    if(n===3&&idx===0)el.classList.add('done');
   });
   if(n===3){
-    const a=+document.getElementById('sAmt').value||1000;
-    const d=+document.getElementById('sDur').value||12;
+    var a=+document.getElementById('sAmt').value||1000;
+    var d=+document.getElementById('sDur').value||12;
     sim3Init(a,d);
   }
   window.scrollTo({top:0,behavior:'smooth'});
