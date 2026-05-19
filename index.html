@@ -4998,9 +4998,17 @@ function simFormSubmit(){
   var typeEl=document.getElementById('simType');
   var amtEl=document.getElementById('simFormAmt');
   var durEl=document.getElementById('simFormDur');
-  simProjLabel=typeEl?typeEl.value:'';
-  var a=Math.min(Math.max(parseInt(amtEl&&amtEl.value)||1000,1000),200000);
-  var d=Math.min(Math.max(parseInt(durEl&&durEl.value)||12,6),300);
+  var proj=typeEl?typeEl.value:'';
+  var amtRaw=amtEl?amtEl.value:'';
+  var durRaw=durEl?durEl.value:'';
+  var a=+amtRaw;
+  var d=+durRaw;
+  if(!proj){showToast('Veuillez sélectionner un type de projet.');return;}
+  if(!amtRaw||!a||a<1000){showToast('Montant minimum : 1 000 €.');return;}
+  if(a>200000){showToast('Montant maximum : 200 000 €.');return;}
+  if(!durRaw||!d||d<6){showToast('Durée minimum : 6 mois.');return;}
+  if(d>300){showToast('Durée maximum : 300 mois.');return;}
+  simProjLabel=proj;
   var sAmt=document.getElementById('sAmt');
   var sDur=document.getElementById('sDur');
   if(sAmt)sAmt.value=a;
