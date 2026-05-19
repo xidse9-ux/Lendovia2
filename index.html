@@ -1610,34 +1610,63 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <div id="spDot1" style="width:28px;height:28px;border-radius:50%;background:white;color:var(--teal);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</div>
         <div id="spLine1" style="flex:1;height:2px;background:rgba(255,255,255,.25);border-radius:1px"></div>
         <div id="spDot2" style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);color:rgba(255,255,255,.6);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</div>
-        <div id="spLine2" style="flex:1;height:2px;background:rgba(255,255,255,.25);border-radius:1px"></div>
-        <div id="spDot3" style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);color:rgba(255,255,255,.6);font-size:.78rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</div>
       </div>
     </div>
   </div>
   <div class="sim-body">
     <div class="sim-panel" id="simPanel">
 
-      <!-- STEP 1 : Projet -->
+      <!-- STEP 1 : Formulaire compact -->
       <div id="simStep1">
         <div class="sim-panel-section">
-          <div class="sim-section-label" style="margin-bottom:20px">Quel est votre projet ?</div>
-          <div class="sim-project-grid">
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="plabel">Famille &amp; loisirs</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3a2 2 0 0 1-2-2V9l3-6h14l3 6v6a2 2 0 0 1-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div><div class="plabel">Mobilité</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="plabel">Travaux</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></div><div class="plabel">Immobilier</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="plabel">Voyage</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div><div class="plabel">Santé</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div class="plabel">Études</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="plabel">Projet personnel</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div><div class="plabel">Professionnel</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M5 3s1 8 7 9 7-9 7-9"/></svg></div><div class="plabel">Transition écologique</div></div>
-          <div class="sim-proj-card" onclick="simSelectProj(this)"><div class="picon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg></div><div class="plabel">Regroupement</div></div>
-        </div>
+          <div class="sim-field-group">
+            <div class="sim-field-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              Votre projet
+            </div>
+            <div class="sim-select-wrap">
+              <select class="sim-select" id="simType">
+                <option value="">Sélectionner un projet</option>
+                <option>Famille &amp; loisirs</option>
+                <option>Mobilité</option>
+                <option>Travaux</option>
+                <option>Immobilier</option>
+                <option>Voyage</option>
+                <option>Santé</option>
+                <option>Études</option>
+                <option>Projet personnel</option>
+                <option>Professionnel</option>
+                <option>Transition écologique</option>
+                <option>Regroupement de crédits</option>
+              </select>
+              <div class="sim-select-arrow"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg></div>
+            </div>
+          </div>
+          <div class="sim-field-group">
+            <div class="sim-field-label">
+              <span style="font-size:.85rem;font-weight:700;color:var(--teal)">€</span>
+              Montant souhaité
+            </div>
+            <input class="sim-input" type="number" id="simFormAmt" placeholder="Ex : 1000" min="1000" max="200000" autocomplete="off">
+          </div>
+          <div class="sim-field-group" style="margin-bottom:20px">
+            <div class="sim-field-label">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Durée de remboursement
+            </div>
+            <div class="sim-input-wrap">
+              <input class="sim-input" type="number" id="simFormDur" placeholder="Ex : 12" min="6" max="300" autocomplete="off">
+              <span class="sim-input-suffix">mois</span>
+            </div>
+          </div>
         </div>
         <div class="sim-panel-section" style="border-bottom:none">
-          <button class="sim-btn" onclick="simGoStep(2)">Continuer →</button>
+          <button class="sim-btn" onclick="simFormSubmit()">Simuler mon financement</button>
+          <div class="sim-trust-line">
+            <span>✔ Réponse rapide</span>
+            <span class="sim-trust-dot">•</span>
+            <span>✔ Sans engagement</span>
+          </div>
         </div>
       </div>
 
@@ -1716,7 +1745,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
       </div>
     </div>
     <div class="sim3-actions">
-      <button class="btn-teal-outline" onclick="simGoStep(2)">Modifier mes critères</button>
+      <button class="btn-teal-outline" onclick="simGoStep(1)">Modifier mes critères</button>
     </div>
     <p class="sim3-note">Notre proposition de prêt est modifiable</p>
     <p class="sim3-legal"><sup>1</sup> Hors assurance facultative. Simulation indicative, calculée sur la base d'un TAEG fixe de 3,500 %. Le TAEG définitif sera précisé dans votre offre personnalisée. Un crédit vous engage et doit être remboursé.</p>
@@ -4678,6 +4707,19 @@ function simSelectProj(el){
   el.classList.add('active');
   var _pl=el.querySelector('.plabel');
   simProjLabel=_pl?_pl.textContent.trim():'';
+}
+function simFormSubmit(){
+  var typeEl=document.getElementById('simType');
+  var amtEl=document.getElementById('simFormAmt');
+  var durEl=document.getElementById('simFormDur');
+  simProjLabel=typeEl?typeEl.value:'';
+  var a=Math.min(Math.max(parseInt(amtEl&&amtEl.value)||1000,1000),200000);
+  var d=Math.min(Math.max(parseInt(durEl&&durEl.value)||12,6),300);
+  var sAmt=document.getElementById('sAmt');
+  var sDur=document.getElementById('sDur');
+  if(sAmt)sAmt.value=a;
+  if(sDur)sDur.value=d;
+  simGoStep(3);
 }
 
 /* ── SIM STEP 3 ── */
