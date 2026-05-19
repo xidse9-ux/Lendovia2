@@ -19,6 +19,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
+/* ─── GOOGLE TRANSLATE HIDE TOOLBAR ─── */
+.goog-te-banner-frame.skiptranslate{display:none!important}
+.goog-te-menu-frame{display:none!important}
+body{top:0!important;position:relative!important}
+#goog-gt-tt{display:none!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+.goog-te-gadget{display:none!important}
 /* ─── TOKENS ─── */
 :root{
   --teal:#125e58;
@@ -5606,7 +5613,14 @@ function toggleFaq(btn){btn.parentElement.classList.toggle('open');}
 function setLang(lang,btn){
   document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
   btn.classList.add('active');
-  showToast('Langue sélectionnée : '+lang.toUpperCase()+'. Traduction disponible sur la version complète.');
+  var host=location.hostname;
+  document.cookie='googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+  document.cookie='googtrans=; path=/; domain='+host+'; expires=Thu, 01 Jan 1970 00:00:00 GMT';
+  if(lang!=='fr'){
+    document.cookie='googtrans=/fr/'+lang+'; path=/';
+    document.cookie='googtrans=/fr/'+lang+'; path=/; domain='+host;
+  }
+  location.reload();
 }
 
 /* ── NAV SCROLL EFFECT ── */
@@ -5632,5 +5646,18 @@ function setLang(lang,btn){
   });
 })();
 </script>
+
+<!-- Google Translate (hidden widget) -->
+<div id="google_translate_element" style="display:none"></div>
+<script>
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({
+    pageLanguage:'fr',
+    includedLanguages:'fr,en,de,es,it,pt,sv,fi,sk',
+    autoDisplay:false
+  },'google_translate_element');
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
