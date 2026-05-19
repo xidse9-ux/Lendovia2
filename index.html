@@ -4391,7 +4391,8 @@ function go(id, push=true){
 }
 
 function globalSimAction(){
-  const onHome=document.getElementById('p-home')?.classList.contains('active');
+  const el=document.getElementById('p-home');
+  const onHome=el&&el.classList.contains('active');
   if(onHome)scrollToSim();else go('simulator');
 }
 
@@ -4405,8 +4406,10 @@ window.addEventListener('popstate',function(e){
 
 // État initial
 history.replaceState({page:'home'},'','#home');
-const _gc=document.getElementById('globalSimCta');
-if(_gc)_gc.style.display='block';
+window.addEventListener('DOMContentLoaded',function(){
+  var gc=document.getElementById('globalSimCta');
+  if(gc)gc.style.display='block';
+});
 
 /* ── DRAWER ── */
 let drawerOpen=false;
