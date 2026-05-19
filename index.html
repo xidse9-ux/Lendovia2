@@ -4463,7 +4463,13 @@ function toggleDrawer(){
   drawerOpen=!drawerOpen;
   const d=document.getElementById('drawer');
   const hb=document.getElementById('hb');
-  if(drawerOpen){d.style.display='flex';}
+  if(drawerOpen){
+    d.style.display='flex';
+    var navEl=document.querySelector('.nav');
+    var bannerEl=document.querySelector('.legal-banner');
+    var navH=(navEl?navEl.offsetHeight:52)+(bannerEl?bannerEl.offsetHeight:0);
+    d.style.paddingTop=(navH+8)+'px';
+  }
   setTimeout(function(){d.classList.toggle('open',drawerOpen);},10);
   if(!drawerOpen){setTimeout(function(){d.style.display='none';},290);}
   hb.classList.toggle('open',drawerOpen);
