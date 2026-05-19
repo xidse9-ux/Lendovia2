@@ -884,9 +884,6 @@ input[type=range]::-moz-range-thumb{
 .faq-item.open .faq-a{max-height:400px}
 
 /* ─── GLOBAL STICKY CTA ─── */
-.global-sim-cta{position:fixed;bottom:0;left:0;right:0;z-index:150;padding:10px 16px;padding-bottom:max(10px,env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--border);display:none}
-.global-sim-btn{width:100%;padding:15px;border-radius:50px;background:var(--teal);color:white;font-size:.97rem;font-weight:700;border:none;cursor:pointer;transition:all .2s var(--ease);letter-spacing:.01em}
-.global-sim-btn:hover{background:var(--teal-d)}
 
 /* ─── CONTACT PAGE ─── */
 .contact-header{background:var(--teal);padding:48px 24px 28px}
@@ -4394,16 +4391,7 @@ function go(id, push=true){
     const s=document.getElementById('sim3StickyCta');
     if(s)s.style.display='none';
   }
-  const HIDE_GCTA=['sim-result','simulator','apply'];
-  const gCta=document.getElementById('globalSimCta');
-  if(gCta)gCta.style.display=HIDE_GCTA.includes(id)?'none':'block';
   if(push) history.pushState({page:id},'','#'+id);
-}
-
-function globalSimAction(){
-  const el=document.getElementById('p-home');
-  const onHome=el&&el.classList.contains('active');
-  if(onHome)scrollToSim();else go('simulator');
 }
 
 window.addEventListener('popstate',function(e){
@@ -4416,10 +4404,6 @@ window.addEventListener('popstate',function(e){
 
 // État initial
 history.replaceState({page:'home'},'',location.pathname);
-window.addEventListener('DOMContentLoaded',function(){
-  var gc=document.getElementById('globalSimCta');
-  if(gc)gc.style.display='block';
-});
 
 /* ── DRAWER ── */
 let drawerOpen=false;
@@ -4805,9 +4789,5 @@ function setLang(lang,btn){
   showToast('Langue sélectionnée : '+lang.toUpperCase()+'. Traduction disponible sur la version complète.');
 }
 </script>
-<!-- CTA sticky global -->
-<div id="globalSimCta" class="global-sim-cta">
-  <button class="global-sim-btn" onclick="globalSimAction()">Simuler mon prêt</button>
-</div>
 </body>
 </html>
