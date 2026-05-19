@@ -1968,7 +1968,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
   </div>
   <!-- Sticky CTA step 3 (shown/hidden via JS) -->
   <div class="sim3-sticky" id="sim3StickyCta">
-    <button class="sim3-sticky-btn" onclick="go('apply')">Faire ma demande</button>
+    <button class="sim3-sticky-btn" onclick="goApplyFromSimulator()">Faire ma demande</button>
   </div>
 
 </div>
@@ -4892,6 +4892,24 @@ function toggleSrEdit(){
   r.style.display=isOpen?'block':'none';
   const sticky=document.getElementById('sr3StickyCta');
   if(sticky)sticky.style.display=isOpen?'block':'none';
+}
+function goApplyFromSimulator(){
+  var proj=simProjLabel||'';
+  var sAmtEl=document.getElementById('sAmt');
+  var sDurEl=document.getElementById('sDur');
+  var amt=sAmtEl?+sAmtEl.value||1000:1000;
+  var dur=(typeof sim3Durations!=='undefined'&&sim3Durations[sim3SelIdx])||( sDurEl?+sDurEl.value||12:12);
+  wProjSelected=proj;
+  var wAmtEl=document.getElementById('wAmt');
+  var wDurEl=document.getElementById('wDur');
+  var wAmtNum=document.getElementById('wAmtNum');
+  var wDurNum=document.getElementById('wDurNum');
+  if(wAmtEl){wAmtEl.value=amt;pct(wAmtEl);}
+  if(wDurEl){wDurEl.value=dur;pct(wDurEl);}
+  if(wAmtNum)wAmtNum.value=amt;
+  if(wDurNum)wDurNum.value=dur;
+  go('apply');
+  wNext(3);
 }
 function goApplyFromSim(){
   var _set=document.getElementById('srEditType');
