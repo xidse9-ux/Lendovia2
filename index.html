@@ -1169,17 +1169,19 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ─── LANG BAR (mobile) ─── */
-.lang-bar{
-  border-top:1px solid #edf0f5;padding:10px 16px;
-  display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:var(--white)
-}
-.lang-btn{
-  padding:5px 10px;border-radius:6px;font-size:.75rem;font-weight:600;
-  border:1px solid transparent;color:var(--mist);cursor:pointer;
-  transition:all .15s;background:transparent;letter-spacing:.01em
-}
-.lang-btn:hover{background:var(--surface);color:var(--slate)}
-.lang-btn.active{background:var(--teal);color:var(--white);border-color:var(--teal)}
+/* ── LANGUAGE DROPDOWN ── */
+.lang-drop{position:relative}
+.lang-drop-btn{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;font-size:.78rem;font-weight:600;color:var(--ink-soft);transition:background .15s,border-color .15s;white-space:nowrap}
+.lang-drop-btn:hover{background:var(--surface);border-color:var(--teal)}
+.lang-drop-menu{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 32px rgba(26,42,50,.13);min-width:148px;padding:6px;display:none;z-index:2000}
+.lang-drop-menu.open{display:block;animation:langDropIn .18s ease}
+@keyframes langDropIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.lang-drop-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;font-size:.8rem;font-weight:500;color:var(--ink-soft);cursor:pointer;transition:background .12s;width:100%;text-align:left;border:none;background:none}
+.lang-drop-item:hover{background:var(--surface)}
+.lang-drop-item.active{background:var(--teal-l);color:var(--teal);font-weight:700}
+/* language change fade */
+@keyframes langFade{from{opacity:.75}to{opacity:1}}
+.lang-fade *{animation:langFade .22s ease}
 
 /* ─── FADE-UP SCROLL ANIMATION ─── */
 .fade-up{opacity:0;transform:translateY(24px);transition:opacity .4s ease,transform .4s ease}
@@ -1631,7 +1633,26 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
       </svg>
     </a>
 
-    <div class="nav-right"></div>
+    <div class="nav-right">
+      <div class="lang-drop" id="langDrop">
+        <button class="lang-drop-btn" onclick="toggleLangDrop()" id="langDropBtn" aria-haspopup="true" aria-expanded="false">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="langDropLabel">🇫🇷 FR</span>
+          <svg width="9" height="6" viewBox="0 0 10 6" style="opacity:.5"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg>
+        </button>
+        <div class="lang-drop-menu" id="langDropMenu" role="menu">
+          <button class="lang-drop-item" onclick="setLang('fr')" data-lang="fr">🇫🇷 Français</button>
+          <button class="lang-drop-item" onclick="setLang('en')" data-lang="en">🇬🇧 English</button>
+          <button class="lang-drop-item" onclick="setLang('de')" data-lang="de">🇩🇪 Deutsch</button>
+          <button class="lang-drop-item" onclick="setLang('es')" data-lang="es">🇪🇸 Español</button>
+          <button class="lang-drop-item" onclick="setLang('it')" data-lang="it">🇮🇹 Italiano</button>
+          <button class="lang-drop-item" onclick="setLang('pt')" data-lang="pt">🇵🇹 Português</button>
+          <button class="lang-drop-item" onclick="setLang('sv')" data-lang="sv">🇸🇪 Svenska</button>
+          <button class="lang-drop-item" onclick="setLang('fi')" data-lang="fi">🇫🇮 Suomi</button>
+          <button class="lang-drop-item" onclick="setLang('sk')" data-lang="sk">🇸🇰 Slovenčina</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Desktop menu bar -->
@@ -1966,19 +1987,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
   </div>
 
 
-  <!-- LANG BAR -->
-  <div class="lang-bar" id="langBar">
-    <span style="font-size:.68rem;font-weight:700;color:var(--mist);letter-spacing:.05em;text-transform:uppercase;margin-right:6px">Langue</span>
-    <button class="lang-btn active" onclick="setLang('fr',this)">🇫🇷 FR</button>
-    <button class="lang-btn" onclick="setLang('en',this)">🇬🇧 EN</button>
-    <button class="lang-btn" onclick="setLang('de',this)">🇩🇪 DE</button>
-    <button class="lang-btn" onclick="setLang('es',this)">🇪🇸 ES</button>
-    <button class="lang-btn" onclick="setLang('it',this)">🇮🇹 IT</button>
-    <button class="lang-btn" onclick="setLang('pt',this)">🇵🇹 PT</button>
-    <button class="lang-btn" onclick="setLang('sv',this)">🇸🇪 SV</button>
-    <button class="lang-btn" onclick="setLang('fi',this)">🇫🇮 FI</button>
-    <button class="lang-btn" onclick="setLang('sk',this)">🇸🇰 SK</button>
-  </div>
+
 
 </div><!-- /home -->
 
@@ -5614,68 +5623,100 @@ fi:{'nav-sim':'Simulaattori','nav-about':'Tietoa meistä','nav-contact':'Ohje & 
 sk:{'nav-sim':'Simulátor','nav-about':'O nás','nav-contact':'Pomoc a kontakt','nav-contact2':'Kontakt','nav-faq':'FAQ','nav-home':'Domov','nav-apropos':'O nás','drw-btn':'Simulovať moju pôžičku','hero-title':'Financujte svoje projekty,<br><em>s úplným pokojom.</em>','hero-sim-h2':'Simulácia financovania','hero-sim-sub':'Rýchla odpoveď, bez záväzkov.','hero-sim-btn':'Simulovať moje financovanie','pp-eyebrow':'Naše riešenia','pp-title':'Financovanie pre každý projekt','pp-sub':'Riešenia šité na mieru pre vaše ambície.','card1-title':'Financujte svoj realitný projekt','card1-desc':'Uskutočnite kúpu nehnuteľnosti s flexibilnými riešeniami a konkurenčnými sadzbami.','card2-title':'Oživte svoju mobilitu','card2-desc':'Financujte nové alebo ojazdené vozidlo, motocykel alebo prechod na elektromobil.','card3-title':'Prestavajte svoj interiér','card3-desc':'Rekonštrukcia, prístavba, kuchyňa, kúpeľňa — transformujte svoj životný priestor.','card4-title':'Realizujte osobné projekty','card4-desc':'Cestovanie, štúdium, svadba, zdravie — financujeme všetky vaše dôležité životné projekty.','card-btn':'Zistiť viac','how-title':'Ako to funguje','how-sub':'Jasný a transparentný proces, od simulácie po vyplatenie prostriedkov.','step1-title':'Simulujte','step1-desc':'Odhadnite mesačné splátky za pár sekúnd. Bez záväzku, bez vplyvu na váš spis.','step2-title':'Podajte žiadosť','step2-desc':'Vyplňte náš bezpečný formulár za menej ako 5 minút so svojimi údajmi.','step3-title':'Analýza spisu','step3-desc':'Naši poradcovia preskúmajú vašu žiadosť a do 48 pracovných hodín vám pošlú odpoveď.','step4-title':'Vyplatenie prostriedkov','step4-desc':'Po prijatí a zákonnej lehote na rozmyslenie sú prostriedky prevedené priamo na váš účet.','ct-title':'Kontaktujte nás','ct-sub':'Náš viacjazyčný tím je k dispozícii na zodpovedanie všetkých vašich otázok.','ch-email':'E-mail','ch-email-hours':'Odpoveď do 24h','ch-tel':'Telefón','ch-tel-hours':'Po–Pia 9–18','cf-title':'Poslať správu','lbl-nom':'Meno','lbl-email':'E-mail','lbl-msg':'Správa','ph-nom':'Vaše meno','ph-email':'vas@email.com','ph-msg':'Vaša správa…','btn-send':'Odoslať','faq-title':'Často kladené otázky','faq-sub':'Nájdite odpovede na najčastejšie otázky o našich službách.','promo-tag':'Pevná RPMN','promo-range':'Od 1 000 € do 200 000 €','promo-cta':'Využiť túto ponuku','promo-legal':'Pre 25 000 € na 60 mesiacov, mesačná splátka 454,20 € a celková suma 27 252 €. Indikatívna simulácia, ponuka závisí od posúdenia žiadosti.','sim-lbl-project':'Váš projekt','sim-lbl-amount':'Požadovaná suma','sim-lbl-duration':'Doba splácania','sim-mois':'mesiacov','sim-trust-fast':'Rýchla odpoveď','sim-trust-free':'Bez záväzku','sim-trust-ssl':'SSL zabezpečený','sim-trust-rgpd':'V súlade s GDPR','badge-immo':'Nehnuteľnosti','badge-mobility':'Mobilita','badge-travaux':'Rekonštrukcia','badge-vie':'Životné projekty','bp-eyebrow':'Bankové partnerstvá','reviews-title':'Recenzie a skúsenosti','reviews-score':'<strong>Vynikajúci</strong> · 4,6 / 5 · +5 000 recenzií','reviews-btn':'Zobraziť všetky recenzie','sim-desk-btn':'Simulovať →','ph-amt-d':'Suma (€)','ph-dur-d':'Doba','sim-see':'Zobraziť simuláciu →','sim3-choose':'Vyberte si najvhodnejšiu ponuku','sim3-among':'Vyberte z 3 ponúk:','sim3-card-title':'Vaša personalizovaná simulácia','sim3-lbl-dur':'Doba','sim3-lbl-total':'Celková splatná suma <sup style="font-size:.65em">1</sup>','sim3-modify':'Zmeniť kritériá','sim3-note':'Naša ponuka pôžičky je upraviteľná','sim3-cta':'Podať žiadosť','res-monthly':'Odhadovaná mesačná splátka','res-monthly-d':'Mesačná splátka','res-project':'Projekt','res-amount':'Suma','res-dur':'Doba','res-cost':'Celkové náklady','res-cost-d':'Náklady','res-apply':'Podať žiadosť →','res-edit':'Upraviť simuláciu','res-edit-d':'Upraviť','legal-banner':'Úver je záväzok a musí byť splatený. Overte si svoju schopnosť splácania pred záväzkom.','sim-eyebrow':'Kalkulačka','sim-h1':'Kalkulátor pôžičky','sim-page-sub':'Odhadnite mesačné splátky za pár sekúnd.','step-lbl-1':'Projekt','step-lbl-2':'Simulácia','step-lbl-3':'Údaje','step-lbl-4':'Validácia','sim-back':'Späť','sim-adjust':'Upraviť simuláciu','sim-lbl-amt-eur':'Požadovaná suma (€)','sim-lbl-dur-mo':'Doba splácania (mesiacov)','sim-recalc':'Prepočítať','sim-cancel':'Zrušiť','sim-result-lbl':'Vaša simulácia','about-eyebrow':'Kto sme','about-h1':'O spoločnosti Lendovia','about-sub':'Finančná inštitúcia založená na transparentnosti a zodpovednosti.','about-stat-clients':'Obslúžení klienti','about-stat-pays':'Pokryté krajiny','about-stat-taux':'Pevná ročná sadzba','about-stat-delai':'Čas odozvy','about-mission':'Naše poslanie','about-mission-p1':'Lendovia je online platforma pre financovanie, ktorej poslaním je sprístupniť úver jednoduchšie, transparentnejšie a spravodlivejšie pre všetkých jednotlivcov a profesionálov v Európe.','about-mission-p2':'Náš multikultúrny tím, dostupný v 9 jazykoch, sprevádza každého klienta osobne od simulácie po vyplatenie prostriedkov.','val-transparency':'Transparentnosť','val-transparency-desc':'Sadzba zobrazená hneď, jasné podmienky, žiadne skryté poplatky.','val-responsibility':'Zodpovednosť','val-responsibility-desc':'Poskytujeme iba financovanie prispôsobené vašej skutočnej schopnosti splácania.','val-data':'Ochrana údajov','val-data-desc':'Všetky údaje sú šifrované a spracovávané v súlade s GDPR.'};
 
 var currentLang='fr';
+var LANG_META={
+  fr:{flag:'🇫🇷',code:'FR'},en:{flag:'🇬🇧',code:'EN'},de:{flag:'🇩🇪',code:'DE'},
+  es:{flag:'🇪🇸',code:'ES'},it:{flag:'🇮🇹',code:'IT'},pt:{flag:'🇵🇹',code:'PT'},
+  sv:{flag:'🇸🇪',code:'SV'},fi:{flag:'🇫🇮',code:'FI'},sk:{flag:'🇸🇰',code:'SK'}
+};
 
-/* ── LANGUAGE INIT: URL param → browser detection → default fr ── */
+/* ── LANGUAGE INIT: localStorage → URL ?lang= → browser → default fr ── */
 (function(){
-  var supported={'fr':1,'en':1,'de':1,'es':1,'it':1,'pt':1,'sv':1,'fi':1,'sk':1};
+  var supported=LANG_META;
   var map={'en-gb':'en','en-us':'en','en-au':'en','en-ca':'en',
-           'fr-be':'fr','fr-ch':'fr','fr-ca':'fr',
-           'de-at':'de','de-ch':'de',
+           'fr-be':'fr','fr-ch':'fr','fr-ca':'fr','de-at':'de','de-ch':'de',
            'es-mx':'es','es-ar':'es','es-co':'es','es-cl':'es',
-           'pt-br':'pt','pt-pt':'pt',
-           'sv-se':'sv','fi-fi':'fi','sk-sk':'sk'};
-
-  /* 1 — check ?lang= in URL */
-  var urlLang=(new URLSearchParams(location.search)).get('lang');
-  var detected=supported[urlLang]?urlLang:null;
-
-  /* 2 — fall back to browser preferences */
+           'pt-br':'pt','pt-pt':'pt','sv-se':'sv','fi-fi':'fi','sk-sk':'sk'};
+  var detected=null;
+  /* 1 — localStorage */
+  try{var ls=localStorage.getItem('lendovia_lang');if(supported[ls])detected=ls;}catch(e){}
+  /* 2 — URL ?lang= */
+  if(!detected){var ul=(new URLSearchParams(location.search)).get('lang');if(supported[ul])detected=ul;}
+  /* 3 — browser preferences */
   if(!detected){
     var langs=navigator.languages||[navigator.language||'fr'];
     for(var i=0;i<langs.length;i++){
-      var code=langs[i].toLowerCase();
-      if(supported[code]){detected=code;break;}
-      if(map[code]){detected=map[code];break;}
-      var short=code.split('-')[0];
-      if(supported[short]){detected=short;break;}
-      if(map[short]){detected=map[short];break;}
+      var c=langs[i].toLowerCase();
+      if(supported[c]){detected=c;break;}
+      if(map[c]){detected=map[c];break;}
+      var s=c.split('-')[0];
+      if(supported[s]){detected=s;break;}
+      if(map[s]){detected=map[s];break;}
     }
   }
-
   currentLang=detected||'fr';
-  document.querySelectorAll('.lang-btn').forEach(function(b){
-    var oc=b.getAttribute('onclick')||'';
-    if(oc.indexOf("'"+currentLang+"'")!==-1)b.classList.add('active');
-    else b.classList.remove('active');
-  });
+  _updateDropBtn(currentLang);
   applyLang(currentLang);
 }());
 
+function _updateDropBtn(lang){
+  var m=LANG_META[lang];
+  if(!m)return;
+  var lbl=document.getElementById('langDropLabel');
+  if(lbl)lbl.textContent=m.flag+' '+m.code;
+  document.querySelectorAll('.lang-drop-item').forEach(function(b){
+    b.classList.toggle('active',b.getAttribute('data-lang')===lang);
+  });
+}
+function toggleLangDrop(){
+  var menu=document.getElementById('langDropMenu');
+  var btn=document.getElementById('langDropBtn');
+  if(!menu)return;
+  var open=menu.classList.toggle('open');
+  if(btn)btn.setAttribute('aria-expanded',open?'true':'false');
+}
+document.addEventListener('click',function(e){
+  var drop=document.getElementById('langDrop');
+  if(drop&&!drop.contains(e.target)){
+    var menu=document.getElementById('langDropMenu');
+    var btn=document.getElementById('langDropBtn');
+    if(menu)menu.classList.remove('open');
+    if(btn)btn.setAttribute('aria-expanded','false');
+  }
+});
 function applyLang(lang){
   var dict=T[lang]||T['fr'];
+  /* subtle fade on all pages */
+  document.body.classList.add('lang-fade');
+  setTimeout(function(){document.body.classList.remove('lang-fade');},240);
   document.querySelectorAll('[data-i18n]').forEach(function(el){
     var k=el.getAttribute('data-i18n');
-    if(dict[k]!==undefined) el.textContent=dict[k];
+    if(dict[k]!==undefined)el.textContent=dict[k];
   });
   document.querySelectorAll('[data-i18n-html]').forEach(function(el){
     var k=el.getAttribute('data-i18n-html');
-    if(dict[k]!==undefined) el.innerHTML=dict[k];
+    if(dict[k]!==undefined)el.innerHTML=dict[k];
   });
   document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
     var k=el.getAttribute('data-i18n-ph');
-    if(dict[k]!==undefined) el.placeholder=dict[k];
+    if(dict[k]!==undefined)el.placeholder=dict[k];
   });
 }
-function setLang(lang,btn){
-  document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.remove('active');});
-  btn.classList.add('active');
+function setLang(lang){
+  if(!LANG_META[lang])return;
   currentLang=lang;
-  applyLang(lang);
-  /* update URL so the link is shareable */
+  _updateDropBtn(lang);
+  /* close menu */
+  var menu=document.getElementById('langDropMenu');
+  var btn=document.getElementById('langDropBtn');
+  if(menu)menu.classList.remove('open');
+  if(btn)btn.setAttribute('aria-expanded','false');
+  /* persist */
+  try{localStorage.setItem('lendovia_lang',lang);}catch(e){}
+  /* update URL */
   var sp=new URLSearchParams(location.search);
   sp.set('lang',lang);
-  var hash=location.hash;
-  history.replaceState(null,'',location.pathname+'?'+sp.toString()+(hash||''));
+  history.replaceState(null,'',location.pathname+'?'+sp.toString()+(location.hash||''));
+  applyLang(lang);
 }
 
 /* ── NAV SCROLL EFFECT ── */
