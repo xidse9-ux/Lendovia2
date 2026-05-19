@@ -1454,67 +1454,73 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
   .sim-trust-dot{color:rgba(94,114,137,.4)}
 }
 /* ─── PROJETS PREMIUM ─── */
-.projects-premium{padding:88px 20px 100px;background:var(--white)}
+.projects-premium{padding:88px 20px 104px;background:var(--white)}
 .pp-inner{max-width:1180px;margin:0 auto}
-.pp-head{text-align:center;margin-bottom:60px}
+.pp-head{text-align:center;margin-bottom:64px}
 .pp-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
 .pp-title{font-family:var(--ffs);font-size:2.5rem;color:var(--ink);margin-bottom:14px;line-height:1.15}
 .pp-sub{font-size:.95rem;color:var(--slate);max-width:480px;margin:0 auto;line-height:1.6}
 .pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .pp-card{
-  border-radius:24px;overflow:hidden;background:var(--white);
-  border:1px solid rgba(0,0,0,.055);
-  box-shadow:0 4px 20px rgba(26,35,50,.07);
-  cursor:pointer;transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s cubic-bezier(.4,0,.2,1);
+  border-radius:22px;overflow:hidden;background:var(--white);
+  border:1px solid rgba(0,0,0,.06);
+  box-shadow:0 2px 6px rgba(26,35,50,.04),0 8px 28px rgba(26,35,50,.07);
+  cursor:pointer;transition:transform .38s cubic-bezier(.34,1.4,.64,1),box-shadow .38s cubic-bezier(.4,0,.2,1);
   display:flex;flex-direction:column
 }
 .pp-card:hover{
-  transform:translateY(-10px);
-  box-shadow:0 32px 64px rgba(26,35,50,.15),0 8px 20px rgba(18,94,88,.09)
+  transform:translateY(-8px);
+  box-shadow:0 2px 6px rgba(26,35,50,.04),0 28px 60px rgba(26,35,50,.14),0 8px 20px rgba(18,94,88,.08)
 }
 .pp-card-img{
-  position:relative;height:260px;overflow:hidden;flex-shrink:0
+  position:relative;height:238px;overflow:hidden;flex-shrink:0
+}
+.pp-card-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.24) 0%,rgba(0,0,0,.04) 48%,transparent 72%);
+  pointer-events:none;z-index:1
 }
 .pp-card-img img{
   width:100%;height:100%;object-fit:cover;
-  transition:transform .7s cubic-bezier(.4,0,.2,1);display:block
+  transition:transform .75s cubic-bezier(.4,0,.2,1);display:block
 }
-.pp-card:hover .pp-card-img img{transform:scale(1.07)}
+.pp-card:hover .pp-card-img img{transform:scale(1.06)}
 .pp-card-badge{
-  position:absolute;top:16px;left:16px;
-  background:rgba(8,8,16,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  color:rgba(255,255,255,.9);font-size:.61rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
-  padding:5px 13px;border-radius:30px;border:1px solid rgba(255,255,255,.15)
+  position:absolute;top:16px;left:16px;z-index:2;
+  background:rgba(6,6,14,.44);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  color:rgba(255,255,255,.86);font-size:.59rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  padding:5px 12px;border-radius:30px;border:1px solid rgba(255,255,255,.11)
 }
-.pp-card-body{padding:28px 28px 32px;flex:1;display:flex;flex-direction:column}
-.pp-card-title{font-family:var(--ffs);font-size:1.22rem;color:var(--ink);line-height:1.3;margin:0 0 10px}
-.pp-card-desc{font-size:.84rem;color:var(--slate);line-height:1.65;margin:0 0 18px;flex:1}
-.pp-card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.pp-card-body{padding:26px 26px 30px;flex:1;display:flex;flex-direction:column}
+.pp-card-title{font-family:var(--ffs);font-size:1.26rem;color:var(--ink);line-height:1.24;margin:0 0 9px;letter-spacing:-.015em}
+.pp-card-desc{font-size:.83rem;color:#697282;line-height:1.72;margin:0 0 16px;flex:1}
+.pp-card-meta{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
 .pp-meta-item{
   display:inline-flex;align-items:center;
-  font-size:.71rem;font-weight:600;color:var(--teal);
-  background:var(--teal-l);padding:5px 12px;border-radius:20px
+  font-size:.69rem;font-weight:600;color:var(--teal);
+  background:transparent;padding:4px 11px;border-radius:20px;
+  border:1.5px solid rgba(18,94,88,.24)
 }
 .pp-meta-item svg{display:none}
 .pp-card-btn{
   display:inline-flex;align-items:center;gap:8px;
-  padding:12px 22px;border-radius:12px;
+  padding:11px 20px;border-radius:10px;
   background:var(--ink);color:white;
-  font-family:var(--ff);font-size:.82rem;font-weight:600;
+  font-family:var(--ff);font-size:.81rem;font-weight:600;letter-spacing:.01em;
   border:none;cursor:pointer;width:fit-content;
-  transition:background .22s cubic-bezier(.4,0,.2,1)
+  transition:background .22s cubic-bezier(.4,0,.2,1),gap .22s cubic-bezier(.34,1.4,.64,1)
 }
-.pp-card-btn svg{transition:transform .28s cubic-bezier(.34,1.4,.64,1)}
-.pp-card-btn:hover{background:var(--teal)}
-.pp-card-btn:hover svg{transform:translateX(5px)}
+.pp-card-btn svg{transition:transform .25s cubic-bezier(.34,1.4,.64,1)}
+.pp-card-btn:hover{background:var(--teal-d);gap:13px}
+.pp-card-btn:hover svg{transform:translateX(2px)}
 @media(max-width:900px){.pp-grid{grid-template-columns:1fr}}
 @media(max-width:767px){
-  .projects-premium{padding:56px 16px 64px}
+  .projects-premium{padding:56px 16px 68px}
   .pp-title{font-size:1.85rem}
-  .pp-card-img{height:210px}
+  .pp-card-img{height:195px}
   .pp-head{margin-bottom:40px}
-  .pp-grid{gap:20px}
-  .pp-card-body{padding:22px 20px 26px}
+  .pp-grid{gap:18px}
+  .pp-card-body{padding:20px 20px 24px}
 }
 
 /* ─── PAGES PROJET PREMIUM ─── */
@@ -1783,7 +1789,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <!-- Carte 1 : Immobilier -->
         <div class="pp-card" onclick="go('project-immo')">
           <div class="pp-card-img" style="background:linear-gradient(135deg,#0c4c47 0%,#125e58 50%,#1a7a72 100%)">
-            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80&auto=format&fit=crop" alt="Immobilier" loading="lazy" onerror="this.style.display='none'">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=85&auto=format&fit=crop" alt="Immobilier" loading="lazy" onerror="this.style.display='none'">
             <div class="pp-card-badge">Immobilier</div>
           </div>
           <div class="pp-card-body">
@@ -1800,7 +1806,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <!-- Carte 2 : Mobilité -->
         <div class="pp-card" onclick="go('project-mobilite')">
           <div class="pp-card-img" style="background:linear-gradient(135deg,#1a2332 0%,#2d3f5a 100%)">
-            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80&auto=format&fit=crop" alt="Mobilité" loading="lazy" onerror="this.style.display='none'">
+            <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&q=85&auto=format&fit=crop" alt="Mobilité" loading="lazy" onerror="this.style.display='none'">
             <div class="pp-card-badge">Mobilité</div>
           </div>
           <div class="pp-card-body">
@@ -1817,7 +1823,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <!-- Carte 3 : Travaux -->
         <div class="pp-card" onclick="go('project-travaux-premium')">
           <div class="pp-card-img" style="background:linear-gradient(135deg,#3d2b1f 0%,#6b4c35 100%)">
-            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80&auto=format&fit=crop" alt="Travaux" loading="lazy" onerror="this.style.display='none'">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=85&auto=format&fit=crop" alt="Travaux" loading="lazy" onerror="this.style.display='none'">
             <div class="pp-card-badge">Travaux</div>
           </div>
           <div class="pp-card-body">
@@ -1834,7 +1840,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <!-- Carte 4 : Projets de vie -->
         <div class="pp-card" onclick="go('project-vie')">
           <div class="pp-card-img" style="background:linear-gradient(135deg,#1e3a5f 0%,#2e5984 100%)">
-            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80&auto=format&fit=crop" alt="Projets de vie" loading="lazy" onerror="this.style.display='none'">
+            <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=85&auto=format&fit=crop" alt="Projets de vie" loading="lazy" onerror="this.style.display='none'">
             <div class="pp-card-badge">Projets de vie</div>
           </div>
           <div class="pp-card-body">
@@ -4757,7 +4763,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 <div class="page" id="p-project-immo">
   <div class="pj-hero" style="background:linear-gradient(150deg,var(--teal-d) 0%,var(--teal) 60%,var(--teal-m) 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=85&auto=format&fit=crop" alt="Immobilier" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1200&q=85&auto=format&fit=crop" alt="Immobilier" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -4832,7 +4838,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 <div class="page" id="p-project-mobilite">
   <div class="pj-hero" style="background:linear-gradient(150deg,#1a2332 0%,#2d3f5a 60%,#3d5a7a 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&q=85&auto=format&fit=crop" alt="Mobilité" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1200&q=85&auto=format&fit=crop" alt="Mobilité" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -4907,7 +4913,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 <div class="page" id="p-project-travaux-premium">
   <div class="pj-hero" style="background:linear-gradient(150deg,#3d2b1f 0%,#6b4c35 60%,#8a6347 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=85&auto=format&fit=crop" alt="Travaux" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1200&q=85&auto=format&fit=crop" alt="Travaux" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -4982,7 +4988,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 <div class="page" id="p-project-vie">
   <div class="pj-hero" style="background:linear-gradient(150deg,#1e3a5f 0%,#2e5984 60%,#3a6fa0 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=85&auto=format&fit=crop" alt="Projets de vie" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1200&q=85&auto=format&fit=crop" alt="Projets de vie" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
