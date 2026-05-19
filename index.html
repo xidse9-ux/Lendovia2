@@ -1451,6 +1451,96 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
   .sim-trust-line{font-size:.65rem;margin-top:8px;gap:5px;color:var(--slate)}
   .sim-trust-dot{color:rgba(94,114,137,.4)}
 }
+/* ─── PROJETS PREMIUM ─── */
+.projects-premium{padding:80px 20px;background:var(--white)}
+.pp-inner{max-width:1180px;margin:0 auto}
+.pp-head{text-align:center;margin-bottom:52px}
+.pp-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.pp-title{font-family:var(--ffs);font-size:2.4rem;color:var(--ink);margin-bottom:12px;line-height:1.15}
+.pp-sub{font-size:.95rem;color:var(--slate);max-width:480px;margin:0 auto;line-height:1.6}
+.pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pp-card{
+  border-radius:20px;overflow:hidden;background:var(--white);
+  border:1px solid rgba(0,0,0,.07);
+  box-shadow:0 2px 12px rgba(26,35,50,.06),0 0 0 0 rgba(18,94,88,0);
+  cursor:pointer;transition:transform .25s cubic-bezier(.4,0,.2,1),box-shadow .25s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column
+}
+.pp-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 48px rgba(26,35,50,.14),0 6px 16px rgba(18,94,88,.08)
+}
+.pp-card-img{
+  position:relative;height:220px;overflow:hidden;flex-shrink:0
+}
+.pp-card-img img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .4s cubic-bezier(.4,0,.2,1);display:block
+}
+.pp-card:hover .pp-card-img img{transform:scale(1.04)}
+.pp-card-badge{
+  position:absolute;top:14px;left:14px;
+  background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  color:white;font-size:.67rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.25)
+}
+.pp-card-body{padding:24px 24px 28px;flex:1;display:flex;flex-direction:column;gap:10px}
+.pp-card-title{font-family:var(--ffs);font-size:1.2rem;color:var(--ink);line-height:1.3;margin:0}
+.pp-card-desc{font-size:.84rem;color:var(--slate);line-height:1.6;margin:0;flex:1}
+.pp-card-meta{display:flex;flex-direction:column;gap:5px}
+.pp-meta-item{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.75rem;font-weight:600;color:var(--teal)
+}
+.pp-meta-item svg{flex-shrink:0;color:var(--teal)}
+.pp-card-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  margin-top:6px;padding:10px 18px;border-radius:10px;
+  background:var(--teal-l);color:var(--teal);
+  font-family:var(--ff);font-size:.82rem;font-weight:700;
+  border:none;cursor:pointer;width:fit-content;
+  transition:background .18s,transform .15s,color .18s
+}
+.pp-card-btn:hover{background:var(--teal);color:white;transform:translateX(2px)}
+@media(max-width:900px){.pp-grid{grid-template-columns:1fr}}
+@media(max-width:767px){
+  .projects-premium{padding:52px 16px}
+  .pp-title{font-size:1.8rem}
+  .pp-card-img{height:180px}
+  .pp-head{margin-bottom:36px}
+  .pp-grid{gap:18px}
+}
+
+/* ─── PAGES PROJET PREMIUM ─── */
+.pj-hero{position:relative;min-height:420px;display:flex;align-items:flex-end;overflow:hidden}
+.pj-hero-img-wrap{position:absolute;inset:0}
+.pj-hero-img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.pj-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65) 0%,rgba(0,0,0,.2) 60%,transparent 100%)}
+.pj-hero-content{position:relative;z-index:2;padding:32px 24px 40px;max-width:700px;margin:0 auto;width:100%}
+.pj-back{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);color:white;font-size:.8rem;font-weight:600;padding:7px 14px;border-radius:20px;cursor:pointer;margin-bottom:20px;transition:background .15s}
+.pj-back:hover{background:rgba(255,255,255,.25)}
+.pj-hero-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:8px}
+.pj-hero-title{font-family:var(--ffs);font-size:2.2rem;color:white;line-height:1.15;margin-bottom:10px}
+.pj-hero-sub{font-size:.92rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:24px;max-width:480px}
+.pj-hero-cta{padding:13px 28px;background:white;color:var(--teal);border-radius:10px;font-size:.9rem;font-weight:700;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.pj-hero-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.pj-body{max-width:700px;margin:0 auto;padding:48px 20px 64px}
+.pj-section-title{font-family:var(--ffs);font-size:1.5rem;color:var(--ink);margin-bottom:28px}
+.pj-features{display:flex;flex-direction:column;gap:20px}
+.pj-feature{display:flex;align-items:flex-start;gap:16px}
+.pj-feat-icon{width:44px;height:44px;border-radius:12px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0}
+.pj-feat-title{font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:3px}
+.pj-feat-desc{font-size:.82rem;color:var(--slate);line-height:1.55}
+.pj-cta-block{margin-top:48px;padding:32px 28px;background:var(--teal-l);border-radius:16px;text-align:center}
+.pj-cta-block h3{font-family:var(--ffs);font-size:1.3rem;color:var(--ink);margin-bottom:8px}
+.pj-cta-block p{font-size:.85rem;color:var(--slate);margin-bottom:20px}
+.pj-cta-btn{padding:13px 28px;background:var(--teal-d);color:white;border-radius:10px;font-size:.9rem;font-weight:700;border:none;cursor:pointer;transition:background .15s,transform .15s;box-shadow:0 4px 14px rgba(18,94,88,.3)}
+.pj-cta-btn:hover{background:var(--teal);transform:translateY(-2px)}
+@media(max-width:767px){
+  .pj-hero{min-height:340px}
+  .pj-hero-title{font-size:1.7rem}
+  .pj-body{padding:36px 16px 48px}
+}
 </style>
 </head>
 <body>
@@ -1654,54 +1744,90 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
     </div>
   </div><!-- /hero -->
 
-  <!-- SECTION: PROJECT CHOICE -->
-  <div class="project-section">
-    <h2>Un crédit pour tous vos projets</h2>
-    <p class="sub">Sélectionnez votre projet pour simuler en quelques clics</p>
-    <div class="project-grid">
-      <div class="project-card" onclick="selectProject(this,'Famille &amp; loisirs')">
-        <div class="project-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-        <span class="project-card-label">Famille &amp; loisirs</span>
+  <!-- Section 4 projets premium -->
+  <section class="projects-premium" id="projects-premium">
+    <div class="pp-inner">
+      <div class="pp-head">
+        <div class="pp-label">Nos solutions</div>
+        <h2 class="pp-title">Un financement pour chaque projet</h2>
+        <p class="pp-sub">Des solutions sur mesure, pensées pour vos ambitions.</p>
       </div>
-      <div class="project-card" onclick="selectProject(this,'Mobilité')">
-        <div class="project-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17H3a2 2 0 0 1-2-2V9l3-6h14l3 6v6a2 2 0 0 1-2 2h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
-        <span class="project-card-label">Mobilité</span>
-      </div>
-      <div class="project-card" onclick="selectProject(this,'Travaux')">
-        <div class="project-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-        <span class="project-card-label">Travaux</span>
-      </div>
-      <div class="project-card" onclick="selectProject(this,'Immobilier')">
-        <div class="project-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/><path d="M1 9h22"/></svg></div>
-        <span class="project-card-label">Immobilier</span>
-      </div>
-      <div class="project-card" onclick="selectProject(this,'Voyage')">
-        <div class="project-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <span class="project-card-label">Voyage</span>
-      </div>
-      <div class="project-card" onclick="selectProject(this,'Santé')">
-        <div class="project-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
-        <span class="project-card-label">Santé</span>
-      </div>
-      <div class="project-card" onclick="selectProject(this,'Études')">
-        <div class="project-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
-        <span class="project-card-label">Études</span>
-      </div>
-      <div class="project-card" onclick="selectProject(this,'Professionnel')">
-        <div class="project-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
-        <span class="project-card-label">Professionnel</span>
-      </div>
-      <div class="project-card" onclick="selectProject(this,'Transition écologique')">
-        <div class="project-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12"/><path d="M5 3s1 8 7 9 7-9 7-9"/><path d="M5 12s1 5 7 6 7-6 7-6"/></svg></div>
-        <span class="project-card-label">Transition écologique</span>
-      </div>
-      <div class="project-card" onclick="selectProject(this,'Regroupement de crédits')">
-        <div class="project-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
-        <span class="project-card-label">Regroupement de crédits</span>
+      <div class="pp-grid">
+
+        <!-- Carte 1 : Immobilier -->
+        <div class="pp-card" onclick="go('project-immo')">
+          <div class="pp-card-img" style="background:linear-gradient(135deg,#0c4c47 0%,#125e58 50%,#1a7a72 100%)">
+            <img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?w=800&q=80&auto=format&fit=crop" alt="Immobilier" loading="lazy" onerror="this.style.display='none'">
+            <div class="pp-card-badge">Immobilier</div>
+          </div>
+          <div class="pp-card-body">
+            <h3 class="pp-card-title">Financez votre projet immobilier</h3>
+            <p class="pp-card-desc">Concrétisez l'achat de votre bien avec des solutions flexibles et des taux compétitifs.</p>
+            <div class="pp-card-meta">
+              <span class="pp-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Jusqu'à 200 000 €</span>
+              <span class="pp-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>TAEG fixe 3,5 %</span>
+            </div>
+            <button class="pp-card-btn" onclick="event.stopPropagation();go('project-immo')">En savoir plus <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Carte 2 : Mobilité -->
+        <div class="pp-card" onclick="go('project-mobilite')">
+          <div class="pp-card-img" style="background:linear-gradient(135deg,#1a2332 0%,#2d3f5a 100%)">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80&auto=format&fit=crop" alt="Mobilité" loading="lazy" onerror="this.style.display='none'">
+            <div class="pp-card-badge">Mobilité</div>
+          </div>
+          <div class="pp-card-body">
+            <h3 class="pp-card-title">Donnez vie à votre mobilité</h3>
+            <p class="pp-card-desc">Financez votre véhicule neuf ou d'occasion, moto, ou transition vers l'électrique.</p>
+            <div class="pp-card-meta">
+              <span class="pp-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Dès 1 000 €</span>
+              <span class="pp-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Réponse sous 24h</span>
+            </div>
+            <button class="pp-card-btn" onclick="event.stopPropagation();go('project-mobilite')">En savoir plus <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Carte 3 : Travaux -->
+        <div class="pp-card" onclick="go('project-travaux-premium')">
+          <div class="pp-card-img" style="background:linear-gradient(135deg,#3d2b1f 0%,#6b4c35 100%)">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80&auto=format&fit=crop" alt="Travaux" loading="lazy" onerror="this.style.display='none'">
+            <div class="pp-card-badge">Travaux</div>
+          </div>
+          <div class="pp-card-body">
+            <h3 class="pp-card-title">Réinventez votre intérieur</h3>
+            <p class="pp-card-desc">Rénovation, extension, cuisine, salle de bain — transformez votre espace de vie.</p>
+            <div class="pp-card-meta">
+              <span class="pp-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>De 1 000 € à 75 000 €</span>
+              <span class="pp-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Sans caution</span>
+            </div>
+            <button class="pp-card-btn" onclick="event.stopPropagation();go('project-travaux-premium')">En savoir plus <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Carte 4 : Projets de vie -->
+        <div class="pp-card" onclick="go('project-vie')">
+          <div class="pp-card-img" style="background:linear-gradient(135deg,#1e3a5f 0%,#2e5984 100%)">
+            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80&auto=format&fit=crop" alt="Projets de vie" loading="lazy" onerror="this.style.display='none'">
+            <div class="pp-card-badge">Projets de vie</div>
+          </div>
+          <div class="pp-card-body">
+            <h3 class="pp-card-title">Réalisez vos projets personnels</h3>
+            <p class="pp-card-desc">Voyage, études, mariage, santé — nous finançons tous vos projets de vie importants.</p>
+            <div class="pp-card-meta">
+              <span class="pp-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>100 % en ligne</span>
+              <span class="pp-meta-item"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Sans justificatif d'usage</span>
+            </div>
+            <button class="pp-card-btn" onclick="event.stopPropagation();go('project-vie')">En savoir plus <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          </div>
+        </div>
+
       </div>
     </div>
-    <!-- Trustpilot badge -->
-    <div style="text-align:center;margin-top:32px;padding-top:28px;border-top:1px solid var(--border)">
+  </section>
+
+  <!-- Trustpilot badge -->
+  <div style="text-align:center;margin-top:32px;padding-top:28px;border-top:1px solid var(--border);padding-left:20px;padding-right:20px;padding-bottom:20px">
       <h2 style="font-family:var(--ffs);font-size:1.9rem;color:var(--ink);margin:0 0 20px;line-height:1.2">Avis &amp; témoignages</h2>
       <div class="tp-badge" onclick="go('avis')" style="display:inline-flex;margin-bottom:18px">
         <div class="tp-badge-header">
