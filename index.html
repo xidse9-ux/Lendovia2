@@ -4378,7 +4378,7 @@ function go(id, push=true){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const el=document.getElementById(PAGES[id]);
   if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
-  if(id==='simulator')doSim();
+  if(id==='simulator'){doSim();simGoStep(1);}
   // Masque le CTA sticky du simulateur (hors .page) quand on quitte la page
   if(id!=='simulator'){
     const s=document.getElementById('sim3StickyCta');
