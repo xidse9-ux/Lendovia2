@@ -4475,9 +4475,12 @@ function sr3UpdateResult(){
 
 /* ── HOME QUICK SIMULATOR ── */
 function homeSimulate(){
-  const type=document.getElementById('mobileType')?.value||document.getElementById('homeType')?.value||'';
-  const amtRaw=document.getElementById('mobileAmt')?.value||document.getElementById('homeAmt')?.value||'';
-  const durRaw=document.getElementById('mobileDur')?.value||document.getElementById('homeDur')?.value||'';
+  var _mt=document.getElementById('mobileType'),_ht=document.getElementById('homeType');
+  const type=(_mt&&_mt.value)||(_ht&&_ht.value)||'';
+  var _ma=document.getElementById('mobileAmt'),_ha=document.getElementById('homeAmt');
+  const amtRaw=(_ma&&_ma.value)||(_ha&&_ha.value)||'';
+  var _md=document.getElementById('mobileDur'),_hd=document.getElementById('homeDur');
+  const durRaw=(_md&&_md.value)||(_hd&&_hd.value)||'';
   const amt=+amtRaw;
   const dur=+durRaw;
   if(!type){showToast('Veuillez sélectionner un type de projet.');return;}
@@ -4528,10 +4531,12 @@ function toggleSrEdit(){
   if(sticky)sticky.style.display=isOpen?'block':'none';
 }
 function goApplyFromSim(){
-  const type=document.getElementById('srEditType')?.value||'';
-  const amt=+(document.getElementById('srEditAmt')?.value||25000);
-  // Use the tab-selected duration if available
-  const dur=typeof sr3Durations!=='undefined'?sr3Durations[sr3SelIdx]:(+(document.getElementById('srEditDur')?.value||60));
+  var _set=document.getElementById('srEditType');
+  const type=(_set&&_set.value)||'';
+  var _sea=document.getElementById('srEditAmt');
+  const amt=+(_sea&&_sea.value||25000);
+  var _sed=document.getElementById('srEditDur');
+  const dur=typeof sr3Durations!=='undefined'?sr3Durations[sr3SelIdx]:+(_sed&&_sed.value||60);
   // Synchronise les variables du wizard pour que wNext(3) lise les bonnes valeurs
   wProjSelected=type;
   const wAmtEl=document.getElementById('wAmt');
@@ -4605,7 +4610,8 @@ let simProjLabel='';
 function simSelectProj(el){
   document.querySelectorAll('.sim-proj-card').forEach(c=>c.classList.remove('active'));
   el.classList.add('active');
-  simProjLabel=el.querySelector('.plabel')?.textContent.trim()||'';
+  var _pl=el.querySelector('.plabel');
+  simProjLabel=_pl?_pl.textContent.trim():'';
 }
 
 /* ── SIM STEP 3 ── */
@@ -4765,7 +4771,7 @@ function wNext(step){
 function wBack(step){wNext(step);}
 function wSubmit(){
   const req=['fLn','fFn','fEm','fPh','fCo'];
-  if(req.some(id=>!document.getElementById(id)?.value.trim())){showToast('Veuillez remplir tous les champs obligatoires.');return;}
+  if(req.some(function(id){var e=document.getElementById(id);return !e||!e.value.trim();})){showToast('Veuillez remplir tous les champs obligatoires.');return;}
   wNext(4);
 }
 
