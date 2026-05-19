@@ -55,6 +55,8 @@ img{display:block;max-width:100%}
 /* ─── PAGE ROUTER ─── */
 .page{display:none}
 .page.active{display:block}
+.page.active{animation:pgFadeIn .28s ease}
+@keyframes pgFadeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 
 /* ─── LEGAL BANNER ─── */
 .legal-banner{
@@ -1452,97 +1454,118 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
   .sim-trust-dot{color:rgba(94,114,137,.4)}
 }
 /* ─── PROJETS PREMIUM ─── */
-.projects-premium{padding:80px 20px;background:var(--white)}
+.projects-premium{padding:88px 20px 100px;background:var(--white)}
 .pp-inner{max-width:1180px;margin:0 auto}
-.pp-head{text-align:center;margin-bottom:52px}
+.pp-head{text-align:center;margin-bottom:60px}
 .pp-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
-.pp-title{font-family:var(--ffs);font-size:2.4rem;color:var(--ink);margin-bottom:12px;line-height:1.15}
+.pp-title{font-family:var(--ffs);font-size:2.5rem;color:var(--ink);margin-bottom:14px;line-height:1.15}
 .pp-sub{font-size:.95rem;color:var(--slate);max-width:480px;margin:0 auto;line-height:1.6}
-.pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.pp-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .pp-card{
-  border-radius:20px;overflow:hidden;background:var(--white);
-  border:1px solid rgba(0,0,0,.07);
-  box-shadow:0 2px 12px rgba(26,35,50,.06),0 0 0 0 rgba(18,94,88,0);
-  cursor:pointer;transition:transform .25s cubic-bezier(.4,0,.2,1),box-shadow .25s cubic-bezier(.4,0,.2,1);
+  border-radius:24px;overflow:hidden;background:var(--white);
+  border:1px solid rgba(0,0,0,.055);
+  box-shadow:0 4px 20px rgba(26,35,50,.07);
+  cursor:pointer;transition:transform .35s cubic-bezier(.34,1.4,.64,1),box-shadow .35s cubic-bezier(.4,0,.2,1);
   display:flex;flex-direction:column
 }
 .pp-card:hover{
-  transform:translateY(-6px);
-  box-shadow:0 20px 48px rgba(26,35,50,.14),0 6px 16px rgba(18,94,88,.08)
+  transform:translateY(-10px);
+  box-shadow:0 32px 64px rgba(26,35,50,.15),0 8px 20px rgba(18,94,88,.09)
 }
 .pp-card-img{
-  position:relative;height:220px;overflow:hidden;flex-shrink:0
+  position:relative;height:260px;overflow:hidden;flex-shrink:0
 }
 .pp-card-img img{
   width:100%;height:100%;object-fit:cover;
-  transition:transform .4s cubic-bezier(.4,0,.2,1);display:block
+  transition:transform .7s cubic-bezier(.4,0,.2,1);display:block
 }
-.pp-card:hover .pp-card-img img{transform:scale(1.04)}
+.pp-card:hover .pp-card-img img{transform:scale(1.07)}
 .pp-card-badge{
-  position:absolute;top:14px;left:14px;
-  background:rgba(255,255,255,.18);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  color:white;font-size:.67rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
-  padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.25)
+  position:absolute;top:16px;left:16px;
+  background:rgba(8,8,16,.38);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  color:rgba(255,255,255,.9);font-size:.61rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;
+  padding:5px 13px;border-radius:30px;border:1px solid rgba(255,255,255,.15)
 }
-.pp-card-body{padding:24px 24px 28px;flex:1;display:flex;flex-direction:column;gap:10px}
-.pp-card-title{font-family:var(--ffs);font-size:1.2rem;color:var(--ink);line-height:1.3;margin:0}
-.pp-card-desc{font-size:.84rem;color:var(--slate);line-height:1.6;margin:0;flex:1}
-.pp-card-meta{display:flex;flex-direction:column;gap:5px}
+.pp-card-body{padding:28px 28px 32px;flex:1;display:flex;flex-direction:column}
+.pp-card-title{font-family:var(--ffs);font-size:1.22rem;color:var(--ink);line-height:1.3;margin:0 0 10px}
+.pp-card-desc{font-size:.84rem;color:var(--slate);line-height:1.65;margin:0 0 18px;flex:1}
+.pp-card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
 .pp-meta-item{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:.75rem;font-weight:600;color:var(--teal)
+  display:inline-flex;align-items:center;
+  font-size:.71rem;font-weight:600;color:var(--teal);
+  background:var(--teal-l);padding:5px 12px;border-radius:20px
 }
-.pp-meta-item svg{flex-shrink:0;color:var(--teal)}
+.pp-meta-item svg{display:none}
 .pp-card-btn{
-  display:inline-flex;align-items:center;gap:7px;
-  margin-top:6px;padding:10px 18px;border-radius:10px;
-  background:var(--teal-l);color:var(--teal);
-  font-family:var(--ff);font-size:.82rem;font-weight:700;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 22px;border-radius:12px;
+  background:var(--ink);color:white;
+  font-family:var(--ff);font-size:.82rem;font-weight:600;
   border:none;cursor:pointer;width:fit-content;
-  transition:background .18s,transform .15s,color .18s
+  transition:background .22s cubic-bezier(.4,0,.2,1)
 }
-.pp-card-btn:hover{background:var(--teal);color:white;transform:translateX(2px)}
+.pp-card-btn svg{transition:transform .28s cubic-bezier(.34,1.4,.64,1)}
+.pp-card-btn:hover{background:var(--teal)}
+.pp-card-btn:hover svg{transform:translateX(5px)}
 @media(max-width:900px){.pp-grid{grid-template-columns:1fr}}
 @media(max-width:767px){
-  .projects-premium{padding:52px 16px}
-  .pp-title{font-size:1.8rem}
-  .pp-card-img{height:180px}
-  .pp-head{margin-bottom:36px}
-  .pp-grid{gap:18px}
+  .projects-premium{padding:56px 16px 64px}
+  .pp-title{font-size:1.85rem}
+  .pp-card-img{height:210px}
+  .pp-head{margin-bottom:40px}
+  .pp-grid{gap:20px}
+  .pp-card-body{padding:22px 20px 26px}
 }
 
 /* ─── PAGES PROJET PREMIUM ─── */
-.pj-hero{position:relative;min-height:420px;display:flex;align-items:flex-end;overflow:hidden}
+.pj-hero{position:relative;min-height:480px;display:flex;align-items:flex-end;overflow:hidden}
 .pj-hero-img-wrap{position:absolute;inset:0}
-.pj-hero-img{width:100%;height:100%;object-fit:cover;opacity:.55}
-.pj-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.65) 0%,rgba(0,0,0,.2) 60%,transparent 100%)}
-.pj-hero-content{position:relative;z-index:2;padding:32px 24px 40px;max-width:700px;margin:0 auto;width:100%}
-.pj-back{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.15);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);color:white;font-size:.8rem;font-weight:600;padding:7px 14px;border-radius:20px;cursor:pointer;margin-bottom:20px;transition:background .15s}
-.pj-back:hover{background:rgba(255,255,255,.25)}
-.pj-hero-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:8px}
-.pj-hero-title{font-family:var(--ffs);font-size:2.2rem;color:white;line-height:1.15;margin-bottom:10px}
-.pj-hero-sub{font-size:.92rem;color:rgba(255,255,255,.8);line-height:1.6;margin-bottom:24px;max-width:480px}
-.pj-hero-cta{padding:13px 28px;background:white;color:var(--teal);border-radius:10px;font-size:.9rem;font-weight:700;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.pj-hero-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
-.pj-body{max-width:700px;margin:0 auto;padding:48px 20px 64px}
-.pj-section-title{font-family:var(--ffs);font-size:1.5rem;color:var(--ink);margin-bottom:28px}
-.pj-features{display:flex;flex-direction:column;gap:20px}
+.pj-hero-img{width:100%;height:100%;object-fit:cover;opacity:.62}
+.pj-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.74) 0%,rgba(0,0,0,.22) 55%,transparent 100%)}
+.pj-hero-content{position:relative;z-index:2;padding:36px 28px 56px;max-width:700px;margin:0 auto;width:100%}
+.pj-back{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);color:white;font-size:.8rem;font-weight:600;padding:8px 16px;border-radius:24px;cursor:pointer;margin-bottom:24px;transition:background .2s}
+.pj-back:hover{background:rgba(255,255,255,.22)}
+.pj-hero-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:10px}
+.pj-hero-title{font-family:var(--ffs);font-size:2.7rem;color:white;line-height:1.1;margin-bottom:12px}
+.pj-hero-sub{font-size:.94rem;color:rgba(255,255,255,.76);line-height:1.65;margin-bottom:28px;max-width:500px}
+.pj-hero-cta{padding:15px 34px;background:white;color:var(--teal);border-radius:12px;font-size:.92rem;font-weight:700;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+.pj-hero-cta:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.28)}
+.pj-body{max-width:700px;margin:0 auto;padding:52px 24px 80px}
+.pj-section{margin-bottom:44px;padding-bottom:40px;border-bottom:1px solid var(--border)}
+.pj-section-title{font-family:var(--ffs);font-size:1.45rem;color:var(--ink);margin-bottom:28px}
+.pj-features{display:flex;flex-direction:column;gap:22px}
 .pj-feature{display:flex;align-items:flex-start;gap:16px}
-.pj-feat-icon{width:44px;height:44px;border-radius:12px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0}
-.pj-feat-title{font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:3px}
-.pj-feat-desc{font-size:.82rem;color:var(--slate);line-height:1.55}
-.pj-cta-block{margin-top:48px;padding:32px 28px;background:var(--teal-l);border-radius:16px;text-align:center}
-.pj-cta-block h3{font-family:var(--ffs);font-size:1.3rem;color:var(--ink);margin-bottom:8px}
-.pj-cta-block p{font-size:.85rem;color:var(--slate);margin-bottom:20px}
-.pj-cta-btn{padding:13px 28px;background:var(--teal-d);color:white;border-radius:10px;font-size:.9rem;font-weight:700;border:none;cursor:pointer;transition:background .15s,transform .15s;box-shadow:0 4px 14px rgba(18,94,88,.3)}
-.pj-cta-btn:hover{background:var(--teal);transform:translateY(-2px)}
-.pj-desc{margin-bottom:40px;padding-bottom:36px;border-bottom:1px solid var(--border)}
+.pj-feat-icon{width:46px;height:46px;border-radius:14px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0}
+.pj-feat-title{font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.pj-feat-desc{font-size:.83rem;color:var(--slate);line-height:1.6}
+.pj-cta-block{padding:36px 32px;background:linear-gradient(135deg,var(--teal-d),var(--teal));border-radius:20px;text-align:center}
+.pj-cta-block h3{font-family:var(--ffs);font-size:1.45rem;color:white;margin-bottom:8px}
+.pj-cta-block p{font-size:.87rem;color:rgba(255,255,255,.8);margin-bottom:24px}
+.pj-cta-btn{padding:14px 32px;background:white;color:var(--teal);border-radius:12px;font-size:.92rem;font-weight:700;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.pj-cta-btn:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.22)}
+.pj-desc{margin-bottom:0;padding-bottom:0;border-bottom:none}
 .pj-desc-title{font-family:var(--ffs);font-size:1.25rem;color:var(--ink);margin-bottom:14px}
-.pj-desc p{font-size:.97rem;color:var(--slate);line-height:1.8;margin:0}
+.pj-desc p{font-size:.97rem;color:var(--slate);line-height:1.82;margin:0}
+.pj-stats{display:flex;gap:0;margin-bottom:0;padding-bottom:0}
+.pj-stat-item{flex:1;padding:0 16px;border-right:1px solid var(--border)}
+.pj-stat-item:first-child{padding-left:0}
+.pj-stat-item:last-child{border-right:none;padding-right:0}
+.pj-stat-num{font-family:var(--ffs);font-size:1.9rem;color:var(--teal);line-height:1;margin-bottom:5px}
+.pj-stat-label{font-size:.74rem;color:var(--slate);font-weight:500;line-height:1.4}
+.pj-steps-title{font-family:var(--ffs);font-size:1.45rem;color:var(--ink);margin-bottom:24px}
+.pj-steps-list{display:flex;flex-direction:column;gap:20px}
+.pj-step{display:flex;align-items:flex-start;gap:16px}
+.pj-step-num{width:34px;height:34px;border-radius:50%;background:var(--teal);color:white;font-size:.82rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
+.pj-step-title{font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.pj-step-desc{font-size:.83rem;color:var(--slate);line-height:1.55}
 @media(max-width:767px){
-  .pj-hero{min-height:340px}
-  .pj-hero-title{font-size:1.7rem}
-  .pj-body{padding:36px 16px 48px}
+  .pj-hero{min-height:360px}
+  .pj-hero-title{font-size:1.9rem}
+  .pj-hero-content{padding:28px 20px 44px}
+  .pj-body{padding:40px 16px 60px}
+  .pj-stats{flex-wrap:wrap;gap:20px}
+  .pj-stat-item{flex:none;width:calc(50% - 10px);border-right:none;padding:0}
+  .pj-cta-block{padding:28px 20px}
 }
 </style>
 </head>
@@ -1760,7 +1783,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <!-- Carte 1 : Immobilier -->
         <div class="pp-card" onclick="go('project-immo')">
           <div class="pp-card-img" style="background:linear-gradient(135deg,#0c4c47 0%,#125e58 50%,#1a7a72 100%)">
-            <img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?w=800&q=80&auto=format&fit=crop" alt="Immobilier" loading="lazy" onerror="this.style.display='none'">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80&auto=format&fit=crop" alt="Immobilier" loading="lazy" onerror="this.style.display='none'">
             <div class="pp-card-badge">Immobilier</div>
           </div>
           <div class="pp-card-body">
@@ -1777,7 +1800,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <!-- Carte 2 : Mobilité -->
         <div class="pp-card" onclick="go('project-mobilite')">
           <div class="pp-card-img" style="background:linear-gradient(135deg,#1a2332 0%,#2d3f5a 100%)">
-            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80&auto=format&fit=crop" alt="Mobilité" loading="lazy" onerror="this.style.display='none'">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80&auto=format&fit=crop" alt="Mobilité" loading="lazy" onerror="this.style.display='none'">
             <div class="pp-card-badge">Mobilité</div>
           </div>
           <div class="pp-card-body">
@@ -1794,7 +1817,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <!-- Carte 3 : Travaux -->
         <div class="pp-card" onclick="go('project-travaux-premium')">
           <div class="pp-card-img" style="background:linear-gradient(135deg,#3d2b1f 0%,#6b4c35 100%)">
-            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=80&auto=format&fit=crop" alt="Travaux" loading="lazy" onerror="this.style.display='none'">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80&auto=format&fit=crop" alt="Travaux" loading="lazy" onerror="this.style.display='none'">
             <div class="pp-card-badge">Travaux</div>
           </div>
           <div class="pp-card-body">
@@ -1811,7 +1834,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <!-- Carte 4 : Projets de vie -->
         <div class="pp-card" onclick="go('project-vie')">
           <div class="pp-card-img" style="background:linear-gradient(135deg,#1e3a5f 0%,#2e5984 100%)">
-            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80&auto=format&fit=crop" alt="Projets de vie" loading="lazy" onerror="this.style.display='none'">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=80&auto=format&fit=crop" alt="Projets de vie" loading="lazy" onerror="this.style.display='none'">
             <div class="pp-card-badge">Projets de vie</div>
           </div>
           <div class="pp-card-body">
@@ -4734,7 +4757,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 <div class="page" id="p-project-immo">
   <div class="pj-hero" style="background:linear-gradient(150deg,var(--teal-d) 0%,var(--teal) 60%,var(--teal-m) 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?w=1200&q=85&auto=format&fit=crop" alt="Immobilier" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&q=85&auto=format&fit=crop" alt="Immobilier" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -4746,10 +4769,29 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
     </div>
   </div>
   <div class="pj-body">
-    <div class="pj-desc">
-      <h2 class="pj-desc-title">À propos de ce financement</h2>
-      <p>Lendovia accompagne votre projet immobilier avec des solutions de financement adaptées à votre situation. Que vous souhaitiez acquérir votre résidence principale, investir dans un bien locatif ou financer une résidence secondaire, nous étudions votre dossier avec soin et vous proposons une offre sur mesure. Notre taux fixe de 3,5 % annuel vous garantit des mensualités stables sur toute la durée de votre emprunt, sans mauvaise surprise.</p>
+    <!-- Bloc description -->
+    <div class="pj-section">
+      <div class="pj-desc">
+        <h2 class="pj-desc-title">À propos de ce financement</h2>
+        <p>Lendovia accompagne votre projet immobilier avec des solutions de financement adaptées à votre situation. Que vous souhaitiez acquérir votre résidence principale, investir dans un bien locatif ou financer une résidence secondaire, nous étudions votre dossier avec soin et vous proposons une offre sur mesure. Notre taux fixe de 3,5 % annuel vous garantit des mensualités stables sur toute la durée de votre emprunt, sans mauvaise surprise.</p>
+      </div>
+      <!-- Chiffres clés -->
+      <div class="pj-stats" style="margin-top:28px;padding-top:28px;border-top:1px solid var(--border)">
+        <div class="pj-stat-item">
+          <div class="pj-stat-num">200 000 €</div>
+          <div class="pj-stat-label">Montant maximum</div>
+        </div>
+        <div class="pj-stat-item">
+          <div class="pj-stat-num">3,5 %</div>
+          <div class="pj-stat-label">TAEG fixe annuel</div>
+        </div>
+        <div class="pj-stat-item">
+          <div class="pj-stat-num">300</div>
+          <div class="pj-stat-label">Mois maximum</div>
+        </div>
+      </div>
     </div>
+    <!-- Avantages -->
     <div class="pj-section">
       <h2 class="pj-section-title">Pourquoi choisir Lendovia ?</h2>
       <div class="pj-features">
@@ -4759,6 +4801,25 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="pj-feat-title">100 % sécurisé</div><div class="pj-feat-desc">Conforme RGPD, SSL, données protégées et jamais revendues.</div></div></div>
       </div>
     </div>
+    <!-- Étapes -->
+    <div class="pj-section">
+      <h2 class="pj-steps-title">Comment ça fonctionne ?</h2>
+      <div class="pj-steps-list">
+        <div class="pj-step">
+          <div class="pj-step-num">1</div>
+          <div><div class="pj-step-title">Simulez en 2 minutes</div><div class="pj-step-desc">Estimez vos mensualités instantanément, sans impact sur votre crédit.</div></div>
+        </div>
+        <div class="pj-step">
+          <div class="pj-step-num">2</div>
+          <div><div class="pj-step-title">Envoyez votre demande</div><div class="pj-step-desc">Complétez le formulaire sécurisé en 5 minutes depuis votre téléphone.</div></div>
+        </div>
+        <div class="pj-step">
+          <div class="pj-step-num">3</div>
+          <div><div class="pj-step-title">Recevez les fonds</div><div class="pj-step-desc">Après acceptation et délai légal, les fonds arrivent directement sur votre compte.</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- CTA -->
     <div class="pj-cta-block">
       <h3>Prêt à concrétiser votre projet ?</h3>
       <p>Simulez votre financement en 2 minutes, sans engagement.</p>
@@ -4771,7 +4832,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 <div class="page" id="p-project-mobilite">
   <div class="pj-hero" style="background:linear-gradient(150deg,#1a2332 0%,#2d3f5a 60%,#3d5a7a 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=85&auto=format&fit=crop" alt="Mobilité" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&q=85&auto=format&fit=crop" alt="Mobilité" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -4783,10 +4844,29 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
     </div>
   </div>
   <div class="pj-body">
-    <div class="pj-desc">
-      <h2 class="pj-desc-title">À propos de ce financement</h2>
-      <p>Que vous ayez besoin d'une voiture neuve, d'un véhicule d'occasion, d'une moto ou d'un financement pour passer à l'électrique, Lendovia met à votre disposition une solution rapide et sans contrainte. Sans apport obligatoire, avec des durées allant de 12 à 84 mois, vous choisissez les mensualités qui correspondent à votre budget. Les fonds sont versés directement sur votre compte, sans passer par un concessionnaire.</p>
+    <!-- Bloc description -->
+    <div class="pj-section">
+      <div class="pj-desc">
+        <h2 class="pj-desc-title">À propos de ce financement</h2>
+        <p>Que vous ayez besoin d'une voiture neuve, d'un véhicule d'occasion, d'une moto ou d'un financement pour passer à l'électrique, Lendovia met à votre disposition une solution rapide et sans contrainte. Sans apport obligatoire, avec des durées allant de 12 à 84 mois, vous choisissez les mensualités qui correspondent à votre budget. Les fonds sont versés directement sur votre compte, sans passer par un concessionnaire.</p>
+      </div>
+      <!-- Chiffres clés -->
+      <div class="pj-stats" style="margin-top:28px;padding-top:28px;border-top:1px solid var(--border)">
+        <div class="pj-stat-item">
+          <div class="pj-stat-num">80 000 €</div>
+          <div class="pj-stat-label">Montant maximum</div>
+        </div>
+        <div class="pj-stat-item">
+          <div class="pj-stat-num">7 j.</div>
+          <div class="pj-stat-label">Délai de versement</div>
+        </div>
+        <div class="pj-stat-item">
+          <div class="pj-stat-num">84</div>
+          <div class="pj-stat-label">Mois maximum</div>
+        </div>
+      </div>
     </div>
+    <!-- Avantages -->
     <div class="pj-section">
       <h2 class="pj-section-title">Pourquoi choisir Lendovia ?</h2>
       <div class="pj-features">
@@ -4796,6 +4876,25 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="pj-feat-title">Durée flexible</div><div class="pj-feat-desc">De 12 à 84 mois selon votre budget mensuel.</div></div></div>
       </div>
     </div>
+    <!-- Étapes -->
+    <div class="pj-section">
+      <h2 class="pj-steps-title">Comment ça fonctionne ?</h2>
+      <div class="pj-steps-list">
+        <div class="pj-step">
+          <div class="pj-step-num">1</div>
+          <div><div class="pj-step-title">Simulez en 2 minutes</div><div class="pj-step-desc">Estimez vos mensualités instantanément, sans impact sur votre crédit.</div></div>
+        </div>
+        <div class="pj-step">
+          <div class="pj-step-num">2</div>
+          <div><div class="pj-step-title">Envoyez votre demande</div><div class="pj-step-desc">Complétez le formulaire sécurisé en 5 minutes depuis votre téléphone.</div></div>
+        </div>
+        <div class="pj-step">
+          <div class="pj-step-num">3</div>
+          <div><div class="pj-step-title">Recevez les fonds</div><div class="pj-step-desc">Après acceptation et délai légal, les fonds arrivent directement sur votre compte.</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- CTA -->
     <div class="pj-cta-block">
       <h3>Prêt à concrétiser votre projet ?</h3>
       <p>Simulez votre financement en 2 minutes, sans engagement.</p>
@@ -4808,7 +4907,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 <div class="page" id="p-project-travaux-premium">
   <div class="pj-hero" style="background:linear-gradient(150deg,#3d2b1f 0%,#6b4c35 60%,#8a6347 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1200&q=85&auto=format&fit=crop" alt="Travaux" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=85&auto=format&fit=crop" alt="Travaux" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -4820,10 +4919,29 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
     </div>
   </div>
   <div class="pj-body">
-    <div class="pj-desc">
-      <h2 class="pj-desc-title">À propos de ce financement</h2>
-      <p>Donner une nouvelle vie à votre intérieur, rénover votre cuisine, agrandir votre maison ou améliorer vos performances énergétiques — Lendovia finance tous vos projets de travaux, petits ou grands. Sans garantie hypothécaire ni caution, notre prêt travaux vous offre une grande liberté dans l'organisation de votre chantier. L'option de déblocage par tranches vous permet d'aligner les versements sur l'avancement réel de vos travaux.</p>
+    <!-- Bloc description -->
+    <div class="pj-section">
+      <div class="pj-desc">
+        <h2 class="pj-desc-title">À propos de ce financement</h2>
+        <p>Donner une nouvelle vie à votre intérieur, rénover votre cuisine, agrandir votre maison ou améliorer vos performances énergétiques — Lendovia finance tous vos projets de travaux, petits ou grands. Sans garantie hypothécaire ni caution, notre prêt travaux vous offre une grande liberté. L'option de déblocage par tranches vous permet d'aligner les versements sur l'avancement réel de vos travaux.</p>
+      </div>
+      <!-- Chiffres clés -->
+      <div class="pj-stats" style="margin-top:28px;padding-top:28px;border-top:1px solid var(--border)">
+        <div class="pj-stat-item">
+          <div class="pj-stat-num">75 000 €</div>
+          <div class="pj-stat-label">Montant maximum</div>
+        </div>
+        <div class="pj-stat-item">
+          <div class="pj-stat-num">48 h</div>
+          <div class="pj-stat-label">Réponse de principe</div>
+        </div>
+        <div class="pj-stat-item">
+          <div class="pj-stat-num">0 €</div>
+          <div class="pj-stat-label">Caution requise</div>
+        </div>
+      </div>
     </div>
+    <!-- Avantages -->
     <div class="pj-section">
       <h2 class="pj-section-title">Pourquoi choisir Lendovia ?</h2>
       <div class="pj-features">
@@ -4833,6 +4951,25 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="pj-feat-title">Artisans RGE éligibles</div><div class="pj-feat-desc">Compatible avec les aides à la rénovation énergétique.</div></div></div>
       </div>
     </div>
+    <!-- Étapes -->
+    <div class="pj-section">
+      <h2 class="pj-steps-title">Comment ça fonctionne ?</h2>
+      <div class="pj-steps-list">
+        <div class="pj-step">
+          <div class="pj-step-num">1</div>
+          <div><div class="pj-step-title">Simulez en 2 minutes</div><div class="pj-step-desc">Estimez vos mensualités instantanément, sans impact sur votre crédit.</div></div>
+        </div>
+        <div class="pj-step">
+          <div class="pj-step-num">2</div>
+          <div><div class="pj-step-title">Envoyez votre demande</div><div class="pj-step-desc">Complétez le formulaire sécurisé en 5 minutes depuis votre téléphone.</div></div>
+        </div>
+        <div class="pj-step">
+          <div class="pj-step-num">3</div>
+          <div><div class="pj-step-title">Recevez les fonds</div><div class="pj-step-desc">Après acceptation et délai légal, les fonds arrivent directement sur votre compte.</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- CTA -->
     <div class="pj-cta-block">
       <h3>Prêt à concrétiser votre projet ?</h3>
       <p>Simulez votre financement en 2 minutes, sans engagement.</p>
@@ -4845,7 +4982,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 <div class="page" id="p-project-vie">
   <div class="pj-hero" style="background:linear-gradient(150deg,#1e3a5f 0%,#2e5984 60%,#3a6fa0 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=85&auto=format&fit=crop" alt="Projets de vie" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1200&q=85&auto=format&fit=crop" alt="Projets de vie" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -4857,10 +4994,29 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
     </div>
   </div>
   <div class="pj-body">
-    <div class="pj-desc">
-      <h2 class="pj-desc-title">À propos de ce financement</h2>
-      <p>La vie est faite de projets qui méritent d'être réalisés. Voyage de rêve, mariage, formation, soins de santé ou tout autre besoin personnel — Lendovia vous accompagne sans vous demander de justifier l'usage des fonds. Un financement simple, 100 % en ligne, avec des montants de 1 000 € à 200 000 €. Vous pouvez rembourser partiellement ou totalement à tout moment, sans aucune pénalité.</p>
+    <!-- Bloc description -->
+    <div class="pj-section">
+      <div class="pj-desc">
+        <h2 class="pj-desc-title">À propos de ce financement</h2>
+        <p>La vie est faite de projets qui méritent d'être réalisés. Voyage de rêve, mariage, formation, soins de santé ou tout autre besoin personnel — Lendovia vous accompagne sans vous demander de justifier l'usage des fonds. Un financement simple, 100 % en ligne, avec des montants de 1 000 € à 200 000 €. Vous pouvez rembourser partiellement ou totalement à tout moment, sans aucune pénalité.</p>
+      </div>
+      <!-- Chiffres clés -->
+      <div class="pj-stats" style="margin-top:28px;padding-top:28px;border-top:1px solid var(--border)">
+        <div class="pj-stat-item">
+          <div class="pj-stat-num">200 000 €</div>
+          <div class="pj-stat-label">Montant maximum</div>
+        </div>
+        <div class="pj-stat-item">
+          <div class="pj-stat-num">100 %</div>
+          <div class="pj-stat-label">En ligne</div>
+        </div>
+        <div class="pj-stat-item">
+          <div class="pj-stat-num">0 €</div>
+          <div class="pj-stat-label">Pénalité de remboursement</div>
+        </div>
+      </div>
     </div>
+    <!-- Avantages -->
     <div class="pj-section">
       <h2 class="pj-section-title">Pourquoi choisir Lendovia ?</h2>
       <div class="pj-features">
@@ -4870,6 +5026,25 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div><div class="pj-feat-title">Remboursement anticipé</div><div class="pj-feat-desc">Remboursez partiellement ou totalement sans pénalités.</div></div></div>
       </div>
     </div>
+    <!-- Étapes -->
+    <div class="pj-section">
+      <h2 class="pj-steps-title">Comment ça fonctionne ?</h2>
+      <div class="pj-steps-list">
+        <div class="pj-step">
+          <div class="pj-step-num">1</div>
+          <div><div class="pj-step-title">Simulez en 2 minutes</div><div class="pj-step-desc">Estimez vos mensualités instantanément, sans impact sur votre crédit.</div></div>
+        </div>
+        <div class="pj-step">
+          <div class="pj-step-num">2</div>
+          <div><div class="pj-step-title">Envoyez votre demande</div><div class="pj-step-desc">Complétez le formulaire sécurisé en 5 minutes depuis votre téléphone.</div></div>
+        </div>
+        <div class="pj-step">
+          <div class="pj-step-num">3</div>
+          <div><div class="pj-step-title">Recevez les fonds</div><div class="pj-step-desc">Après acceptation et délai légal, les fonds arrivent directement sur votre compte.</div></div>
+        </div>
+      </div>
+    </div>
+    <!-- CTA -->
     <div class="pj-cta-block">
       <h3>Prêt à concrétiser votre projet ?</h3>
       <p>Simulez votre financement en 2 minutes, sans engagement.</p>
