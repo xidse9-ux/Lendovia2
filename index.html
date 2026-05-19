@@ -1536,54 +1536,63 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 @media(max-width:767px){.bp-section{padding:36px 0 44px}.bp-subtitle{font-size:1.3rem}.bp-grid{gap:14px}.bp-logo{min-width:calc(50% - 7px);flex:none;padding:14px 18px}.bp-logo-img{width:36px;height:36px}.bp-logo-name{font-size:.8rem}}
 
 /* ─── PAGES PROJET PREMIUM ─── */
-.pj-hero{position:relative;min-height:480px;display:flex;align-items:flex-end;overflow:hidden}
+.pj-hero{position:relative;min-height:560px;display:flex;align-items:flex-end;overflow:hidden}
 .pj-hero-img-wrap{position:absolute;inset:0}
-.pj-hero-img{width:100%;height:100%;object-fit:cover;opacity:.62}
-.pj-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.74) 0%,rgba(0,0,0,.22) 55%,transparent 100%)}
-.pj-hero-content{position:relative;z-index:2;padding:36px 28px 56px;max-width:700px;margin:0 auto;width:100%}
-.pj-back{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);color:white;font-size:.8rem;font-weight:600;padding:8px 16px;border-radius:24px;cursor:pointer;margin-bottom:24px;transition:background .2s}
-.pj-back:hover{background:rgba(255,255,255,.22)}
-.pj-hero-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.62);margin-bottom:10px}
-.pj-hero-title{font-family:var(--ffs);font-size:2.7rem;color:white;line-height:1.1;margin-bottom:12px}
-.pj-hero-sub{font-size:.94rem;color:rgba(255,255,255,.76);line-height:1.65;margin-bottom:28px;max-width:500px}
-.pj-hero-cta{padding:15px 34px;background:white;color:var(--teal);border-radius:12px;font-size:.92rem;font-weight:700;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 18px rgba(0,0,0,.18)}
-.pj-hero-cta:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.28)}
-.pj-body{max-width:700px;margin:0 auto;padding:52px 24px 80px}
-.pj-section{margin-bottom:44px;padding-bottom:40px;border-bottom:1px solid var(--border)}
-.pj-section-title{font-family:var(--ffs);font-size:1.45rem;color:var(--ink);margin-bottom:28px}
-.pj-features{display:flex;flex-direction:column;gap:22px}
-.pj-feature{display:flex;align-items:flex-start;gap:16px}
-.pj-feat-icon{width:46px;height:46px;border-radius:14px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0}
-.pj-feat-title{font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:4px}
-.pj-feat-desc{font-size:.83rem;color:var(--slate);line-height:1.6}
-.pj-cta-block{padding:36px 32px;background:linear-gradient(135deg,var(--teal-d),var(--teal));border-radius:20px;text-align:center}
-.pj-cta-block h3{font-family:var(--ffs);font-size:1.45rem;color:white;margin-bottom:8px}
-.pj-cta-block p{font-size:.87rem;color:rgba(255,255,255,.8);margin-bottom:24px}
-.pj-cta-btn{padding:14px 32px;background:white;color:var(--teal);border-radius:12px;font-size:.92rem;font-weight:700;border:none;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 18px rgba(0,0,0,.15)}
-.pj-cta-btn:hover{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.22)}
+.pj-hero-img{width:100%;height:100%;object-fit:cover;opacity:.8}
+.pj-hero-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,10,20,.92) 0%,rgba(6,10,20,.44) 42%,rgba(6,10,20,.08) 72%,transparent 100%)}
+.pj-hero-content{position:relative;z-index:2;padding:44px 28px 72px;max-width:720px;margin:0 auto;width:100%}
+.pj-back{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.1);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);color:white;font-size:.78rem;font-weight:600;padding:8px 16px;border-radius:24px;cursor:pointer;margin-bottom:28px;transition:background .2s,border-color .2s;letter-spacing:.02em}
+.pj-back:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.24)}
+.pj-hero-label{font-size:.64rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.48);margin-bottom:13px}
+.pj-hero-title{font-family:var(--ffs);font-size:2.85rem;color:white;line-height:1.07;margin-bottom:14px;letter-spacing:-.025em;text-shadow:0 2px 28px rgba(0,0,0,.28)}
+.pj-hero-sub{font-size:.93rem;color:rgba(255,255,255,.7);line-height:1.72;margin-bottom:32px;max-width:500px}
+.pj-hero-cta{padding:16px 36px;background:white;color:var(--teal);border-radius:14px;font-size:.91rem;font-weight:700;border:none;cursor:pointer;transition:transform .28s cubic-bezier(.34,1.4,.64,1),box-shadow .28s;box-shadow:0 4px 24px rgba(0,0,0,.22);letter-spacing:.01em}
+.pj-hero-cta:hover{transform:translateY(-5px);box-shadow:0 18px 44px rgba(0,0,0,.32)}
+.pj-body{max-width:720px;margin:0 auto;padding:64px 24px 96px}
+.pj-section{margin-bottom:56px;padding-bottom:52px;border-bottom:1px solid rgba(0,0,0,.06)}
+.pj-section-title{font-family:var(--ffs);font-size:1.52rem;color:var(--ink);margin-bottom:32px;letter-spacing:-.018em}
+.pj-features{display:flex;flex-direction:column;gap:26px}
+.pj-feature{display:flex;align-items:flex-start;gap:18px;transition:transform .22s cubic-bezier(.34,1.4,.64,1)}
+.pj-feature:hover{transform:translateX(5px)}
+.pj-feat-icon{width:44px;height:44px;border-radius:12px;background:transparent;border:1.5px solid rgba(18,94,88,.18);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0;transition:background .2s,border-color .2s}
+.pj-feature:hover .pj-feat-icon{background:var(--teal-l);border-color:rgba(18,94,88,.3)}
+.pj-feat-title{font-size:.93rem;font-weight:700;color:var(--ink);margin-bottom:5px;letter-spacing:-.01em}
+.pj-feat-desc{font-size:.83rem;color:var(--slate);line-height:1.65}
+.pj-cta-block{padding:44px 36px;background:linear-gradient(135deg,var(--teal-d) 0%,var(--teal) 60%,var(--teal-m) 100%);border-radius:24px;text-align:center;box-shadow:0 8px 48px rgba(18,94,88,.28)}
+.pj-cta-block h3{font-family:var(--ffs);font-size:1.55rem;color:white;margin-bottom:10px;letter-spacing:-.015em}
+.pj-cta-block p{font-size:.88rem;color:rgba(255,255,255,.76);margin-bottom:28px;line-height:1.68}
+.pj-cta-btn{padding:16px 36px;background:white;color:var(--teal);border-radius:14px;font-size:.92rem;font-weight:700;border:none;cursor:pointer;transition:transform .28s cubic-bezier(.34,1.4,.64,1),box-shadow .28s;box-shadow:0 4px 20px rgba(0,0,0,.16)}
+.pj-cta-btn:hover{transform:translateY(-4px);box-shadow:0 16px 42px rgba(0,0,0,.24)}
 .pj-desc{margin-bottom:0;padding-bottom:0;border-bottom:none}
-.pj-desc-title{font-family:var(--ffs);font-size:1.25rem;color:var(--ink);margin-bottom:14px}
-.pj-desc p{font-size:.97rem;color:var(--slate);line-height:1.82;margin:0}
+.pj-desc-title{font-family:var(--ffs);font-size:1.32rem;color:var(--ink);margin-bottom:16px;letter-spacing:-.015em}
+.pj-desc p{font-size:.96rem;color:var(--slate);line-height:1.9;margin:0}
 .pj-stats{display:flex;gap:0;margin-bottom:0;padding-bottom:0}
-.pj-stat-item{flex:1;padding:0 16px;border-right:1px solid var(--border)}
+.pj-stat-item{flex:1;padding:0 20px;border-right:1px solid rgba(0,0,0,.07)}
 .pj-stat-item:first-child{padding-left:0}
 .pj-stat-item:last-child{border-right:none;padding-right:0}
-.pj-stat-num{font-family:var(--ffs);font-size:1.9rem;color:var(--teal);line-height:1;margin-bottom:5px}
-.pj-stat-label{font-size:.74rem;color:var(--slate);font-weight:500;line-height:1.4}
-.pj-steps-title{font-family:var(--ffs);font-size:1.45rem;color:var(--ink);margin-bottom:24px}
-.pj-steps-list{display:flex;flex-direction:column;gap:20px}
-.pj-step{display:flex;align-items:flex-start;gap:16px}
-.pj-step-num{width:34px;height:34px;border-radius:50%;background:var(--teal);color:white;font-size:.82rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
-.pj-step-title{font-size:.92rem;font-weight:700;color:var(--ink);margin-bottom:4px}
-.pj-step-desc{font-size:.83rem;color:var(--slate);line-height:1.55}
+.pj-stat-num{font-family:var(--ffs);font-size:2.05rem;color:var(--teal);line-height:1;margin-bottom:6px;letter-spacing:-.02em}
+.pj-stat-label{font-size:.72rem;color:var(--slate);font-weight:500;line-height:1.4}
+.pj-trust{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:28px;padding-top:22px;border-top:1px solid rgba(0,0,0,.06)}
+.pj-trust-item{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:#7a8899;letter-spacing:.01em}
+.pj-trust-item svg{color:var(--teal);flex-shrink:0}
+.pj-steps-title{font-family:var(--ffs);font-size:1.52rem;color:var(--ink);margin-bottom:32px;letter-spacing:-.018em}
+.pj-steps-list{display:flex;flex-direction:column}
+.pj-step{display:flex;align-items:flex-start;gap:20px;padding-bottom:36px;position:relative}
+.pj-step:not(:last-child)::after{content:'';position:absolute;left:16px;top:44px;width:2px;height:calc(100% - 30px);background:linear-gradient(to bottom,rgba(18,94,88,.18),transparent)}
+.pj-step:last-child{padding-bottom:0}
+.pj-step-num{width:34px;height:34px;border-radius:50%;background:transparent;border:2px solid var(--teal);color:var(--teal);font-size:.8rem;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;letter-spacing:.02em}
+.pj-step-title{font-size:.93rem;font-weight:700;color:var(--ink);margin-bottom:5px;letter-spacing:-.01em}
+.pj-step-desc{font-size:.83rem;color:var(--slate);line-height:1.62}
 @media(max-width:767px){
-  .pj-hero{min-height:360px}
-  .pj-hero-title{font-size:1.9rem}
-  .pj-hero-content{padding:28px 20px 44px}
-  .pj-body{padding:40px 16px 60px}
-  .pj-stats{flex-wrap:wrap;gap:20px}
-  .pj-stat-item{flex:none;width:calc(50% - 10px);border-right:none;padding:0}
-  .pj-cta-block{padding:28px 20px}
+  .pj-hero{min-height:420px}
+  .pj-hero-title{font-size:2.1rem}
+  .pj-hero-content{padding:32px 20px 52px}
+  .pj-body{padding:44px 16px 68px}
+  .pj-stats{flex-wrap:wrap;gap:22px}
+  .pj-stat-item{flex:none;width:calc(50% - 11px);border-right:none;padding:0}
+  .pj-stat-num{font-size:1.75rem}
+  .pj-cta-block{padding:32px 22px}
+  .pj-section{margin-bottom:44px;padding-bottom:40px}
 }
 </style>
 </head>
@@ -1835,7 +1844,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <!-- Carte 3 : Travaux -->
         <div class="pp-card" onclick="go('project-travaux-premium')">
           <div class="pp-card-img" style="background:linear-gradient(135deg,#3d2b1f 0%,#6b4c35 100%)">
-            <img src="https://raw.githubusercontent.com/helenastone12-creator/NEWfF2/main/TRAVAUX.JPG" alt="Travaux" loading="lazy" onerror="this.style.display='none'">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=85&auto=format&fit=crop" alt="Travaux" loading="lazy" onerror="this.style.display='none'">
             <div class="pp-card-badge">Travaux</div>
           </div>
           <div class="pp-card-body">
@@ -1852,7 +1861,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <!-- Carte 4 : Projets de vie -->
         <div class="pp-card" onclick="go('project-vie')">
           <div class="pp-card-img" style="background:linear-gradient(135deg,#1e3a5f 0%,#2e5984 100%)">
-            <img src="https://raw.githubusercontent.com/helenastone12-creator/NEWfF2/main/PROJETS%20DE%20VIE.JPG" alt="Projets de vie" loading="lazy" onerror="this.style.display='none'">
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=85&auto=format&fit=crop" alt="Projets de vie" loading="lazy" onerror="this.style.display='none'">
             <div class="pp-card-badge">Projets de vie</div>
           </div>
           <div class="pp-card-body">
@@ -4833,6 +4842,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
           <div class="pj-stat-label">Mois maximum</div>
         </div>
       </div>
+      <div class="pj-trust">
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>100 % sécurisé</span>
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Conforme RGPD</span>
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Données chiffrées</span>
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Réponse sous 24h</span>
+      </div>
     </div>
     <!-- Avantages -->
     <div class="pj-section">
@@ -4908,6 +4923,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
           <div class="pj-stat-label">Mois maximum</div>
         </div>
       </div>
+      <div class="pj-trust">
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>100 % sécurisé</span>
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Conforme RGPD</span>
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Données chiffrées</span>
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Réponse sous 24h</span>
+      </div>
     </div>
     <!-- Avantages -->
     <div class="pj-section">
@@ -4950,7 +4971,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 <div class="page" id="p-project-travaux-premium">
   <div class="pj-hero" style="background:linear-gradient(150deg,#3d2b1f 0%,#6b4c35 60%,#8a6347 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://raw.githubusercontent.com/helenastone12-creator/NEWfF2/main/TRAVAUX.JPG" alt="Travaux" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=85&auto=format&fit=crop" alt="Travaux" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -4982,6 +5003,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
           <div class="pj-stat-num">0 €</div>
           <div class="pj-stat-label">Caution requise</div>
         </div>
+      </div>
+      <div class="pj-trust">
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>100 % sécurisé</span>
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Conforme RGPD</span>
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Données chiffrées</span>
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Réponse sous 24h</span>
       </div>
     </div>
     <!-- Avantages -->
@@ -5025,7 +5052,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 <div class="page" id="p-project-vie">
   <div class="pj-hero" style="background:linear-gradient(150deg,#1e3a5f 0%,#2e5984 60%,#3a6fa0 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://raw.githubusercontent.com/helenastone12-creator/NEWfF2/main/PROJETS%20DE%20VIE.JPG" alt="Projets de vie" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=85&auto=format&fit=crop" alt="Projets de vie" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -5057,6 +5084,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
           <div class="pj-stat-num">0 €</div>
           <div class="pj-stat-label">Pénalité de remboursement</div>
         </div>
+      </div>
+      <div class="pj-trust">
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>100 % sécurisé</span>
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Conforme RGPD</span>
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Données chiffrées</span>
+        <span class="pj-trust-item"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Réponse sous 24h</span>
       </div>
     </div>
     <!-- Avantages -->
