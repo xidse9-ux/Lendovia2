@@ -2258,18 +2258,18 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
       <div class="w-card">
         <div class="wizard-section-title" data-i18n="wizard-section3">Vos coordonnées</div>
         <div class="field-row">
-          <div class="field-group"><label class="field-label" data-i18n="lbl-nom">Nom <span>*</span></label><input class="field-input" id="fLn" placeholder="Dupont" autocomplete="off"></div>
-          <div class="field-group"><label class="field-label" data-i18n="lbl-prenom">Prénom <span>*</span></label><input class="field-input" id="fFn" placeholder="Jean" autocomplete="off"></div>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-nom">Nom <span>*</span></label><input class="field-input" id="fLn" placeholder="Dupont" autocomplete="off"></div>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-prenom">Prénom <span>*</span></label><input class="field-input" id="fFn" placeholder="Jean" autocomplete="off"></div>
         </div>
         <div class="field-row">
-          <div class="field-group"><label class="field-label" data-i18n="lbl-email">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com" autocomplete="off"></div>
-          <div class="field-group"><label class="field-label" data-i18n="lbl-telephone">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00" autocomplete="off"></div>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-email">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com" autocomplete="off"></div>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-telephone">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00" autocomplete="off"></div>
         </div>
         <div class="field-row">
-          <div class="field-group"><label class="field-label" data-i18n="lbl-pays">Pays <span>*</span></label>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-pays">Pays <span>*</span></label>
             <select class="field-select" id="fCo"><option value="">Sélectionner…</option><option>France</option><option>Belgique</option><option>Suisse</option><option>Luxembourg</option><option>Allemagne</option><option>Espagne</option><option>Italie</option><option>Portugal</option><option>Suède</option><option>Finlande</option><option>Slovaquie</option><option>Autre</option></select>
           </div>
-          <div class="field-group"><label class="field-label" data-i18n="lbl-situation">Situation <span>*</span></label>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-situation">Situation <span>*</span></label>
             <select class="field-select"><option value="">Sélectionner…</option><option>Salarié(e)</option><option>Indépendant(e)</option><option>Retraité(e)</option><option>Autre</option></select>
           </div>
         </div>
@@ -2289,7 +2289,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
       <div class="success-card">
         <div class="success-icon">✓</div>
         <h2 data-i18n="success-title">Demande enregistrée !</h2>
-        <p data-i18n="success-body">Votre demande a bien été reçue. Un conseiller Lendovia analysera votre dossier et vous contactera sous <strong>48 heures ouvrées</strong> par email ou téléphone.</p>
+        <p data-i18n-html="success-body">Votre demande a bien été reçue. Un conseiller Lendovia analysera votre dossier et vous contactera sous <strong>48 heures ouvrées</strong> par email ou téléphone.</p>
         <button class="btn-coral" style="margin-top:24px;padding:14px 32px;border-radius:var(--r);display:inline-block;width:auto" onclick="go('home')" data-i18n="btn-retour-accueil">Retour à l'accueil</button>
       </div>
     </div>
@@ -2301,68 +2301,68 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 ═══════════════════════════════ -->
 <div class="page" id="p-loans">
   <div class="sim-page-header">
-    <div class="label">Nos produits</div>
-    <h1>Solutions de financement</h1>
-    <p>Taux annuel fixe de 3,5 % sur tous nos produits.</p>
+    <div class="label" data-i18n="loans-label">Nos produits</div>
+    <h1 data-i18n="loans-title">Solutions de financement</h1>
+    <p data-i18n="loans-sub">Taux annuel fixe de 3,5 % sur tous nos produits.</p>
   </div>
   <div style="padding:24px 20px;max-width:840px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
     <!-- loan cards -->
     <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(26,42,50,.07)">
       <div style="background:var(--teal);padding:18px 22px;display:flex;align-items:center;gap:12px">
         <span style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;color:white;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
-        <div><div style="font-size:.9rem;font-weight:700;color:var(--white)">Prêt Immobilier</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
+        <div><div style="font-size:.9rem;font-weight:700;color:var(--white)" data-i18n="loan-immo-title">Prêt Immobilier</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
       </div>
       <div style="padding:18px 22px">
-        <p style="font-size:.84rem;color:var(--slate);line-height:1.7;margin-bottom:14px">Acquisition de résidence principale, secondaire ou investissement locatif. Étude personnalisée de chaque dossier.</p>
+        <p style="font-size:.84rem;color:var(--slate);line-height:1.7;margin-bottom:14px" data-i18n="loan-immo-desc">Acquisition de résidence principale, secondaire ou investissement locatif. Étude personnalisée de chaque dossier.</p>
         <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px">
-          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Jusqu'à 200 000 € · Durée jusqu'à 25 ans</div>
-          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Mensualités fixes et prévisibles</div>
-          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Remboursement anticipé possible</div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-immo-f1">Jusqu'à 200 000 € · Durée jusqu'à 25 ans</span></div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-immo-f2">Mensualités fixes et prévisibles</span></div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-immo-f3">Remboursement anticipé possible</span></div>
         </div>
-        <button class="btn-coral" style="width:100%;padding:12px;border-radius:var(--r)" onclick="go('apply')">Faire une demande</button>
+        <button class="btn-coral" style="width:100%;padding:12px;border-radius:var(--r)" onclick="go('apply')" data-i18n="btn-faire-demande">Faire une demande</button>
       </div>
     </div>
     <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(26,42,50,.07)">
       <div style="background:var(--teal-d);padding:18px 22px;display:flex;align-items:center;gap:12px">
         <span style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;color:white;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span>
-        <div><div style="font-size:.9rem;font-weight:700;color:var(--white)">Prêt Personnel</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
+        <div><div style="font-size:.9rem;font-weight:700;color:var(--white)" data-i18n="loan-perso-title">Prêt Personnel</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
       </div>
       <div style="padding:18px 22px">
-        <p style="font-size:.84rem;color:var(--slate);line-height:1.7;margin-bottom:14px">Financement flexible pour tous vos besoins personnels : véhicule, équipement, famille, loisirs.</p>
+        <p style="font-size:.84rem;color:var(--slate);line-height:1.7;margin-bottom:14px" data-i18n="loan-perso-desc">Financement flexible pour tous vos besoins personnels : véhicule, équipement, famille, loisirs.</p>
         <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px">
-          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>De 1 000 € à 75 000 € · 6 à 120 mois</div>
-          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Pas de justificatif d'utilisation</div>
-          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Réponse sous 48 h ouvrées</div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-perso-f1">De 1 000 € à 75 000 € · 6 à 120 mois</span></div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-perso-f2">Pas de justificatif d'utilisation</span></div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-perso-f3">Réponse sous 48 h ouvrées</span></div>
         </div>
-        <button class="btn-coral" style="width:100%;padding:12px;border-radius:var(--r)" onclick="go('apply')">Faire une demande</button>
+        <button class="btn-coral" style="width:100%;padding:12px;border-radius:var(--r)" onclick="go('apply')" data-i18n="btn-faire-demande">Faire une demande</button>
       </div>
     </div>
     <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(26,42,50,.07)">
       <div style="background:#2a6e8a;padding:18px 22px;display:flex;align-items:center;gap:12px">
         <span style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;color:white;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-        <div><div style="font-size:.9rem;font-weight:700;color:var(--white)">Prêt Voyage</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
+        <div><div style="font-size:.9rem;font-weight:700;color:var(--white)" data-i18n="loan-voyage-title">Prêt Voyage</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
       </div>
       <div style="padding:18px 22px">
-        <p style="font-size:.84rem;color:var(--slate);line-height:1.7;margin-bottom:14px">Financez votre projet de voyage avec des mensualités adaptées à votre budget.</p>
+        <p style="font-size:.84rem;color:var(--slate);line-height:1.7;margin-bottom:14px" data-i18n="loan-voyage-desc">Financez votre projet de voyage avec des mensualités adaptées à votre budget.</p>
         <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px">
-          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>De 500 € à 30 000 € · 6 à 60 mois</div>
-          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Déblocage rapide des fonds</div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-voyage-f1">De 500 € à 30 000 € · 6 à 60 mois</span></div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-voyage-f2">Déblocage rapide des fonds</span></div>
         </div>
-        <button class="btn-coral" style="width:100%;padding:12px;border-radius:var(--r)" onclick="go('apply')">Faire une demande</button>
+        <button class="btn-coral" style="width:100%;padding:12px;border-radius:var(--r)" onclick="go('apply')" data-i18n="btn-faire-demande">Faire une demande</button>
       </div>
     </div>
     <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(26,42,50,.07)">
       <div style="background:#3a5a7a;padding:18px 22px;display:flex;align-items:center;gap:12px">
         <span style="width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.18);display:inline-flex;align-items:center;justify-content:center;color:white;flex-shrink:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
-        <div><div style="font-size:.9rem;font-weight:700;color:var(--white)">Prêt Professionnel</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
+        <div><div style="font-size:.9rem;font-weight:700;color:var(--white)" data-i18n="loan-pro-title">Prêt Professionnel</div><span style="font-size:.72rem;background:rgba(255,255,255,.2);color:var(--white);padding:3px 10px;border-radius:12px;display:inline-block;margin-top:3px">3,5 % fixe</span></div>
       </div>
       <div style="padding:18px 22px">
-        <p style="font-size:.84rem;color:var(--slate);line-height:1.7;margin-bottom:14px">Financement dédié au développement de votre activité : équipement, trésorerie, expansion.</p>
+        <p style="font-size:.84rem;color:var(--slate);line-height:1.7;margin-bottom:14px" data-i18n="loan-pro-desc">Financement dédié au développement de votre activité : équipement, trésorerie, expansion.</p>
         <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:16px">
-          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>De 5 000 € à 200 000 € · 12 à 120 mois</div>
-          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span>Adapté aux indépendants et PME</div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-pro-f1">De 5 000 € à 200 000 € · 12 à 120 mois</span></div>
+          <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-pro-f2">Adapté aux indépendants et PME</span></div>
         </div>
-        <button class="btn-coral" style="width:100%;padding:12px;border-radius:var(--r)" onclick="go('apply')">Faire une demande</button>
+        <button class="btn-coral" style="width:100%;padding:12px;border-radius:var(--r)" onclick="go('apply')" data-i18n="btn-faire-demande">Faire une demande</button>
       </div>
     </div>
   </div>
@@ -2373,24 +2373,24 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 ═══════════════════════════════ -->
 <div class="page" id="p-about">
   <div class="about-header">
-    <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px">Qui sommes-nous</div>
-    <h1 style="font-family:var(--ffs);font-size:2rem;color:var(--white)">À propos de Lendovia</h1>
-    <p style="font-size:.88rem;color:rgba(255,255,255,.7);margin-top:8px">Un établissement de financement fondé sur la transparence et la responsabilité.</p>
+    <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px" data-i18n="about-label">Qui sommes-nous</div>
+    <h1 style="font-family:var(--ffs);font-size:2rem;color:var(--white)" data-i18n="about-title">À propos de Lendovia</h1>
+    <p style="font-size:.88rem;color:rgba(255,255,255,.7);margin-top:8px" data-i18n="about-sub">Un établissement de financement fondé sur la transparence et la responsabilité.</p>
   </div>
   <div class="about-stats">
-    <div class="about-stat"><div class="about-stat-num">15 000+</div><div class="about-stat-label">Clients accompagnés</div></div>
-    <div class="about-stat"><div class="about-stat-num">9</div><div class="about-stat-label">Pays couverts</div></div>
-    <div class="about-stat"><div class="about-stat-num">3,5%</div><div class="about-stat-label">Taux annuel fixe</div></div>
-    <div class="about-stat"><div class="about-stat-num">48h</div><div class="about-stat-label">Délai de réponse</div></div>
+    <div class="about-stat"><div class="about-stat-num">15 000+</div><div class="about-stat-label" data-i18n="about-stat1">Clients accompagnés</div></div>
+    <div class="about-stat"><div class="about-stat-num">9</div><div class="about-stat-label" data-i18n="about-stat2">Pays couverts</div></div>
+    <div class="about-stat"><div class="about-stat-num">3,5%</div><div class="about-stat-label" data-i18n="about-stat3">Taux annuel fixe</div></div>
+    <div class="about-stat"><div class="about-stat-num">48h</div><div class="about-stat-label" data-i18n="about-stat4">Délai de réponse</div></div>
   </div>
   <div style="padding:0 20px 40px;max-width:680px;margin:0 auto">
-    <h2 style="font-family:var(--ffs);font-size:1.5rem;color:var(--ink);margin-bottom:12px">Notre mission</h2>
-    <p style="font-size:.88rem;line-height:1.8;color:var(--slate);margin-bottom:14px">Lendovia est une plateforme de financement en ligne dont la mission est de rendre l'accès au crédit plus simple, transparent et équitable pour tous les particuliers et professionnels en Europe.</p>
-    <p style="font-size:.88rem;line-height:1.8;color:var(--slate);margin-bottom:24px">Notre équipe multiculturelle, disponible en 9 langues, accompagne chaque client de manière personnalisée, de la simulation jusqu'au versement des fonds.</p>
+    <h2 style="font-family:var(--ffs);font-size:1.5rem;color:var(--ink);margin-bottom:12px" data-i18n="about-mission-title">Notre mission</h2>
+    <p style="font-size:.88rem;line-height:1.8;color:var(--slate);margin-bottom:14px" data-i18n="about-mission-p1">Lendovia est une plateforme de financement en ligne dont la mission est de rendre l'accès au crédit plus simple, transparent et équitable pour tous les particuliers et professionnels en Europe.</p>
+    <p style="font-size:.88rem;line-height:1.8;color:var(--slate);margin-bottom:24px" data-i18n="about-mission-p2">Notre équipe multiculturelle, disponible en 9 langues, accompagne chaque client de manière personnalisée, de la simulation jusqu'au versement des fonds.</p>
     <div style="display:flex;flex-direction:column;gap:14px">
-      <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--surface);border-radius:var(--r-lg)"><div style="width:8px;height:8px;background:var(--teal);border-radius:50%;margin-top:8px;flex-shrink:0"></div><div><div style="font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px">Transparence</div><div style="font-size:.8rem;color:var(--slate);line-height:1.55">Taux affiché dès le départ, conditions lisibles, aucun frais caché.</div></div></div>
-      <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--surface);border-radius:var(--r-lg)"><div style="width:8px;height:8px;background:var(--teal);border-radius:50%;margin-top:8px;flex-shrink:0"></div><div><div style="font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px">Responsabilité</div><div style="font-size:.8rem;color:var(--slate);line-height:1.55">Nous n'accordons que des financements adaptés à votre capacité réelle de remboursement.</div></div></div>
-      <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--surface);border-radius:var(--r-lg)"><div style="width:8px;height:8px;background:var(--teal);border-radius:50%;margin-top:8px;flex-shrink:0"></div><div><div style="font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px">Protection des données</div><div style="font-size:.8rem;color:var(--slate);line-height:1.55">Toutes les données sont chiffrées et traitées conformément au RGPD.</div></div></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--surface);border-radius:var(--r-lg)"><div style="width:8px;height:8px;background:var(--teal);border-radius:50%;margin-top:8px;flex-shrink:0"></div><div><div style="font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px" data-i18n="about-val1-title">Transparence</div><div style="font-size:.8rem;color:var(--slate);line-height:1.55" data-i18n="about-val1-desc">Taux affiché dès le départ, conditions lisibles, aucun frais caché.</div></div></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--surface);border-radius:var(--r-lg)"><div style="width:8px;height:8px;background:var(--teal);border-radius:50%;margin-top:8px;flex-shrink:0"></div><div><div style="font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px" data-i18n="about-val2-title">Responsabilité</div><div style="font-size:.8rem;color:var(--slate);line-height:1.55" data-i18n="about-val2-desc">Nous n'accordons que des financements adaptés à votre capacité réelle de remboursement.</div></div></div>
+      <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--surface);border-radius:var(--r-lg)"><div style="width:8px;height:8px;background:var(--teal);border-radius:50%;margin-top:8px;flex-shrink:0"></div><div><div style="font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px" data-i18n="about-val3-title">Protection des données</div><div style="font-size:.8rem;color:var(--slate);line-height:1.55" data-i18n="about-val3-desc">Toutes les données sont chiffrées et traitées conformément au RGPD.</div></div></div>
     </div>
   </div>
 </div>
@@ -2400,26 +2400,26 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 ═══════════════════════════════ -->
 <div class="page" id="p-engagement">
   <div class="about-header">
-    <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px">Notre engagement</div>
-    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)">Lendovia, partenaire de confiance pour votre crédit</h1>
-    <p style="font-size:.85rem;color:rgba(255,255,255,.7);margin-top:8px">Un établissement reconnu pour la qualité de son service client.</p>
+    <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px" data-i18n="eng-label">Notre engagement</div>
+    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)" data-i18n="eng-title">Lendovia, partenaire de confiance pour votre crédit</h1>
+    <p style="font-size:.85rem;color:rgba(255,255,255,.7);margin-top:8px" data-i18n="eng-sub">Un établissement reconnu pour la qualité de son service client.</p>
   </div>
 
   <div class="content-section">
     <div class="content-hero-block" style="background:linear-gradient(135deg,var(--teal-d) 0%,var(--teal) 60%,var(--teal-m) 100%)">
       <div class="content-hero-icon">🏆</div>
-      <div class="content-hero-title">Lendovia réinvente l'expérience du crédit</div>
-      <div class="content-hero-sub">Un parcours 100 % digital, instantané, intelligent et pédagogique — de la simulation au versement.</div>
+      <div class="content-hero-title" data-i18n="eng-hero-title">Lendovia réinvente l'expérience du crédit</div>
+      <div class="content-hero-sub" data-i18n="eng-hero-sub">Un parcours 100 % digital, instantané, intelligent et pédagogique — de la simulation au versement.</div>
     </div>
-    <p class="content-body">Avec plus de 15 000 clients accompagnés en Europe, Lendovia s'impose comme une référence du crédit en ligne. Notre technologie propriétaire garantit un traitement sécurisé, transparent et rapide de chaque dossier.</p>
-    <p class="content-body"><strong>Notre proposition repose sur trois engagements :</strong></p>
+    <p class="content-body" data-i18n="eng-body1">Avec plus de 15 000 clients accompagnés en Europe, Lendovia s'impose comme une référence du crédit en ligne. Notre technologie propriétaire garantit un traitement sécurisé, transparent et rapide de chaque dossier.</p>
+    <p class="content-body" data-i18n-html="eng-body2"><strong>Notre proposition repose sur trois engagements :</strong></p>
     <div class="content-highlights">
-      <div class="content-highlight"><span class="content-highlight-ico">⚡</span>100 % digital — de la simulation au versement en quelques jours</div>
-      <div class="content-highlight"><span class="content-highlight-ico">🔒</span>Données chiffrées SSL, conformes au RGPD européen</div>
-      <div class="content-highlight"><span class="content-highlight-ico">💬</span>Conseillers disponibles dans 9 langues européennes</div>
-      <div class="content-highlight"><span class="content-highlight-ico">✅</span>Réponse de principe sous 48 heures ouvrées</div>
+      <div class="content-highlight"><span class="content-highlight-ico">⚡</span><span data-i18n="eng-hl1">100 % digital — de la simulation au versement en quelques jours</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">🔒</span><span data-i18n="eng-hl2">Données chiffrées SSL, conformes au RGPD européen</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">💬</span><span data-i18n="eng-hl3">Conseillers disponibles dans 9 langues européennes</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">✅</span><span data-i18n="eng-hl4">Réponse de principe sous 48 heures ouvrées</span></div>
     </div>
-    <button class="btn-dark" onclick="go('simulator')" style="margin-bottom:80px">Simuler mon prêt gratuitement</button>
+    <button class="btn-dark" onclick="go('simulator')" style="margin-bottom:80px" data-i18n="btn-sim-gratuit">Simuler mon prêt gratuitement</button>
   </div>
 </div>
 
@@ -2428,25 +2428,25 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 ═══════════════════════════════ -->
 <div class="page" id="p-pro-offer">
   <div class="about-header" style="background:linear-gradient(135deg,var(--ink) 0%,#2d4a6b 100%)">
-    <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:8px">Offre professionnelle</div>
-    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)">Vous êtes professionnel ?</h1>
-    <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-top:8px">Découvrez nos solutions de financement dédiées aux entreprises et indépendants.</p>
+    <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:8px" data-i18n="pro-label">Offre professionnelle</div>
+    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)" data-i18n="pro-title">Vous êtes professionnel ?</h1>
+    <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-top:8px" data-i18n="pro-sub">Découvrez nos solutions de financement dédiées aux entreprises et indépendants.</p>
   </div>
 
   <div class="content-section">
     <div class="content-hero-block" style="background:linear-gradient(135deg,var(--ink) 0%,#1e3a5f 100%)">
       <div class="content-hero-icon">🏗️</div>
-      <div class="content-hero-title">Financement professionnel sur mesure</div>
-      <div class="content-hero-sub">Équipements, véhicules, travaux, trésorerie — nous finançons votre activité rapidement et sans garantie immobilière.</div>
+      <div class="content-hero-title" data-i18n="pro-hero-title">Financement professionnel sur mesure</div>
+      <div class="content-hero-sub" data-i18n="pro-hero-sub">Équipements, véhicules, travaux, trésorerie — nous finançons votre activité rapidement et sans garantie immobilière.</div>
     </div>
-    <p class="content-body">Pour entreprendre vos projets professionnels, Lendovia propose des financements adaptés à votre activité. Un dossier en ligne, une réponse rapide, des fonds versés en quelques jours.</p>
+    <p class="content-body" data-i18n="pro-body">Pour entreprendre vos projets professionnels, Lendovia propose des financements adaptés à votre activité. Un dossier en ligne, une réponse rapide, des fonds versés en quelques jours.</p>
     <div class="content-highlights">
-      <div class="content-highlight"><span class="content-highlight-ico">🚀</span>Dossier 100 % en ligne, sans déplacement</div>
-      <div class="content-highlight"><span class="content-highlight-ico">💰</span>De 5 000 € à 200 000 € selon votre besoin</div>
-      <div class="content-highlight"><span class="content-highlight-ico">📋</span>Taux fixe garanti, sans frais cachés</div>
-      <div class="content-highlight"><span class="content-highlight-ico">🤝</span>Conseiller dédié tout au long du parcours</div>
+      <div class="content-highlight"><span class="content-highlight-ico">🚀</span><span data-i18n="pro-hl1">Dossier 100 % en ligne, sans déplacement</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">💰</span><span data-i18n="pro-hl2">De 5 000 € à 200 000 € selon votre besoin</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">📋</span><span data-i18n="pro-hl3">Taux fixe garanti, sans frais cachés</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">🤝</span><span data-i18n="pro-hl4">Conseiller dédié tout au long du parcours</span></div>
     </div>
-    <button class="btn-dark" onclick="go('apply')" style="margin-bottom:80px">Faire une demande professionnelle</button>
+    <button class="btn-dark" onclick="go('apply')" style="margin-bottom:80px" data-i18n="btn-demande-pro">Faire une demande professionnelle</button>
   </div>
 </div>
 
@@ -4809,10 +4809,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
-      <button class="pj-back" onclick="go('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> Retour</button>
-      <div class="pj-hero-label">Financement immobilier</div>
-      <h1 class="pj-hero-title">Financez votre projet immobilier</h1>
-      <p class="pj-hero-sub">Des solutions flexibles pour concrétiser l'achat de votre bien.</p>
+      <button class="pj-back" onclick="go('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> <span data-i18n="btn-retour">Retour</span></button>
+      <div class="pj-hero-label" data-i18n="immo-hero-label">Financement immobilier</div>
+      <h1 class="pj-hero-title" data-i18n="immo-hero-title">Financez votre projet immobilier</h1>
+      <p class="pj-hero-sub" data-i18n="immo-hero-sub">Des solutions flexibles pour concrétiser l'achat de votre bien.</p>
       <button class="pj-hero-cta" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire une simulation &#x2192;</button>
     </div>
   </div>
@@ -4820,43 +4820,43 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
     <!-- Bloc description -->
     <div class="pj-section">
       <div class="pj-desc">
-        <h2 class="pj-desc-title">À propos de ce financement</h2>
-        <p>Lendovia accompagne votre projet immobilier avec des solutions de financement adaptées à votre situation. Que vous souhaitiez acquérir votre résidence principale, investir dans un bien locatif ou financer une résidence secondaire, nous étudions votre dossier avec soin et vous proposons une offre sur mesure. Notre taux fixe de 3,5 % annuel vous garantit des mensualités stables sur toute la durée de votre emprunt, sans mauvaise surprise.</p>
+        <h2 class="pj-desc-title" data-i18n="pj-desc-title">À propos de ce financement</h2>
+        <p data-i18n="immo-desc">Lendovia accompagne votre projet immobilier avec des solutions de financement adaptées à votre situation. Que vous souhaitiez acquérir votre résidence principale, investir dans un bien locatif ou financer une résidence secondaire, nous étudions votre dossier avec soin et vous proposons une offre sur mesure. Notre taux fixe de 3,5 % annuel vous garantit des mensualités stables sur toute la durée de votre emprunt, sans mauvaise surprise.</p>
       </div>
     </div>
     <!-- Avantages -->
     <div class="pj-section">
-      <h2 class="pj-section-title">Pourquoi choisir Lendovia ?</h2>
+      <h2 class="pj-section-title" data-i18n="pj-section-title">Pourquoi choisir Lendovia ?</h2>
       <div class="pj-features">
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div><div class="pj-feat-title">Jusqu'à 200 000 €</div><div class="pj-feat-desc">Financez votre résidence principale, secondaire ou investissement locatif.</div></div></div>
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="pj-feat-title">Réponse sous 24h</div><div class="pj-feat-desc">Obtenez une réponse de principe rapide, sans engagement de votre part.</div></div></div>
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div><div class="pj-feat-title">TAEG fixe 3,5 %</div><div class="pj-feat-desc">Un taux transparent, sans surprise, sur toute la durée de votre prêt.</div></div></div>
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="pj-feat-title">100 % sécurisé</div><div class="pj-feat-desc">Conforme RGPD, SSL, données protégées et jamais revendues.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div><div class="pj-feat-title" data-i18n="immo-f1-title">Jusqu'à 200 000 €</div><div class="pj-feat-desc" data-i18n="immo-f1-desc">Financez votre résidence principale, secondaire ou investissement locatif.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="pj-feat-title" data-i18n="immo-f2-title">Réponse sous 24h</div><div class="pj-feat-desc" data-i18n="immo-f2-desc">Obtenez une réponse de principe rapide, sans engagement de votre part.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div><div class="pj-feat-title" data-i18n="immo-f3-title">TAEG fixe 3,5 %</div><div class="pj-feat-desc" data-i18n="immo-f3-desc">Un taux transparent, sans surprise, sur toute la durée de votre prêt.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="pj-feat-title" data-i18n="immo-f4-title">100 % sécurisé</div><div class="pj-feat-desc" data-i18n="immo-f4-desc">Conforme RGPD, SSL, données protégées et jamais revendues.</div></div></div>
       </div>
     </div>
     <!-- Étapes -->
     <div class="pj-section">
-      <h2 class="pj-steps-title">Comment ça fonctionne ?</h2>
+      <h2 class="pj-steps-title" data-i18n="pj-steps-title">Comment ça fonctionne ?</h2>
       <div class="pj-steps-list">
         <div class="pj-step">
           <div class="pj-step-num">1</div>
-          <div><div class="pj-step-title">Simulez en 2 minutes</div><div class="pj-step-desc">Estimez vos mensualités instantanément, sans impact sur votre crédit.</div></div>
+          <div><div class="pj-step-title" data-i18n="pj-step1-title">Simulez en 2 minutes</div><div class="pj-step-desc" data-i18n="pj-step1-desc">Estimez vos mensualités instantanément, sans impact sur votre crédit.</div></div>
         </div>
         <div class="pj-step">
           <div class="pj-step-num">2</div>
-          <div><div class="pj-step-title">Envoyez votre demande</div><div class="pj-step-desc">Complétez le formulaire sécurisé en 5 minutes depuis votre téléphone.</div></div>
+          <div><div class="pj-step-title" data-i18n="pj-step2-title">Envoyez votre demande</div><div class="pj-step-desc" data-i18n="pj-step2-desc">Complétez le formulaire sécurisé en 5 minutes depuis votre téléphone.</div></div>
         </div>
         <div class="pj-step">
           <div class="pj-step-num">3</div>
-          <div><div class="pj-step-title">Recevez les fonds</div><div class="pj-step-desc">Après acceptation et délai légal, les fonds arrivent directement sur votre compte.</div></div>
+          <div><div class="pj-step-title" data-i18n="pj-step3-title">Recevez les fonds</div><div class="pj-step-desc" data-i18n="pj-step3-desc">Après acceptation et délai légal, les fonds arrivent directement sur votre compte.</div></div>
         </div>
       </div>
     </div>
     <!-- CTA -->
     <div class="pj-cta-block">
-      <h3>Prêt à concrétiser votre projet ?</h3>
-      <p>Simulez votre financement en 2 minutes, sans engagement.</p>
-      <button class="pj-cta-btn" onclick="go('simulator')">Simuler mon financement &#x2192;</button>
+      <h3 data-i18n="pj-cta-title">Prêt à concrétiser votre projet ?</h3>
+      <p data-i18n="pj-cta-sub">Simulez votre financement en 2 minutes, sans engagement.</p>
+      <button class="pj-cta-btn" onclick="go('simulator')" data-i18n="btn-sim-financement">Simuler mon financement &#x2192;</button>
     </div>
   </div>
 </div>
@@ -4869,10 +4869,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
-      <button class="pj-back" onclick="go('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> Retour</button>
-      <div class="pj-hero-label">Financement mobilité</div>
-      <h1 class="pj-hero-title">Donnez vie à votre mobilité</h1>
-      <p class="pj-hero-sub">Voiture, moto, véhicule électrique — nous finançons votre mobilité.</p>
+      <button class="pj-back" onclick="go('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> <span data-i18n="btn-retour">Retour</span></button>
+      <div class="pj-hero-label" data-i18n="mob-hero-label">Financement mobilité</div>
+      <h1 class="pj-hero-title" data-i18n="mob-hero-title">Donnez vie à votre mobilité</h1>
+      <p class="pj-hero-sub" data-i18n="mob-hero-sub">Voiture, moto, véhicule électrique — nous finançons votre mobilité.</p>
       <button class="pj-hero-cta" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire une simulation &#x2192;</button>
     </div>
   </div>
@@ -4880,43 +4880,43 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
     <!-- Bloc description -->
     <div class="pj-section">
       <div class="pj-desc">
-        <h2 class="pj-desc-title">À propos de ce financement</h2>
-        <p>Que vous ayez besoin d'une voiture neuve, d'un véhicule d'occasion, d'une moto ou d'un financement pour passer à l'électrique, Lendovia met à votre disposition une solution rapide et sans contrainte. Sans apport obligatoire, avec des durées allant de 12 à 84 mois, vous choisissez les mensualités qui correspondent à votre budget. Les fonds sont versés directement sur votre compte, sans passer par un concessionnaire.</p>
+        <h2 class="pj-desc-title" data-i18n="pj-desc-title">À propos de ce financement</h2>
+        <p data-i18n="mob-desc">Que vous ayez besoin d'une voiture neuve, d'un véhicule d'occasion, d'une moto ou d'un financement pour passer à l'électrique, Lendovia met à votre disposition une solution rapide et sans contrainte. Sans apport obligatoire, avec des durées allant de 12 à 84 mois, vous choisissez les mensualités qui correspondent à votre budget. Les fonds sont versés directement sur votre compte, sans passer par un concessionnaire.</p>
       </div>
     </div>
     <!-- Avantages -->
     <div class="pj-section">
-      <h2 class="pj-section-title">Pourquoi choisir Lendovia ?</h2>
+      <h2 class="pj-section-title" data-i18n="pj-section-title">Pourquoi choisir Lendovia ?</h2>
       <div class="pj-features">
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="pj-feat-title">Toutes les motorisations</div><div class="pj-feat-desc">Neuf, occasion, électrique, hybride. Jusqu'à 80 000 €.</div></div></div>
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="pj-feat-title">Déblocage rapide</div><div class="pj-feat-desc">Fonds versés sous 7 jours ouvrés après signature.</div></div></div>
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="pj-feat-title">Sans apport obligatoire</div><div class="pj-feat-desc">Financez 100 % de votre véhicule, sans apport initial.</div></div></div>
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="pj-feat-title">Durée flexible</div><div class="pj-feat-desc">De 12 à 84 mois selon votre budget mensuel.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div><div><div class="pj-feat-title" data-i18n="mob-f1-title">Toutes les motorisations</div><div class="pj-feat-desc" data-i18n="mob-f1-desc">Neuf, occasion, électrique, hybride. Jusqu'à 80 000 €.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div><div class="pj-feat-title" data-i18n="mob-f2-title">Déblocage rapide</div><div class="pj-feat-desc" data-i18n="mob-f2-desc">Fonds versés sous 7 jours ouvrés après signature.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="pj-feat-title" data-i18n="mob-f3-title">Sans apport obligatoire</div><div class="pj-feat-desc" data-i18n="mob-f3-desc">Financez 100 % de votre véhicule, sans apport initial.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="pj-feat-title" data-i18n="mob-f4-title">Durée flexible</div><div class="pj-feat-desc" data-i18n="mob-f4-desc">De 12 à 84 mois selon votre budget mensuel.</div></div></div>
       </div>
     </div>
     <!-- Étapes -->
     <div class="pj-section">
-      <h2 class="pj-steps-title">Comment ça fonctionne ?</h2>
+      <h2 class="pj-steps-title" data-i18n="pj-steps-title">Comment ça fonctionne ?</h2>
       <div class="pj-steps-list">
         <div class="pj-step">
           <div class="pj-step-num">1</div>
-          <div><div class="pj-step-title">Simulez en 2 minutes</div><div class="pj-step-desc">Estimez vos mensualités instantanément, sans impact sur votre crédit.</div></div>
+          <div><div class="pj-step-title" data-i18n="pj-step1-title">Simulez en 2 minutes</div><div class="pj-step-desc" data-i18n="pj-step1-desc">Estimez vos mensualités instantanément, sans impact sur votre crédit.</div></div>
         </div>
         <div class="pj-step">
           <div class="pj-step-num">2</div>
-          <div><div class="pj-step-title">Envoyez votre demande</div><div class="pj-step-desc">Complétez le formulaire sécurisé en 5 minutes depuis votre téléphone.</div></div>
+          <div><div class="pj-step-title" data-i18n="pj-step2-title">Envoyez votre demande</div><div class="pj-step-desc" data-i18n="pj-step2-desc">Complétez le formulaire sécurisé en 5 minutes depuis votre téléphone.</div></div>
         </div>
         <div class="pj-step">
           <div class="pj-step-num">3</div>
-          <div><div class="pj-step-title">Recevez les fonds</div><div class="pj-step-desc">Après acceptation et délai légal, les fonds arrivent directement sur votre compte.</div></div>
+          <div><div class="pj-step-title" data-i18n="pj-step3-title">Recevez les fonds</div><div class="pj-step-desc" data-i18n="pj-step3-desc">Après acceptation et délai légal, les fonds arrivent directement sur votre compte.</div></div>
         </div>
       </div>
     </div>
     <!-- CTA -->
     <div class="pj-cta-block">
-      <h3>Prêt à concrétiser votre projet ?</h3>
-      <p>Simulez votre financement en 2 minutes, sans engagement.</p>
-      <button class="pj-cta-btn" onclick="go('simulator')">Simuler mon financement &#x2192;</button>
+      <h3 data-i18n="pj-cta-title">Prêt à concrétiser votre projet ?</h3>
+      <p data-i18n="pj-cta-sub">Simulez votre financement en 2 minutes, sans engagement.</p>
+      <button class="pj-cta-btn" onclick="go('simulator')" data-i18n="btn-sim-financement">Simuler mon financement &#x2192;</button>
     </div>
   </div>
 </div>
@@ -4929,10 +4929,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
-      <button class="pj-back" onclick="go('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> Retour</button>
-      <div class="pj-hero-label">Financement travaux</div>
-      <h1 class="pj-hero-title">Réinventez votre intérieur</h1>
-      <p class="pj-hero-sub">Rénovation, extension, cuisine — transformez votre espace de vie.</p>
+      <button class="pj-back" onclick="go('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> <span data-i18n="btn-retour">Retour</span></button>
+      <div class="pj-hero-label" data-i18n="trav-hero-label">Financement travaux</div>
+      <h1 class="pj-hero-title" data-i18n="trav-hero-title">Réinventez votre intérieur</h1>
+      <p class="pj-hero-sub" data-i18n="trav-hero-sub">Rénovation, extension, cuisine — transformez votre espace de vie.</p>
       <button class="pj-hero-cta" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire une simulation &#x2192;</button>
     </div>
   </div>
@@ -4940,43 +4940,43 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
     <!-- Bloc description -->
     <div class="pj-section">
       <div class="pj-desc">
-        <h2 class="pj-desc-title">À propos de ce financement</h2>
-        <p>Donner une nouvelle vie à votre intérieur, rénover votre cuisine, agrandir votre maison ou améliorer vos performances énergétiques — Lendovia finance tous vos projets de travaux, petits ou grands. Sans garantie hypothécaire ni caution, notre prêt travaux vous offre une grande liberté. L'option de déblocage par tranches vous permet d'aligner les versements sur l'avancement réel de vos travaux.</p>
+        <h2 class="pj-desc-title" data-i18n="pj-desc-title">À propos de ce financement</h2>
+        <p data-i18n="trav-desc">Donner une nouvelle vie à votre intérieur, rénover votre cuisine, agrandir votre maison ou améliorer vos performances énergétiques — Lendovia finance tous vos projets de travaux, petits ou grands. Sans garantie hypothécaire ni caution, notre prêt travaux vous offre une grande liberté. L'option de déblocage par tranches vous permet d'aligner les versements sur l'avancement réel de vos travaux.</p>
       </div>
     </div>
     <!-- Avantages -->
     <div class="pj-section">
-      <h2 class="pj-section-title">Pourquoi choisir Lendovia ?</h2>
+      <h2 class="pj-section-title" data-i18n="pj-section-title">Pourquoi choisir Lendovia ?</h2>
       <div class="pj-features">
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="pj-feat-title">De 1 000 € à 75 000 €</div><div class="pj-feat-desc">Pour tous types de travaux, de la petite rénovation au grand chantier.</div></div></div>
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="pj-feat-title">Sans caution</div><div class="pj-feat-desc">Pas d'hypothèque, pas de garantie immobilière requise.</div></div></div>
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><div class="pj-feat-title">Déblocage par tranches</div><div class="pj-feat-desc">Option de déblocage progressif selon l'avancement des travaux.</div></div></div>
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="pj-feat-title">Artisans RGE éligibles</div><div class="pj-feat-desc">Compatible avec les aides à la rénovation énergétique.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="pj-feat-title" data-i18n="trav-f1-title">De 1 000 € à 75 000 €</div><div class="pj-feat-desc" data-i18n="trav-f1-desc">Pour tous types de travaux, de la petite rénovation au grand chantier.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div><div class="pj-feat-title" data-i18n="trav-f2-title">Sans caution</div><div class="pj-feat-desc" data-i18n="trav-f2-desc">Pas d'hypothèque, pas de garantie immobilière requise.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div><div class="pj-feat-title" data-i18n="trav-f3-title">Déblocage par tranches</div><div class="pj-feat-desc" data-i18n="trav-f3-desc">Option de déblocage progressif selon l'avancement des travaux.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="pj-feat-title" data-i18n="trav-f4-title">Artisans RGE éligibles</div><div class="pj-feat-desc" data-i18n="trav-f4-desc">Compatible avec les aides à la rénovation énergétique.</div></div></div>
       </div>
     </div>
     <!-- Étapes -->
     <div class="pj-section">
-      <h2 class="pj-steps-title">Comment ça fonctionne ?</h2>
+      <h2 class="pj-steps-title" data-i18n="pj-steps-title">Comment ça fonctionne ?</h2>
       <div class="pj-steps-list">
         <div class="pj-step">
           <div class="pj-step-num">1</div>
-          <div><div class="pj-step-title">Simulez en 2 minutes</div><div class="pj-step-desc">Estimez vos mensualités instantanément, sans impact sur votre crédit.</div></div>
+          <div><div class="pj-step-title" data-i18n="pj-step1-title">Simulez en 2 minutes</div><div class="pj-step-desc" data-i18n="pj-step1-desc">Estimez vos mensualités instantanément, sans impact sur votre crédit.</div></div>
         </div>
         <div class="pj-step">
           <div class="pj-step-num">2</div>
-          <div><div class="pj-step-title">Envoyez votre demande</div><div class="pj-step-desc">Complétez le formulaire sécurisé en 5 minutes depuis votre téléphone.</div></div>
+          <div><div class="pj-step-title" data-i18n="pj-step2-title">Envoyez votre demande</div><div class="pj-step-desc" data-i18n="pj-step2-desc">Complétez le formulaire sécurisé en 5 minutes depuis votre téléphone.</div></div>
         </div>
         <div class="pj-step">
           <div class="pj-step-num">3</div>
-          <div><div class="pj-step-title">Recevez les fonds</div><div class="pj-step-desc">Après acceptation et délai légal, les fonds arrivent directement sur votre compte.</div></div>
+          <div><div class="pj-step-title" data-i18n="pj-step3-title">Recevez les fonds</div><div class="pj-step-desc" data-i18n="pj-step3-desc">Après acceptation et délai légal, les fonds arrivent directement sur votre compte.</div></div>
         </div>
       </div>
     </div>
     <!-- CTA -->
     <div class="pj-cta-block">
-      <h3>Prêt à concrétiser votre projet ?</h3>
-      <p>Simulez votre financement en 2 minutes, sans engagement.</p>
-      <button class="pj-cta-btn" onclick="go('simulator')">Simuler mon financement &#x2192;</button>
+      <h3 data-i18n="pj-cta-title">Prêt à concrétiser votre projet ?</h3>
+      <p data-i18n="pj-cta-sub">Simulez votre financement en 2 minutes, sans engagement.</p>
+      <button class="pj-cta-btn" onclick="go('simulator')" data-i18n="btn-sim-financement">Simuler mon financement &#x2192;</button>
     </div>
   </div>
 </div>
@@ -4989,10 +4989,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
-      <button class="pj-back" onclick="go('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> Retour</button>
-      <div class="pj-hero-label">Projets personnels</div>
-      <h1 class="pj-hero-title">Réalisez vos projets de vie</h1>
-      <p class="pj-hero-sub">Voyage, études, mariage, santé — nous finançons vos projets les plus importants.</p>
+      <button class="pj-back" onclick="go('home')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg> <span data-i18n="btn-retour">Retour</span></button>
+      <div class="pj-hero-label" data-i18n="vie-hero-label">Projets personnels</div>
+      <h1 class="pj-hero-title" data-i18n="vie-hero-title">Réalisez vos projets de vie</h1>
+      <p class="pj-hero-sub" data-i18n="vie-hero-sub">Voyage, études, mariage, santé — nous finançons vos projets les plus importants.</p>
       <button class="pj-hero-cta" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire une simulation &#x2192;</button>
     </div>
   </div>
@@ -5000,43 +5000,43 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
     <!-- Bloc description -->
     <div class="pj-section">
       <div class="pj-desc">
-        <h2 class="pj-desc-title">À propos de ce financement</h2>
-        <p>La vie est faite de projets qui méritent d'être réalisés. Voyage de rêve, mariage, formation, soins de santé ou tout autre besoin personnel — Lendovia vous accompagne sans vous demander de justifier l'usage des fonds. Un financement simple, 100 % en ligne, avec des montants de 1 000 € à 200 000 €. Vous pouvez rembourser partiellement ou totalement à tout moment, sans aucune pénalité.</p>
+        <h2 class="pj-desc-title" data-i18n="pj-desc-title">À propos de ce financement</h2>
+        <p data-i18n="vie-desc">La vie est faite de projets qui méritent d'être réalisés. Voyage de rêve, mariage, formation, soins de santé ou tout autre besoin personnel — Lendovia vous accompagne sans vous demander de justifier l'usage des fonds. Un financement simple, 100 % en ligne, avec des montants de 1 000 € à 200 000 €. Vous pouvez rembourser partiellement ou totalement à tout moment, sans aucune pénalité.</p>
       </div>
     </div>
     <!-- Avantages -->
     <div class="pj-section">
-      <h2 class="pj-section-title">Pourquoi choisir Lendovia ?</h2>
+      <h2 class="pj-section-title" data-i18n="pj-section-title">Pourquoi choisir Lendovia ?</h2>
       <div class="pj-features">
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div><div class="pj-feat-title">Sans justificatif d'usage</div><div class="pj-feat-desc">Utilisez votre financement librement, selon vos besoins.</div></div></div>
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><div><div class="pj-feat-title">100 % en ligne</div><div class="pj-feat-desc">De la simulation à la signature, tout se fait depuis votre téléphone.</div></div></div>
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="pj-feat-title">Montants flexibles</div><div class="pj-feat-desc">De 1 000 € à 200 000 €, adaptés à chaque projet.</div></div></div>
-        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div><div class="pj-feat-title">Remboursement anticipé</div><div class="pj-feat-desc">Remboursez partiellement ou totalement sans pénalités.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div><div class="pj-feat-title" data-i18n="vie-f1-title">Sans justificatif d'usage</div><div class="pj-feat-desc" data-i18n="vie-f1-desc">Utilisez votre financement librement, selon vos besoins.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg></div><div><div class="pj-feat-title" data-i18n="vie-f2-title">100 % en ligne</div><div class="pj-feat-desc" data-i18n="vie-f2-desc">De la simulation à la signature, tout se fait depuis votre téléphone.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="pj-feat-title" data-i18n="vie-f3-title">Montants flexibles</div><div class="pj-feat-desc" data-i18n="vie-f3-desc">De 1 000 € à 200 000 €, adaptés à chaque projet.</div></div></div>
+        <div class="pj-feature"><div class="pj-feat-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div><div><div class="pj-feat-title" data-i18n="vie-f4-title">Remboursement anticipé</div><div class="pj-feat-desc" data-i18n="vie-f4-desc">Remboursez partiellement ou totalement sans pénalités.</div></div></div>
       </div>
     </div>
     <!-- Étapes -->
     <div class="pj-section">
-      <h2 class="pj-steps-title">Comment ça fonctionne ?</h2>
+      <h2 class="pj-steps-title" data-i18n="pj-steps-title">Comment ça fonctionne ?</h2>
       <div class="pj-steps-list">
         <div class="pj-step">
           <div class="pj-step-num">1</div>
-          <div><div class="pj-step-title">Simulez en 2 minutes</div><div class="pj-step-desc">Estimez vos mensualités instantanément, sans impact sur votre crédit.</div></div>
+          <div><div class="pj-step-title" data-i18n="pj-step1-title">Simulez en 2 minutes</div><div class="pj-step-desc" data-i18n="pj-step1-desc">Estimez vos mensualités instantanément, sans impact sur votre crédit.</div></div>
         </div>
         <div class="pj-step">
           <div class="pj-step-num">2</div>
-          <div><div class="pj-step-title">Envoyez votre demande</div><div class="pj-step-desc">Complétez le formulaire sécurisé en 5 minutes depuis votre téléphone.</div></div>
+          <div><div class="pj-step-title" data-i18n="pj-step2-title">Envoyez votre demande</div><div class="pj-step-desc" data-i18n="pj-step2-desc">Complétez le formulaire sécurisé en 5 minutes depuis votre téléphone.</div></div>
         </div>
         <div class="pj-step">
           <div class="pj-step-num">3</div>
-          <div><div class="pj-step-title">Recevez les fonds</div><div class="pj-step-desc">Après acceptation et délai légal, les fonds arrivent directement sur votre compte.</div></div>
+          <div><div class="pj-step-title" data-i18n="pj-step3-title">Recevez les fonds</div><div class="pj-step-desc" data-i18n="pj-step3-desc">Après acceptation et délai légal, les fonds arrivent directement sur votre compte.</div></div>
         </div>
       </div>
     </div>
     <!-- CTA -->
     <div class="pj-cta-block">
-      <h3>Prêt à concrétiser votre projet ?</h3>
-      <p>Simulez votre financement en 2 minutes, sans engagement.</p>
-      <button class="pj-cta-btn" onclick="go('simulator')">Simuler mon financement &#x2192;</button>
+      <h3 data-i18n="pj-cta-title">Prêt à concrétiser votre projet ?</h3>
+      <p data-i18n="pj-cta-sub">Simulez votre financement en 2 minutes, sans engagement.</p>
+      <button class="pj-cta-btn" onclick="go('simulator')" data-i18n="btn-sim-financement">Simuler mon financement &#x2192;</button>
     </div>
   </div>
 </div>
@@ -5629,20 +5629,422 @@ sk:{'promo-tag':'Fixná RPMN','promo-range':'Od 1 000 € do 200 000 €','promo
 for(var l in ext){if(T[l])for(var k in ext[l])T[l][k]=ext[l][k];}
 })();
 
+(function(){var ext2={
+fr:{
+'lbl-nom':'Nom <span>*</span>','lbl-prenom':'Prénom <span>*</span>','lbl-email':'Email <span>*</span>','lbl-telephone':'Téléphone <span>*</span>','lbl-pays':'Pays <span>*</span>','lbl-situation':'Situation <span>*</span>',
+'success-body':'Votre demande a bien été reçue. Un conseiller Lendovia analysera votre dossier et vous contactera sous <strong>48 heures ouvrées</strong> par email ou téléphone.',
+'loans-label':'Nos produits','loans-title':'Solutions de financement','loans-sub':'Taux annuel fixe de 3,5 % sur tous nos produits.',
+'loan-immo-title':'Prêt Immobilier','loan-immo-desc':'Acquisition de résidence principale, secondaire ou investissement locatif. Étude personnalisée de chaque dossier.','loan-immo-f1':'Jusqu\'à 200 000 € · Durée jusqu\'à 25 ans','loan-immo-f2':'Mensualités fixes et prévisibles','loan-immo-f3':'Remboursement anticipé possible',
+'loan-perso-title':'Prêt Personnel','loan-perso-desc':'Financement flexible pour tous vos besoins personnels : véhicule, équipement, famille, loisirs.','loan-perso-f1':'De 1 000 € à 75 000 € · 6 à 120 mois','loan-perso-f2':'Pas de justificatif d\'utilisation','loan-perso-f3':'Réponse sous 48 h ouvrées',
+'loan-voyage-title':'Prêt Voyage','loan-voyage-desc':'Financez votre projet de voyage avec des mensualités adaptées à votre budget.','loan-voyage-f1':'De 500 € à 30 000 € · 6 à 60 mois','loan-voyage-f2':'Déblocage rapide des fonds',
+'loan-pro-title':'Prêt Professionnel','loan-pro-desc':'Financement dédié au développement de votre activité : équipement, trésorerie, expansion.','loan-pro-f1':'De 5 000 € à 200 000 € · 12 à 120 mois','loan-pro-f2':'Adapté aux indépendants et PME',
+'btn-faire-demande':'Faire une demande',
+'about-label':'Qui sommes-nous','about-title':'À propos de Lendovia','about-sub':'Un établissement de financement fondé sur la transparence et la responsabilité.',
+'about-stat1':'Clients accompagnés','about-stat2':'Pays couverts','about-stat3':'Taux annuel fixe','about-stat4':'Délai de réponse',
+'about-mission-title':'Notre mission','about-mission-p1':'Lendovia est une plateforme de financement en ligne dont la mission est de rendre l\'accès au crédit plus simple, transparent et équitable pour tous les particuliers et professionnels en Europe.','about-mission-p2':'Notre équipe multiculturelle, disponible en 9 langues, accompagne chaque client de manière personnalisée, de la simulation jusqu\'au versement des fonds.',
+'about-val1-title':'Transparence','about-val1-desc':'Taux affiché dès le départ, conditions lisibles, aucun frais caché.','about-val2-title':'Responsabilité','about-val2-desc':'Nous n\'accordons que des financements adaptés à votre capacité réelle de remboursement.','about-val3-title':'Protection des données','about-val3-desc':'Toutes les données sont chiffrées et traitées conformément au RGPD.',
+'eng-label':'Notre engagement','eng-title':'Lendovia, partenaire de confiance pour votre crédit','eng-sub':'Un établissement reconnu pour la qualité de son service client.',
+'eng-hero-title':'Lendovia réinvente l\'expérience du crédit','eng-hero-sub':'Un parcours 100 % digital, instantané, intelligent et pédagogique — de la simulation au versement.',
+'eng-body1':'Avec plus de 15 000 clients accompagnés en Europe, Lendovia s\'impose comme une référence du crédit en ligne. Notre technologie propriétaire garantit un traitement sécurisé, transparent et rapide de chaque dossier.',
+'eng-body2':'<strong>Notre proposition repose sur trois engagements :</strong>',
+'eng-hl1':'100 % digital — de la simulation au versement en quelques jours','eng-hl2':'Données chiffrées SSL, conformes au RGPD européen','eng-hl3':'Conseillers disponibles dans 9 langues européennes','eng-hl4':'Réponse de principe sous 48 heures ouvrées',
+'btn-sim-gratuit':'Simuler mon prêt gratuitement',
+'pro-label':'Offre professionnelle','pro-title':'Vous êtes professionnel ?','pro-sub':'Découvrez nos solutions de financement dédiées aux entreprises et indépendants.',
+'pro-hero-title':'Financement professionnel sur mesure','pro-hero-sub':'Équipements, véhicules, travaux, trésorerie — nous finançons votre activité rapidement et sans garantie immobilière.',
+'pro-body':'Pour entreprendre vos projets professionnels, Lendovia propose des financements adaptés à votre activité. Un dossier en ligne, une réponse rapide, des fonds versés en quelques jours.',
+'pro-hl1':'Dossier 100 % en ligne, sans déplacement','pro-hl2':'De 5 000 € à 200 000 € selon votre besoin','pro-hl3':'Taux fixe garanti, sans frais cachés','pro-hl4':'Conseiller dédié tout au long du parcours',
+'btn-demande-pro':'Faire une demande professionnelle',
+'pj-desc-title':'À propos de ce financement','pj-section-title':'Pourquoi choisir Lendovia ?','pj-steps-title':'Comment ça fonctionne ?',
+'pj-step1-title':'Simulez en 2 minutes','pj-step1-desc':'Estimez vos mensualités instantanément, sans impact sur votre crédit.',
+'pj-step2-title':'Envoyez votre demande','pj-step2-desc':'Complétez le formulaire sécurisé en 5 minutes depuis votre téléphone.',
+'pj-step3-title':'Recevez les fonds','pj-step3-desc':'Après acceptation et délai légal, les fonds arrivent directement sur votre compte.',
+'pj-cta-title':'Prêt à concrétiser votre projet ?','pj-cta-sub':'Simulez votre financement en 2 minutes, sans engagement.','btn-sim-financement':'Simuler mon financement →',
+'immo-hero-label':'Financement immobilier','immo-hero-title':'Financez votre projet immobilier','immo-hero-sub':'Des solutions flexibles pour concrétiser l\'achat de votre bien.',
+'immo-desc':'Lendovia accompagne votre projet immobilier avec des solutions de financement adaptées à votre situation. Que vous souhaitiez acquérir votre résidence principale, investir dans un bien locatif ou financer une résidence secondaire, nous étudions votre dossier avec soin et vous proposons une offre sur mesure. Notre taux fixe de 3,5 % annuel vous garantit des mensualités stables sur toute la durée de votre emprunt, sans mauvaise surprise.',
+'immo-f1-title':'Jusqu\'à 200 000 €','immo-f1-desc':'Financez votre résidence principale, secondaire ou investissement locatif.',
+'immo-f2-title':'Réponse sous 24h','immo-f2-desc':'Obtenez une réponse de principe rapide, sans engagement de votre part.',
+'immo-f3-title':'TAEG fixe 3,5 %','immo-f3-desc':'Un taux transparent, sans surprise, sur toute la durée de votre prêt.',
+'immo-f4-title':'100 % sécurisé','immo-f4-desc':'Conforme RGPD, SSL, données protégées et jamais revendues.',
+'mob-hero-label':'Financement mobilité','mob-hero-title':'Donnez vie à votre mobilité','mob-hero-sub':'Voiture, moto, véhicule électrique — nous finançons votre mobilité.',
+'mob-desc':'Que vous ayez besoin d\'une voiture neuve, d\'un véhicule d\'occasion, d\'une moto ou d\'un financement pour passer à l\'électrique, Lendovia met à votre disposition une solution rapide et sans contrainte. Sans apport obligatoire, avec des durées allant de 12 à 84 mois, vous choisissez les mensualités qui correspondent à votre budget. Les fonds sont versés directement sur votre compte, sans passer par un concessionnaire.',
+'mob-f1-title':'Toutes les motorisations','mob-f1-desc':'Neuf, occasion, électrique, hybride. Jusqu\'à 80 000 €.',
+'mob-f2-title':'Déblocage rapide','mob-f2-desc':'Fonds versés sous 7 jours ouvrés après signature.',
+'mob-f3-title':'Sans apport obligatoire','mob-f3-desc':'Financez 100 % de votre véhicule, sans apport initial.',
+'mob-f4-title':'Durée flexible','mob-f4-desc':'De 12 à 84 mois selon votre budget mensuel.',
+'trav-hero-label':'Financement travaux','trav-hero-title':'Réinventez votre intérieur','trav-hero-sub':'Rénovation, extension, cuisine — transformez votre espace de vie.',
+'trav-desc':'Donner une nouvelle vie à votre intérieur, rénover votre cuisine, agrandir votre maison ou améliorer vos performances énergétiques — Lendovia finance tous vos projets de travaux, petits ou grands. Sans garantie hypothécaire ni caution, notre prêt travaux vous offre une grande liberté. L\'option de déblocage par tranches vous permet d\'aligner les versements sur l\'avancement réel de vos travaux.',
+'trav-f1-title':'De 1 000 € à 75 000 €','trav-f1-desc':'Pour tous types de travaux, de la petite rénovation au grand chantier.',
+'trav-f2-title':'Sans caution','trav-f2-desc':'Pas d\'hypothèque, pas de garantie immobilière requise.',
+'trav-f3-title':'Déblocage par tranches','trav-f3-desc':'Option de déblocage progressif selon l\'avancement des travaux.',
+'trav-f4-title':'Artisans RGE éligibles','trav-f4-desc':'Compatible avec les aides à la rénovation énergétique.',
+'vie-hero-label':'Projets personnels','vie-hero-title':'Réalisez vos projets de vie','vie-hero-sub':'Voyage, études, mariage, santé — nous finançons vos projets les plus importants.',
+'vie-desc':'La vie est faite de projets qui méritent d\'être réalisés. Voyage de rêve, mariage, formation, soins de santé ou tout autre besoin personnel — Lendovia vous accompagne sans vous demander de justifier l\'usage des fonds. Un financement simple, 100 % en ligne, avec des montants de 1 000 € à 200 000 €. Vous pouvez rembourser partiellement ou totalement à tout moment, sans aucune pénalité.',
+'vie-f1-title':'Sans justificatif d\'usage','vie-f1-desc':'Utilisez votre financement librement, selon vos besoins.',
+'vie-f2-title':'100 % en ligne','vie-f2-desc':'De la simulation à la signature, tout se fait depuis votre téléphone.',
+'vie-f3-title':'Montants flexibles','vie-f3-desc':'De 1 000 € à 200 000 €, adaptés à chaque projet.',
+'vie-f4-title':'Remboursement anticipé','vie-f4-desc':'Remboursez partiellement ou totalement sans pénalités.'
+},
+en:{
+'lbl-nom':'Last Name <span>*</span>','lbl-prenom':'First Name <span>*</span>','lbl-email':'Email <span>*</span>','lbl-telephone':'Phone <span>*</span>','lbl-pays':'Country <span>*</span>','lbl-situation':'Employment <span>*</span>',
+'success-body':'Your application has been received. A Lendovia advisor will review your file and contact you within <strong>48 business hours</strong> by email or phone.',
+'loans-label':'Our products','loans-title':'Financing solutions','loans-sub':'Fixed annual rate of 3.5% on all our products.',
+'loan-immo-title':'Home Loan','loan-immo-desc':'Purchase of primary, secondary or rental investment property. Personalized review of each application.','loan-immo-f1':'Up to €200,000 · Duration up to 25 years','loan-immo-f2':'Fixed and predictable monthly payments','loan-immo-f3':'Early repayment possible',
+'loan-perso-title':'Personal Loan','loan-perso-desc':'Flexible financing for all your personal needs: vehicle, equipment, family, leisure.','loan-perso-f1':'From €1,000 to €75,000 · 6 to 120 months','loan-perso-f2':'No proof of use required','loan-perso-f3':'Response within 48 business hours',
+'loan-voyage-title':'Travel Loan','loan-voyage-desc':'Finance your travel project with monthly payments adapted to your budget.','loan-voyage-f1':'From €500 to €30,000 · 6 to 60 months','loan-voyage-f2':'Quick fund disbursement',
+'loan-pro-title':'Professional Loan','loan-pro-desc':'Financing dedicated to developing your business: equipment, cash flow, expansion.','loan-pro-f1':'From €5,000 to €200,000 · 12 to 120 months','loan-pro-f2':'Suited for freelancers and SMEs',
+'btn-faire-demande':'Apply now',
+'about-label':'Who we are','about-title':'About Lendovia','about-sub':'A financing institution built on transparency and responsibility.',
+'about-stat1':'Clients supported','about-stat2':'Countries covered','about-stat3':'Fixed annual rate','about-stat4':'Response time',
+'about-mission-title':'Our mission','about-mission-p1':'Lendovia is an online financing platform whose mission is to make credit access simpler, more transparent and fairer for all individuals and businesses in Europe.','about-mission-p2':'Our multicultural team, available in 9 languages, supports each client personally, from simulation to fund disbursement.',
+'about-val1-title':'Transparency','about-val1-desc':'Rate displayed from the start, clear conditions, no hidden fees.','about-val2-title':'Responsibility','about-val2-desc':'We only grant financing adapted to your real repayment capacity.','about-val3-title':'Data Protection','about-val3-desc':'All data is encrypted and processed in compliance with GDPR.',
+'eng-label':'Our commitment','eng-title':'Lendovia, your trusted credit partner','eng-sub':'An institution recognized for the quality of its customer service.',
+'eng-hero-title':'Lendovia reinvents the credit experience','eng-hero-sub':'A 100% digital journey, instant, intelligent and educational — from simulation to disbursement.',
+'eng-body1':'With over 15,000 clients supported across Europe, Lendovia is establishing itself as a reference in online lending. Our proprietary technology guarantees secure, transparent and fast processing of each application.',
+'eng-body2':'<strong>Our proposition rests on three commitments:</strong>',
+'eng-hl1':'100% digital — from simulation to disbursement in a few days','eng-hl2':'SSL encrypted data, compliant with European GDPR','eng-hl3':'Advisors available in 9 European languages','eng-hl4':'Principle response within 48 business hours',
+'btn-sim-gratuit':'Simulate my loan for free',
+'pro-label':'Professional offer','pro-title':'Are you a professional?','pro-sub':'Discover our financing solutions dedicated to businesses and freelancers.',
+'pro-hero-title':'Tailored professional financing','pro-hero-sub':'Equipment, vehicles, renovation, cash flow — we finance your business quickly and without real estate guarantees.',
+'pro-body':'To undertake your professional projects, Lendovia offers financing adapted to your activity. An online application, a quick response, funds disbursed in a few days.',
+'pro-hl1':'100% online application, no travel required','pro-hl2':'From €5,000 to €200,000 according to your needs','pro-hl3':'Guaranteed fixed rate, no hidden fees','pro-hl4':'Dedicated advisor throughout the process',
+'btn-demande-pro':'Make a professional application',
+'pj-desc-title':'About this financing','pj-section-title':'Why choose Lendovia?','pj-steps-title':'How does it work?',
+'pj-step1-title':'Simulate in 2 minutes','pj-step1-desc':'Estimate your monthly payments instantly, with no impact on your credit.',
+'pj-step2-title':'Submit your application','pj-step2-desc':'Complete the secure form in 5 minutes from your phone.',
+'pj-step3-title':'Receive the funds','pj-step3-desc':'After acceptance and the legal period, funds arrive directly in your account.',
+'pj-cta-title':'Ready to make your project a reality?','pj-cta-sub':'Simulate your financing in 2 minutes, without commitment.','btn-sim-financement':'Simulate my financing →',
+'immo-hero-label':'Real estate financing','immo-hero-title':'Finance your real estate project','immo-hero-sub':'Flexible solutions to complete your property purchase.',
+'immo-desc':'Lendovia supports your real estate project with financing solutions adapted to your situation. Whether you want to acquire your primary residence, invest in rental property or finance a secondary home, we review your file carefully and offer a tailor-made solution. Our fixed rate of 3.5% per year guarantees stable monthly payments throughout the duration of your loan, with no unpleasant surprises.',
+'immo-f1-title':'Up to €200,000','immo-f1-desc':'Finance your primary, secondary or rental investment property.','immo-f2-title':'Response within 24h','immo-f2-desc':'Get a quick principle response, without any commitment on your part.','immo-f3-title':'Fixed APR 3.5%','immo-f3-desc':'A transparent rate, no surprises, for the full duration of your loan.','immo-f4-title':'100% secure','immo-f4-desc':'GDPR compliant, SSL, data protected and never sold.',
+'mob-hero-label':'Mobility financing','mob-hero-title':'Bring your mobility to life','mob-hero-sub':'Car, motorcycle, electric vehicle — we finance your mobility.',
+'mob-desc':'Whether you need a new car, a used vehicle, a motorcycle or financing to go electric, Lendovia provides a fast and unconstrained solution. With no mandatory down payment, with terms from 12 to 84 months, you choose the monthly payments that match your budget. Funds are paid directly into your account, without going through a dealer.',
+'mob-f1-title':'All motorizations','mob-f1-desc':'New, used, electric, hybrid. Up to €80,000.','mob-f2-title':'Quick disbursement','mob-f2-desc':'Funds paid within 7 business days after signing.','mob-f3-title':'No mandatory down payment','mob-f3-desc':'Finance 100% of your vehicle, without an initial deposit.','mob-f4-title':'Flexible duration','mob-f4-desc':'From 12 to 84 months depending on your monthly budget.',
+'trav-hero-label':'Home improvement financing','trav-hero-title':'Reinvent your interior','trav-hero-sub':'Renovation, extension, kitchen — transform your living space.',
+'trav-desc':'Give your home a new look, renovate your kitchen, extend your house or improve your energy performance — Lendovia finances all your renovation projects, big or small. Without mortgage guarantees or surety, our renovation loan gives you great freedom. The option of staged disbursement lets you align payments with the actual progress of your work.',
+'trav-f1-title':'From €1,000 to €75,000','trav-f1-desc':'For all types of work, from minor renovations to major projects.','trav-f2-title':'No surety required','trav-f2-desc':'No mortgage, no real estate guarantee required.','trav-f3-title':'Staged disbursement','trav-f3-desc':'Option for progressive disbursement based on work progress.','trav-f4-title':'RGE certified contractors eligible','trav-f4-desc':'Compatible with energy renovation grants.',
+'vie-hero-label':'Personal projects','vie-hero-title':'Realize your life projects','vie-hero-sub':'Travel, studies, wedding, health — we finance your most important projects.',
+'vie-desc':'Life is full of projects worth realizing. Dream trip, wedding, training, healthcare or any other personal need — Lendovia supports you without asking you to justify the use of funds. Simple financing, 100% online, with amounts from €1,000 to €200,000. You can repay partially or in full at any time, without any penalty.',
+'vie-f1-title':'No proof of use','vie-f1-desc':'Use your financing freely, according to your needs.','vie-f2-title':'100% online','vie-f2-desc':'From simulation to signature, everything is done from your phone.','vie-f3-title':'Flexible amounts','vie-f3-desc':'From €1,000 to €200,000, adapted to each project.','vie-f4-title':'Early repayment','vie-f4-desc':'Repay partially or in full without penalties.'
+},
+de:{
+'lbl-nom':'Nachname <span>*</span>','lbl-prenom':'Vorname <span>*</span>','lbl-email':'E-Mail <span>*</span>','lbl-telephone':'Telefon <span>*</span>','lbl-pays':'Land <span>*</span>','lbl-situation':'Beschäftigung <span>*</span>',
+'success-body':'Ihre Anfrage wurde erhalten. Ein Lendovia-Berater wird Ihre Unterlagen prüfen und sich innerhalb von <strong>48 Arbeitsstunden</strong> per E-Mail oder Telefon bei Ihnen melden.',
+'loans-label':'Unsere Produkte','loans-title':'Finanzierungslösungen','loans-sub':'Fester Jahreszins von 3,5 % auf alle unsere Produkte.',
+'loan-immo-title':'Immobiliendarlehen','loan-immo-desc':'Kauf von Haupt-, Neben- oder Anlagewohnimmobilien. Individuelle Prüfung jedes Antrags.','loan-immo-f1':'Bis zu 200.000 € · Laufzeit bis zu 25 Jahre','loan-immo-f2':'Feste und planbare Monatsraten','loan-immo-f3':'Vorzeitige Rückzahlung möglich',
+'loan-perso-title':'Privatdarlehen','loan-perso-desc':'Flexible Finanzierung für alle Ihre persönlichen Bedürfnisse: Fahrzeug, Ausstattung, Familie, Freizeit.','loan-perso-f1':'Von 1.000 € bis 75.000 € · 6 bis 120 Monate','loan-perso-f2':'Kein Verwendungsnachweis erforderlich','loan-perso-f3':'Antwort innerhalb von 48 Arbeitsstunden',
+'loan-voyage-title':'Reisedarlehen','loan-voyage-desc':'Finanzieren Sie Ihr Reiseprojekt mit an Ihr Budget angepassten Monatsraten.','loan-voyage-f1':'Von 500 € bis 30.000 € · 6 bis 60 Monate','loan-voyage-f2':'Schnelle Auszahlung',
+'loan-pro-title':'Unternehmerdarlehen','loan-pro-desc':'Finanzierung für die Entwicklung Ihres Unternehmens: Ausrüstung, Liquidität, Expansion.','loan-pro-f1':'Von 5.000 € bis 200.000 € · 12 bis 120 Monate','loan-pro-f2':'Geeignet für Freiberufler und KMU',
+'btn-faire-demande':'Antrag stellen',
+'about-label':'Wer wir sind','about-title':'Über Lendovia','about-sub':'Ein Finanzierungsinstitut, das auf Transparenz und Verantwortung aufgebaut ist.',
+'about-stat1':'Betreute Kunden','about-stat2':'Abgedeckte Länder','about-stat3':'Fester Jahreszins','about-stat4':'Antwortzeit',
+'about-mission-title':'Unsere Mission','about-mission-p1':'Lendovia ist eine Online-Finanzierungsplattform mit der Mission, den Zugang zu Krediten für alle Privatpersonen und Unternehmen in Europa einfacher, transparenter und gerechter zu gestalten.','about-mission-p2':'Unser multikulturelles Team, in 9 Sprachen verfügbar, begleitet jeden Kunden persönlich, von der Simulation bis zur Auszahlung.',
+'about-val1-title':'Transparenz','about-val1-desc':'Zinssatz von Anfang an angezeigt, klare Bedingungen, keine versteckten Gebühren.','about-val2-title':'Verantwortung','about-val2-desc':'Wir gewähren nur Finanzierungen, die Ihrer tatsächlichen Rückzahlungsfähigkeit angepasst sind.','about-val3-title':'Datenschutz','about-val3-desc':'Alle Daten sind verschlüsselt und gemäß DSGVO verarbeitet.',
+'eng-label':'Unser Engagement','eng-title':'Lendovia, Ihr vertrauenswürdiger Kreditpartner','eng-sub':'Ein Institut, das für die Qualität seines Kundenservices anerkannt ist.',
+'eng-hero-title':'Lendovia erfindet das Krediterlebnis neu','eng-hero-sub':'Ein 100 % digitaler Weg, sofort, intelligent und lehrreich — von der Simulation bis zur Auszahlung.',
+'eng-body1':'Mit über 15.000 begleiteten Kunden in Europa etabliert sich Lendovia als Referenz für Online-Kredite. Unsere proprietäre Technologie garantiert eine sichere, transparente und schnelle Bearbeitung jedes Antrags.',
+'eng-body2':'<strong>Unser Angebot basiert auf drei Verpflichtungen:</strong>',
+'eng-hl1':'100 % digital — von der Simulation bis zur Auszahlung in wenigen Tagen','eng-hl2':'SSL-verschlüsselte Daten, DSGVO-konform','eng-hl3':'Berater in 9 europäischen Sprachen verfügbar','eng-hl4':'Grundsatzentscheidung innerhalb von 48 Arbeitsstunden',
+'btn-sim-gratuit':'Mein Darlehen kostenlos simulieren',
+'pro-label':'Unternehmensangebot','pro-title':'Sind Sie Unternehmer?','pro-sub':'Entdecken Sie unsere Finanzierungslösungen für Unternehmen und Freiberufler.',
+'pro-hero-title':'Maßgeschneiderte Unternehmensfinanzierung','pro-hero-sub':'Ausrüstung, Fahrzeuge, Renovierung, Liquidität — wir finanzieren Ihr Unternehmen schnell und ohne Immobiliensicherheiten.',
+'pro-body':'Für Ihre beruflichen Projekte bietet Lendovia Finanzierungen an, die auf Ihre Tätigkeit zugeschnitten sind. Ein Online-Antrag, eine schnelle Antwort, Auszahlung in wenigen Tagen.',
+'pro-hl1':'100 % Online-Antrag, keine Anreise erforderlich','pro-hl2':'Von 5.000 € bis 200.000 € je nach Bedarf','pro-hl3':'Garantierter Festzins, keine versteckten Gebühren','pro-hl4':'Dedizierter Berater während des gesamten Prozesses',
+'btn-demande-pro':'Unternehmensantrag stellen',
+'pj-desc-title':'Über diese Finanzierung','pj-section-title':'Warum Lendovia wählen?','pj-steps-title':'Wie funktioniert es?',
+'pj-step1-title':'In 2 Minuten simulieren','pj-step1-desc':'Schätzen Sie Ihre Monatsraten sofort, ohne Auswirkung auf Ihren Kredit.',
+'pj-step2-title':'Antrag einreichen','pj-step2-desc':'Füllen Sie das sichere Formular in 5 Minuten von Ihrem Telefon aus aus.',
+'pj-step3-title':'Geld erhalten','pj-step3-desc':'Nach Annahme und gesetzlicher Frist wird das Geld direkt auf Ihr Konto überwiesen.',
+'pj-cta-title':'Bereit, Ihr Projekt zu verwirklichen?','pj-cta-sub':'Simulieren Sie Ihre Finanzierung in 2 Minuten, unverbindlich.','btn-sim-financement':'Meine Finanzierung simulieren →',
+'immo-hero-label':'Immobilienfinanzierung','immo-hero-title':'Finanzieren Sie Ihr Immobilienprojekt','immo-hero-sub':'Flexible Lösungen zur Umsetzung Ihres Immobilienkaufs.',
+'immo-desc':'Lendovia begleitet Ihr Immobilienprojekt mit Finanzierungslösungen, die auf Ihre Situation zugeschnitten sind. Ob Sie Ihre Hauptresidenz erwerben, in eine Mietimmobilie investieren oder eine Ferienimmobilie finanzieren möchten — wir prüfen Ihren Antrag sorgfältig und unterbreiten Ihnen ein maßgeschneidertes Angebot. Unser Festzins von 3,5 % p.a. garantiert stabile Monatsraten über die gesamte Laufzeit Ihres Darlehens.',
+'immo-f1-title':'Bis zu 200.000 €','immo-f1-desc':'Finanzieren Sie Ihre Haupt-, Neben- oder Anlageimmobilie.','immo-f2-title':'Antwort innerhalb 24h','immo-f2-desc':'Erhalten Sie schnell eine Grundsatzentscheidung, ohne Verpflichtung.','immo-f3-title':'Fester Effektivzins 3,5 %','immo-f3-desc':'Ein transparenter Zinssatz, ohne Überraschungen, für die gesamte Laufzeit.','immo-f4-title':'100 % sicher','immo-f4-desc':'DSGVO-konform, SSL, Daten geschützt und nie weiterverkauft.',
+'mob-hero-label':'Mobilitätsfinanzierung','mob-hero-title':'Bringen Sie Ihre Mobilität zum Leben','mob-hero-sub':'Auto, Motorrad, Elektrofahrzeug — wir finanzieren Ihre Mobilität.',
+'mob-desc':'Ob Sie ein Neuwagen, ein Gebrauchtfahrzeug, ein Motorrad oder eine Finanzierung für den Umstieg auf Elektro benötigen — Lendovia bietet Ihnen eine schnelle und unkomplizierte Lösung. Ohne Pflichtanzahlung, mit Laufzeiten von 12 bis 84 Monaten, wählen Sie die Raten, die Ihrem Budget entsprechen.',
+'mob-f1-title':'Alle Antriebsarten','mob-f1-desc':'Neu, gebraucht, elektrisch, hybrid. Bis zu 80.000 €.','mob-f2-title':'Schnelle Auszahlung','mob-f2-desc':'Auszahlung innerhalb von 7 Werktagen nach Unterzeichnung.','mob-f3-title':'Keine Pflichtanzahlung','mob-f3-desc':'Finanzieren Sie 100 % Ihres Fahrzeugs ohne Anzahlung.','mob-f4-title':'Flexible Laufzeit','mob-f4-desc':'Von 12 bis 84 Monaten je nach Ihrem Monatsbudget.',
+'trav-hero-label':'Renovierungsfinanzierung','trav-hero-title':'Erfinden Sie Ihr Zuhause neu','trav-hero-sub':'Renovierung, Anbau, Küche — verwandeln Sie Ihren Wohnraum.',
+'trav-desc':'Geben Sie Ihrem Zuhause ein neues Gesicht, renovieren Sie Ihre Küche, erweitern Sie Ihr Haus oder verbessern Sie Ihre Energieeffizienz — Lendovia finanziert alle Ihre Renovierungsprojekte, groß und klein. Ohne Hypothekengarantien, bietet unser Renovierungsdarlehen Ihnen große Freiheit.',
+'trav-f1-title':'Von 1.000 € bis 75.000 €','trav-f1-desc':'Für alle Arten von Arbeiten, von kleinen Renovierungen bis zu großen Projekten.','trav-f2-title':'Keine Bürgschaft erforderlich','trav-f2-desc':'Keine Hypothek, keine Immobiliensicherheit erforderlich.','trav-f3-title':'Stufenweise Auszahlung','trav-f3-desc':'Option zur schrittweisen Auszahlung entsprechend dem Baufortschritt.','trav-f4-title':'Zertifizierte Handwerker förderfähig','trav-f4-desc':'Kompatibel mit Energierenovierungsförderungen.',
+'vie-hero-label':'Persönliche Projekte','vie-hero-title':'Verwirklichen Sie Ihre Lebensprojekte','vie-hero-sub':'Reise, Studium, Hochzeit, Gesundheit — wir finanzieren Ihre wichtigsten Projekte.',
+'vie-desc':'Das Leben ist voller Projekte, die es wert sind, verwirklicht zu werden. Traumreise, Hochzeit, Ausbildung, Gesundheitsversorgung — Lendovia begleitet Sie, ohne Sie nach dem Verwendungszweck zu fragen. Einfache Finanzierung, 100 % online, mit Beträgen von 1.000 € bis 200.000 €.',
+'vie-f1-title':'Kein Verwendungsnachweis','vie-f1-desc':'Nutzen Sie Ihre Finanzierung frei, nach Ihren Bedürfnissen.','vie-f2-title':'100 % online','vie-f2-desc':'Von der Simulation bis zur Unterschrift, alles von Ihrem Telefon aus.','vie-f3-title':'Flexible Beträge','vie-f3-desc':'Von 1.000 € bis 200.000 €, an jedes Projekt angepasst.','vie-f4-title':'Vorzeitige Rückzahlung','vie-f4-desc':'Teilweise oder vollständige Rückzahlung ohne Strafgebühren.'
+},
+es:{
+'lbl-nom':'Apellido <span>*</span>','lbl-prenom':'Nombre <span>*</span>','lbl-email':'Email <span>*</span>','lbl-telephone':'Teléfono <span>*</span>','lbl-pays':'País <span>*</span>','lbl-situation':'Situación <span>*</span>',
+'success-body':'Su solicitud ha sido recibida. Un asesor de Lendovia revisará su expediente y le contactará en <strong>48 horas hábiles</strong> por email o teléfono.',
+'loans-label':'Nuestros productos','loans-title':'Soluciones de financiación','loans-sub':'Tipo anual fijo del 3,5 % en todos nuestros productos.',
+'loan-immo-title':'Préstamo Inmobiliario','loan-immo-desc':'Adquisición de residencia principal, secundaria o inversión en alquiler. Estudio personalizado de cada expediente.','loan-immo-f1':'Hasta 200.000 € · Plazo hasta 25 años','loan-immo-f2':'Cuotas fijas y previsibles','loan-immo-f3':'Amortización anticipada posible',
+'loan-perso-title':'Préstamo Personal','loan-perso-desc':'Financiación flexible para todas sus necesidades personales: vehículo, equipamiento, familia, ocio.','loan-perso-f1':'De 1.000 € a 75.000 € · 6 a 120 meses','loan-perso-f2':'Sin justificante de uso','loan-perso-f3':'Respuesta en 48 h hábiles',
+'loan-voyage-title':'Préstamo Viaje','loan-voyage-desc':'Financie su proyecto de viaje con cuotas adaptadas a su presupuesto.','loan-voyage-f1':'De 500 € a 30.000 € · 6 a 60 meses','loan-voyage-f2':'Desbloqueo rápido de fondos',
+'loan-pro-title':'Préstamo Profesional','loan-pro-desc':'Financiación dedicada al desarrollo de su actividad: equipamiento, tesorería, expansión.','loan-pro-f1':'De 5.000 € a 200.000 € · 12 a 120 meses','loan-pro-f2':'Adaptado a autónomos y pymes',
+'btn-faire-demande':'Solicitar ahora',
+'about-label':'Quiénes somos','about-title':'Sobre Lendovia','about-sub':'Una entidad financiera basada en la transparencia y la responsabilidad.',
+'about-stat1':'Clientes acompañados','about-stat2':'Países cubiertos','about-stat3':'Tipo anual fijo','about-stat4':'Plazo de respuesta',
+'about-mission-title':'Nuestra misión','about-mission-p1':'Lendovia es una plataforma de financiación online cuya misión es hacer el acceso al crédito más sencillo, transparente y equitativo para todos los particulares y profesionales en Europa.','about-mission-p2':'Nuestro equipo multicultural, disponible en 9 idiomas, acompaña a cada cliente de manera personalizada, desde la simulación hasta el desembolso de los fondos.',
+'about-val1-title':'Transparencia','about-val1-desc':'Tipo mostrado desde el principio, condiciones claras, sin comisiones ocultas.','about-val2-title':'Responsabilidad','about-val2-desc':'Solo concedemos financiaciones adaptadas a su capacidad real de reembolso.','about-val3-title':'Protección de datos','about-val3-desc':'Todos los datos están cifrados y tratados conforme al RGPD.',
+'eng-label':'Nuestro compromiso','eng-title':'Lendovia, su socio de confianza para el crédito','eng-sub':'Una entidad reconocida por la calidad de su servicio al cliente.',
+'eng-hero-title':'Lendovia reinventa la experiencia del crédito','eng-hero-sub':'Un recorrido 100 % digital, instantáneo, inteligente y pedagógico — de la simulación al desembolso.',
+'eng-body1':'Con más de 15.000 clientes acompañados en Europa, Lendovia se consolida como referencia del crédito online. Nuestra tecnología propietaria garantiza un tratamiento seguro, transparente y rápido de cada expediente.',
+'eng-body2':'<strong>Nuestra propuesta se basa en tres compromisos:</strong>',
+'eng-hl1':'100 % digital — de la simulación al desembolso en pocos días','eng-hl2':'Datos cifrados SSL, conformes con el RGPD europeo','eng-hl3':'Asesores disponibles en 9 idiomas europeos','eng-hl4':'Respuesta de principio en 48 horas hábiles',
+'btn-sim-gratuit':'Simular mi préstamo gratis',
+'pro-label':'Oferta profesional','pro-title':'¿Es usted profesional?','pro-sub':'Descubra nuestras soluciones de financiación dedicadas a empresas y autónomos.',
+'pro-hero-title':'Financiación profesional a medida','pro-hero-sub':'Equipamiento, vehículos, obras, tesorería — financiamos su actividad rápidamente y sin garantías inmobiliarias.',
+'pro-body':'Para acometer sus proyectos profesionales, Lendovia ofrece financiaciones adaptadas a su actividad. Una solicitud online, una respuesta rápida, fondos desembolsados en pocos días.',
+'pro-hl1':'Solicitud 100 % online, sin desplazamiento','pro-hl2':'De 5.000 € a 200.000 € según su necesidad','pro-hl3':'Tipo fijo garantizado, sin comisiones ocultas','pro-hl4':'Asesor dedicado durante todo el proceso',
+'btn-demande-pro':'Solicitar financiación profesional',
+'pj-desc-title':'Sobre esta financiación','pj-section-title':'¿Por qué elegir Lendovia?','pj-steps-title':'¿Cómo funciona?',
+'pj-step1-title':'Simule en 2 minutos','pj-step1-desc':'Estime sus cuotas mensuales al instante, sin impacto en su crédito.',
+'pj-step2-title':'Envíe su solicitud','pj-step2-desc':'Complete el formulario seguro en 5 minutos desde su teléfono.',
+'pj-step3-title':'Reciba los fondos','pj-step3-desc':'Tras la aceptación y el plazo legal, los fondos llegan directamente a su cuenta.',
+'pj-cta-title':'¿Listo para hacer realidad su proyecto?','pj-cta-sub':'Simule su financiación en 2 minutos, sin compromiso.','btn-sim-financement':'Simular mi financiación →',
+'immo-hero-label':'Financiación inmobiliaria','immo-hero-title':'Financie su proyecto inmobiliario','immo-hero-sub':'Soluciones flexibles para concretar la compra de su inmueble.',
+'immo-desc':'Lendovia acompaña su proyecto inmobiliario con soluciones de financiación adaptadas a su situación. Tanto si desea adquirir su residencia principal, invertir en un inmueble de alquiler o financiar una residencia secundaria, estudiamos su expediente con cuidado y le proponemos una oferta a medida.',
+'immo-f1-title':'Hasta 200.000 €','immo-f1-desc':'Financie su residencia principal, secundaria o inversión en alquiler.','immo-f2-title':'Respuesta en 24h','immo-f2-desc':'Obtenga una respuesta de principio rápida, sin compromiso.','immo-f3-title':'TAE fijo 3,5 %','immo-f3-desc':'Un tipo transparente, sin sorpresas, durante toda la duración de su préstamo.','immo-f4-title':'100 % seguro','immo-f4-desc':'Conforme RGPD, SSL, datos protegidos y nunca revendidos.',
+'mob-hero-label':'Financiación de movilidad','mob-hero-title':'Dé vida a su movilidad','mob-hero-sub':'Coche, moto, vehículo eléctrico — financiamos su movilidad.',
+'mob-desc':'Tanto si necesita un coche nuevo, un vehículo de ocasión, una moto o financiación para pasarse al eléctrico, Lendovia pone a su disposición una solución rápida y sin restricciones. Sin entrada obligatoria, con plazos de 12 a 84 meses.',
+'mob-f1-title':'Todas las motorizaciones','mob-f1-desc':'Nuevo, ocasión, eléctrico, híbrido. Hasta 80.000 €.','mob-f2-title':'Desbloqueo rápido','mob-f2-desc':'Fondos desembolsados en 7 días hábiles tras la firma.','mob-f3-title':'Sin entrada obligatoria','mob-f3-desc':'Financie el 100 % de su vehículo sin aportación inicial.','mob-f4-title':'Plazo flexible','mob-f4-desc':'De 12 a 84 meses según su presupuesto mensual.',
+'trav-hero-label':'Financiación de obras','trav-hero-title':'Reinvente su interior','trav-hero-sub':'Renovación, ampliación, cocina — transforme su espacio de vida.',
+'trav-desc':'Dar una nueva vida a su interior, renovar su cocina, ampliar su casa o mejorar su eficiencia energética — Lendovia financia todos sus proyectos de obras, grandes o pequeños. Sin garantía hipotecaria ni aval, nuestro préstamo para obras le ofrece gran libertad.',
+'trav-f1-title':'De 1.000 € a 75.000 €','trav-f1-desc':'Para todo tipo de obras, desde pequeñas renovaciones hasta grandes proyectos.','trav-f2-title':'Sin aval','trav-f2-desc':'Sin hipoteca, sin garantía inmobiliaria requerida.','trav-f3-title':'Desbloqueo por tramos','trav-f3-desc':'Opción de desbloqueo progresivo según el avance de las obras.','trav-f4-title':'Artesanos certificados elegibles','trav-f4-desc':'Compatible con las ayudas a la renovación energética.',
+'vie-hero-label':'Proyectos personales','vie-hero-title':'Realice sus proyectos de vida','vie-hero-sub':'Viaje, estudios, boda, salud — financiamos sus proyectos más importantes.',
+'vie-desc':'La vida está llena de proyectos que merecen ser realizados. Viaje soñado, boda, formación, atención médica o cualquier otra necesidad personal — Lendovia le acompaña sin pedirle que justifique el uso de los fondos. Una financiación sencilla, 100 % online, con importes de 1.000 € a 200.000 €.',
+'vie-f1-title':'Sin justificante de uso','vie-f1-desc':'Utilice su financiación libremente, según sus necesidades.','vie-f2-title':'100 % online','vie-f2-desc':'De la simulación a la firma, todo desde su teléfono.','vie-f3-title':'Importes flexibles','vie-f3-desc':'De 1.000 € a 200.000 €, adaptados a cada proyecto.','vie-f4-title':'Amortización anticipada','vie-f4-desc':'Amortice parcial o totalmente sin penalizaciones.'
+},
+it:{
+'lbl-nom':'Cognome <span>*</span>','lbl-prenom':'Nome <span>*</span>','lbl-email':'Email <span>*</span>','lbl-telephone':'Telefono <span>*</span>','lbl-pays':'Paese <span>*</span>','lbl-situation':'Situazione <span>*</span>',
+'success-body':'La sua richiesta è stata ricevuta. Un consulente Lendovia esaminerà il suo fascicolo e la contatterà entro <strong>48 ore lavorative</strong> via email o telefono.',
+'loans-label':'I nostri prodotti','loans-title':'Soluzioni di finanziamento','loans-sub':'Tasso annuo fisso del 3,5 % su tutti i nostri prodotti.',
+'loan-immo-title':'Mutuo Immobiliare','loan-immo-desc':'Acquisto di residenza principale, secondaria o investimento locativo. Studio personalizzato di ogni pratica.','loan-immo-f1':'Fino a 200.000 € · Durata fino a 25 anni','loan-immo-f2':'Rate mensili fisse e prevedibili','loan-immo-f3':'Rimborso anticipato possibile',
+'loan-perso-title':'Prestito Personale','loan-perso-desc':'Finanziamento flessibile per tutte le sue esigenze personali: veicolo, attrezzatura, famiglia, svago.','loan-perso-f1':'Da 1.000 € a 75.000 € · 6 a 120 mesi','loan-perso-f2':'Nessuna giustificazione d\'uso richiesta','loan-perso-f3':'Risposta entro 48 ore lavorative',
+'loan-voyage-title':'Prestito Viaggio','loan-voyage-desc':'Finanzia il tuo progetto di viaggio con rate mensili adattate al tuo budget.','loan-voyage-f1':'Da 500 € a 30.000 € · 6 a 60 mesi','loan-voyage-f2':'Sblocco rapido dei fondi',
+'loan-pro-title':'Prestito Professionale','loan-pro-desc':'Finanziamento dedicato allo sviluppo della sua attività: attrezzature, liquidità, espansione.','loan-pro-f1':'Da 5.000 € a 200.000 € · 12 a 120 mesi','loan-pro-f2':'Adatto a liberi professionisti e PMI',
+'btn-faire-demande':'Fai una richiesta',
+'about-label':'Chi siamo','about-title':'Chi è Lendovia','about-sub':'Un istituto finanziario fondato sulla trasparenza e la responsabilità.',
+'about-stat1':'Clienti seguiti','about-stat2':'Paesi coperti','about-stat3':'Tasso annuo fisso','about-stat4':'Tempo di risposta',
+'about-mission-title':'La nostra missione','about-mission-p1':'Lendovia è una piattaforma di finanziamento online la cui missione è rendere l\'accesso al credito più semplice, trasparente ed equo per tutti i privati e i professionisti in Europa.','about-mission-p2':'Il nostro team multiculturale, disponibile in 9 lingue, accompagna ogni cliente in modo personalizzato, dalla simulazione all\'erogazione dei fondi.',
+'about-val1-title':'Trasparenza','about-val1-desc':'Tasso mostrato fin dall\'inizio, condizioni chiare, nessuna commissione nascosta.','about-val2-title':'Responsabilità','about-val2-desc':'Concediamo solo finanziamenti adatti alla sua reale capacità di rimborso.','about-val3-title':'Protezione dei dati','about-val3-desc':'Tutti i dati sono crittografati e trattati conformemente al GDPR.',
+'eng-label':'Il nostro impegno','eng-title':'Lendovia, partner affidabile per il tuo credito','eng-sub':'Un istituto riconosciuto per la qualità del suo servizio clienti.',
+'eng-hero-title':'Lendovia reinventa l\'esperienza del credito','eng-hero-sub':'Un percorso 100 % digitale, istantaneo, intelligente e didattico — dalla simulazione all\'erogazione.',
+'eng-body1':'Con oltre 15.000 clienti seguiti in Europa, Lendovia si afferma come riferimento del credito online. La nostra tecnologia proprietaria garantisce un trattamento sicuro, trasparente e rapido di ogni pratica.',
+'eng-body2':'<strong>La nostra proposta si basa su tre impegni:</strong>',
+'eng-hl1':'100 % digitale — dalla simulazione all\'erogazione in pochi giorni','eng-hl2':'Dati crittografati SSL, conformi al GDPR europeo','eng-hl3':'Consulenti disponibili in 9 lingue europee','eng-hl4':'Risposta di principio entro 48 ore lavorative',
+'btn-sim-gratuit':'Simulare il mio prestito gratuitamente',
+'pro-label':'Offerta professionale','pro-title':'Sei un professionista?','pro-sub':'Scopri le nostre soluzioni di finanziamento dedicate ad aziende e liberi professionisti.',
+'pro-hero-title':'Finanziamento professionale su misura','pro-hero-sub':'Attrezzature, veicoli, lavori, liquidità — finanziamo la tua attività rapidamente e senza garanzie immobiliari.',
+'pro-body':'Per realizzare i tuoi progetti professionali, Lendovia propone finanziamenti adatti alla tua attività. Una pratica online, una risposta rapida, fondi erogati in pochi giorni.',
+'pro-hl1':'Pratica 100 % online, senza spostamenti','pro-hl2':'Da 5.000 € a 200.000 € secondo il tuo fabbisogno','pro-hl3':'Tasso fisso garantito, senza commissioni nascoste','pro-hl4':'Consulente dedicato per tutto il percorso',
+'btn-demande-pro':'Fai una richiesta professionale',
+'pj-desc-title':'Informazioni su questo finanziamento','pj-section-title':'Perché scegliere Lendovia?','pj-steps-title':'Come funziona?',
+'pj-step1-title':'Simula in 2 minuti','pj-step1-desc':'Stima le tue rate mensili istantaneamente, senza impatto sul tuo credito.',
+'pj-step2-title':'Invia la tua richiesta','pj-step2-desc':'Compila il modulo sicuro in 5 minuti dal tuo telefono.',
+'pj-step3-title':'Ricevi i fondi','pj-step3-desc':'Dopo l\'accettazione e il periodo legale, i fondi arrivano direttamente sul tuo conto.',
+'pj-cta-title':'Pronto a realizzare il tuo progetto?','pj-cta-sub':'Simula il tuo finanziamento in 2 minuti, senza impegno.','btn-sim-financement':'Simulare il mio finanziamento →',
+'immo-hero-label':'Finanziamento immobiliare','immo-hero-title':'Finanzia il tuo progetto immobiliare','immo-hero-sub':'Soluzioni flessibili per concretizzare l\'acquisto del tuo immobile.',
+'immo-desc':'Lendovia accompagna il tuo progetto immobiliare con soluzioni di finanziamento adatte alla tua situazione. Che tu voglia acquistare la tua residenza principale, investire in un immobile da affittare o finanziare una seconda casa, esaminiamo la tua pratica con cura.',
+'immo-f1-title':'Fino a 200.000 €','immo-f1-desc':'Finanzia la tua residenza principale, secondaria o investimento locativo.','immo-f2-title':'Risposta entro 24h','immo-f2-desc':'Ottieni una rapida risposta di principio, senza impegno.','immo-f3-title':'TAEG fisso 3,5 %','immo-f3-desc':'Un tasso trasparente, senza sorprese, per tutta la durata del prestito.','immo-f4-title':'100 % sicuro','immo-f4-desc':'Conforme GDPR, SSL, dati protetti e mai rivenduti.',
+'mob-hero-label':'Finanziamento mobilità','mob-hero-title':'Dai vita alla tua mobilità','mob-hero-sub':'Auto, moto, veicolo elettrico — finanziamo la tua mobilità.',
+'mob-desc':'Che tu abbia bisogno di un\'auto nuova, di un veicolo usato, di una moto o di un finanziamento per passare all\'elettrico, Lendovia mette a tua disposizione una soluzione rapida e senza vincoli. Senza anticipo obbligatorio, con durate da 12 a 84 mesi.',
+'mob-f1-title':'Tutte le motorizzazioni','mob-f1-desc':'Nuovo, usato, elettrico, ibrido. Fino a 80.000 €.','mob-f2-title':'Sblocco rapido','mob-f2-desc':'Fondi erogati entro 7 giorni lavorativi dalla firma.','mob-f3-title':'Senza anticipo obbligatorio','mob-f3-desc':'Finanzia il 100 % del tuo veicolo senza anticipo iniziale.','mob-f4-title':'Durata flessibile','mob-f4-desc':'Da 12 a 84 mesi in base al tuo budget mensile.',
+'trav-hero-label':'Finanziamento lavori','trav-hero-title':'Reinventa il tuo interno','trav-hero-sub':'Ristrutturazione, ampliamento, cucina — trasforma il tuo spazio abitativo.',
+'trav-desc':'Dare nuova vita al tuo interno, rinnovare la cucina, ampliare la casa o migliorare le prestazioni energetiche — Lendovia finanzia tutti i tuoi progetti di ristrutturazione, grandi o piccoli. Senza garanzie ipotecarie, il nostro prestito lavori ti offre grande libertà.',
+'trav-f1-title':'Da 1.000 € a 75.000 €','trav-f1-desc':'Per tutti i tipi di lavori, dalla piccola ristrutturazione al grande cantiere.','trav-f2-title':'Senza fideiussione','trav-f2-desc':'Nessuna ipoteca, nessuna garanzia immobiliare richiesta.','trav-f3-title':'Sblocco a tranche','trav-f3-desc':'Opzione di sblocco progressivo in base all\'avanzamento dei lavori.','trav-f4-title':'Artigiani certificati ammissibili','trav-f4-desc':'Compatibile con gli incentivi alla riqualificazione energetica.',
+'vie-hero-label':'Progetti personali','vie-hero-title':'Realizza i tuoi progetti di vita','vie-hero-sub':'Viaggio, studi, matrimonio, salute — finanziamo i tuoi progetti più importanti.',
+'vie-desc':'La vita è fatta di progetti che meritano di essere realizzati. Viaggio da sogno, matrimonio, formazione, cure mediche o qualsiasi altro bisogno personale — Lendovia ti accompagna senza chiederti di giustificare l\'uso dei fondi. Un finanziamento semplice, 100 % online.',
+'vie-f1-title':'Senza giustificativo d\'uso','vie-f1-desc':'Usa il tuo finanziamento liberamente, secondo le tue esigenze.','vie-f2-title':'100 % online','vie-f2-desc':'Dalla simulazione alla firma, tutto dal tuo telefono.','vie-f3-title':'Importi flessibili','vie-f3-desc':'Da 1.000 € a 200.000 €, adattati a ogni progetto.','vie-f4-title':'Rimborso anticipato','vie-f4-desc':'Rimborsa parzialmente o totalmente senza penali.'
+},
+pt:{
+'lbl-nom':'Apelido <span>*</span>','lbl-prenom':'Nome <span>*</span>','lbl-email':'Email <span>*</span>','lbl-telephone':'Telefone <span>*</span>','lbl-pays':'País <span>*</span>','lbl-situation':'Situação <span>*</span>',
+'success-body':'O seu pedido foi recebido. Um consultor Lendovia analisará o seu processo e entrará em contato consigo em <strong>48 horas úteis</strong> por email ou telefone.',
+'loans-label':'Os nossos produtos','loans-title':'Soluções de financiamento','loans-sub':'Taxa anual fixa de 3,5 % em todos os nossos produtos.',
+'loan-immo-title':'Crédito Habitação','loan-immo-desc':'Aquisição de habitação própria, secundária ou investimento para arrendamento. Análise personalizada de cada processo.','loan-immo-f1':'Até 200.000 € · Prazo até 25 anos','loan-immo-f2':'Prestações fixas e previsíveis','loan-immo-f3':'Reembolso antecipado possível',
+'loan-perso-title':'Crédito Pessoal','loan-perso-desc':'Financiamento flexível para todas as suas necessidades pessoais: veículo, equipamento, família, lazer.','loan-perso-f1':'De 1.000 € a 75.000 € · 6 a 120 meses','loan-perso-f2':'Sem comprovativo de utilização','loan-perso-f3':'Resposta em 48 horas úteis',
+'loan-voyage-title':'Crédito Viagem','loan-voyage-desc':'Financie o seu projeto de viagem com prestações adaptadas ao seu orçamento.','loan-voyage-f1':'De 500 € a 30.000 € · 6 a 60 meses','loan-voyage-f2':'Libertação rápida de fundos',
+'loan-pro-title':'Crédito Profissional','loan-pro-desc':'Financiamento dedicado ao desenvolvimento da sua atividade: equipamento, tesouraria, expansão.','loan-pro-f1':'De 5.000 € a 200.000 € · 12 a 120 meses','loan-pro-f2':'Adequado a independentes e PME',
+'btn-faire-demande':'Fazer um pedido',
+'about-label':'Quem somos','about-title':'Sobre a Lendovia','about-sub':'Uma instituição de financiamento fundada na transparência e responsabilidade.',
+'about-stat1':'Clientes acompanhados','about-stat2':'Países cobertos','about-stat3':'Taxa anual fixa','about-stat4':'Prazo de resposta',
+'about-mission-title':'A nossa missão','about-mission-p1':'A Lendovia é uma plataforma de financiamento online cuja missão é tornar o acesso ao crédito mais simples, transparente e equitativo para todos os particulares e profissionais na Europa.','about-mission-p2':'A nossa equipa multicultural, disponível em 9 idiomas, acompanha cada cliente de forma personalizada, desde a simulação até ao desembolso dos fundos.',
+'about-val1-title':'Transparência','about-val1-desc':'Taxa apresentada desde o início, condições claras, sem comissões ocultas.','about-val2-title':'Responsabilidade','about-val2-desc':'Apenas concedemos financiamentos adaptados à sua real capacidade de reembolso.','about-val3-title':'Proteção de dados','about-val3-desc':'Todos os dados são encriptados e tratados em conformidade com o RGPD.',
+'eng-label':'O nosso compromisso','eng-title':'Lendovia, parceiro de confiança para o seu crédito','eng-sub':'Uma instituição reconhecida pela qualidade do seu serviço ao cliente.',
+'eng-hero-title':'A Lendovia reinventa a experiência do crédito','eng-hero-sub':'Um percurso 100 % digital, instantâneo, inteligente e pedagógico — da simulação ao desembolso.',
+'eng-body1':'Com mais de 15.000 clientes acompanhados na Europa, a Lendovia afirma-se como referência do crédito online. A nossa tecnologia proprietária garante um tratamento seguro, transparente e rápido de cada processo.',
+'eng-body2':'<strong>A nossa proposta assenta em três compromissos:</strong>',
+'eng-hl1':'100 % digital — da simulação ao desembolso em poucos dias','eng-hl2':'Dados encriptados SSL, conformes com o RGPD europeu','eng-hl3':'Consultores disponíveis em 9 línguas europeias','eng-hl4':'Resposta de princípio em 48 horas úteis',
+'btn-sim-gratuit':'Simular o meu crédito gratuitamente',
+'pro-label':'Oferta profissional','pro-title':'É profissional?','pro-sub':'Descubra as nossas soluções de financiamento dedicadas a empresas e independentes.',
+'pro-hero-title':'Financiamento profissional à medida','pro-hero-sub':'Equipamentos, veículos, obras, tesouraria — financiamos a sua atividade rapidamente e sem garantias imobiliárias.',
+'pro-body':'Para empreender os seus projetos profissionais, a Lendovia propõe financiamentos adaptados à sua atividade. Um processo online, uma resposta rápida, fundos desembolsados em poucos dias.',
+'pro-hl1':'Processo 100 % online, sem deslocação','pro-hl2':'De 5.000 € a 200.000 € conforme a sua necessidade','pro-hl3':'Taxa fixa garantida, sem comissões ocultas','pro-hl4':'Consultor dedicado ao longo de todo o processo',
+'btn-demande-pro':'Fazer um pedido profissional',
+'pj-desc-title':'Sobre este financiamento','pj-section-title':'Porquê escolher a Lendovia?','pj-steps-title':'Como funciona?',
+'pj-step1-title':'Simule em 2 minutos','pj-step1-desc':'Estime as suas prestações mensais instantaneamente, sem impacto no seu crédito.',
+'pj-step2-title':'Envie o seu pedido','pj-step2-desc':'Preencha o formulário seguro em 5 minutos a partir do seu telemóvel.',
+'pj-step3-title':'Receba os fundos','pj-step3-desc':'Após aceitação e prazo legal, os fundos chegam diretamente à sua conta.',
+'pj-cta-title':'Pronto para concretizar o seu projeto?','pj-cta-sub':'Simule o seu financiamento em 2 minutos, sem compromisso.','btn-sim-financement':'Simular o meu financiamento →',
+'immo-hero-label':'Financiamento imobiliário','immo-hero-title':'Financie o seu projeto imobiliário','immo-hero-sub':'Soluções flexíveis para concretizar a compra do seu imóvel.',
+'immo-desc':'A Lendovia acompanha o seu projeto imobiliário com soluções de financiamento adaptadas à sua situação. Quer pretenda adquirir a sua habitação própria, investir num imóvel para arrendamento ou financiar uma habitação secundária, analisamos o seu processo com cuidado.',
+'immo-f1-title':'Até 200.000 €','immo-f1-desc':'Finance a sua habitação própria, secundária ou investimento para arrendamento.','immo-f2-title':'Resposta em 24h','immo-f2-desc':'Obtenha uma resposta de princípio rápida, sem compromisso.','immo-f3-title':'TAEG fixo 3,5 %','immo-f3-desc':'Uma taxa transparente, sem surpresas, durante todo o prazo do crédito.','immo-f4-title':'100 % seguro','immo-f4-desc':'Conforme RGPD, SSL, dados protegidos e nunca revendidos.',
+'mob-hero-label':'Financiamento de mobilidade','mob-hero-title':'Dê vida à sua mobilidade','mob-hero-sub':'Carro, moto, veículo elétrico — financiamos a sua mobilidade.',
+'mob-desc':'Quer precise de um carro novo, de um veículo usado, de uma moto ou de financiamento para a transição para o elétrico, a Lendovia disponibiliza uma solução rápida e sem restrições. Sem entrada obrigatória, com prazos de 12 a 84 meses.',
+'mob-f1-title':'Todas as motorizações','mob-f1-desc':'Novo, usado, elétrico, híbrido. Até 80.000 €.','mob-f2-title':'Desembolso rápido','mob-f2-desc':'Fundos desembolsados em 7 dias úteis após assinatura.','mob-f3-title':'Sem entrada obrigatória','mob-f3-desc':'Finance 100 % do seu veículo sem entrada inicial.','mob-f4-title':'Prazo flexível','mob-f4-desc':'De 12 a 84 meses conforme o seu orçamento mensal.',
+'trav-hero-label':'Financiamento de obras','trav-hero-title':'Reinvente o seu interior','trav-hero-sub':'Renovação, ampliação, cozinha — transforme o seu espaço de vida.',
+'trav-desc':'Dar nova vida ao seu interior, renovar a cozinha, ampliar a casa ou melhorar o desempenho energético — a Lendovia financia todos os seus projetos de obras. Sem garantia hipotecária, o nosso crédito obras oferece-lhe grande liberdade.',
+'trav-f1-title':'De 1.000 € a 75.000 €','trav-f1-desc':'Para todos os tipos de obras, desde pequenas renovações a grandes projetos.','trav-f2-title':'Sem fiador','trav-f2-desc':'Sem hipoteca, sem garantia imobiliária necessária.','trav-f3-title':'Desembolso por tranches','trav-f3-desc':'Opção de desembolso progressivo conforme o avanço das obras.','trav-f4-title':'Artesãos certificados elegíveis','trav-f4-desc':'Compatível com os apoios à renovação energética.',
+'vie-hero-label':'Projetos pessoais','vie-hero-title':'Realize os seus projetos de vida','vie-hero-sub':'Viagem, estudos, casamento, saúde — financiamos os seus projetos mais importantes.',
+'vie-desc':'A vida é feita de projetos que merecem ser realizados. Viagem de sonho, casamento, formação, cuidados de saúde ou qualquer outra necessidade pessoal — a Lendovia acompanha-o sem lhe pedir para justificar a utilização dos fundos.',
+'vie-f1-title':'Sem comprovativo de uso','vie-f1-desc':'Utilize o seu financiamento livremente, conforme as suas necessidades.','vie-f2-title':'100 % online','vie-f2-desc':'Da simulação à assinatura, tudo a partir do seu telemóvel.','vie-f3-title':'Montantes flexíveis','vie-f3-desc':'De 1.000 € a 200.000 €, adaptados a cada projeto.','vie-f4-title':'Reembolso antecipado','vie-f4-desc':'Reembolse parcial ou totalmente sem penalizações.'
+},
+sv:{
+'lbl-nom':'Efternamn <span>*</span>','lbl-prenom':'Förnamn <span>*</span>','lbl-email':'E-post <span>*</span>','lbl-telephone':'Telefon <span>*</span>','lbl-pays':'Land <span>*</span>','lbl-situation':'Anställning <span>*</span>',
+'success-body':'Din ansökan har tagits emot. En Lendovia-rådgivare granskar din ansökan och kontaktar dig inom <strong>48 arbetstimmar</strong> via e-post eller telefon.',
+'loans-label':'Våra produkter','loans-title':'Finansieringslösningar','loans-sub':'Fast årsränta 3,5 % på alla våra produkter.',
+'loan-immo-title':'Bostadslån','loan-immo-desc':'Köp av primär, sekundär bostad eller hyresinvestering. Personlig granskning av varje ansökan.','loan-immo-f1':'Upp till 200 000 € · Löptid upp till 25 år','loan-immo-f2':'Fasta och förutsägbara månadsbetalningar','loan-immo-f3':'Förtida återbetalning möjlig',
+'loan-perso-title':'Privatlån','loan-perso-desc':'Flexibel finansiering för alla dina personliga behov: fordon, utrustning, familj, fritid.','loan-perso-f1':'Från 1 000 € till 75 000 € · 6 till 120 månader','loan-perso-f2':'Inget användningsbevis krävs','loan-perso-f3':'Svar inom 48 arbetstimmar',
+'loan-voyage-title':'Reselån','loan-voyage-desc':'Finansiera ditt reseprojekt med månadsbetalningar anpassade till din budget.','loan-voyage-f1':'Från 500 € till 30 000 € · 6 till 60 månader','loan-voyage-f2':'Snabb utbetalning av medel',
+'loan-pro-title':'Företagslån','loan-pro-desc':'Finansiering dedikerad till utvecklingen av din verksamhet: utrustning, likviditet, expansion.','loan-pro-f1':'Från 5 000 € till 200 000 € · 12 till 120 månader','loan-pro-f2':'Passar egenföretagare och SME',
+'btn-faire-demande':'Ansök nu',
+'about-label':'Vilka vi är','about-title':'Om Lendovia','about-sub':'En finansieringsinstitution byggd på transparens och ansvar.',
+'about-stat1':'Kunder som stöttas','about-stat2':'Länder täckta','about-stat3':'Fast årsränta','about-stat4':'Svarstid',
+'about-mission-title':'Vårt uppdrag','about-mission-p1':'Lendovia är en online-finansieringsplattform vars uppdrag är att göra kreditåtkomst enklare, mer transparent och rättvisare för alla privatpersoner och företag i Europa.','about-mission-p2':'Vårt mångkulturella team, tillgängligt på 9 språk, stöttar varje kund personligen, från simulering till utbetalning av medel.',
+'about-val1-title':'Transparens','about-val1-desc':'Ränta visad från start, tydliga villkor, inga dolda avgifter.','about-val2-title':'Ansvar','about-val2-desc':'Vi beviljar bara finansieringar anpassade till din verkliga återbetalningsförmåga.','about-val3-title':'Dataskydd','about-val3-desc':'All data är krypterad och behandlad i enlighet med GDPR.',
+'eng-label':'Vårt åtagande','eng-title':'Lendovia, din betrodda kreditpartner','eng-sub':'En institution erkänd för kvaliteten på sin kundservice.',
+'eng-hero-title':'Lendovia återuppfinner kreditupplevelsen','eng-hero-sub':'En 100 % digital resa, omedelbar, intelligent och pedagogisk — från simulering till utbetalning.',
+'eng-body1':'Med över 15 000 kunder i Europa etablerar sig Lendovia som en referens inom online-lån. Vår egenutvecklade teknologi garanterar säker, transparent och snabb hantering av varje ansökan.',
+'eng-body2':'<strong>Vårt erbjudande bygger på tre åtaganden:</strong>',
+'eng-hl1':'100 % digitalt — från simulering till utbetalning på några dagar','eng-hl2':'SSL-krypterad data, i enlighet med europeisk GDPR','eng-hl3':'Rådgivare tillgängliga på 9 europeiska språk','eng-hl4':'Principbeslut inom 48 arbetstimmar',
+'btn-sim-gratuit':'Simulera mitt lån gratis',
+'pro-label':'Företagserbjudande','pro-title':'Är du egenföretagare?','pro-sub':'Upptäck våra finansieringslösningar dedikerade till företag och frilansare.',
+'pro-hero-title':'Skräddarsydd företagsfinansiering','pro-hero-sub':'Utrustning, fordon, renovering, likviditet — vi finansierar din verksamhet snabbt och utan fastighetsgarantier.',
+'pro-body':'För att genomföra dina professionella projekt erbjuder Lendovia finansieringar anpassade till din verksamhet. En online-ansökan, ett snabbt svar, medel utbetalda på några dagar.',
+'pro-hl1':'100 % online-ansökan, ingen resa krävs','pro-hl2':'Från 5 000 € till 200 000 € enligt ditt behov','pro-hl3':'Garanterad fast ränta, inga dolda avgifter','pro-hl4':'Dedikerad rådgivare under hela processen',
+'btn-demande-pro':'Ansök om företagsfinansiering',
+'pj-desc-title':'Om denna finansiering','pj-section-title':'Varför välja Lendovia?','pj-steps-title':'Hur fungerar det?',
+'pj-step1-title':'Simulera på 2 minuter','pj-step1-desc':'Uppskatta dina månadsbetalningar direkt, utan påverkan på din kredit.',
+'pj-step2-title':'Skicka din ansökan','pj-step2-desc':'Fyll i det säkra formuläret på 5 minuter från din telefon.',
+'pj-step3-title':'Ta emot pengarna','pj-step3-desc':'Efter godkännande och lagstadgad period kommer medlen direkt till ditt konto.',
+'pj-cta-title':'Redo att förverkliga ditt projekt?','pj-cta-sub':'Simulera din finansiering på 2 minuter, utan åtagande.','btn-sim-financement':'Simulera min finansiering →',
+'immo-hero-label':'Fastighetsfinansiering','immo-hero-title':'Finansiera ditt fastighetsprojekt','immo-hero-sub':'Flexibla lösningar för att förverkliga ditt fastighetsköp.',
+'immo-desc':'Lendovia stöttar ditt fastighetsprojekt med finansieringslösningar anpassade till din situation. Oavsett om du vill förvärva din primära bostad, investera i en hyresfastighet eller finansiera ett fritidshus, granskar vi din ansökan noggrant.',
+'immo-f1-title':'Upp till 200 000 €','immo-f1-desc':'Finansiera din primära, sekundära bostad eller hyresinvestering.','immo-f2-title':'Svar inom 24h','immo-f2-desc':'Få ett snabbt principbeslut, utan åtagande.','immo-f3-title':'Fast ÅPRL 3,5 %','immo-f3-desc':'En transparent ränta, inga överraskningar, under hela löptiden.','immo-f4-title':'100 % säkert','immo-f4-desc':'GDPR-kompatibelt, SSL, data skyddat och aldrig sålt.',
+'mob-hero-label':'Mobilitetsfinansiering','mob-hero-title':'Ge liv åt din mobilitet','mob-hero-sub':'Bil, motorcykel, elbil — vi finansierar din mobilitet.',
+'mob-desc':'Oavsett om du behöver en ny bil, ett begagnat fordon, en motorcykel eller finansiering för att gå över till elbil erbjuder Lendovia en snabb och obegränsad lösning. Utan obligatorisk handpenning, med löptider från 12 till 84 månader.',
+'mob-f1-title':'Alla motoriseringar','mob-f1-desc':'Ny, begagnad, elektrisk, hybrid. Upp till 80 000 €.','mob-f2-title':'Snabb utbetalning','mob-f2-desc':'Medel utbetalda inom 7 arbetsdagar efter undertecknande.','mob-f3-title':'Ingen obligatorisk handpenning','mob-f3-desc':'Finansiera 100 % av ditt fordon utan initial insats.','mob-f4-title':'Flexibel löptid','mob-f4-desc':'Från 12 till 84 månader beroende på din månadsbudget.',
+'trav-hero-label':'Renoveringsfinansiering','trav-hero-title':'Uppfinn om ditt interiör','trav-hero-sub':'Renovering, tillbyggnad, kök — förvandla ditt boende.',
+'trav-desc':'Ge ditt hem ett nytt liv, renovera köket, bygga till huset eller förbättra energiprestanda — Lendovia finansierar alla dina renoveringsprojekt. Utan inteckningsgarantier erbjuder vårt renoveringslån stor frihet.',
+'trav-f1-title':'Från 1 000 € till 75 000 €','trav-f1-desc':'För alla typer av arbeten, från mindre renoveringar till stora projekt.','trav-f2-title':'Ingen borgen krävs','trav-f2-desc':'Ingen inteckning, ingen fastighetsgaranti krävs.','trav-f3-title':'Utbetalning i etapper','trav-f3-desc':'Möjlighet till progressiv utbetalning baserat på byggframsteg.','trav-f4-title':'Certifierade hantverkare berättigade','trav-f4-desc':'Kompatibelt med energirenoveringsstöd.',
+'vie-hero-label':'Personliga projekt','vie-hero-title':'Förverkliga dina livsprojekt','vie-hero-sub':'Resa, studier, bröllop, hälsa — vi finansierar dina viktigaste projekt.',
+'vie-desc':'Livet är fullt av projekt värda att förverkliga. Drömresa, bröllop, utbildning, sjukvård eller andra personliga behov — Lendovia stöttar dig utan att be dig motivera användningen av medlen.',
+'vie-f1-title':'Inget användningsbevis','vie-f1-desc':'Använd din finansiering fritt, efter dina behov.','vie-f2-title':'100 % online','vie-f2-desc':'Från simulering till underskrift, allt från din telefon.','vie-f3-title':'Flexibla belopp','vie-f3-desc':'Från 1 000 € till 200 000 €, anpassade till varje projekt.','vie-f4-title':'Förtida återbetalning','vie-f4-desc':'Återbetala delvis eller helt utan straffavgifter.'
+},
+fi:{
+'lbl-nom':'Sukunimi <span>*</span>','lbl-prenom':'Etunimi <span>*</span>','lbl-email':'Sähköposti <span>*</span>','lbl-telephone':'Puhelin <span>*</span>','lbl-pays':'Maa <span>*</span>','lbl-situation':'Työtilanne <span>*</span>',
+'success-body':'Hakemuksesi on vastaanotettu. Lendovian neuvonantaja käy läpi hakemuksesi ja ottaa sinuun yhteyttä <strong>48 tunnin kuluessa</strong> sähköpostitse tai puhelimitse.',
+'loans-label':'Tuotteemme','loans-title':'Rahoitusratkaisut','loans-sub':'Kiinteä vuosikorko 3,5 % kaikissa tuotteissamme.',
+'loan-immo-title':'Asuntolaina','loan-immo-desc':'Ensisijaisen asunnon, vapaa-ajan asunnon tai sijoitusasunnon hankinta. Henkilökohtainen arviointi jokaisesta hakemuksesta.','loan-immo-f1':'Jopa 200 000 € · Laina-aika jopa 25 vuotta','loan-immo-f2':'Kiinteät ja ennustettavat kuukausierät','loan-immo-f3':'Ennenaikainen takaisinmaksu mahdollinen',
+'loan-perso-title':'Henkilökohtainen laina','loan-perso-desc':'Joustava rahoitus kaikkiin henkilökohtaisiin tarpeisiisi: ajoneuvo, laitteet, perhe, vapaa-aika.','loan-perso-f1':'1 000 €:sta 75 000 €:oon · 6–120 kuukautta','loan-perso-f2':'Ei käyttötodistusta tarvita','loan-perso-f3':'Vastaus 48 tunnin kuluessa',
+'loan-voyage-title':'Matkalaina','loan-voyage-desc':'Rahoita matkasi budjettiisi sopivilla kuukausierillä.','loan-voyage-f1':'500 €:sta 30 000 €:oon · 6–60 kuukautta','loan-voyage-f2':'Nopea varojen vapautus',
+'loan-pro-title':'Yrityslaina','loan-pro-desc':'Yrityksesi kehittämiseen tarkoitettu rahoitus: laitteet, kassavirta, laajentuminen.','loan-pro-f1':'5 000 €:sta 200 000 €:oon · 12–120 kuukautta','loan-pro-f2':'Sopii yrittäjille ja pk-yrityksille',
+'btn-faire-demande':'Tee hakemus',
+'about-label':'Keitä me olemme','about-title':'Tietoa Lendoviasta','about-sub':'Rahoituslaitos, joka perustuu läpinäkyvyyteen ja vastuullisuuteen.',
+'about-stat1':'Tuettuja asiakkaita','about-stat2':'Katettuja maita','about-stat3':'Kiinteä vuosikorko','about-stat4':'Vastausaika',
+'about-mission-title':'Tehtävämme','about-mission-p1':'Lendovia on verkkorahoitusalusta, jonka tehtävänä on tehdä luotonsaannista yksinkertaisempaa, läpinäkyvämpää ja oikeudenmukaisempaa kaikille yksityishenkilöille ja yrityksille Euroopassa.','about-mission-p2':'Monikulttuurinen tiimimme, käytettävissä 9 kielellä, tukee jokaista asiakasta henkilökohtaisesti simulaatiosta varojen maksamiseen.',
+'about-val1-title':'Läpinäkyvyys','about-val1-desc':'Korko näytetään alusta alkaen, selkeät ehdot, ei piilomaksuja.','about-val2-title':'Vastuullisuus','about-val2-desc':'Myönnämme vain rahoitusta, joka on sopeutettu todelliseen takaisinmaksukykyysi.','about-val3-title':'Tietosuoja','about-val3-desc':'Kaikki tiedot on salattu ja käsitelty GDPR:n mukaisesti.',
+'eng-label':'Sitoutumisemme','eng-title':'Lendovia, luotettava luottokumppanisi','eng-sub':'Laitos, joka tunnetaan asiakaspalvelunsa laadusta.',
+'eng-hero-title':'Lendovia uudistaa luottokokemuksen','eng-hero-sub':'100 % digitaalinen matka, välitön, älykäs ja opettavainen — simulaatiosta maksamiseen.',
+'eng-body1':'Yli 15 000 asiakkaan kanssa Euroopassa Lendovia vakiinnuttaa asemansa verkkolainojen viitteenä. Omistusteknologiamme takaa turvallisen, läpinäkyvän ja nopean käsittelyn jokaiselle hakemukselle.',
+'eng-body2':'<strong>Tarjouksemme perustuu kolmeen sitoumukseen:</strong>',
+'eng-hl1':'100 % digitaalinen — simulaatiosta maksamiseen muutamassa päivässä','eng-hl2':'SSL-salattu data, eurooppalaisen GDPR:n mukainen','eng-hl3':'Neuvonantajat saatavilla 9 eurooppalaisella kielellä','eng-hl4':'Periaatepäätös 48 tunnin kuluessa',
+'btn-sim-gratuit':'Simuloi lainani ilmaiseksi',
+'pro-label':'Yritysohjelma','pro-title':'Oletko ammattilainen?','pro-sub':'Tutustu yrityksille ja freelancereille tarkoitettuihin rahoitusratkaisuihimme.',
+'pro-hero-title':'Räätälöity yritysrahoitus','pro-hero-sub':'Laitteet, ajoneuvot, remontit, kassavirta — rahoitamme toimintasi nopeasti ilman kiinteistövakuuksia.',
+'pro-body':'Lendovia tarjoaa toimintaasi sopeutettua rahoitusta ammatillisiin projekteihisi. Online-hakemus, nopea vastaus, varat maksetaan muutamassa päivässä.',
+'pro-hl1':'100 % online-hakemus, ei matkustamista','pro-hl2':'5 000 €:sta 200 000 €:oon tarpeidesi mukaan','pro-hl3':'Taattu kiinteä korko, ei piilomaksuja','pro-hl4':'Omistettu neuvonantaja koko prosessin ajan',
+'btn-demande-pro':'Tee yritysrahoitushakemus',
+'pj-desc-title':'Tietoa tästä rahoituksesta','pj-section-title':'Miksi valita Lendovia?','pj-steps-title':'Miten se toimii?',
+'pj-step1-title':'Simuloi 2 minuutissa','pj-step1-desc':'Arvioi kuukausierät välittömästi ilman vaikutusta luottoosi.',
+'pj-step2-title':'Lähetä hakemuksesi','pj-step2-desc':'Täytä turvallinen lomake 5 minuutissa puhelimellasi.',
+'pj-step3-title':'Vastaanota varat','pj-step3-desc':'Hyväksynnän ja lakisääteisen ajan jälkeen varat saapuvat suoraan tilillesi.',
+'pj-cta-title':'Valmis toteuttamaan projektisi?','pj-cta-sub':'Simuloi rahoituksesi 2 minuutissa, ilman sitoumusta.','btn-sim-financement':'Simuloi rahoitukseni →',
+'immo-hero-label':'Asuntorahoitus','immo-hero-title':'Rahoita kiinteistöprojektisi','immo-hero-sub':'Joustavia ratkaisuja kiinteistöhankintasi toteuttamiseen.',
+'immo-desc':'Lendovia tukee kiinteistöprojektiasi tilanteesi mukautetuilla rahoitusratkaisuilla. Halusitpa hankkia ensisijaisen asuntosi, sijoittaa vuokra-asuntoon tai rahoittaa vapaa-ajan asunnon, käymme hakemuksesi läpi huolella.',
+'immo-f1-title':'Jopa 200 000 €','immo-f1-desc':'Rahoita ensisijainen, toissijainen asuntosi tai sijoitusasuntosi.','immo-f2-title':'Vastaus 24 tunnissa','immo-f2-desc':'Saa nopea periaatepäätös ilman sitoumusta.','immo-f3-title':'Kiinteä TAEG 3,5 %','immo-f3-desc':'Läpinäkyvä korko, ei yllätyksiä, koko laina-ajan.','immo-f4-title':'100 % turvallinen','immo-f4-desc':'GDPR-yhteensopiva, SSL, tiedot suojattu eikä koskaan myyty.',
+'mob-hero-label':'Liikkuvuusrahoitus','mob-hero-title':'Anna liikkuvuudellesi elämä','mob-hero-sub':'Auto, moottoripyörä, sähköajoneuvo — rahoitamme liikkuvuutesi.',
+'mob-desc':'Tarvitsetpa uuden auton, käytetyn ajoneuvon, moottoripyörän tai rahoitusta siirtymiseen sähköön, Lendovia tarjoaa nopean ja vapauttavan ratkaisun. Ilman pakollista käsirahaa, laina-ajoilla 12–84 kuukautta.',
+'mob-f1-title':'Kaikki käyttövoimat','mob-f1-desc':'Uusi, käytetty, sähkö, hybridi. Jopa 80 000 €.','mob-f2-title':'Nopea maksu','mob-f2-desc':'Varat maksettu 7 arkipäivän kuluessa allekirjoituksesta.','mob-f3-title':'Ei pakollista käsirahaa','mob-f3-desc':'Rahoita 100 % ajoneuvostasi ilman alkuperäistä käsirahaa.','mob-f4-title':'Joustava laina-aika','mob-f4-desc':'12–84 kuukautta kuukausíbudjettisi mukaan.',
+'trav-hero-label':'Remonttirahaoitus','trav-hero-title':'Uudista sisustuksesi','trav-hero-sub':'Remontti, laajennus, keittiö — muuta asuintilasi.',
+'trav-desc':'Anna kodillesi uusi ilme, remontoi keittiö, laajenna taloa tai paranna energiatehokkuutta — Lendovia rahoittaa kaikki remonttiprojektisi. Ilman kiinnitystakauksia lainamme tarjoaa suurta vapautta.',
+'trav-f1-title':'1 000 €:sta 75 000 €:oon','trav-f1-desc':'Kaikenlaisiin töihin, pienistä remonteista suuriin projekteihin.','trav-f2-title':'Ei takaajaa','trav-f2-desc':'Ei kiinnitystä, ei kiinteistötakuuta tarvita.','trav-f3-title':'Maksu erissä','trav-f3-desc':'Mahdollisuus vaiheistaa maksu töiden edistymisen mukaan.','trav-f4-title':'Sertifioidut käsityöläiset kelpoiset','trav-f4-desc':'Yhteensopiva energiasaneerausavustuksien kanssa.',
+'vie-hero-label':'Henkilökohtaiset projektit','vie-hero-title':'Toteuta elämäprojektisi','vie-hero-sub':'Matka, opiskelu, häät, terveys — rahoitamme tärkeimmät projektisi.',
+'vie-desc':'Elämä on täynnä toteuttamisen arvoisia projekteja. Unelmamatka, häät, koulutus, terveydenhoito tai mikä tahansa henkilökohtainen tarve — Lendovia tukee sinua ilman varojen käyttötarkoituksen selvittämistä.',
+'vie-f1-title':'Ei käyttötodistusta','vie-f1-desc':'Käytä rahoitustasi vapaasti tarpeidesi mukaan.','vie-f2-title':'100 % online','vie-f2-desc':'Simulaatiosta allekirjoitukseen, kaikki puhelimeltasi.','vie-f3-title':'Joustavat summat','vie-f3-desc':'1 000 €:sta 200 000 €:oon, jokaiseen projektiin sopeutettuna.','vie-f4-title':'Ennenaikainen takaisinmaksu','vie-f4-desc':'Maksa takaisin osittain tai kokonaan ilman sakkomaksuja.'
+},
+sk:{
+'lbl-nom':'Priezvisko <span>*</span>','lbl-prenom':'Meno <span>*</span>','lbl-email':'Email <span>*</span>','lbl-telephone':'Telefón <span>*</span>','lbl-pays':'Krajina <span>*</span>','lbl-situation':'Zamestnanecký stav <span>*</span>',
+'success-body':'Vaša žiadosť bola prijatá. Poradca Lendovia prehodnotí váš spis a skontaktuje vás do <strong>48 pracovných hodín</strong> e-mailom alebo telefonicky.',
+'loans-label':'Naše produkty','loans-title':'Finančné riešenia','loans-sub':'Fixná ročná úroková sadzba 3,5 % na všetkých produktoch.',
+'loan-immo-title':'Hypotekárny úver','loan-immo-desc':'Kúpa hlavného, vedľajšieho bytu alebo investičnej nehnuteľnosti. Individuálne posúdenie každej žiadosti.','loan-immo-f1':'Až do 200 000 € · Splatnosť až 25 rokov','loan-immo-f2':'Fixné a predvídateľné mesačné splátky','loan-immo-f3':'Predčasné splatenie možné',
+'loan-perso-title':'Osobná pôžička','loan-perso-desc':'Flexibilné financovanie pre všetky vaše osobné potreby: vozidlo, vybavenie, rodina, voľný čas.','loan-perso-f1':'Od 1 000 € do 75 000 € · 6 až 120 mesiacov','loan-perso-f2':'Bez dokladu o účele použitia','loan-perso-f3':'Odpoveď do 48 pracovných hodín',
+'loan-voyage-title':'Cestovná pôžička','loan-voyage-desc':'Financujte váš cestovný projekt so splátkami prispôsobenými vášmu rozpočtu.','loan-voyage-f1':'Od 500 € do 30 000 € · 6 až 60 mesiacov','loan-voyage-f2':'Rýchle uvoľnenie prostriedkov',
+'loan-pro-title':'Podnikateľská pôžička','loan-pro-desc':'Financovanie venované rozvoju vašej činnosti: vybavenie, hotovosť, expanzia.','loan-pro-f1':'Od 5 000 € do 200 000 € · 12 až 120 mesiacov','loan-pro-f2':'Vhodné pre živnostníkov a MSP',
+'btn-faire-demande':'Podať žiadosť',
+'about-label':'Kto sme','about-title':'O Lendovii','about-sub':'Finančná inštitúcia postavená na transparentnosti a zodpovednosti.',
+'about-stat1':'Klienti, ktorým sme pomohli','about-stat2':'Pokryté krajiny','about-stat3':'Fixná ročná sadzba','about-stat4':'Čas odozvy',
+'about-mission-title':'Naša misia','about-mission-p1':'Lendovia je online finančná platforma, ktorej misiou je uľahčiť prístup k úveru a urobiť ho transparentnejším a spravodlivejším pre všetkých fyzické osoby a firmy v Európe.','about-mission-p2':'Náš multikultúrny tím, dostupný v 9 jazykoch, sprevádza každého klienta osobne, od simulácie až po vyplatenie prostriedkov.',
+'about-val1-title':'Transparentnosť','about-val1-desc':'Sadzba zobrazená od začiatku, zrozumiteľné podmienky, žiadne skryté poplatky.','about-val2-title':'Zodpovednosť','about-val2-desc':'Poskytujeme iba financovania prispôsobené vašej skutočnej schopnosti splácania.','about-val3-title':'Ochrana údajov','about-val3-desc':'Všetky údaje sú šifrované a spracovávané v súlade s GDPR.',
+'eng-label':'Náš záväzok','eng-title':'Lendovia, váš dôveryhodný úverový partner','eng-sub':'Inštitúcia uznávaná za kvalitu svojich zákazníckych služieb.',
+'eng-hero-title':'Lendovia pretvára skúsenosť s úverom','eng-hero-sub':'100 % digitálna cesta, okamžitá, inteligentná a vzdelávacia — od simulácie po vyplatenie.',
+'eng-body1':'S viac ako 15 000 klientmi v Európe sa Lendovia etabluje ako referencia online požičiavania. Naša proprietárna technológia zaručuje bezpečné, transparentné a rýchle spracovanie každej žiadosti.',
+'eng-body2':'<strong>Náš návrh sa opiera o tri záväzky:</strong>',
+'eng-hl1':'100 % digitálne — od simulácie po vyplatenie v priebehu niekoľkých dní','eng-hl2':'Dáta šifrované SSL, v súlade s európskym GDPR','eng-hl3':'Poradcovia dostupní v 9 európskych jazykoch','eng-hl4':'Principiálne rozhodnutie do 48 pracovných hodín',
+'btn-sim-gratuit':'Simulovať môj úver bezplatne',
+'pro-label':'Podnikateľská ponuka','pro-title':'Ste podnikateľ?','pro-sub':'Objavte naše finančné riešenia určené pre firmy a živnostníkov.',
+'pro-hero-title':'Podnikateľské financovanie na mieru','pro-hero-sub':'Vybavenie, vozidlá, rekonštrukcie, hotovosť — financujeme vašu činnosť rýchlo a bez nehnuteľnostných záruk.',
+'pro-body':'Na realizáciu vašich podnikateľských projektov ponúka Lendovia financovania prispôsobené vašej činnosti. Online žiadosť, rýchla odpoveď, prostriedky vyplatené v priebehu niekoľkých dní.',
+'pro-hl1':'100 % online žiadosť, bez cestovania','pro-hl2':'Od 5 000 € do 200 000 € podľa vašej potreby','pro-hl3':'Garantovaná fixná sadzba, žiadne skryté poplatky','pro-hl4':'Dedikovaný poradca počas celého procesu',
+'btn-demande-pro':'Podať podnikateľskú žiadosť',
+'pj-desc-title':'O tomto financovaní','pj-section-title':'Prečo zvoliť Lendoviu?','pj-steps-title':'Ako to funguje?',
+'pj-step1-title':'Simulujte za 2 minúty','pj-step1-desc':'Odhadnite svoje mesačné splátky okamžite, bez vplyvu na váš úver.',
+'pj-step2-title':'Odošlite svoju žiadosť','pj-step2-desc':'Vyplňte bezpečný formulár za 5 minút z vášho telefónu.',
+'pj-step3-title':'Prijmite prostriedky','pj-step3-desc':'Po akceptácii a zákonnej lehote prídu prostriedky priamo na váš účet.',
+'pj-cta-title':'Pripravení zrealizovať váš projekt?','pj-cta-sub':'Simulujte svoje financovanie za 2 minúty, bez záväzku.','btn-sim-financement':'Simulovať moje financovanie →',
+'immo-hero-label':'Nehnuteľnostné financovanie','immo-hero-title':'Financujte váš realitný projekt','immo-hero-sub':'Flexibilné riešenia na uskutočnenie kúpy vašej nehnuteľnosti.',
+'immo-desc':'Lendovia sprevádza váš realitný projekt s finančnými riešeniami prispôsobenými vašej situácii. Či už chcete nadobudnúť svoju hlavnú rezidenciu, investovať do prenájmu alebo financovať vedľajšiu rezidenciu, starostlivo posúdime váš spis.',
+'immo-f1-title':'Až do 200 000 €','immo-f1-desc':'Financujte svoju hlavnú, vedľajšiu rezidenciu alebo investičnú nehnuteľnosť.','immo-f2-title':'Odpoveď do 24h','immo-f2-desc':'Získajte rýchle principiálne rozhodnutie bez záväzku.','immo-f3-title':'Fixná RPMN 3,5 %','immo-f3-desc':'Transparentná sadzba, bez prekvapení, počas celej doby splácania.','immo-f4-title':'100 % bezpečné','immo-f4-desc':'V súlade s GDPR, SSL, dáta chránené a nikdy nepredané.',
+'mob-hero-label':'Financovanie mobility','mob-hero-title':'Dajte život vašej mobilite','mob-hero-sub':'Auto, motorka, elektrické vozidlo — financujeme vašu mobilitu.',
+'mob-desc':'Či potrebujete nové auto, ojazdené vozidlo, motorku alebo financovanie na prechod na elektro, Lendovia vám poskytne rýchle a bezproblémové riešenie. Bez povinnej zálohy, s dobami splácania 12 až 84 mesiacov.',
+'mob-f1-title':'Všetky pohony','mob-f1-desc':'Nové, ojazdené, elektrické, hybridné. Až do 80 000 €.','mob-f2-title':'Rýchle uvoľnenie','mob-f2-desc':'Prostriedky vyplatené do 7 pracovných dní po podpise.','mob-f3-title':'Bez povinnej zálohy','mob-f3-desc':'Financujte 100 % vášho vozidla bez počiatočnej zálohy.','mob-f4-title':'Flexibilná splatnosť','mob-f4-desc':'Od 12 do 84 mesiacov podľa vášho mesačného rozpočtu.',
+'trav-hero-label':'Financovanie rekonštrukcie','trav-hero-title':'Prestavte váš interiér','trav-hero-sub':'Rekonštrukcia, prístavba, kuchyňa — pretvorte váš životný priestor.',
+'trav-desc':'Dajte vášmu interiéru nový život, zrekonštruujte kuchyňu, rozšírte dom alebo zlepšite energetickú výkonnosť — Lendovia financuje všetky vaše rekonštrukčné projekty. Bez hypotekárnych záruk náš úver ponúka veľkú slobodu.',
+'trav-f1-title':'Od 1 000 € do 75 000 €','trav-f1-desc':'Pre všetky typy prác, od malých rekonštrukcií po veľké projekty.','trav-f2-title':'Bez ručiteľa','trav-f2-desc':'Bez hypotéky, bez nehnuteľnostnej záruky.','trav-f3-title':'Uvoľňovanie po etapách','trav-f3-desc':'Možnosť postupného uvoľnenia prostriedkov podľa postupu prác.','trav-f4-title':'Certifikovaní remeselníci spôsobilí','trav-f4-desc':'Kompatibilné s podporami na energetickú renováciu.',
+'vie-hero-label':'Osobné projekty','vie-hero-title':'Realizujte vaše životné projekty','vie-hero-sub':'Cestovanie, štúdium, svadba, zdravie — financujeme vaše najdôležitejšie projekty.',
+'vie-desc':'Život je plný projektov, ktoré stoja za realizáciu. Sen o cestovaní, svadba, vzdelávanie, zdravotná starostlivosť alebo akákoľvek iná osobná potreba — Lendovia vás sprevádza bez toho, aby ste museli zdôvodňovať použitie prostriedkov.',
+'vie-f1-title':'Bez dokladu o použití','vie-f1-desc':'Použite svoje financovanie slobodne, podľa svojich potrieb.','vie-f2-title':'100 % online','vie-f2-desc':'Od simulácie po podpis, všetko z vášho telefónu.','vie-f3-title':'Flexibilné sumy','vie-f3-desc':'Od 1 000 € do 200 000 €, prispôsobené každému projektu.','vie-f4-title':'Predčasné splatenie','vie-f4-desc':'Splatte čiastočne alebo úplne bez penále.'
+}
+};
+for(var l in ext2){if(T[l])for(var k in ext2[l])T[l][k]=ext2[l][k];}
+})();
+
 var currentLang='fr';
 function applyLang(lang){
   var dict=T[lang]||T['fr'];
+  var fr=T['fr'];
+  function val(k){
+    if(dict[k]!==undefined) return dict[k];
+    if(fr[k]!==undefined){if(lang!=='fr')console.warn('[i18n] missing key "'+k+'" for lang "'+lang+'", falling back to FR');return fr[k];}
+    console.warn('[i18n] key "'+k+'" not found in any language');
+    return null;
+  }
   document.querySelectorAll('[data-i18n]').forEach(function(el){
-    var k=el.getAttribute('data-i18n');
-    if(dict[k]!==undefined) el.textContent=dict[k];
+    var v=val(el.getAttribute('data-i18n'));
+    if(v!==null) el.textContent=v;
   });
   document.querySelectorAll('[data-i18n-html]').forEach(function(el){
-    var k=el.getAttribute('data-i18n-html');
-    if(dict[k]!==undefined) el.innerHTML=dict[k];
+    var v=val(el.getAttribute('data-i18n-html'));
+    if(v!==null) el.innerHTML=v;
   });
   document.querySelectorAll('[data-i18n-ph]').forEach(function(el){
-    var k=el.getAttribute('data-i18n-ph');
-    if(dict[k]!==undefined) el.placeholder=dict[k];
+    var v=val(el.getAttribute('data-i18n-ph'));
+    if(v!==null) el.placeholder=v;
   });
 }
 function setLang(lang,btn){
