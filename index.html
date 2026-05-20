@@ -5226,8 +5226,7 @@ window.addEventListener('load',function(){
 /* ── ROUTING ── */
 const PAGES={home:'p-home',loans:'p-loans',simulator:'p-simulator',apply:'p-apply',about:'p-about',faq:'p-faq',contact:'p-contact',legal:'p-legal',privacy:'p-privacy',cgu:'p-cgu','sim-result':'p-sim-result',avis:'p-avis','project-famille':'p-project-famille','project-auto':'p-project-auto','project-travaux':'p-project-travaux','project-voyage':'p-project-voyage','project-pro':'p-project-pro','project-regroupement':'p-project-regroupement','engagement':'p-engagement','pro-offer':'p-pro-offer','project-immo':'p-project-immo','project-mobilite':'p-project-mobilite','project-travaux-premium':'p-project-travaux-premium','project-vie':'p-project-vie'};
 
-/* ── URL ROUTING ── */
-var _BASE_PATH='';
+/* ── URL ROUTING (hash-based — works on any host) ── */
 var _PAGE_SLUGS={
   home:'',simulator:'simulation',apply:'demande',about:'decouvrir',
   faq:'faq',contact:'contact',avis:'avis',loans:'credits',
@@ -5242,7 +5241,7 @@ var _PAGE_SLUGS={
 var _SLUG_PAGES=(function(){var m={};for(var k in _PAGE_SLUGS){if(_PAGE_SLUGS[k])m[_PAGE_SLUGS[k]]=k;}return m;})();
 function buildURL(lang,page){
   var slug=_PAGE_SLUGS[page]||'';
-  return _BASE_PATH+'/'+lang+(slug?'/'+slug:'');
+  return '#'+lang+(slug?'/'+slug:'');
 }
 function getActivePage(){
   var a=document.querySelector('.page.active');
@@ -6218,31 +6217,20 @@ document.addEventListener('click',function(){
   document.querySelectorAll('.lang-picker').forEach(function(p){p.classList.remove('open');});
 });
 
-/* ── INIT : URL ROUTING + LANGUAGE DETECTION ── */
+/* ── INIT : HASH ROUTING + LANGUAGE DETECTION ── */
 (function(){
-  /* 1. GitHub Pages 404 redirect rehydration */
-  var r404;
-  try{r404=sessionStorage.getItem('lendovia_404');}catch(e){}
-  if(r404){try{sessionStorage.removeItem('lendovia_404');}catch(e){}history.replaceState(null,'',r404);}
+  /* 1. Parse hash: #fr  or  #fr/simulation */
+  var hash=window.location.hash.replace(/^#/,'');
+  var parts=hash.split('/');
+  var hashLang=(_SUPPORTED_LANGS.indexOf(parts[0])!==-1)?parts[0]:null;
+  var hashSlug=parts.length>1?parts[1]:null;
+  var pageId=(hashSlug&&_SLUG_PAGES[hashSlug])?_SLUG_PAGES[hashSlug]:'home';
 
-  /* 2. Detect base path (handles /NEWfF2/ sub-path or custom domain root) */
-  var p=window.location.pathname;
-  var base='';
-  for(var li=0;li<_SUPPORTED_LANGS.length;li++){
-    var lm=p.match(new RegExp('^(.*?)\\/'+_SUPPORTED_LANGS[li]+'(\\/|$)'));
-    if(lm){base=lm[1];break;}
-  }
-  if(!base&&p!=='/')base=p.replace(/\/$/,'');
-  _BASE_PATH=base;
-
-  /* 3. Detect language (URL first, then localStorage, then navigator) */
-  var urlLangRe=new RegExp('(?:^|\\/)('+ _SUPPORTED_LANGS.join('|') +')(?:\\/|$)');
-  var urlLangM=p.match(urlLangRe);
-  var urlLang=urlLangM?urlLangM[1]:null;
+  /* 2. Detect language (hash first, then localStorage, then navigator) */
   var saved;try{saved=localStorage.getItem('lendovia_lang');}catch(e){}
   var lang='fr';
-  if(urlLang){
-    lang=urlLang;
+  if(hashLang){
+    lang=hashLang;
     try{localStorage.setItem('lendovia_lang',lang);}catch(e){}
   } else if(saved&&_SUPPORTED_LANGS.indexOf(saved)!==-1){
     lang=saved;
@@ -6254,16 +6242,10 @@ document.addEventListener('click',function(){
     }
   }
 
-  /* 4. Detect page from URL slug */
-  var slugRe=new RegExp('(?:\\/(?:'+_SUPPORTED_LANGS.join('|')+'))\\/([^\\/]+)');
-  var slugM=p.match(slugRe);
-  var pageId=(slugM&&_SLUG_PAGES[slugM[1]])?_SLUG_PAGES[slugM[1]]:'home';
+  /* 3. Normalise hash (add lang if missing) */
+  history.replaceState({page:pageId,lang:lang},'',buildURL(lang,pageId));
 
-  /* 5. Normalise URL (add lang if missing) */
-  if(!urlLang)history.replaceState({page:pageId,lang:lang},'',_BASE_PATH+'/'+lang+(pageId!=='home'?'/'+(_PAGE_SLUGS[pageId]||''):''));
-  else history.replaceState({page:pageId,lang:lang},'',p);
-
-  /* 6. Apply */
+  /* 4. Apply */
   currentLang=lang;
   applyLang(lang);
   updateLangPickers(lang);
