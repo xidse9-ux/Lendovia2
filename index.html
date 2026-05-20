@@ -1606,6 +1606,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
   .pj-section{margin-bottom:44px;padding-bottom:40px}
 }
 </style>
+<style>body{visibility:hidden}</style>
 </head>
 <body>
 
@@ -1700,7 +1701,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
             <div class="sim-desk-grid">
               <div class="sim-select-wrap">
                 <select class="sim-select" id="homeType">
-                  <option value="" data-i18n-ph="lbl-votre-projet">Votre projet</option>
+                  <option value="" data-i18n="lbl-votre-projet">Votre projet</option>
                   <option value="proj-famille" data-i18n="proj-famille">Famille &amp; loisirs</option>
                   <option value="proj-mobilite" data-i18n="proj-mobilite">Mobilité</option>
                   <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
@@ -1750,7 +1751,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
             </div>
             <div class="sim-select-wrap">
               <select class="sim-select" id="mobileType">
-                <option value="" data-i18n-ph="lbl-select-projet">Sélectionner un projet</option>
+                <option value="" data-i18n="lbl-select-projet">Sélectionner un projet</option>
                 <option value="proj-famille" data-i18n="proj-famille">Famille &amp; loisirs</option>
                 <option value="proj-mobilite" data-i18n="proj-mobilite">Mobilité</option>
                 <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
@@ -2028,7 +2029,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
             </div>
             <div class="sim-select-wrap">
               <select class="sim-select" id="simType">
-                <option value="" data-i18n-ph="lbl-select-projet">Sélectionner un projet</option>
+                <option value="" data-i18n="lbl-select-projet">Sélectionner un projet</option>
                 <option value="proj-famille" data-i18n="proj-famille">Famille &amp; loisirs</option>
                 <option value="proj-mobilite" data-i18n="proj-mobilite">Mobilité</option>
                 <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
@@ -2267,10 +2268,10 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         </div>
         <div class="field-row">
           <div class="field-group"><label class="field-label" data-i18n-html="lbl-pays">Pays <span>*</span></label>
-            <select class="field-select" id="fCo"><option value="" data-i18n-ph="lbl-selectionner">Sélectionner…</option><option value="opt-france" data-i18n="opt-france">France</option><option value="opt-belgique" data-i18n="opt-belgique">Belgique</option><option value="opt-suisse" data-i18n="opt-suisse">Suisse</option><option value="opt-luxembourg" data-i18n="opt-luxembourg">Luxembourg</option><option value="opt-allemagne" data-i18n="opt-allemagne">Allemagne</option><option value="opt-espagne" data-i18n="opt-espagne">Espagne</option><option value="opt-italie" data-i18n="opt-italie">Italie</option><option value="opt-portugal" data-i18n="opt-portugal">Portugal</option><option value="opt-suede" data-i18n="opt-suede">Suède</option><option value="opt-finlande" data-i18n="opt-finlande">Finlande</option><option value="opt-slovaquie" data-i18n="opt-slovaquie">Slovaquie</option><option value="opt-autre" data-i18n="opt-autre">Autre</option></select>
+            <select class="field-select" id="fCo"><option value="" data-i18n="lbl-selectionner">Sélectionner…</option><option value="opt-france" data-i18n="opt-france">France</option><option value="opt-belgique" data-i18n="opt-belgique">Belgique</option><option value="opt-suisse" data-i18n="opt-suisse">Suisse</option><option value="opt-luxembourg" data-i18n="opt-luxembourg">Luxembourg</option><option value="opt-allemagne" data-i18n="opt-allemagne">Allemagne</option><option value="opt-espagne" data-i18n="opt-espagne">Espagne</option><option value="opt-italie" data-i18n="opt-italie">Italie</option><option value="opt-portugal" data-i18n="opt-portugal">Portugal</option><option value="opt-suede" data-i18n="opt-suede">Suède</option><option value="opt-finlande" data-i18n="opt-finlande">Finlande</option><option value="opt-slovaquie" data-i18n="opt-slovaquie">Slovaquie</option><option value="opt-autre" data-i18n="opt-autre">Autre</option></select>
           </div>
           <div class="field-group"><label class="field-label" data-i18n-html="lbl-situation">Situation <span>*</span></label>
-            <select class="field-select" id="fSit"><option value="" data-i18n-ph="lbl-selectionner">Sélectionner…</option><option value="opt-salarie" data-i18n="opt-salarie">Salarié(e)</option><option value="opt-independant" data-i18n="opt-independant">Indépendant(e)</option><option value="opt-retraite" data-i18n="opt-retraite">Retraité(e)</option><option value="opt-autre" data-i18n="opt-autre">Autre</option></select>
+            <select class="field-select" id="fSit"><option value="" data-i18n="lbl-selectionner">Sélectionner…</option><option value="opt-salarie" data-i18n="opt-salarie">Salarié(e)</option><option value="opt-independant" data-i18n="opt-independant">Indépendant(e)</option><option value="opt-retraite" data-i18n="opt-retraite">Retraité(e)</option><option value="opt-autre" data-i18n="opt-autre">Autre</option></select>
           </div>
         </div>
         <div class="field-row one">
@@ -6041,6 +6042,7 @@ for(var l in ext3){if(T[l])for(var k in ext3[l])T[l][k]=ext3[l][k];}})();
 for(var l in ext4){if(T[l])for(var k in ext4[l])T[l][k]=ext4[l][k];}})();
 
 var currentLang='fr';
+var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
 function applyLang(lang){
   var dict=T[lang]||T['fr'];
   var fr=T['fr'];
@@ -6067,8 +6069,33 @@ function setLang(lang,btn){
   document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.remove('active');});
   btn.classList.add('active');
   currentLang=lang;
+  try{localStorage.setItem('lendovia_lang',lang);}catch(e){}
   applyLang(lang);
 }
+
+/* ── LANGUAGE AUTO-DETECTION ── */
+(function(){
+  var saved;
+  try{saved=localStorage.getItem('lendovia_lang');}catch(e){}
+  var lang='fr';
+  if(saved&&_SUPPORTED_LANGS.indexOf(saved)!==-1){
+    lang=saved;
+  } else {
+    var navList=(navigator.languages&&navigator.languages.length)?Array.prototype.slice.call(navigator.languages):[navigator.language||'fr'];
+    for(var i=0;i<navList.length;i++){
+      var code=navList[i].toLowerCase().split('-')[0];
+      if(_SUPPORTED_LANGS.indexOf(code)!==-1){lang=code;break;}
+    }
+  }
+  currentLang=lang;
+  applyLang(lang);
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.classList.remove('active');
+    var oc=b.getAttribute('onclick')||'';
+    if(oc.indexOf("'"+lang+"'")!==-1)b.classList.add('active');
+  });
+  document.body.style.visibility='visible';
+})();
 
 /* ── NAV SCROLL EFFECT ── */
 (function(){
