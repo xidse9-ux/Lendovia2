@@ -1169,17 +1169,56 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 
 /* ─── LANG BAR (mobile) ─── */
-.lang-bar{
-  border-top:1px solid #edf0f5;padding:10px 16px;
-  display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:var(--white)
+/* ─── LANG PICKER ─── */
+.lang-picker{position:relative;display:inline-flex}
+.lang-picker-btn{
+  display:flex;align-items:center;gap:5px;height:32px;padding:0 11px 0 9px;
+  border:1.5px solid rgba(18,94,88,.22);border-radius:20px;
+  background:transparent;cursor:pointer;
+  font-size:.73rem;font-weight:700;color:var(--teal);
+  letter-spacing:.06em;white-space:nowrap;
+  transition:background .15s,border-color .15s,box-shadow .15s;
+  font-family:inherit;
 }
-.lang-btn{
-  padding:5px 10px;border-radius:6px;font-size:.75rem;font-weight:600;
-  border:1px solid transparent;color:var(--mist);cursor:pointer;
-  transition:all .15s;background:transparent;letter-spacing:.01em
+.lang-picker-btn:hover{background:var(--teal-l);border-color:var(--teal);box-shadow:0 2px 8px rgba(18,94,88,.12)}
+.lp-btn-flag{font-size:.95rem;line-height:1;margin-right:1px}
+.lp-btn-label{font-size:.73rem;font-weight:700;letter-spacing:.06em;color:var(--teal)}
+.lp-chevron{transition:transform .2s;opacity:.6;flex-shrink:0}
+.lang-picker.open .lp-chevron{transform:rotate(180deg)}
+.lang-picker-drop{
+  position:absolute;top:calc(100% + 9px);right:0;min-width:178px;
+  background:#fff;border:1px solid rgba(0,0,0,.07);
+  border-radius:14px;
+  box-shadow:0 12px 40px rgba(0,0,0,.13),0 2px 8px rgba(0,0,0,.06);
+  padding:5px;z-index:2000;
+  opacity:0;transform:translateY(-8px) scale(.97);
+  pointer-events:none;
+  transition:opacity .16s ease,transform .16s ease;
 }
-.lang-btn:hover{background:var(--surface);color:var(--slate)}
-.lang-btn.active{background:var(--teal);color:var(--white);border-color:var(--teal)}
+.lang-picker.open .lang-picker-drop{
+  opacity:1;transform:none;pointer-events:auto;
+}
+.lang-picker-opt{
+  display:flex;align-items:center;gap:9px;width:100%;
+  padding:8px 10px;border:none;background:transparent;cursor:pointer;
+  font-size:.82rem;font-weight:500;color:var(--ink);
+  border-radius:9px;text-align:left;
+  transition:background .1s,color .1s;white-space:nowrap;
+  font-family:inherit;
+}
+.lang-picker-opt:hover{background:var(--teal-l);color:var(--teal)}
+.lang-picker-opt.active{color:var(--teal);font-weight:700;background:rgba(18,94,88,.07)}
+.lang-picker-opt.active .lp-code{opacity:1;color:var(--teal)}
+.lp-flag{font-size:1rem;line-height:1;flex-shrink:0}
+.lp-name{flex:1}
+.lp-code{font-size:.68rem;font-weight:700;opacity:.45;letter-spacing:.04em;margin-left:auto}
+/* Mobile: show in nav-right; hide desktop version */
+.lp-desktop-wrap{display:none}
+/* Desktop: hide mobile picker, show desktop one in nav-menu */
+@media(min-width:768px){
+  .lp-mobile-wrap{display:none}
+  .lp-desktop-wrap{display:inline-flex;margin-left:auto}
+}
 
 /* ─── FADE-UP SCROLL ANIMATION ─── */
 .fade-up{opacity:0;transform:translateY(24px);transition:opacity .4s ease,transform .4s ease}
@@ -1632,7 +1671,25 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
       </svg>
     </a>
 
-    <div class="nav-right"></div>
+    <div class="nav-right lp-mobile-wrap"><div class="lang-picker " id="lpMobile">
+  <button class="lang-picker-btn" onclick="toggleLangPicker('lpMobile',event)" aria-label="Language">
+    <span class="lp-btn-flag">🇫🇷</span>
+    <span class="lp-btn-label">FR</span>
+    <svg class="lp-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="lang-picker-drop">
+    <button class="lang-picker-opt active" onclick="pickLang('fr')"><span class="lp-flag">🇫🇷</span><span class="lp-name">Français</span><span class="lp-code">FR</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('en')"><span class="lp-flag">🇬🇧</span><span class="lp-name">English</span><span class="lp-code">EN</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('de')"><span class="lp-flag">🇩🇪</span><span class="lp-name">Deutsch</span><span class="lp-code">DE</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('es')"><span class="lp-flag">🇪🇸</span><span class="lp-name">Español</span><span class="lp-code">ES</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('it')"><span class="lp-flag">🇮🇹</span><span class="lp-name">Italiano</span><span class="lp-code">IT</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('pt')"><span class="lp-flag">🇵🇹</span><span class="lp-name">Português</span><span class="lp-code">PT</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('sv')"><span class="lp-flag">🇸🇪</span><span class="lp-name">Svenska</span><span class="lp-code">SV</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('fi')"><span class="lp-flag">🇫🇮</span><span class="lp-name">Suomi</span><span class="lp-code">FI</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('sk')"><span class="lp-flag">🇸🇰</span><span class="lp-name">Slovenčina</span><span class="lp-code">SK</span></button>
+  </div>
+</div>
+    </div>
   </div>
 
   <!-- Desktop menu bar -->
@@ -1642,6 +1699,24 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
       <a class="nav-menu-link" href="javascript:void(0)" onclick="go('about')" data-i18n="nav-about">Nous découvrir</a>
       <a class="nav-menu-link" href="javascript:void(0)" onclick="go('contact')" data-i18n="nav-contact">Aide & Contact</a>
       <a class="nav-menu-link" href="javascript:void(0)" onclick="go('faq')" data-i18n="nav-faq">FAQ</a>
+      <div class="lp-desktop-wrap"><div class="lang-picker " id="lpDesktop">
+  <button class="lang-picker-btn" onclick="toggleLangPicker('lpDesktop',event)" aria-label="Language">
+    <span class="lp-btn-flag">🇫🇷</span>
+    <span class="lp-btn-label">FR</span>
+    <svg class="lp-chevron" width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="lang-picker-drop">
+    <button class="lang-picker-opt active" onclick="pickLang('fr')"><span class="lp-flag">🇫🇷</span><span class="lp-name">Français</span><span class="lp-code">FR</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('en')"><span class="lp-flag">🇬🇧</span><span class="lp-name">English</span><span class="lp-code">EN</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('de')"><span class="lp-flag">🇩🇪</span><span class="lp-name">Deutsch</span><span class="lp-code">DE</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('es')"><span class="lp-flag">🇪🇸</span><span class="lp-name">Español</span><span class="lp-code">ES</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('it')"><span class="lp-flag">🇮🇹</span><span class="lp-name">Italiano</span><span class="lp-code">IT</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('pt')"><span class="lp-flag">🇵🇹</span><span class="lp-name">Português</span><span class="lp-code">PT</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('sv')"><span class="lp-flag">🇸🇪</span><span class="lp-name">Svenska</span><span class="lp-code">SV</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('fi')"><span class="lp-flag">🇫🇮</span><span class="lp-name">Suomi</span><span class="lp-code">FI</span></button>
+    <button class="lang-picker-opt" onclick="pickLang('sk')"><span class="lp-flag">🇸🇰</span><span class="lp-name">Slovenčina</span><span class="lp-code">SK</span></button>
+  </div>
+</div></div>
     </div>
   </div>
 </nav>
@@ -1966,20 +2041,6 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
     </div>
   </div>
 
-
-  <!-- LANG BAR -->
-  <div class="lang-bar" id="langBar">
-    <span style="font-size:.68rem;font-weight:700;color:var(--mist);letter-spacing:.05em;text-transform:uppercase;margin-right:6px" data-i18n="nav-lang">Langue</span>
-    <button class="lang-btn active" onclick="setLang('fr',this)">🇫🇷 FR</button>
-    <button class="lang-btn" onclick="setLang('en',this)">🇬🇧 EN</button>
-    <button class="lang-btn" onclick="setLang('de',this)">🇩🇪 DE</button>
-    <button class="lang-btn" onclick="setLang('es',this)">🇪🇸 ES</button>
-    <button class="lang-btn" onclick="setLang('it',this)">🇮🇹 IT</button>
-    <button class="lang-btn" onclick="setLang('pt',this)">🇵🇹 PT</button>
-    <button class="lang-btn" onclick="setLang('sv',this)">🇸🇪 SV</button>
-    <button class="lang-btn" onclick="setLang('fi',this)">🇫🇮 FI</button>
-    <button class="lang-btn" onclick="setLang('sk',this)">🇸🇰 SK</button>
-  </div>
 
 </div><!-- /home -->
 
@@ -6065,13 +6126,41 @@ function applyLang(lang){
     if(v!==null) el.placeholder=v;
   });
 }
-function setLang(lang,btn){
-  document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.remove('active');});
-  btn.classList.add('active');
+/* ── LANG PICKER ── */
+var _LP_LANGS=[
+  {code:'fr',flag:'🇫🇷'},{code:'en',flag:'🇬🇧'},{code:'de',flag:'🇩🇪'},
+  {code:'es',flag:'🇪🇸'},{code:'it',flag:'🇮🇹'},{code:'pt',flag:'🇵🇹'},
+  {code:'sv',flag:'🇸🇪'},{code:'fi',flag:'🇫🇮'},{code:'sk',flag:'🇸🇰'}
+];
+function updateLangPickers(lang){
+  var flagObj=_LP_LANGS.filter(function(l){return l.code===lang;})[0];
+  var flag=flagObj?flagObj.flag:'🌐';
+  var up=lang.toUpperCase();
+  document.querySelectorAll('.lp-btn-flag').forEach(function(el){el.textContent=flag;});
+  document.querySelectorAll('.lp-btn-label').forEach(function(el){el.textContent=up;});
+  document.querySelectorAll('.lang-picker-opt').forEach(function(opt){
+    var oc=opt.getAttribute('onclick')||'';
+    opt.classList.toggle('active',oc.indexOf("'"+lang+"'")!==-1);
+  });
+}
+function toggleLangPicker(id,e){
+  e.stopPropagation();
+  var me=document.getElementById(id);
+  var wasOpen=me.classList.contains('open');
+  document.querySelectorAll('.lang-picker').forEach(function(p){p.classList.remove('open');});
+  if(!wasOpen)me.classList.add('open');
+}
+function pickLang(lang){
   currentLang=lang;
   try{localStorage.setItem('lendovia_lang',lang);}catch(e){}
   applyLang(lang);
+  updateLangPickers(lang);
+  document.querySelectorAll('.lang-picker').forEach(function(p){p.classList.remove('open');});
 }
+function setLang(lang){pickLang(lang);}
+document.addEventListener('click',function(){
+  document.querySelectorAll('.lang-picker').forEach(function(p){p.classList.remove('open');});
+});
 
 /* ── LANGUAGE AUTO-DETECTION ── */
 (function(){
@@ -6089,11 +6178,7 @@ function setLang(lang,btn){
   }
   currentLang=lang;
   applyLang(lang);
-  document.querySelectorAll('.lang-btn').forEach(function(b){
-    b.classList.remove('active');
-    var oc=b.getAttribute('onclick')||'';
-    if(oc.indexOf("'"+lang+"'")!==-1)b.classList.add('active');
-  });
+  updateLangPickers(lang);
   document.body.style.visibility='visible';
 })();
 
