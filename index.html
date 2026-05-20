@@ -107,7 +107,7 @@
 <!-- ── FONTS ── -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <style>
 /* ─── TOKENS ─── */
 :root{
@@ -126,8 +126,8 @@
   --white:#fff;
   --warn-bg:#fff8f0;
   --warn-text:#7a5520;
-  --ff:'DM Sans',system-ui,sans-serif;
-  --ffs:'DM Serif Display',Georgia,serif;
+  --ff:'Inter',system-ui,-apple-system,sans-serif;
+  --ffs:'Playfair Display',Georgia,serif;
   --r:10px;--r-lg:16px;--r-xl:22px;
   --sh:0 4px 24px rgba(26,42,50,.08);
   --sh-lg:0 8px 48px rgba(26,42,50,.13);
@@ -136,7 +136,9 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:hidden;width:100%}
-body{font-family:var(--ff);font-size:16px;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden;width:100%}
+body{font-family:var(--ff);font-size:16px;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:hidden;width:100%;line-height:1.6}
+h1,h2,h3,h4,h5,h6{font-family:var(--ffs);font-weight:600;line-height:1.2;letter-spacing:-.015em}
+p{line-height:1.65}
 a{text-decoration:none;color:inherit}
 button{font-family:var(--ff);cursor:pointer;border:none;background:none}
 ul{list-style:none}
@@ -282,10 +284,11 @@ img{display:block;max-width:100%}
 }
 .hero-text h1{
   font-family:var(--ffs);
-  font-size:clamp(1.9rem,5vw,2.8rem);
-  font-weight:400;color:var(--white);line-height:1.18;
-  text-shadow:0 2px 16px rgba(0,0,0,.2);
-  max-width:480px
+  font-size:clamp(2.1rem,5.5vw,3.2rem);
+  font-weight:600;color:var(--white);line-height:1.13;
+  letter-spacing:-.025em;
+  text-shadow:0 2px 20px rgba(0,0,0,.18);
+  max-width:520px
 }
 .hero-text h1 em{
   font-style:italic;
@@ -322,8 +325,8 @@ img{display:block;max-width:100%}
   display:flex;align-items:flex-start;gap:1px;line-height:1;margin-bottom:10px;
   justify-content:center
 }
-.promo-card-rate .big{font-family:var(--ffs);font-size:4.8rem;font-weight:400;letter-spacing:-2px}
-.promo-card-rate .dec{font-family:var(--ffs);font-size:2.6rem;font-weight:400;margin-top:8px}
+.promo-card-rate .big{font-family:var(--ffs);font-size:4.8rem;font-weight:700;letter-spacing:-3px}
+.promo-card-rate .dec{font-family:var(--ffs);font-size:2.6rem;font-weight:600;margin-top:8px}
 .promo-card-rate .pct{font-size:1.4rem;font-weight:700;align-self:flex-end;margin-bottom:10px;margin-left:3px}
 .promo-card-taeg{font-size:1rem;font-weight:700;margin-bottom:3px}
 .promo-card-range{font-size:.88rem;font-weight:700;opacity:.85;margin-bottom:0}
@@ -619,7 +622,7 @@ img{display:block;max-width:100%}
   text-transform:uppercase;color:var(--slate);margin-bottom:14px
 }
 .sr-monthly-val{
-  font-family:var(--ffs);font-size:clamp(2.6rem,11vw,3.8rem);
+  font-family:var(--ffs);font-size:clamp(2.8rem,11vw,4rem);font-weight:700;letter-spacing:-.04em;
   line-height:1;color:var(--ink);margin-bottom:2px
 }
 .sr-monthly-unit{
@@ -712,8 +715,8 @@ img{display:block;max-width:100%}
   display:block;width:100%;
   background:var(--ink);color:var(--white);
   border:none;border-radius:var(--r);
-  padding:17px 24px;font-size:1rem;font-weight:600;
-  cursor:pointer;letter-spacing:.01em;text-align:center;
+  padding:17px 24px;font-size:.9rem;font-weight:600;
+  cursor:pointer;letter-spacing:.02em;text-align:center;font-family:var(--ff);
   transition:background .18s var(--ease),transform .1s var(--ease)
 }
 .btn-dark:hover{background:#0f1a26;transform:translateY(-1px)}
@@ -730,7 +733,7 @@ img{display:block;max-width:100%}
   display:flex;align-items:center;justify-content:space-between
 }
 .home-result-label{font-size:.74rem;font-weight:700;color:rgba(255,255,255,.7);text-transform:uppercase;letter-spacing:.05em}
-.home-result-val{font-family:var(--ffs);font-size:1.8rem;color:var(--white);line-height:1}
+.home-result-val{font-family:var(--ffs);font-size:clamp(1.65rem,4vw,2.1rem);font-weight:600;letter-spacing:-.025em;color:var(--white);line-height:1}
 .home-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .home-result-item{background:var(--surface);border-radius:var(--r);padding:10px 12px}
 .home-result-item-lbl{font-size:.7rem;color:var(--slate);margin-bottom:2px}
@@ -896,9 +899,9 @@ input[type=range]::-moz-range-thumb{
 .sim-cta-row{padding:20px 24px;display:flex;flex-direction:column;gap:10px}
 .btn-coral{
   background:var(--ink);color:var(--white);
-  padding:15px;border-radius:var(--r);font-size:.95rem;font-weight:700;
-  width:100%;transition:all .2s var(--ease);
-  box-shadow:0 2px 12px rgba(26,35,50,.18)
+  padding:15px;border-radius:var(--r);font-size:.9rem;font-weight:600;
+  letter-spacing:.015em;width:100%;transition:all .2s var(--ease);
+  box-shadow:0 2px 12px rgba(26,35,50,.18);font-family:var(--ff);
 }
 .btn-coral:hover{background:#0a1628;transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,35,50,.28)}
 .btn-coral:active{transform:scale(.97);transition:transform .1s}
@@ -954,7 +957,7 @@ input[type=range]::-moz-range-thumb{
   width:180px;height:180px;border-radius:50%;
   background:rgba(255,255,255,.06)
 }
-.wizard-header h1{font-family:var(--ffs);font-size:1.8rem;color:var(--white)}
+.wizard-header h1{font-family:var(--ffs);font-size:clamp(1.65rem,4vw,2.1rem);font-weight:600;letter-spacing:-.025em;color:var(--white)}
 .wizard-header p{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:6px}
 .progress-bar-wrap{background:rgba(255,255,255,.2);border-radius:4px;height:4px;margin-top:20px;overflow:hidden}
 .progress-bar-fill{background:var(--white);height:100%;border-radius:4px;transition:width .4s var(--ease)}
@@ -1062,7 +1065,7 @@ input[type=range]::-moz-range-thumb{
 /* ─── SECTIONS: HOME ─── */
 .section{padding:40px 20px}
 .section.gray{background:#f4f7fb}
-.section h2{font-family:var(--ffs);font-size:1.7rem;color:var(--ink);margin-bottom:6px}
+.section h2{font-family:var(--ffs);font-size:clamp(1.55rem,3.5vw,2rem);font-weight:600;color:var(--ink);margin-bottom:8px;letter-spacing:-.02em}
 .section .sub{font-size:.9rem;color:var(--slate);margin-bottom:24px;line-height:1.6}
 /* Process steps */
 .steps{display:flex;flex-direction:column;gap:16px}
@@ -1132,7 +1135,7 @@ input[type=range]::-moz-range-thumb{
   font-size:.72rem;font-weight:700;padding:5px 12px;border-radius:20px;
   letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px
 }
-.legal-page-header h1{font-family:var(--ffs);font-size:1.8rem;color:var(--ink)}
+.legal-page-header h1{font-family:var(--ffs);font-size:clamp(1.65rem,4vw,2.1rem);font-weight:600;letter-spacing:-.025em;color:var(--ink)}
 .legal-content{
   padding:24px 20px;max-width:720px;margin:0 auto
 }
@@ -1151,7 +1154,7 @@ input[type=range]::-moz-range-thumb{
 
 /* ─── FAQ ─── */
 .faq-page-header{background:var(--teal);padding:48px 24px 32px}
-.faq-page-header h1{font-family:var(--ffs);font-size:1.8rem;color:var(--white)}
+.faq-page-header h1{font-family:var(--ffs);font-size:clamp(1.65rem,4vw,2.1rem);font-weight:600;letter-spacing:-.025em;color:var(--white)}
 .faq-page-header p{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:8px}
 .faq-list{max-width:680px;margin:0 auto;padding:0}
 .faq-item{background:var(--white);border:none;border-radius:0;margin-bottom:0;overflow:hidden;border-bottom:1px solid var(--border)}
@@ -1169,7 +1172,7 @@ input[type=range]::-moz-range-thumb{
 
 /* ─── CONTACT PAGE ─── */
 .contact-header{background:var(--teal);padding:48px 24px 28px}
-.contact-header h1{font-family:var(--ffs);font-size:1.8rem;color:var(--white)}
+.contact-header h1{font-family:var(--ffs);font-size:clamp(1.65rem,4vw,2.1rem);font-weight:600;letter-spacing:-.025em;color:var(--white)}
 .contact-header p{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:8px}
 .contact-channels{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:28px 20px 12px;max-width:640px;margin:0 auto}
 .ch-card{
@@ -1196,7 +1199,7 @@ input[type=range]::-moz-range-thumb{
 
 /* ─── ABOUT ─── */
 .about-header{background:var(--teal);padding:48px 24px 28px}
-.about-header h1{font-family:var(--ffs);font-size:1.8rem;color:var(--white)}
+.about-header h1{font-family:var(--ffs);font-size:clamp(1.65rem,4vw,2.1rem);font-weight:600;letter-spacing:-.025em;color:var(--white)}
 .about-header p{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:8px}
 .about-stats{
   display:grid;grid-template-columns:1fr 1fr;gap:1px;
@@ -1359,7 +1362,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
   .nav-icon-btn.menu-icon{display:none}
   .hamburger{display:none}
   .hero-text{padding:72px 40px 32px}
-  .hero-text h1{font-size:2.7rem}
+  .hero-text h1{font-size:clamp(2.4rem,4.5vw,3.2rem);letter-spacing:-.03em}
   .hero-float{
     flex-direction:row;align-items:flex-start;
     margin:32px auto 0;
@@ -1805,7 +1808,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
         <rect x="7.4" y="9.8" width="3.9" height="20.5" rx="0.8" fill="white"/>
         <rect x="7.4" y="25.9" width="18.6" height="3.9" rx="0.8" fill="white"/>
         <!-- Wordmark -->
-        <text x="42" y="27.5" font-family="'DM Sans','Helvetica Neue',system-ui,sans-serif" font-size="19.5" font-weight="500" fill="#0C3B33" letter-spacing="0.25">Lendovia</text>
+        <text x="42" y="27.5" font-family="'Inter','Helvetica Neue',system-ui,sans-serif" font-size="19" font-weight="600" fill="#0C3B33" letter-spacing="0.25">Lendovia</text>
       </svg>
     </a>
 
@@ -5255,7 +5258,7 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
           <rect x="7.4" y="9.8" width="3.9" height="20.5" rx="0.8" fill="white"/>
           <rect x="7.4" y="25.9" width="18.6" height="3.9" rx="0.8" fill="white"/>
           <!-- Wordmark -->
-          <text x="42" y="27.5" font-family="'DM Sans','Helvetica Neue',system-ui,sans-serif" font-size="19.5" font-weight="500" fill="white" letter-spacing="0.25">Lendovia</text>
+          <text x="42" y="27.5" font-family="'Inter','Helvetica Neue',system-ui,sans-serif" font-size="19" font-weight="600" fill="white" letter-spacing="0.25">Lendovia</text>
         </svg>
       </div>
       <div class="footer-brand-tagline" data-i18n="footer-tagline">Solution de financement transparente et sécurisée. Taux fixe 3,5 %. 100 % en ligne.</div>
