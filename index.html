@@ -176,7 +176,7 @@ img{display:block;max-width:100%}
 .nav.scrolled{box-shadow:0 2px 16px rgba(26,42,50,.08)}
 .nav-top{
   display:flex;align-items:center;justify-content:space-between;
-  padding:0 16px 0 0;height:52px;max-width:1180px;margin:0 auto;
+  padding:0 8px;height:52px;max-width:1180px;margin:0 auto;
   gap:16px;position:relative;
 }
 .nav-logo{
@@ -1800,22 +1800,21 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 <!-- NAVBAR -->
 <nav class="nav" id="navbar">
   <div class="nav-top">
-    <div class="nav-left">
+    <a class="nav-logo" href="./" aria-label="Lendovia">
+      <svg viewBox="0 0 162 40" fill="none" xmlns="http://www.w3.org/2000/svg" height="34">
+        <!-- Icon mark: geometric L in premium rounded square -->
+        <rect x="1" y="4" width="32" height="32" rx="7.5" fill="#0C3B33"/>
+        <rect x="7.4" y="9.8" width="3.9" height="20.5" rx="0.8" fill="white"/>
+        <rect x="7.4" y="25.9" width="18.6" height="3.9" rx="0.8" fill="white"/>
+        <!-- Wordmark -->
+        <text x="42" y="27.5" font-family="'Inter','Helvetica Neue',system-ui,sans-serif" font-size="19" font-weight="600" fill="#0C3B33" letter-spacing="0.25">Lendovia</text>
+      </svg>
+    </a>
+    <div class="nav-right">
       <div class="nav-icon-btn menu-icon hamburger" id="hb" onclick="toggleDrawer()">
         <span></span><span></span><span></span>
       </div>
-      <a class="nav-logo" href="./" aria-label="Lendovia">
-        <svg viewBox="0 0 162 40" fill="none" xmlns="http://www.w3.org/2000/svg" height="34">
-          <!-- Icon mark: geometric L in premium rounded square -->
-          <rect x="1" y="4" width="32" height="32" rx="7.5" fill="#0C3B33"/>
-          <rect x="7.4" y="9.8" width="3.9" height="20.5" rx="0.8" fill="white"/>
-          <rect x="7.4" y="25.9" width="18.6" height="3.9" rx="0.8" fill="white"/>
-          <!-- Wordmark -->
-          <text x="42" y="27.5" font-family="'Inter','Helvetica Neue',system-ui,sans-serif" font-size="19" font-weight="600" fill="#0C3B33" letter-spacing="0.25">Lendovia</text>
-        </svg>
-      </a>
     </div>
-
   </div>
 
   <!-- Desktop menu bar -->
