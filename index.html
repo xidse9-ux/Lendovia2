@@ -254,7 +254,7 @@ img{display:block;max-width:100%}
 
 /* ─── HERO ─── */
 .hero{
-  position:relative;min-height:640px;overflow:hidden;
+  position:relative;min-height:560px;overflow:hidden;
   display:flex;flex-direction:column
 }
 .hero-img{
@@ -264,158 +264,82 @@ img{display:block;max-width:100%}
 }
 .hero-img-fallback{
   position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 80% 55% at 10% 5%,rgba(62,190,148,.13) 0%,transparent 58%),
-    radial-gradient(ellipse 60% 70% at 90% 90%,rgba(3,14,12,.65) 0%,transparent 52%),
-    radial-gradient(ellipse 50% 45% at 50% 48%,rgba(14,66,54,.2) 0%,transparent 60%),
-    linear-gradient(158deg,#0f5a4d 0%,#0C3B33 22%,#092e27 52%,#051c17 100%)
+  background:linear-gradient(150deg,#14574E 0%,#22907e 30%,#3aac92 60%,#5ec4a4 100%)
 }
 .hero-img-fallback::after{
-  content:'';position:absolute;inset:0;
-  background:
-    radial-gradient(ellipse 55% 40% at 82% 8%,rgba(48,190,145,.09) 0%,transparent 55%),
-    radial-gradient(ellipse 45% 35% at 12% 88%,rgba(0,0,0,.28) 0%,transparent 50%);
-  pointer-events:none
+  content:'';position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.04) 60%,transparent 100%)
 }
 .hero-overlay{
-  position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(0,0,0,0) 50%,rgba(3,14,12,.62) 100%)
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(0,0,0,.0) 0%,rgba(0,0,0,.15) 100%)
 }
 .hero-text{
   position:relative;z-index:1;
-  padding:52px 24px 230px;
-  max-width:1180px;margin:0 auto;width:100%
-}
-.hero-eyebrow{
-  display:inline-flex;align-items:center;gap:9px;
-  font-size:.66rem;font-weight:700;letter-spacing:.13em;
-  text-transform:uppercase;color:rgba(255,255,255,.42);
-  margin-bottom:16px
-}
-.hero-eyebrow::before{
-  content:'';display:inline-block;
-  width:20px;height:1px;
-  background:rgba(255,255,255,.28)
+  padding:36px 24px 200px;
+  max-width:1180px;
+  margin:0 auto;
+  width:100%;
 }
 .hero-text h1{
   font-family:var(--ffs);
-  font-size:clamp(2.6rem,7vw,4rem);
-  font-weight:900;color:var(--white);line-height:1.07;
-  letter-spacing:-.025em;
-  max-width:560px
+  font-size:clamp(2.1rem,5.5vw,3.2rem);
+  font-weight:900;color:var(--white);line-height:1.13;
+  letter-spacing:-.01em;
+  text-shadow:0 2px 20px rgba(0,0,0,.18);
+  max-width:520px
 }
 .hero-text h1 em{
   font-style:normal;
-  color:rgba(255,255,255,.65)
-}
-.hero-sub{
-  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  margin-top:20px;
-  font-size:.83rem;font-weight:500;
-  color:rgba(255,255,255,.4);
-  letter-spacing:.01em
-}
-.hero-sub-sep{
-  width:3px;height:3px;border-radius:50%;
-  background:rgba(255,255,255,.2);flex-shrink:0
-}
-/* Ambient glow orb */
-.hero-glow{
-  position:absolute;top:-110px;right:-70px;
-  width:500px;height:500px;border-radius:50%;
-  background:radial-gradient(circle,rgba(56,196,152,.11) 0%,transparent 65%);
-  pointer-events:none;z-index:0;
-  animation:hero-glow-breathe 8s ease-in-out infinite
-}
-@keyframes hero-glow-breathe{
-  0%,100%{opacity:.5;transform:scale(1)}
-  50%{opacity:1;transform:scale(1.12)}
+  color:rgba(255,255,255,.82)
 }
 /* ─── HERO FLOAT CARD ─── */
 .hero-float{
   position:relative;z-index:2;
-  margin:-172px 16px 0;
-  padding-bottom:36px;
+  margin:-150px 16px 0;
+  padding-bottom:32px;
   display:flex;flex-direction:column;gap:16px
 }
 .hero-float-inner{
   display:flex;flex-direction:column;gap:16px;width:100%;
 }
 .promo-card{
-  position:relative;overflow:hidden;
-  background:linear-gradient(158deg,rgba(7,33,27,.97) 0%,rgba(4,20,16,.99) 100%);
-  border-radius:24px;
-  padding:32px 26px 26px;color:var(--white);
-  border:1px solid rgba(255,255,255,.07);
-  box-shadow:
-    0 0 0 .5px rgba(255,255,255,.05),
-    0 4px 8px rgba(0,0,0,.22),
-    0 14px 36px rgba(0,0,0,.3),
-    0 36px 72px rgba(0,0,0,.18),
-    inset 0 1px 0 rgba(255,255,255,.08);
+  background:linear-gradient(150deg,var(--teal-d) 0%,var(--teal) 60%,var(--teal-m) 100%);
+  border-radius:var(--r-xl);
+  padding:28px 26px 22px;color:var(--white);
+  box-shadow:0 12px 40px rgba(12,76,71,.38),inset 0 1px 0 rgba(255,255,255,.08),0 4px 16px rgba(18,94,88,.12);
+  border:1px solid rgba(255,255,255,.08);
   text-align:center
 }
-.promo-card::before{
-  content:'';position:absolute;
-  top:0;left:14%;right:14%;height:1px;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.18),transparent);
-  pointer-events:none
-}
-.promo-card::after{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(ellipse 95% 50% at 50% 0%,rgba(44,185,140,.07) 0%,transparent 62%);
-  pointer-events:none
-}
 .promo-card-tag{
-  position:relative;z-index:1;
-  display:inline-flex;align-items:center;
-  font-size:.64rem;font-weight:700;letter-spacing:.1em;
+  display:inline-block;
+  font-size:.72rem;font-weight:700;letter-spacing:.07em;
   text-transform:uppercase;
-  background:rgba(255,255,255,.07);
-  border:1px solid rgba(255,255,255,.1);
-  border-radius:50px;padding:6px 16px;margin-bottom:18px;
-  color:rgba(255,255,255,.68)
+  background:rgba(0,0,0,.28);
+  border-radius:8px;padding:6px 14px;margin-bottom:10px;
+  color:rgba(255,255,255,.95)
 }
 .promo-card-date{font-size:.84rem;opacity:.75;margin-bottom:14px;font-weight:400}
 .promo-card-rate{
-  position:relative;z-index:1;
   display:flex;align-items:flex-start;gap:1px;line-height:1;margin-bottom:10px;
   justify-content:center
 }
-.promo-card-rate .big{font-family:var(--ffs);font-size:5.6rem;font-weight:900;letter-spacing:-.04em}
-.promo-card-rate .dec{font-family:var(--ffs);font-size:3rem;font-weight:800;margin-top:10px}
-.promo-card-rate .pct{font-size:1.55rem;font-weight:700;align-self:flex-end;margin-bottom:15px;margin-left:3px}
-.promo-card-taeg{position:relative;z-index:1;font-size:.86rem;font-weight:700;margin-bottom:4px;opacity:.88}
-.promo-card-range{position:relative;z-index:1;font-size:.8rem;font-weight:700;opacity:.55;margin-bottom:0}
+.promo-card-rate .big{font-family:var(--ffs);font-size:4.8rem;font-weight:900;letter-spacing:-.02em}
+.promo-card-rate .dec{font-family:var(--ffs);font-size:2.6rem;font-weight:800;margin-top:8px}
+.promo-card-rate .pct{font-size:1.4rem;font-weight:700;align-self:flex-end;margin-bottom:10px;margin-left:3px}
+.promo-card-taeg{font-size:1rem;font-weight:700;margin-bottom:3px}
+.promo-card-range{font-size:.88rem;font-weight:700;opacity:.85;margin-bottom:0}
 .promo-cta{
-  position:relative;z-index:1;overflow:hidden;
   background:var(--white);color:var(--teal);
-  width:100%;padding:15px 22px;border-radius:50px;
-  font-size:.9rem;font-weight:800;margin-top:24px;
-  letter-spacing:.01em;
-  transition:transform .32s cubic-bezier(.34,1.4,.64,1),box-shadow .28s ease;
-  box-shadow:
-    0 2px 0 rgba(0,0,0,.07),
-    0 4px 16px rgba(0,0,0,.16),
-    0 12px 32px rgba(0,0,0,.1)
+  width:100%;padding:12px 22px;border-radius:50px;
+  font-size:.88rem;font-weight:700;margin-top:20px;
+  transition:all .2s var(--ease),transform .15s var(--ease);
+  box-shadow:0 2px 8px rgba(0,0,0,.12)
 }
-.promo-cta::before{
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.15) 0%,transparent 55%);
-  border-radius:inherit;pointer-events:none
-}
-.promo-cta:hover{
-  transform:translateY(-4px) scale(1.015);
-  box-shadow:
-    0 2px 0 rgba(0,0,0,.05),
-    0 8px 24px rgba(0,0,0,.19),
-    0 20px 48px rgba(0,0,0,.13)
-}
-.promo-cta:active{
-  transform:translateY(1px) scale(.99);
-  box-shadow:0 1px 4px rgba(0,0,0,.09)
-}
-.promo-card-legal{position:relative;z-index:1;font-size:.72rem;opacity:.42;margin-top:16px;line-height:1.65;text-align:center}
+.promo-cta:hover{background:#f0faf9;transform:scale(1.03);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.promo-cta:active{transform:scale(.98)}
+.promo-card-legal{font-size:.76rem;opacity:.7;margin-top:18px;line-height:1.65;text-align:center}
 /* Simulator card */
 .sim-card{
   background:var(--white);border-radius:18px;
@@ -1437,8 +1361,8 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
   .nav-menu{display:block;overflow:visible}
   .nav-icon-btn.menu-icon{display:none}
   .hamburger{display:none}
-  .hero-text{padding:84px 40px 40px}
-  .hero-text h1{font-size:clamp(2.8rem,4.8vw,4rem);letter-spacing:-.03em}
+  .hero-text{padding:72px 40px 32px}
+  .hero-text h1{font-size:clamp(2.4rem,4.5vw,3.2rem);letter-spacing:-.03em}
   .hero-float{
     flex-direction:row;align-items:flex-start;
     margin:32px auto 0;
@@ -1958,20 +1882,12 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
 
   <!-- HERO -->
   <div class="hero">
+    <!-- Photo placeholder – real image would go here -->
     <div class="hero-img-fallback"></div>
     <div class="hero-overlay"></div>
-    <div class="hero-glow"></div>
 
     <div class="hero-text">
-      <div class="hero-eyebrow" data-i18n="hero-eyebrow">Crédit personnel européen</div>
       <h1 data-i18n-html="hero-title">Financez vos projets,<br><em>en toute sérénité.</em></h1>
-      <p class="hero-sub">
-        <span data-i18n="hero-sub-rate">Taux fixe 3,5 %</span>
-        <span class="hero-sub-sep"></span>
-        <span data-i18n="hero-sub-time">Réponse en 48h</span>
-        <span class="hero-sub-sep"></span>
-        <span data-i18n="hero-sub-geo">9 pays</span>
-      </p>
     </div>
 
     <!-- FLOATING CARDS -->
@@ -5897,15 +5813,15 @@ function scrollToSim(){
 function toggleFaq(btn){btn.parentElement.classList.toggle('open');}
 
 /* ── LANG (stub) ── */
-var T={fr:{'nav-sim':'Simulateur','nav-about':'Nous découvrir','nav-contact':'Aide & Contact','nav-contact2':'Contact','nav-faq':'FAQ','nav-home':'Accueil','nav-apropos':'À propos','drw-btn':'Simuler mon prêt','hero-title':'Financez vos projets,<br><em>en toute sérénité.</em>','hero-eyebrow':'Crédit personnel européen','hero-sub-rate':'Taux fixe 3,5 %','hero-sub-time':'Réponse en 48h','hero-sub-geo':'9 pays','hero-sim-h2':'Simulation de financement','hero-sim-sub':'Réponse rapide et sans engagement.','hero-sim-btn':'Simuler mon financement','pp-eyebrow':'Nos solutions','pp-title':'Un financement pour chaque projet','pp-sub':'Des solutions sur mesure, pensées pour vos ambitions.','card1-title':'Financez votre projet immobilier','card1-desc':"Concrétisez l'achat de votre bien avec des solutions flexibles et des taux compétitifs.",'card2-title':'Donnez vie à votre mobilité','card2-desc':"Financez votre véhicule neuf ou d'occasion, moto, ou transition vers l'électrique.",'card3-title':'Réinventez votre intérieur','card3-desc':'Rénovation, extension, cuisine, salle de bain — transformez votre espace de vie.','card4-title':'Réalisez vos projets personnels','card4-desc':'Voyage, études, mariage, santé — nous finançons tous vos projets de vie importants.','card-btn':'En savoir plus','how-title':'Comment ça fonctionne ?','how-sub':'Un processus clair et transparent, de la simulation au versement des fonds.','step1-title':'Simulez','step1-desc':'Estimez vos mensualités en quelques secondes. Sans engagement, sans impact sur votre dossier.','step2-title':'Soumettez votre demande','step2-desc':'Remplissez notre formulaire sécurisé en moins de 5 minutes avec vos coordonnées.','step3-title':'Analyse du dossier','step3-desc':'Nos conseillers étudient votre demande et vous adressent une réponse sous 48 h ouvrées.','step4-title':'Versement des fonds','step4-desc':'Après acceptation et délai légal de réflexion, les fonds sont versés directement sur votre compte.','ct-title':'Nous contacter','ct-sub':'Notre équipe multilingue est disponible pour répondre à toutes vos questions.','ch-email':'Email','ch-email-hours':'Réponse sous 24 h','ch-tel':'Téléphone','ch-tel-hours':'Lun–Ven 9h–18h','cf-title':'Envoyer un message','lbl-nom':'Nom','lbl-email':'Email','lbl-msg':'Message','ph-nom':'Votre nom','ph-email':'votre@email.com','ph-msg':'Votre message…','btn-send':'Envoyer','faq-title':'Questions fréquentes','faq-sub':'Retrouvez les réponses aux questions les plus courantes sur nos services.'},
-en:{'nav-sim':'Simulator','nav-about':'About Us','nav-contact':'Help & Contact','nav-contact2':'Contact','nav-faq':'FAQ','nav-home':'Home','nav-apropos':'About','drw-btn':'Simulate my loan','hero-title':'Finance your projects,<br><em>with complete peace of mind.</em>','hero-eyebrow':'European personal loan','hero-sub-rate':'Fixed rate 3.5%','hero-sub-time':'Response in 48h','hero-sub-geo':'9 countries','hero-sim-h2':'Financing simulation','hero-sim-sub':'Fast response, no commitment.','hero-sim-btn':'Simulate my financing','pp-eyebrow':'Our solutions','pp-title':'Financing for every project','pp-sub':'Tailored solutions designed for your ambitions.','card1-title':'Finance your real estate project','card1-desc':'Make your property purchase a reality with flexible solutions and competitive rates.','card2-title':'Bring your mobility to life','card2-desc':'Finance your new or used vehicle, motorcycle, or transition to electric.','card3-title':'Reinvent your interior','card3-desc':'Renovation, extension, kitchen, bathroom — transform your living space.','card4-title':'Achieve your personal goals','card4-desc':'Travel, studies, wedding, health — we finance all your important life projects.','card-btn':'Learn more','how-title':'How it works','how-sub':'A clear and transparent process, from simulation to fund disbursement.','step1-title':'Simulate','step1-desc':'Estimate your monthly payments in seconds. No commitment, no impact on your file.','step2-title':'Submit your application','step2-desc':'Fill in our secure form in under 5 minutes with your details.','step3-title':'File review','step3-desc':'Our advisors study your application and send you a response within 48 business hours.','step4-title':'Fund disbursement','step4-desc':'After acceptance and the legal reflection period, funds are transferred directly to your account.','ct-title':'Contact Us','ct-sub':'Our multilingual team is available to answer all your questions.','ch-email':'Email','ch-email-hours':'Response within 24h','ch-tel':'Phone','ch-tel-hours':'Mon–Fri 9am–6pm','cf-title':'Send a message','lbl-nom':'Name','lbl-email':'Email','lbl-msg':'Message','ph-nom':'Your name','ph-email':'your@email.com','ph-msg':'Your message…','btn-send':'Send','faq-title':'Frequently asked questions','faq-sub':'Find answers to the most common questions about our services.'},
-de:{'nav-sim':'Simulator','nav-about':'Über uns','nav-contact':'Hilfe & Kontakt','nav-contact2':'Kontakt','nav-faq':'FAQ','nav-home':'Startseite','nav-apropos':'Über uns','drw-btn':'Kredit simulieren','hero-title':'Finanzieren Sie Ihre Projekte,<br><em>mit vollständiger Sicherheit.</em>','hero-eyebrow':'Europäischer Privatkredit','hero-sub-rate':'Festzins 3,5 %','hero-sub-time':'Antwort in 48h','hero-sub-geo':'9 Länder','hero-sim-h2':'Finanzierungssimulation','hero-sim-sub':'Schnelle Antwort, kein Risiko.','hero-sim-btn':'Meine Finanzierung simulieren','pp-eyebrow':'Unsere Lösungen','pp-title':'Finanzierung für jedes Projekt','pp-sub':'Maßgeschneiderte Lösungen für Ihre Ambitionen.','card1-title':'Immobilienprojekt finanzieren','card1-desc':'Verwirklichen Sie Ihren Immobilienkauf mit flexiblen Lösungen und wettbewerbsfähigen Zinsen.','card2-title':'Mobilität verwirklichen','card2-desc':'Finanzieren Sie Ihr neues oder gebrauchtes Fahrzeug, Motorrad oder den Wechsel zur Elektromobilität.','card3-title':'Ihr Zuhause neu gestalten','card3-desc':'Renovierung, Erweiterung, Küche, Bad — verwandeln Sie Ihren Wohnraum.','card4-title':'Persönliche Ziele erreichen','card4-desc':'Reisen, Studium, Hochzeit, Gesundheit — wir finanzieren alle Ihre wichtigen Lebensprojekte.','card-btn':'Mehr erfahren','how-title':'So funktioniert es','how-sub':'Ein klarer und transparenter Prozess, von der Simulation bis zur Auszahlung.','step1-title':'Simulieren','step1-desc':'Schätzen Sie Ihre monatlichen Raten in Sekunden. Unverbindlich, ohne Auswirkung auf Ihre Akte.','step2-title':'Antrag einreichen','step2-desc':'Füllen Sie unser sicheres Formular in weniger als 5 Minuten aus.','step3-title':'Aktenprüfung','step3-desc':'Unsere Berater prüfen Ihren Antrag und senden Ihnen innerhalb von 48 Arbeitsstunden eine Antwort.','step4-title':'Auszahlung','step4-desc':'Nach Annahme und gesetzlicher Bedenkzeit werden die Mittel direkt auf Ihr Konto überwiesen.','ct-title':'Kontakt','ct-sub':'Unser mehrsprachiges Team steht für alle Ihre Fragen zur Verfügung.','ch-email':'E-Mail','ch-email-hours':'Antwort innerhalb von 24h','ch-tel':'Telefon','ch-tel-hours':'Mo–Fr 9–18 Uhr','cf-title':'Nachricht senden','lbl-nom':'Name','lbl-email':'E-Mail','lbl-msg':'Nachricht','ph-nom':'Ihr Name','ph-email':'ihre@email.com','ph-msg':'Ihre Nachricht…','btn-send':'Senden','faq-title':'Häufig gestellte Fragen','faq-sub':'Finden Sie Antworten auf die häufigsten Fragen zu unseren Dienstleistungen.'},
-es:{'nav-sim':'Simulador','nav-about':'Sobre nosotros','nav-contact':'Ayuda y contacto','nav-contact2':'Contacto','nav-faq':'FAQ','nav-home':'Inicio','nav-apropos':'Sobre nosotros','drw-btn':'Simular mi préstamo','hero-title':'Financia tus proyectos,<br><em>con total tranquilidad.</em>','hero-eyebrow':'Crédito personal europeo','hero-sub-rate':'Tipo fijo 3,5 %','hero-sub-time':'Respuesta en 48h','hero-sub-geo':'9 países','hero-sim-h2':'Simulación de financiación','hero-sim-sub':'Respuesta rápida y sin compromiso.','hero-sim-btn':'Simular mi financiación','pp-eyebrow':'Nuestras soluciones','pp-title':'Financiación para cada proyecto','pp-sub':'Soluciones a medida, pensadas para tus ambiciones.','card1-title':'Financia tu proyecto inmobiliario','card1-desc':'Haz realidad la compra de tu propiedad con soluciones flexibles y tasas competitivas.','card2-title':'Da vida a tu movilidad','card2-desc':'Financia tu vehículo nuevo o de ocasión, moto, o transición al eléctrico.','card3-title':'Reinventa tu hogar','card3-desc':'Renovación, ampliación, cocina, baño — transforma tu espacio de vida.','card4-title':'Realiza tus proyectos personales','card4-desc':'Viajes, estudios, boda, salud — financiamos todos tus proyectos de vida importantes.','card-btn':'Saber más','how-title':'¿Cómo funciona?','how-sub':'Un proceso claro y transparente, desde la simulación hasta el desembolso.','step1-title':'Simula','step1-desc':'Estima tus cuotas mensuales en segundos. Sin compromiso, sin impacto en tu expediente.','step2-title':'Presenta tu solicitud','step2-desc':'Rellena nuestro formulario seguro en menos de 5 minutos con tus datos.','step3-title':'Análisis del expediente','step3-desc':'Nuestros asesores estudian tu solicitud y te envían una respuesta en 48 horas hábiles.','step4-title':'Desembolso de fondos','step4-desc':'Tras la aceptación y el periodo de reflexión legal, los fondos se transfieren directamente a tu cuenta.','ct-title':'Contacto','ct-sub':'Nuestro equipo multilingüe está disponible para responder todas tus preguntas.','ch-email':'Email','ch-email-hours':'Respuesta en 24h','ch-tel':'Teléfono','ch-tel-hours':'Lun–Vie 9h–18h','cf-title':'Enviar un mensaje','lbl-nom':'Nombre','lbl-email':'Email','lbl-msg':'Mensaje','ph-nom':'Tu nombre','ph-email':'tu@email.com','ph-msg':'Tu mensaje…','btn-send':'Enviar','faq-title':'Preguntas frecuentes','faq-sub':'Encuentra respuestas a las preguntas más habituales sobre nuestros servicios.'},
-it:{'nav-sim':'Simulatore','nav-about':'Chi siamo','nav-contact':'Aiuto e contatto','nav-contact2':'Contatto','nav-faq':'FAQ','nav-home':'Home','nav-apropos':'Chi siamo','drw-btn':'Simula il mio prestito','hero-title':'Finanzia i tuoi progetti,<br><em>in tutta serenità.</em>','hero-eyebrow':'Credito personale europeo','hero-sub-rate':'Tasso fisso 3,5 %','hero-sub-time':'Risposta in 48h','hero-sub-geo':'9 paesi','hero-sim-h2':'Simulazione di finanziamento','hero-sim-sub':'Risposta rapida e senza impegno.','hero-sim-btn':'Simula il mio finanziamento','pp-eyebrow':'Le nostre soluzioni','pp-title':'Un finanziamento per ogni progetto','pp-sub':'Soluzioni su misura, pensate per le tue ambizioni.','card1-title':'Finanzia il tuo progetto immobiliare','card1-desc':"Realizza l'acquisto del tuo immobile con soluzioni flessibili e tassi competitivi.",'card2-title':'Dai vita alla tua mobilità','card2-desc':"Finanzia il tuo veicolo nuovo o usato, moto, o transizione all'elettrico.",'card3-title':'Reinventa i tuoi spazi','card3-desc':'Ristrutturazione, ampliamento, cucina, bagno — trasforma il tuo spazio di vita.','card4-title':'Realizza i tuoi progetti personali','card4-desc':'Viaggio, studi, matrimonio, salute — finanziamo tutti i tuoi importanti progetti di vita.','card-btn':'Scopri di più','how-title':'Come funziona','how-sub':'Un processo chiaro e trasparente, dalla simulazione al versamento dei fondi.','step1-title':'Simula','step1-desc':'Stima le tue rate mensili in pochi secondi. Senza impegno, senza impatto sul tuo fascicolo.','step2-title':'Invia la tua richiesta','step2-desc':'Compila il nostro modulo sicuro in meno di 5 minuti con i tuoi dati.','step3-title':'Analisi della pratica','step3-desc':'I nostri consulenti studiano la tua richiesta e ti inviano una risposta entro 48 ore lavorative.','step4-title':'Erogazione dei fondi','step4-desc':"Dopo l'accettazione e il periodo legale di riflessione, i fondi vengono versati direttamente sul tuo conto.",'ct-title':'Contattaci','ct-sub':'Il nostro team multilingue è disponibile per rispondere a tutte le tue domande.','ch-email':'Email','ch-email-hours':'Risposta entro 24h','ch-tel':'Telefono','ch-tel-hours':'Lun–Ven 9–18','cf-title':'Invia un messaggio','lbl-nom':'Nome','lbl-email':'Email','lbl-msg':'Messaggio','ph-nom':'Il tuo nome','ph-email':'tua@email.com','ph-msg':'Il tuo messaggio…','btn-send':'Invia','faq-title':'Domande frequenti','faq-sub':'Trova le risposte alle domande più comuni sui nostri servizi.'},
-pt:{'nav-sim':'Simulador','nav-about':'Sobre nós','nav-contact':'Ajuda e contacto','nav-contact2':'Contacto','nav-faq':'FAQ','nav-home':'Início','nav-apropos':'Sobre nós','drw-btn':'Simular o meu empréstimo','hero-title':'Financie os seus projetos,<br><em>com total tranquilidade.</em>','hero-eyebrow':'Crédito pessoal europeu','hero-sub-rate':'Taxa fixa 3,5 %','hero-sub-time':'Resposta em 48h','hero-sub-geo':'9 países','hero-sim-h2':'Simulação de financiamento','hero-sim-sub':'Resposta rápida e sem compromisso.','hero-sim-btn':'Simular o meu financiamento','pp-eyebrow':'As nossas soluções','pp-title':'Financiamento para cada projeto','pp-sub':'Soluções à medida, pensadas para as suas ambições.','card1-title':'Finance o seu projeto imobiliário','card1-desc':'Concretize a compra do seu imóvel com soluções flexíveis e taxas competitivas.','card2-title':'Dê vida à sua mobilidade','card2-desc':'Finance o seu veículo novo ou usado, moto, ou transição para o elétrico.','card3-title':'Reinvente o seu interior','card3-desc':'Renovação, extensão, cozinha, casa de banho — transforme o seu espaço de vida.','card4-title':'Realize os seus projetos pessoais','card4-desc':'Viagem, estudos, casamento, saúde — financiamos todos os seus projetos de vida importantes.','card-btn':'Saber mais','how-title':'Como funciona','how-sub':'Um processo claro e transparente, da simulação ao desembolso.','step1-title':'Simule','step1-desc':'Estime as suas prestações mensais em segundos. Sem compromisso, sem impacto no seu processo.','step2-title':'Submeta o seu pedido','step2-desc':'Preencha o nosso formulário seguro em menos de 5 minutos com os seus dados.','step3-title':'Análise do processo','step3-desc':'Os nossos consultores analisam o seu pedido e enviam-lhe uma resposta em 48 horas úteis.','step4-title':'Desembolso de fundos','step4-desc':'Após aceitação e prazo legal de reflexão, os fundos são transferidos diretamente para a sua conta.','ct-title':'Contacte-nos','ct-sub':'A nossa equipa multilíngue está disponível para responder a todas as suas questões.','ch-email':'Email','ch-email-hours':'Resposta em 24h','ch-tel':'Telefone','ch-tel-hours':'Seg–Sex 9h–18h','cf-title':'Enviar uma mensagem','lbl-nom':'Nome','lbl-email':'Email','lbl-msg':'Mensagem','ph-nom':'O seu nome','ph-email':'seu@email.com','ph-msg':'A sua mensagem…','btn-send':'Enviar','faq-title':'Perguntas frequentes','faq-sub':'Encontre respostas às perguntas mais comuns sobre os nossos serviços.'},
-sv:{'nav-sim':'Simulator','nav-about':'Om oss','nav-contact':'Hjälp & kontakt','nav-contact2':'Kontakt','nav-faq':'FAQ','nav-home':'Hem','nav-apropos':'Om oss','drw-btn':'Simulera mitt lån','hero-title':'Finansiera dina projekt,<br><em>med total trygghet.</em>','hero-eyebrow':'Europeiskt privatlån','hero-sub-rate':'Fast ränta 3,5 %','hero-sub-time':'Svar inom 48h','hero-sub-geo':'9 länder','hero-sim-h2':'Finansieringssimulation','hero-sim-sub':'Snabbt svar, ingen förpliktelse.','hero-sim-btn':'Simulera min finansiering','pp-eyebrow':'Våra lösningar','pp-title':'Finansiering för varje projekt','pp-sub':'Skräddarsydda lösningar för dina ambitioner.','card1-title':'Finansiera ditt fastighetsprojekt','card1-desc':'Förverkliga ditt fastighetsköp med flexibla lösningar och konkurrenskraftiga räntor.','card2-title':'Ge liv åt din mobilitet','card2-desc':'Finansiera ditt nya eller begagnade fordon, motorcykel eller övergång till el.','card3-title':'Förnya ditt hem','card3-desc':'Renovering, tillbyggnad, kök, badrum — förvandla ditt boende.','card4-title':'Förverkliga dina personliga mål','card4-desc':'Resor, studier, bröllop, hälsa — vi finansierar alla dina viktiga livsprojekt.','card-btn':'Läs mer','how-title':'Hur det fungerar','how-sub':'En tydlig och transparent process, från simulering till utbetalning.','step1-title':'Simulera','step1-desc':'Uppskatta dina månatliga betalningar på några sekunder. Utan åtagande, utan påverkan på din ansökan.','step2-title':'Skicka din ansökan','step2-desc':'Fyll i vårt säkra formulär på under 5 minuter med dina uppgifter.','step3-title':'Granskning av ansökan','step3-desc':'Våra rådgivare granskar din ansökan och skickar ett svar inom 48 arbetstimmar.','step4-title':'Utbetalning','step4-desc':'Efter godkännande och lagstadgad betänketid överförs medlen direkt till ditt konto.','ct-title':'Kontakta oss','ct-sub':'Vårt flerspråkiga team är tillgängligt för att svara på alla dina frågor.','ch-email':'E-post','ch-email-hours':'Svar inom 24h','ch-tel':'Telefon','ch-tel-hours':'Mån–Fre 9–18','cf-title':'Skicka ett meddelande','lbl-nom':'Namn','lbl-email':'E-post','lbl-msg':'Meddelande','ph-nom':'Ditt namn','ph-email':'din@epost.com','ph-msg':'Ditt meddelande…','btn-send':'Skicka','faq-title':'Vanliga frågor','faq-sub':'Hitta svar på de vanligaste frågorna om våra tjänster.'},
-fi:{'nav-sim':'Simulaattori','nav-about':'Tietoa meistä','nav-contact':'Ohje & yhteystiedot','nav-contact2':'Yhteystiedot','nav-faq':'UKK','nav-home':'Etusivu','nav-apropos':'Tietoa meistä','drw-btn':'Simuloi lainani','hero-title':'Rahoita projektisi,<br><em>täydellisellä mielenrauhalla.</em>','hero-eyebrow':'Eurooppalainen henkilölaina','hero-sub-rate':'Kiinteä korko 3,5 %','hero-sub-time':'Vastaus 48h','hero-sub-geo':'9 maata','hero-sim-h2':'Rahoitussimulaatio','hero-sim-sub':'Nopea vastaus, ei sitoutumista.','hero-sim-btn':'Simuloi rahoitukseni','pp-eyebrow':'Ratkaisumme','pp-title':'Rahoitus jokaiseen projektiin','pp-sub':'Räätälöidyt ratkaisut tavoitteidesi mukaan.','card1-title':'Rahoita kiinteistöprojektisi','card1-desc':'Toteuta kiinteistöhankintasi joustavilla ratkaisuilla ja kilpailukykyisillä koroilla.','card2-title':'Toteuta liikkuvuutesi','card2-desc':'Rahoita uusi tai käytetty ajoneuvosi, moottoripyörä tai siirtyminen sähköiseen.','card3-title':'Uudista kotisi','card3-desc':'Remontti, laajennus, keittiö, kylpyhuone — muuta elintilaasi.','card4-title':'Toteuta henkilökohtaiset tavoitteesi','card4-desc':'Matka, opinnot, häät, terveys — rahoitamme kaikki tärkeät elämänprojektisi.','card-btn':'Lue lisää','how-title':'Miten se toimii','how-sub':'Selkeä ja läpinäkyvä prosessi simulaatiosta varojen maksamiseen.','step1-title':'Simuloi','step1-desc':'Arvioi kuukausierät sekunneissa. Ei sitoutumista, ei vaikutusta hakemukseesi.','step2-title':'Lähetä hakemuksesi','step2-desc':'Täytä turvallinen lomakkeemme alle 5 minuutissa tiedoillasi.','step3-title':'Hakemuksen käsittely','step3-desc':'Neuvonantajamme tutkivat hakemuksesi ja lähettävät vastauksen 48 tunnin kuluessa.','step4-title':'Varojen maksaminen','step4-desc':'Hyväksynnän ja lakisääteisen harkinta-ajan jälkeen varat siirretään suoraan tilillesi.','ct-title':'Ota yhteyttä','ct-sub':'Monikielinen tiimimme on käytettävissä vastaamaan kaikkiin kysymyksiisi.','ch-email':'Sähköposti','ch-email-hours':'Vastaus 24h sisällä','ch-tel':'Puhelin','ch-tel-hours':'Ma–Pe 9–18','cf-title':'Lähetä viesti','lbl-nom':'Nimi','lbl-email':'Sähköposti','lbl-msg':'Viesti','ph-nom':'Nimesi','ph-email':'sinun@email.com','ph-msg':'Viestisi…','btn-send':'Lähetä','faq-title':'Usein kysytyt kysymykset','faq-sub':'Löydä vastaukset yleisimpiin kysymyksiin palveluistamme.'},
-sk:{'nav-sim':'Simulátor','nav-about':'O nás','nav-contact':'Pomoc a kontakt','nav-contact2':'Kontakt','nav-faq':'FAQ','nav-home':'Domov','nav-apropos':'O nás','drw-btn':'Simulovať moju pôžičku','hero-title':'Financujte svoje projekty,<br><em>s úplným pokojom.</em>','hero-eyebrow':'Európsky osobný úver','hero-sub-rate':'Pevná sadzba 3,5 %','hero-sub-time':'Odpoveď za 48h','hero-sub-geo':'9 krajín','hero-sim-h2':'Simulácia financovania','hero-sim-sub':'Rýchla odpoveď, bez záväzkov.','hero-sim-btn':'Simulovať moje financovanie','pp-eyebrow':'Naše riešenia','pp-title':'Financovanie pre každý projekt','pp-sub':'Riešenia šité na mieru pre vaše ambície.','card1-title':'Financujte svoj realitný projekt','card1-desc':'Uskutočnite kúpu nehnuteľnosti s flexibilnými riešeniami a konkurenčnými sadzbami.','card2-title':'Oživte svoju mobilitu','card2-desc':'Financujte nové alebo ojazdené vozidlo, motocykel alebo prechod na elektromobil.','card3-title':'Prestavajte svoj interiér','card3-desc':'Rekonštrukcia, prístavba, kuchyňa, kúpeľňa — transformujte svoj životný priestor.','card4-title':'Realizujte osobné projekty','card4-desc':'Cestovanie, štúdium, svadba, zdravie — financujeme všetky vaše dôležité životné projekty.','card-btn':'Zistiť viac','how-title':'Ako to funguje','how-sub':'Jasný a transparentný proces, od simulácie po vyplatenie prostriedkov.','step1-title':'Simulujte','step1-desc':'Odhadnite mesačné splátky za pár sekúnd. Bez záväzku, bez vplyvu na váš spis.','step2-title':'Podajte žiadosť','step2-desc':'Vyplňte náš bezpečný formulár za menej ako 5 minút so svojimi údajmi.','step3-title':'Analýza spisu','step3-desc':'Naši poradcovia preskúmajú vašu žiadosť a do 48 pracovných hodín vám pošlú odpoveď.','step4-title':'Vyplatenie prostriedkov','step4-desc':'Po prijatí a zákonnej lehote na rozmyslenie sú prostriedky prevedené priamo na váš účet.','ct-title':'Kontaktujte nás','ct-sub':'Náš viacjazyčný tím je k dispozícii na zodpovedanie všetkých vašich otázok.','ch-email':'E-mail','ch-email-hours':'Odpoveď do 24h','ch-tel':'Telefón','ch-tel-hours':'Po–Pia 9–18','cf-title':'Poslať správu','lbl-nom':'Meno','lbl-email':'E-mail','lbl-msg':'Správa','ph-nom':'Vaše meno','ph-email':'vas@email.com','ph-msg':'Vaša správa…','btn-send':'Odoslať','faq-title':'Často kladené otázky','faq-sub':'Nájdite odpovede na najčastejšie otázky o našich službách.'}};
+var T={fr:{'nav-sim':'Simulateur','nav-about':'Nous découvrir','nav-contact':'Aide & Contact','nav-contact2':'Contact','nav-faq':'FAQ','nav-home':'Accueil','nav-apropos':'À propos','drw-btn':'Simuler mon prêt','hero-title':'Financez vos projets,<br><em>en toute sérénité.</em>','hero-sim-h2':'Simulation de financement','hero-sim-sub':'Réponse rapide et sans engagement.','hero-sim-btn':'Simuler mon financement','pp-eyebrow':'Nos solutions','pp-title':'Un financement pour chaque projet','pp-sub':'Des solutions sur mesure, pensées pour vos ambitions.','card1-title':'Financez votre projet immobilier','card1-desc':"Concrétisez l'achat de votre bien avec des solutions flexibles et des taux compétitifs.",'card2-title':'Donnez vie à votre mobilité','card2-desc':"Financez votre véhicule neuf ou d'occasion, moto, ou transition vers l'électrique.",'card3-title':'Réinventez votre intérieur','card3-desc':'Rénovation, extension, cuisine, salle de bain — transformez votre espace de vie.','card4-title':'Réalisez vos projets personnels','card4-desc':'Voyage, études, mariage, santé — nous finançons tous vos projets de vie importants.','card-btn':'En savoir plus','how-title':'Comment ça fonctionne ?','how-sub':'Un processus clair et transparent, de la simulation au versement des fonds.','step1-title':'Simulez','step1-desc':'Estimez vos mensualités en quelques secondes. Sans engagement, sans impact sur votre dossier.','step2-title':'Soumettez votre demande','step2-desc':'Remplissez notre formulaire sécurisé en moins de 5 minutes avec vos coordonnées.','step3-title':'Analyse du dossier','step3-desc':'Nos conseillers étudient votre demande et vous adressent une réponse sous 48 h ouvrées.','step4-title':'Versement des fonds','step4-desc':'Après acceptation et délai légal de réflexion, les fonds sont versés directement sur votre compte.','ct-title':'Nous contacter','ct-sub':'Notre équipe multilingue est disponible pour répondre à toutes vos questions.','ch-email':'Email','ch-email-hours':'Réponse sous 24 h','ch-tel':'Téléphone','ch-tel-hours':'Lun–Ven 9h–18h','cf-title':'Envoyer un message','lbl-nom':'Nom','lbl-email':'Email','lbl-msg':'Message','ph-nom':'Votre nom','ph-email':'votre@email.com','ph-msg':'Votre message…','btn-send':'Envoyer','faq-title':'Questions fréquentes','faq-sub':'Retrouvez les réponses aux questions les plus courantes sur nos services.'},
+en:{'nav-sim':'Simulator','nav-about':'About Us','nav-contact':'Help & Contact','nav-contact2':'Contact','nav-faq':'FAQ','nav-home':'Home','nav-apropos':'About','drw-btn':'Simulate my loan','hero-title':'Finance your projects,<br><em>with complete peace of mind.</em>','hero-sim-h2':'Financing simulation','hero-sim-sub':'Fast response, no commitment.','hero-sim-btn':'Simulate my financing','pp-eyebrow':'Our solutions','pp-title':'Financing for every project','pp-sub':'Tailored solutions designed for your ambitions.','card1-title':'Finance your real estate project','card1-desc':'Make your property purchase a reality with flexible solutions and competitive rates.','card2-title':'Bring your mobility to life','card2-desc':'Finance your new or used vehicle, motorcycle, or transition to electric.','card3-title':'Reinvent your interior','card3-desc':'Renovation, extension, kitchen, bathroom — transform your living space.','card4-title':'Achieve your personal goals','card4-desc':'Travel, studies, wedding, health — we finance all your important life projects.','card-btn':'Learn more','how-title':'How it works','how-sub':'A clear and transparent process, from simulation to fund disbursement.','step1-title':'Simulate','step1-desc':'Estimate your monthly payments in seconds. No commitment, no impact on your file.','step2-title':'Submit your application','step2-desc':'Fill in our secure form in under 5 minutes with your details.','step3-title':'File review','step3-desc':'Our advisors study your application and send you a response within 48 business hours.','step4-title':'Fund disbursement','step4-desc':'After acceptance and the legal reflection period, funds are transferred directly to your account.','ct-title':'Contact Us','ct-sub':'Our multilingual team is available to answer all your questions.','ch-email':'Email','ch-email-hours':'Response within 24h','ch-tel':'Phone','ch-tel-hours':'Mon–Fri 9am–6pm','cf-title':'Send a message','lbl-nom':'Name','lbl-email':'Email','lbl-msg':'Message','ph-nom':'Your name','ph-email':'your@email.com','ph-msg':'Your message…','btn-send':'Send','faq-title':'Frequently asked questions','faq-sub':'Find answers to the most common questions about our services.'},
+de:{'nav-sim':'Simulator','nav-about':'Über uns','nav-contact':'Hilfe & Kontakt','nav-contact2':'Kontakt','nav-faq':'FAQ','nav-home':'Startseite','nav-apropos':'Über uns','drw-btn':'Kredit simulieren','hero-title':'Finanzieren Sie Ihre Projekte,<br><em>mit vollständiger Sicherheit.</em>','hero-sim-h2':'Finanzierungssimulation','hero-sim-sub':'Schnelle Antwort, kein Risiko.','hero-sim-btn':'Meine Finanzierung simulieren','pp-eyebrow':'Unsere Lösungen','pp-title':'Finanzierung für jedes Projekt','pp-sub':'Maßgeschneiderte Lösungen für Ihre Ambitionen.','card1-title':'Immobilienprojekt finanzieren','card1-desc':'Verwirklichen Sie Ihren Immobilienkauf mit flexiblen Lösungen und wettbewerbsfähigen Zinsen.','card2-title':'Mobilität verwirklichen','card2-desc':'Finanzieren Sie Ihr neues oder gebrauchtes Fahrzeug, Motorrad oder den Wechsel zur Elektromobilität.','card3-title':'Ihr Zuhause neu gestalten','card3-desc':'Renovierung, Erweiterung, Küche, Bad — verwandeln Sie Ihren Wohnraum.','card4-title':'Persönliche Ziele erreichen','card4-desc':'Reisen, Studium, Hochzeit, Gesundheit — wir finanzieren alle Ihre wichtigen Lebensprojekte.','card-btn':'Mehr erfahren','how-title':'So funktioniert es','how-sub':'Ein klarer und transparenter Prozess, von der Simulation bis zur Auszahlung.','step1-title':'Simulieren','step1-desc':'Schätzen Sie Ihre monatlichen Raten in Sekunden. Unverbindlich, ohne Auswirkung auf Ihre Akte.','step2-title':'Antrag einreichen','step2-desc':'Füllen Sie unser sicheres Formular in weniger als 5 Minuten aus.','step3-title':'Aktenprüfung','step3-desc':'Unsere Berater prüfen Ihren Antrag und senden Ihnen innerhalb von 48 Arbeitsstunden eine Antwort.','step4-title':'Auszahlung','step4-desc':'Nach Annahme und gesetzlicher Bedenkzeit werden die Mittel direkt auf Ihr Konto überwiesen.','ct-title':'Kontakt','ct-sub':'Unser mehrsprachiges Team steht für alle Ihre Fragen zur Verfügung.','ch-email':'E-Mail','ch-email-hours':'Antwort innerhalb von 24h','ch-tel':'Telefon','ch-tel-hours':'Mo–Fr 9–18 Uhr','cf-title':'Nachricht senden','lbl-nom':'Name','lbl-email':'E-Mail','lbl-msg':'Nachricht','ph-nom':'Ihr Name','ph-email':'ihre@email.com','ph-msg':'Ihre Nachricht…','btn-send':'Senden','faq-title':'Häufig gestellte Fragen','faq-sub':'Finden Sie Antworten auf die häufigsten Fragen zu unseren Dienstleistungen.'},
+es:{'nav-sim':'Simulador','nav-about':'Sobre nosotros','nav-contact':'Ayuda y contacto','nav-contact2':'Contacto','nav-faq':'FAQ','nav-home':'Inicio','nav-apropos':'Sobre nosotros','drw-btn':'Simular mi préstamo','hero-title':'Financia tus proyectos,<br><em>con total tranquilidad.</em>','hero-sim-h2':'Simulación de financiación','hero-sim-sub':'Respuesta rápida y sin compromiso.','hero-sim-btn':'Simular mi financiación','pp-eyebrow':'Nuestras soluciones','pp-title':'Financiación para cada proyecto','pp-sub':'Soluciones a medida, pensadas para tus ambiciones.','card1-title':'Financia tu proyecto inmobiliario','card1-desc':'Haz realidad la compra de tu propiedad con soluciones flexibles y tasas competitivas.','card2-title':'Da vida a tu movilidad','card2-desc':'Financia tu vehículo nuevo o de ocasión, moto, o transición al eléctrico.','card3-title':'Reinventa tu hogar','card3-desc':'Renovación, ampliación, cocina, baño — transforma tu espacio de vida.','card4-title':'Realiza tus proyectos personales','card4-desc':'Viajes, estudios, boda, salud — financiamos todos tus proyectos de vida importantes.','card-btn':'Saber más','how-title':'¿Cómo funciona?','how-sub':'Un proceso claro y transparente, desde la simulación hasta el desembolso.','step1-title':'Simula','step1-desc':'Estima tus cuotas mensuales en segundos. Sin compromiso, sin impacto en tu expediente.','step2-title':'Presenta tu solicitud','step2-desc':'Rellena nuestro formulario seguro en menos de 5 minutos con tus datos.','step3-title':'Análisis del expediente','step3-desc':'Nuestros asesores estudian tu solicitud y te envían una respuesta en 48 horas hábiles.','step4-title':'Desembolso de fondos','step4-desc':'Tras la aceptación y el periodo de reflexión legal, los fondos se transfieren directamente a tu cuenta.','ct-title':'Contacto','ct-sub':'Nuestro equipo multilingüe está disponible para responder todas tus preguntas.','ch-email':'Email','ch-email-hours':'Respuesta en 24h','ch-tel':'Teléfono','ch-tel-hours':'Lun–Vie 9h–18h','cf-title':'Enviar un mensaje','lbl-nom':'Nombre','lbl-email':'Email','lbl-msg':'Mensaje','ph-nom':'Tu nombre','ph-email':'tu@email.com','ph-msg':'Tu mensaje…','btn-send':'Enviar','faq-title':'Preguntas frecuentes','faq-sub':'Encuentra respuestas a las preguntas más habituales sobre nuestros servicios.'},
+it:{'nav-sim':'Simulatore','nav-about':'Chi siamo','nav-contact':'Aiuto e contatto','nav-contact2':'Contatto','nav-faq':'FAQ','nav-home':'Home','nav-apropos':'Chi siamo','drw-btn':'Simula il mio prestito','hero-title':'Finanzia i tuoi progetti,<br><em>in tutta serenità.</em>','hero-sim-h2':'Simulazione di finanziamento','hero-sim-sub':'Risposta rapida e senza impegno.','hero-sim-btn':'Simula il mio finanziamento','pp-eyebrow':'Le nostre soluzioni','pp-title':'Un finanziamento per ogni progetto','pp-sub':'Soluzioni su misura, pensate per le tue ambizioni.','card1-title':'Finanzia il tuo progetto immobiliare','card1-desc':"Realizza l'acquisto del tuo immobile con soluzioni flessibili e tassi competitivi.",'card2-title':'Dai vita alla tua mobilità','card2-desc':"Finanzia il tuo veicolo nuovo o usato, moto, o transizione all'elettrico.",'card3-title':'Reinventa i tuoi spazi','card3-desc':'Ristrutturazione, ampliamento, cucina, bagno — trasforma il tuo spazio di vita.','card4-title':'Realizza i tuoi progetti personali','card4-desc':'Viaggio, studi, matrimonio, salute — finanziamo tutti i tuoi importanti progetti di vita.','card-btn':'Scopri di più','how-title':'Come funziona','how-sub':'Un processo chiaro e trasparente, dalla simulazione al versamento dei fondi.','step1-title':'Simula','step1-desc':'Stima le tue rate mensili in pochi secondi. Senza impegno, senza impatto sul tuo fascicolo.','step2-title':'Invia la tua richiesta','step2-desc':'Compila il nostro modulo sicuro in meno di 5 minuti con i tuoi dati.','step3-title':'Analisi della pratica','step3-desc':'I nostri consulenti studiano la tua richiesta e ti inviano una risposta entro 48 ore lavorative.','step4-title':'Erogazione dei fondi','step4-desc':"Dopo l'accettazione e il periodo legale di riflessione, i fondi vengono versati direttamente sul tuo conto.",'ct-title':'Contattaci','ct-sub':'Il nostro team multilingue è disponibile per rispondere a tutte le tue domande.','ch-email':'Email','ch-email-hours':'Risposta entro 24h','ch-tel':'Telefono','ch-tel-hours':'Lun–Ven 9–18','cf-title':'Invia un messaggio','lbl-nom':'Nome','lbl-email':'Email','lbl-msg':'Messaggio','ph-nom':'Il tuo nome','ph-email':'tua@email.com','ph-msg':'Il tuo messaggio…','btn-send':'Invia','faq-title':'Domande frequenti','faq-sub':'Trova le risposte alle domande più comuni sui nostri servizi.'},
+pt:{'nav-sim':'Simulador','nav-about':'Sobre nós','nav-contact':'Ajuda e contacto','nav-contact2':'Contacto','nav-faq':'FAQ','nav-home':'Início','nav-apropos':'Sobre nós','drw-btn':'Simular o meu empréstimo','hero-title':'Financie os seus projetos,<br><em>com total tranquilidade.</em>','hero-sim-h2':'Simulação de financiamento','hero-sim-sub':'Resposta rápida e sem compromisso.','hero-sim-btn':'Simular o meu financiamento','pp-eyebrow':'As nossas soluções','pp-title':'Financiamento para cada projeto','pp-sub':'Soluções à medida, pensadas para as suas ambições.','card1-title':'Finance o seu projeto imobiliário','card1-desc':'Concretize a compra do seu imóvel com soluções flexíveis e taxas competitivas.','card2-title':'Dê vida à sua mobilidade','card2-desc':'Finance o seu veículo novo ou usado, moto, ou transição para o elétrico.','card3-title':'Reinvente o seu interior','card3-desc':'Renovação, extensão, cozinha, casa de banho — transforme o seu espaço de vida.','card4-title':'Realize os seus projetos pessoais','card4-desc':'Viagem, estudos, casamento, saúde — financiamos todos os seus projetos de vida importantes.','card-btn':'Saber mais','how-title':'Como funciona','how-sub':'Um processo claro e transparente, da simulação ao desembolso.','step1-title':'Simule','step1-desc':'Estime as suas prestações mensais em segundos. Sem compromisso, sem impacto no seu processo.','step2-title':'Submeta o seu pedido','step2-desc':'Preencha o nosso formulário seguro em menos de 5 minutos com os seus dados.','step3-title':'Análise do processo','step3-desc':'Os nossos consultores analisam o seu pedido e enviam-lhe uma resposta em 48 horas úteis.','step4-title':'Desembolso de fundos','step4-desc':'Após aceitação e prazo legal de reflexão, os fundos são transferidos diretamente para a sua conta.','ct-title':'Contacte-nos','ct-sub':'A nossa equipa multilíngue está disponível para responder a todas as suas questões.','ch-email':'Email','ch-email-hours':'Resposta em 24h','ch-tel':'Telefone','ch-tel-hours':'Seg–Sex 9h–18h','cf-title':'Enviar uma mensagem','lbl-nom':'Nome','lbl-email':'Email','lbl-msg':'Mensagem','ph-nom':'O seu nome','ph-email':'seu@email.com','ph-msg':'A sua mensagem…','btn-send':'Enviar','faq-title':'Perguntas frequentes','faq-sub':'Encontre respostas às perguntas mais comuns sobre os nossos serviços.'},
+sv:{'nav-sim':'Simulator','nav-about':'Om oss','nav-contact':'Hjälp & kontakt','nav-contact2':'Kontakt','nav-faq':'FAQ','nav-home':'Hem','nav-apropos':'Om oss','drw-btn':'Simulera mitt lån','hero-title':'Finansiera dina projekt,<br><em>med total trygghet.</em>','hero-sim-h2':'Finansieringssimulation','hero-sim-sub':'Snabbt svar, ingen förpliktelse.','hero-sim-btn':'Simulera min finansiering','pp-eyebrow':'Våra lösningar','pp-title':'Finansiering för varje projekt','pp-sub':'Skräddarsydda lösningar för dina ambitioner.','card1-title':'Finansiera ditt fastighetsprojekt','card1-desc':'Förverkliga ditt fastighetsköp med flexibla lösningar och konkurrenskraftiga räntor.','card2-title':'Ge liv åt din mobilitet','card2-desc':'Finansiera ditt nya eller begagnade fordon, motorcykel eller övergång till el.','card3-title':'Förnya ditt hem','card3-desc':'Renovering, tillbyggnad, kök, badrum — förvandla ditt boende.','card4-title':'Förverkliga dina personliga mål','card4-desc':'Resor, studier, bröllop, hälsa — vi finansierar alla dina viktiga livsprojekt.','card-btn':'Läs mer','how-title':'Hur det fungerar','how-sub':'En tydlig och transparent process, från simulering till utbetalning.','step1-title':'Simulera','step1-desc':'Uppskatta dina månatliga betalningar på några sekunder. Utan åtagande, utan påverkan på din ansökan.','step2-title':'Skicka din ansökan','step2-desc':'Fyll i vårt säkra formulär på under 5 minuter med dina uppgifter.','step3-title':'Granskning av ansökan','step3-desc':'Våra rådgivare granskar din ansökan och skickar ett svar inom 48 arbetstimmar.','step4-title':'Utbetalning','step4-desc':'Efter godkännande och lagstadgad betänketid överförs medlen direkt till ditt konto.','ct-title':'Kontakta oss','ct-sub':'Vårt flerspråkiga team är tillgängligt för att svara på alla dina frågor.','ch-email':'E-post','ch-email-hours':'Svar inom 24h','ch-tel':'Telefon','ch-tel-hours':'Mån–Fre 9–18','cf-title':'Skicka ett meddelande','lbl-nom':'Namn','lbl-email':'E-post','lbl-msg':'Meddelande','ph-nom':'Ditt namn','ph-email':'din@epost.com','ph-msg':'Ditt meddelande…','btn-send':'Skicka','faq-title':'Vanliga frågor','faq-sub':'Hitta svar på de vanligaste frågorna om våra tjänster.'},
+fi:{'nav-sim':'Simulaattori','nav-about':'Tietoa meistä','nav-contact':'Ohje & yhteystiedot','nav-contact2':'Yhteystiedot','nav-faq':'UKK','nav-home':'Etusivu','nav-apropos':'Tietoa meistä','drw-btn':'Simuloi lainani','hero-title':'Rahoita projektisi,<br><em>täydellisellä mielenrauhalla.</em>','hero-sim-h2':'Rahoitussimulaatio','hero-sim-sub':'Nopea vastaus, ei sitoutumista.','hero-sim-btn':'Simuloi rahoitukseni','pp-eyebrow':'Ratkaisumme','pp-title':'Rahoitus jokaiseen projektiin','pp-sub':'Räätälöidyt ratkaisut tavoitteidesi mukaan.','card1-title':'Rahoita kiinteistöprojektisi','card1-desc':'Toteuta kiinteistöhankintasi joustavilla ratkaisuilla ja kilpailukykyisillä koroilla.','card2-title':'Toteuta liikkuvuutesi','card2-desc':'Rahoita uusi tai käytetty ajoneuvosi, moottoripyörä tai siirtyminen sähköiseen.','card3-title':'Uudista kotisi','card3-desc':'Remontti, laajennus, keittiö, kylpyhuone — muuta elintilaasi.','card4-title':'Toteuta henkilökohtaiset tavoitteesi','card4-desc':'Matka, opinnot, häät, terveys — rahoitamme kaikki tärkeät elämänprojektisi.','card-btn':'Lue lisää','how-title':'Miten se toimii','how-sub':'Selkeä ja läpinäkyvä prosessi simulaatiosta varojen maksamiseen.','step1-title':'Simuloi','step1-desc':'Arvioi kuukausierät sekunneissa. Ei sitoutumista, ei vaikutusta hakemukseesi.','step2-title':'Lähetä hakemuksesi','step2-desc':'Täytä turvallinen lomakkeemme alle 5 minuutissa tiedoillasi.','step3-title':'Hakemuksen käsittely','step3-desc':'Neuvonantajamme tutkivat hakemuksesi ja lähettävät vastauksen 48 tunnin kuluessa.','step4-title':'Varojen maksaminen','step4-desc':'Hyväksynnän ja lakisääteisen harkinta-ajan jälkeen varat siirretään suoraan tilillesi.','ct-title':'Ota yhteyttä','ct-sub':'Monikielinen tiimimme on käytettävissä vastaamaan kaikkiin kysymyksiisi.','ch-email':'Sähköposti','ch-email-hours':'Vastaus 24h sisällä','ch-tel':'Puhelin','ch-tel-hours':'Ma–Pe 9–18','cf-title':'Lähetä viesti','lbl-nom':'Nimi','lbl-email':'Sähköposti','lbl-msg':'Viesti','ph-nom':'Nimesi','ph-email':'sinun@email.com','ph-msg':'Viestisi…','btn-send':'Lähetä','faq-title':'Usein kysytyt kysymykset','faq-sub':'Löydä vastaukset yleisimpiin kysymyksiin palveluistamme.'},
+sk:{'nav-sim':'Simulátor','nav-about':'O nás','nav-contact':'Pomoc a kontakt','nav-contact2':'Kontakt','nav-faq':'FAQ','nav-home':'Domov','nav-apropos':'O nás','drw-btn':'Simulovať moju pôžičku','hero-title':'Financujte svoje projekty,<br><em>s úplným pokojom.</em>','hero-sim-h2':'Simulácia financovania','hero-sim-sub':'Rýchla odpoveď, bez záväzkov.','hero-sim-btn':'Simulovať moje financovanie','pp-eyebrow':'Naše riešenia','pp-title':'Financovanie pre každý projekt','pp-sub':'Riešenia šité na mieru pre vaše ambície.','card1-title':'Financujte svoj realitný projekt','card1-desc':'Uskutočnite kúpu nehnuteľnosti s flexibilnými riešeniami a konkurenčnými sadzbami.','card2-title':'Oživte svoju mobilitu','card2-desc':'Financujte nové alebo ojazdené vozidlo, motocykel alebo prechod na elektromobil.','card3-title':'Prestavajte svoj interiér','card3-desc':'Rekonštrukcia, prístavba, kuchyňa, kúpeľňa — transformujte svoj životný priestor.','card4-title':'Realizujte osobné projekty','card4-desc':'Cestovanie, štúdium, svadba, zdravie — financujeme všetky vaše dôležité životné projekty.','card-btn':'Zistiť viac','how-title':'Ako to funguje','how-sub':'Jasný a transparentný proces, od simulácie po vyplatenie prostriedkov.','step1-title':'Simulujte','step1-desc':'Odhadnite mesačné splátky za pár sekúnd. Bez záväzku, bez vplyvu na váš spis.','step2-title':'Podajte žiadosť','step2-desc':'Vyplňte náš bezpečný formulár za menej ako 5 minút so svojimi údajmi.','step3-title':'Analýza spisu','step3-desc':'Naši poradcovia preskúmajú vašu žiadosť a do 48 pracovných hodín vám pošlú odpoveď.','step4-title':'Vyplatenie prostriedkov','step4-desc':'Po prijatí a zákonnej lehote na rozmyslenie sú prostriedky prevedené priamo na váš účet.','ct-title':'Kontaktujte nás','ct-sub':'Náš viacjazyčný tím je k dispozícii na zodpovedanie všetkých vašich otázok.','ch-email':'E-mail','ch-email-hours':'Odpoveď do 24h','ch-tel':'Telefón','ch-tel-hours':'Po–Pia 9–18','cf-title':'Poslať správu','lbl-nom':'Meno','lbl-email':'E-mail','lbl-msg':'Správa','ph-nom':'Vaše meno','ph-email':'vas@email.com','ph-msg':'Vaša správa…','btn-send':'Odoslať','faq-title':'Často kladené otázky','faq-sub':'Nájdite odpovede na najčastejšie otázky o našich službách.'}};
 
 // Extension i18n — clés supplémentaires toutes langues
 (function(){
