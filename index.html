@@ -7103,14 +7103,16 @@ document.addEventListener('click',function(){
     var el=document.getElementById(id);
     if(el){el.addEventListener('input',function(){simClearErr(id);});el.addEventListener('change',function(){simClearErr(id);});}
   });
-  ckInit();
 })();
 
 /* ── COOKIE CONSENT ── */
 var _ckKey='lendovia_ck_v1';
 function ckInit(){
   if(localStorage.getItem(_ckKey))return;
-  setTimeout(function(){var b=document.getElementById('ckBanner');if(b)b.style.display='block';},1400);
+  setTimeout(function(){
+    var b=document.getElementById('ckBanner');
+    if(b){b.style.display='block';applyLang(currentLang);}
+  },1400);
 }
 function ckAccept(){
   localStorage.setItem(_ckKey,JSON.stringify({stats:true,marketing:true,prefs:true,ts:Date.now()}));
@@ -7141,6 +7143,7 @@ function ckCloseOverlay(e){
   if(e&&e.target!==document.getElementById('ckOverlay'))return;
   var overlay=document.getElementById('ckOverlay');if(overlay)overlay.style.display='none';
 }
+ckInit();
 </script>
 
 <!-- ── COOKIE CONSENT ── -->
