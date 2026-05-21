@@ -1104,6 +1104,54 @@ input[type=range]::-moz-range-thumb{
 .btn-cf-send:hover::before{transform:translateX(100%)}
 .btn-cf-send:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(18,94,88,.38)}
 .btn-cf-send:active{transform:scale(.97) translateY(0);transition:transform .1s}
+/* ── INLINE VALIDATION ── */
+.sim-input--err{border-color:#e53935!important;background:#fff8f8!important;box-shadow:0 0 0 3px rgba(229,57,53,.09)!important}
+.sim-err-msg{font-size:.72rem;color:#e53935;font-weight:500;margin-top:5px;display:none;animation:errSlide .22s cubic-bezier(.4,0,.2,1);line-height:1.4}
+@keyframes errSlide{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+/* ── COOKIE BANNER ── */
+.ck-banner{position:fixed;bottom:0;left:0;right:0;z-index:9999;background:#fff;border-top:1px solid rgba(0,0,0,.07);box-shadow:0 -4px 32px rgba(26,35,50,.10);padding:16px 20px 20px;animation:ckUp .38s cubic-bezier(.4,0,.2,1)}
+@keyframes ckUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.ck-banner-inner{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+@media(min-width:640px){.ck-banner-inner{flex-direction:row;align-items:center;gap:28px}}
+.ck-banner-left{flex:1}
+.ck-banner-title{font-family:var(--ffs);font-size:.95rem;font-weight:800;color:var(--ink);margin-bottom:3px;letter-spacing:-.01em}
+.ck-banner-text{font-size:.76rem;color:var(--slate);line-height:1.55}
+.ck-banner-actions{display:flex;gap:8px;flex-shrink:0}
+@media(max-width:639px){.ck-banner-actions{flex-wrap:wrap}}
+.ck-btn{padding:10px 16px;border-radius:9px;font-family:var(--ff);font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s ease;border:none;white-space:nowrap}
+.ck-btn-accept{background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(12,59,51,.22)}
+.ck-btn-accept:hover{background:var(--teal-d);transform:translateY(-1px)}
+.ck-btn-refuse{background:transparent;color:var(--slate);border:1.5px solid var(--border)}
+.ck-btn-refuse:hover{background:#f5f8fb}
+.ck-btn-customize{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
+.ck-btn-customize:hover{background:var(--teal-l)}
+.ck-overlay{position:fixed;inset:0;z-index:10000;background:rgba(15,25,35,.45);display:flex;align-items:flex-end;justify-content:center;animation:ckFade .22s ease}
+@media(min-width:600px){.ck-overlay{align-items:center}}
+@keyframes ckFade{from{opacity:0}to{opacity:1}}
+.ck-modal{background:#fff;width:100%;max-width:500px;max-height:90vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:24px 22px 28px;animation:ckModalUp .3s cubic-bezier(.4,0,.2,1)}
+@media(min-width:600px){.ck-modal{border-radius:20px;margin:16px}}
+@keyframes ckModalUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.ck-modal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ck-modal-title{font-family:var(--ffs);font-size:1.05rem;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.ck-modal-close{width:28px;height:28px;border-radius:50%;background:#f0f4f8;color:var(--slate);font-size:1.1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;line-height:1;transition:background .15s;border:none;font-family:var(--ff)}
+.ck-modal-close:hover{background:var(--border)}
+.ck-modal-intro{font-size:.78rem;color:var(--slate);line-height:1.6;margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.ck-cat{border:1px solid var(--border);border-radius:12px;padding:14px 15px;margin-bottom:10px}
+.ck-cat-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ck-cat-name{font-size:.85rem;font-weight:700;color:var(--ink)}
+.ck-cat-desc{font-size:.74rem;color:var(--slate);margin-top:6px;line-height:1.5}
+.ck-required-tag{font-size:.6rem;font-weight:700;color:#8a9ab0;text-transform:uppercase;letter-spacing:.1em;background:#f0f4f8;border-radius:6px;padding:2px 7px;flex-shrink:0}
+.ck-toggle{position:relative;width:42px;height:24px;display:inline-block;flex-shrink:0}
+.ck-toggle input{position:absolute;opacity:0;width:0;height:0}
+.ck-toggle-track{position:absolute;inset:0;background:#c8d6e0;border-radius:12px;cursor:pointer;transition:background .2s ease}
+.ck-toggle-thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.18);transition:transform .2s ease;pointer-events:none}
+.ck-toggle input:checked~.ck-toggle-track{background:var(--teal)}
+.ck-toggle input:checked~.ck-toggle-thumb{transform:translateX(18px)}
+.ck-modal-footer{margin-top:18px;display:flex;gap:10px}
+.ck-btn-save{flex:1;background:var(--teal);color:#fff;padding:13px;border-radius:12px;font-family:var(--ff);font-weight:700;font-size:.88rem;box-shadow:0 3px 12px rgba(12,59,51,.22);cursor:pointer;transition:all .2s ease;border:none}
+.ck-btn-save:hover{background:var(--teal-d);transform:translateY(-1px)}
+.ck-btn-refuse-modal{flex:1;background:transparent;color:var(--slate);border:1.5px solid var(--border);padding:13px;border-radius:12px;font-family:var(--ff);font-weight:700;font-size:.88rem;cursor:pointer;transition:all .2s ease}
+.ck-btn-refuse-modal:hover{background:#f5f8fb}
 /* Nav bottom */
 .wizard-nav{
   display:flex;justify-content:space-between;align-items:center;
@@ -5547,6 +5595,31 @@ function showToast(msg){
   tt=setTimeout(()=>t.classList.remove('show'),3500);
 }
 
+/* ── SIM INLINE VALIDATION ── */
+function simErr(inputId,msgKey){
+  var el=document.getElementById(inputId);
+  if(!el)return;
+  el.classList.add('sim-input--err');
+  var group=el.closest('.sim-field-group');
+  var errId=inputId+'-err';
+  var errEl=document.getElementById(errId);
+  if(!errEl){
+    errEl=document.createElement('div');
+    errEl.id=errId;errEl.className='sim-err-msg';
+    if(group)group.appendChild(errEl);
+    else{var wrap=el.closest('.sim-input-wrap');(wrap||el).parentNode.insertBefore(errEl,(wrap||el).nextSibling);}
+  }
+  var dict=T[currentLang]||T['fr'];
+  errEl.textContent=dict[msgKey]||msgKey;
+  errEl.style.display='block';
+}
+function simClearErr(inputId){
+  var el=document.getElementById(inputId);
+  if(el)el.classList.remove('sim-input--err');
+  var errEl=document.getElementById(inputId+'-err');
+  if(errEl)errEl.style.display='none';
+}
+
 function cfSubmit(){
   var nom=(document.getElementById('cfNom')||{}).value||'';
   var email=(document.getElementById('cfEmail')||{}).value||'';
@@ -5613,17 +5686,16 @@ function homeSimulate(){
   const amtRaw=(_ma&&_ma.value)||(_ha&&_ha.value)||'';
   var _md=document.getElementById('mobileDur'),_hd=document.getElementById('homeDur');
   const durRaw=(_md&&_md.value)||(_hd&&_hd.value)||'';
-  const amt=+amtRaw;
-  const dur=+durRaw;
-  if(!type){showToast('Veuillez sélectionner un type de projet.');return;}
-  if(!amtRaw||!amt||amt<1000){showToast('Veuillez entrer un montant (minimum 1 000 €).');return;}
-  if(amt>200000){showToast('Montant maximum : 200 000 €.');return;}
-  if(!durRaw||!dur||dur<6){showToast('Veuillez entrer une durée (minimum 6 mois).');return;}
-  if(dur>300){showToast('Durée maximum : 300 mois.');return;}
-  // Pré-remplir les champs pour "modifier"
+  const amt=+amtRaw;const dur=+durRaw;
+  ['mobileAmt','homeAmt','mobileDur','homeDur'].forEach(simClearErr);
+  var hasErr=false;
+  if(!amtRaw||!amt||amt<1000){simErr('mobileAmt','err-amt-min');simErr('homeAmt','err-amt-min');hasErr=true;}
+  else if(amt>200000){simErr('mobileAmt','err-amt-max');simErr('homeAmt','err-amt-max');hasErr=true;}
+  if(!durRaw||!dur||dur<6){simErr('mobileDur','err-dur-min');simErr('homeDur','err-dur-min');hasErr=true;}
+  else if(dur>300){simErr('mobileDur','err-dur-max');simErr('homeDur','err-dur-max');hasErr=true;}
+  if(hasErr)return;
   document.getElementById('srEditType').value=type;
   document.getElementById('srEditAmt').value=amt;
-
   document.getElementById('srEditDur').value=dur;
   srInit(amt,dur,type||'');
   const sticky=document.getElementById('sr3StickyCta');
@@ -5771,13 +5843,15 @@ function simFormSubmit(){
   var proj=typeEl?typeEl.value:'';
   var amtRaw=amtEl?amtEl.value:'';
   var durRaw=durEl?durEl.value:'';
-  var a=+amtRaw;
-  var d=+durRaw;
-  if(!proj){showToast('Veuillez sélectionner un type de projet.');return;}
-  if(!amtRaw||!a||a<1000){showToast('Montant minimum : 1 000 €.');return;}
-  if(a>200000){showToast('Montant maximum : 200 000 €.');return;}
-  if(!durRaw||!d||d<6){showToast('Durée minimum : 6 mois.');return;}
-  if(d>300){showToast('Durée maximum : 300 mois.');return;}
+  var a=+amtRaw;var d=+durRaw;
+  ['simType','simFormAmt','simFormDur'].forEach(simClearErr);
+  var hasErr=false;
+  if(!proj){simErr('simType','err-proj');hasErr=true;}
+  if(!amtRaw||!a||a<1000){simErr('simFormAmt','err-amt-min');hasErr=true;}
+  else if(a>200000){simErr('simFormAmt','err-amt-max');hasErr=true;}
+  if(!durRaw||!d||d<6){simErr('simFormDur','err-dur-min');hasErr=true;}
+  else if(d>300){simErr('simFormDur','err-dur-max');hasErr=true;}
+  if(hasErr)return;
   simProjLabel=(T[currentLang][proj]||T['fr'][proj]||proj);
   var sAmt=document.getElementById('sAmt');
   var sDur=document.getElementById('sDur');
@@ -6863,6 +6937,19 @@ sk:{'cf-lbl-nom':'Celé meno','cf-lbl-email':'E-mail','cf-lbl-tel':'Telefón','c
 };
 for(var l in extCF){if(T[l])for(var k in extCF[l])T[l][k]=extCF[l][k];}})();
 
+(function(){var extV={
+fr:{'err-proj':'Sélectionnez un type de projet.','err-amt-min':'Montant minimum : 1 000 €.','err-amt-max':'Montant maximum : 200 000 €.','err-dur-min':'Durée minimum : 6 mois.','err-dur-max':'Durée maximum : 300 mois.','err-amt-inv':'Montant invalide (min. 1 000 €).','ck-title':'Vos préférences cookies','ck-text':'Nous utilisons des cookies pour améliorer votre expérience de navigation et nos services.','ck-btn-accept':'Accepter','ck-btn-refuse':'Refuser','ck-btn-customize':'Personnaliser','ck-modal-title':'Paramètres des cookies','ck-modal-intro':'Gérez vos préférences. Les cookies essentiels sont toujours actifs, ils sont indispensables au bon fonctionnement du site.','ck-btn-save':'Enregistrer mes choix','ck-required':'Requis','ck-cat-essential':'Essentiels','ck-cat-essential-desc':'Nécessaires au fonctionnement du site. Toujours actifs.','ck-cat-stats':'Statistiques','ck-cat-stats-desc':"Nous permettent de mesurer l'audience et d'améliorer nos services.",'ck-cat-marketing':'Marketing','ck-cat-marketing-desc':"Permettent d'afficher des publicités pertinentes selon vos intérêts.",'ck-cat-prefs':'Préférences','ck-cat-prefs-desc':"Mémorisent vos préférences (langue, devise) pour personnaliser votre expérience."},
+en:{'err-proj':'Please select a project type.','err-amt-min':'Minimum amount: €1,000.','err-amt-max':'Maximum amount: €200,000.','err-dur-min':'Minimum duration: 6 months.','err-dur-max':'Maximum duration: 300 months.','err-amt-inv':'Invalid amount (min. €1,000).','ck-title':'Your cookie preferences','ck-text':'We use cookies to improve your browsing experience and our services.','ck-btn-accept':'Accept','ck-btn-refuse':'Decline','ck-btn-customize':'Customize','ck-modal-title':'Cookie settings','ck-modal-intro':'Manage your preferences. Essential cookies are always active as they are required for the website to function.','ck-btn-save':'Save my choices','ck-required':'Required','ck-cat-essential':'Essential','ck-cat-essential-desc':'Required for the website to function. Always active.','ck-cat-stats':'Analytics','ck-cat-stats-desc':'Help us measure website traffic and improve our services.','ck-cat-marketing':'Marketing','ck-cat-marketing-desc':'Allow us to show relevant ads based on your interests.','ck-cat-prefs':'Preferences','ck-cat-prefs-desc':'Remember your preferences (language, settings) to personalize your experience.'},
+de:{'err-proj':'Bitte einen Projekttyp auswählen.','err-amt-min':'Mindestbetrag: 1.000 €.','err-amt-max':'Höchstbetrag: 200.000 €.','err-dur-min':'Mindestlaufzeit: 6 Monate.','err-dur-max':'Maximale Laufzeit: 300 Monate.','err-amt-inv':'Ungültiger Betrag (mind. 1.000 €).','ck-title':'Ihre Cookie-Einstellungen','ck-text':'Wir verwenden Cookies, um Ihr Browsererlebnis und unsere Dienste zu verbessern.','ck-btn-accept':'Akzeptieren','ck-btn-refuse':'Ablehnen','ck-btn-customize':'Anpassen','ck-modal-title':'Cookie-Einstellungen','ck-modal-intro':'Verwalten Sie Ihre Einstellungen. Essenzielle Cookies sind immer aktiv, da sie für die Funktion der Website erforderlich sind.','ck-btn-save':'Meine Auswahl speichern','ck-required':'Erforderlich','ck-cat-essential':'Essenziell','ck-cat-essential-desc':'Für den Betrieb der Website erforderlich. Immer aktiv.','ck-cat-stats':'Statistiken','ck-cat-stats-desc':'Helfen uns, den Website-Traffic zu messen und unsere Dienste zu verbessern.','ck-cat-marketing':'Marketing','ck-cat-marketing-desc':'Ermöglichen die Anzeige relevanter Werbung basierend auf Ihren Interessen.','ck-cat-prefs':'Präferenzen','ck-cat-prefs-desc':'Speichern Ihre Einstellungen (Sprache) für eine personalisierte Erfahrung.'},
+es:{'err-proj':'Selecciona un tipo de proyecto.','err-amt-min':'Importe mínimo: 1.000 €.','err-amt-max':'Importe máximo: 200.000 €.','err-dur-min':'Duración mínima: 6 meses.','err-dur-max':'Duración máxima: 300 meses.','err-amt-inv':'Importe inválido (mín. 1.000 €).','ck-title':'Sus preferencias de cookies','ck-text':'Usamos cookies para mejorar su experiencia de navegación y nuestros servicios.','ck-btn-accept':'Aceptar','ck-btn-refuse':'Rechazar','ck-btn-customize':'Personalizar','ck-modal-title':'Configuración de cookies','ck-modal-intro':'Gestione sus preferencias. Las cookies esenciales siempre están activas ya que son necesarias para el correcto funcionamiento del sitio.','ck-btn-save':'Guardar mis elecciones','ck-required':'Requerido','ck-cat-essential':'Esenciales','ck-cat-essential-desc':'Necesarias para el funcionamiento del sitio. Siempre activas.','ck-cat-stats':'Estadísticas','ck-cat-stats-desc':'Nos ayudan a medir el tráfico del sitio y mejorar nuestros servicios.','ck-cat-marketing':'Marketing','ck-cat-marketing-desc':'Permiten mostrar anuncios relevantes según sus intereses.','ck-cat-prefs':'Preferencias','ck-cat-prefs-desc':'Recuerdan sus preferencias (idioma) para personalizar su experiencia.'},
+it:{'err-proj':'Seleziona un tipo di progetto.','err-amt-min':'Importo minimo: 1.000 €.','err-amt-max':'Importo massimo: 200.000 €.','err-dur-min':'Durata minima: 6 mesi.','err-dur-max':'Durata massima: 300 mesi.','err-amt-inv':'Importo non valido (min. 1.000 €).','ck-title':'Le sue preferenze sui cookie','ck-text':'Utilizziamo i cookie per migliorare la sua esperienza di navigazione e i nostri servizi.','ck-btn-accept':'Accetta','ck-btn-refuse':'Rifiuta','ck-btn-customize':'Personalizza','ck-modal-title':'Impostazioni cookie','ck-modal-intro':'Gestisca le sue preferenze. I cookie essenziali sono sempre attivi poiché necessari al corretto funzionamento del sito.','ck-btn-save':'Salva le mie scelte','ck-required':'Obbligatorio','ck-cat-essential':'Essenziali','ck-cat-essential-desc':'Necessari per il funzionamento del sito. Sempre attivi.','ck-cat-stats':'Statistiche','ck-cat-stats-desc':'Ci aiutano a misurare il traffico del sito e migliorare i nostri servizi.','ck-cat-marketing':'Marketing','ck-cat-marketing-desc':'Consentono di mostrare pubblicità pertinenti in base ai suoi interessi.','ck-cat-prefs':'Preferenze','ck-cat-prefs-desc':'Memorizzano le sue preferenze (lingua) per personalizzare la sua esperienza.'},
+pt:{'err-proj':'Selecione um tipo de projeto.','err-amt-min':'Montante mínimo: 1.000 €.','err-amt-max':'Montante máximo: 200.000 €.','err-dur-min':'Duração mínima: 6 meses.','err-dur-max':'Duração máxima: 300 meses.','err-amt-inv':'Montante inválido (mín. 1.000 €).','ck-title':'As suas preferências de cookies','ck-text':'Utilizamos cookies para melhorar a sua experiência de navegação e os nossos serviços.','ck-btn-accept':'Aceitar','ck-btn-refuse':'Recusar','ck-btn-customize':'Personalizar','ck-modal-title':'Definições de cookies','ck-modal-intro':'Gira as suas preferências. Os cookies essenciais estão sempre ativos pois são necessários para o bom funcionamento do site.','ck-btn-save':'Guardar as minhas escolhas','ck-required':'Obrigatório','ck-cat-essential':'Essenciais','ck-cat-essential-desc':'Necessários para o funcionamento do site. Sempre ativos.','ck-cat-stats':'Estatísticas','ck-cat-stats-desc':'Ajudam-nos a medir o tráfego do site e a melhorar os nossos serviços.','ck-cat-marketing':'Marketing','ck-cat-marketing-desc':'Permitem mostrar anúncios relevantes com base nos seus interesses.','ck-cat-prefs':'Preferências','ck-cat-prefs-desc':'Memorizam as suas preferências (idioma) para personalizar a sua experiência.'},
+sv:{'err-proj':'Välj en projekttyp.','err-amt-min':'Minsta belopp: 1 000 €.','err-amt-max':'Maximalt belopp: 200 000 €.','err-dur-min':'Kortaste löptid: 6 månader.','err-dur-max':'Längsta löptid: 300 månader.','err-amt-inv':'Ogiltigt belopp (min. 1 000 €).','ck-title':'Dina cookie-inställningar','ck-text':'Vi använder cookies för att förbättra din surfupplevelse och våra tjänster.','ck-btn-accept':'Acceptera','ck-btn-refuse':'Avböja','ck-btn-customize':'Anpassa','ck-modal-title':'Cookie-inställningar','ck-modal-intro':'Hantera dina inställningar. Nödvändiga cookies är alltid aktiva eftersom de krävs för att webbplatsen ska fungera.','ck-btn-save':'Spara mina val','ck-required':'Krävs','ck-cat-essential':'Nödvändiga','ck-cat-essential-desc':'Krävs för webbplatsens funktion. Alltid aktiva.','ck-cat-stats':'Statistik','ck-cat-stats-desc':'Hjälper oss att mäta webbplatstrafik och förbättra våra tjänster.','ck-cat-marketing':'Marknadsföring','ck-cat-marketing-desc':'Tillåter oss att visa relevanta annonser baserat på dina intressen.','ck-cat-prefs':'Inställningar','ck-cat-prefs-desc':'Kommer ihåg dina inställningar (språk) för att anpassa din upplevelse.'},
+fi:{'err-proj':'Valitse projektityyppi.','err-amt-min':'Vähimmäissumma: 1 000 €.','err-amt-max':'Enimmäissumma: 200 000 €.','err-dur-min':'Vähimmäisaika: 6 kuukautta.','err-dur-max':'Enimmäisaika: 300 kuukautta.','err-amt-inv':'Virheellinen summa (väh. 1 000 €).','ck-title':'Evästeasetuksesi','ck-text':'Käytämme evästeitä selauskokemuksesi ja palvelujemme parantamiseen.','ck-btn-accept':'Hyväksy','ck-btn-refuse':'Hylkää','ck-btn-customize':'Mukauta','ck-modal-title':'Evästeasetukset','ck-modal-intro':'Hallitse asetuksiasi. Välttämättömät evästeet ovat aina aktiivisia, koska ne ovat välttämättömiä sivuston toiminnalle.','ck-btn-save':'Tallenna valintani','ck-required':'Pakollinen','ck-cat-essential':'Välttämättömät','ck-cat-essential-desc':'Tarvitaan sivuston toimintaan. Aina aktiivisia.','ck-cat-stats':'Tilastot','ck-cat-stats-desc':'Auttavat meitä mittaamaan sivuston liikennettä ja parantamaan palvelujamme.','ck-cat-marketing':'Markkinointi','ck-cat-marketing-desc':'Mahdollistavat kiinnostustesi mukaisten mainosten näyttämisen.','ck-cat-prefs':'Asetukset','ck-cat-prefs-desc':'Muistavat asetuksesi (kieli) kokemuksesi personoimiseksi.'},
+sk:{'err-proj':'Vyberte typ projektu.','err-amt-min':'Minimálna suma: 1 000 €.','err-amt-max':'Maximálna suma: 200 000 €.','err-dur-min':'Minimálna doba: 6 mesiacov.','err-dur-max':'Maximálna doba: 300 mesiacov.','err-amt-inv':'Neplatná suma (min. 1 000 €).','ck-title':'Vaše preferencie súborov cookie','ck-text':'Používame súbory cookie na zlepšenie vašej skúsenosti s prehliadaním a našich služieb.','ck-btn-accept':'Prijať','ck-btn-refuse':'Odmietnuť','ck-btn-customize':'Prispôsobiť','ck-modal-title':'Nastavenia súborov cookie','ck-modal-intro':'Spravujte svoje preferencie. Nevyhnutné súbory cookie sú vždy aktívne, pretože sú potrebné na správne fungovanie stránky.','ck-btn-save':'Uložiť moje voľby','ck-required':'Povinné','ck-cat-essential':'Nevyhnutné','ck-cat-essential-desc':'Potrebné na fungovanie stránky. Vždy aktívne.','ck-cat-stats':'Štatistiky','ck-cat-stats-desc':'Pomáhajú nám merať návštevnosť stránky a zlepšovať naše služby.','ck-cat-marketing':'Marketing','ck-cat-marketing-desc':'Umožňujú zobrazovanie relevantných reklám podľa vašich záujmov.','ck-cat-prefs':'Preferencie','ck-cat-prefs-desc':'Pamätajú si vaše preferencie (jazyk) na personalizáciu vašej skúsenosti.'}
+};
+for(var l in extV){if(T[l])for(var k in extV[l])T[l][k]=extV[l][k];}})();
+
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
 function applyLang(lang){
@@ -7023,8 +7110,106 @@ document.addEventListener('click',function(){
     el.classList.add('fade-up');
     obs.observe(el);
   });
+  // Real-time validation: clear error as user types
+  ['mobileAmt','mobileDur','homeAmt','homeDur','simFormAmt','simFormDur','simType'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el){el.addEventListener('input',function(){simClearErr(id);});el.addEventListener('change',function(){simClearErr(id);});}
+  });
+  ckInit();
 })();
+
+/* ── COOKIE CONSENT ── */
+var _ckKey='lendovia_ck_v1';
+function ckInit(){
+  if(localStorage.getItem(_ckKey))return;
+  setTimeout(function(){var b=document.getElementById('ckBanner');if(b)b.style.display='block';},1400);
+}
+function ckAccept(){
+  localStorage.setItem(_ckKey,JSON.stringify({stats:true,marketing:true,prefs:true,ts:Date.now()}));
+  ckHideBanner();ckCloseOverlay();
+}
+function ckRefuse(){
+  localStorage.setItem(_ckKey,JSON.stringify({stats:false,marketing:false,prefs:true,ts:Date.now()}));
+  ckHideBanner();ckCloseOverlay();
+}
+function ckCustomize(){
+  var saved=JSON.parse(localStorage.getItem(_ckKey)||'{}');
+  var sEl=document.getElementById('ckStats'),mEl=document.getElementById('ckMarketing'),pEl=document.getElementById('ckPrefs');
+  if(sEl)sEl.checked=saved.stats!==false;
+  if(mEl)mEl.checked=saved.marketing===true;
+  if(pEl)pEl.checked=saved.prefs!==false;
+  var overlay=document.getElementById('ckOverlay');
+  if(overlay)overlay.style.display='flex';
+}
+function ckSave(){
+  var stats=!!(document.getElementById('ckStats')||{}).checked;
+  var marketing=!!(document.getElementById('ckMarketing')||{}).checked;
+  var prefs=(document.getElementById('ckPrefs')||{}).checked!==false;
+  localStorage.setItem(_ckKey,JSON.stringify({stats:stats,marketing:marketing,prefs:prefs,ts:Date.now()}));
+  ckHideBanner();ckCloseOverlay();
+}
+function ckHideBanner(){var b=document.getElementById('ckBanner');if(b)b.style.display='none';}
+function ckCloseOverlay(e){
+  if(e&&e.target!==document.getElementById('ckOverlay'))return;
+  var overlay=document.getElementById('ckOverlay');if(overlay)overlay.style.display='none';
+}
 </script>
+
+<!-- ── COOKIE CONSENT ── -->
+<div id="ckBanner" class="ck-banner" style="display:none">
+  <div class="ck-banner-inner">
+    <div class="ck-banner-left">
+      <div class="ck-banner-title" data-i18n="ck-title">Vos préférences cookies</div>
+      <div class="ck-banner-text" data-i18n="ck-text">Nous utilisons des cookies pour améliorer votre expérience de navigation et nos services.</div>
+    </div>
+    <div class="ck-banner-actions">
+      <button class="ck-btn ck-btn-customize" onclick="ckCustomize()" data-i18n="ck-btn-customize">Personnaliser</button>
+      <button class="ck-btn ck-btn-refuse" onclick="ckRefuse()" data-i18n="ck-btn-refuse">Refuser</button>
+      <button class="ck-btn ck-btn-accept" onclick="ckAccept()" data-i18n="ck-btn-accept">Accepter</button>
+    </div>
+  </div>
+</div>
+<div id="ckOverlay" class="ck-overlay" style="display:none" onclick="ckCloseOverlay(event)">
+  <div class="ck-modal" onclick="event.stopPropagation()">
+    <div class="ck-modal-head">
+      <div class="ck-modal-title" data-i18n="ck-modal-title">Paramètres des cookies</div>
+      <button class="ck-modal-close" onclick="ckCloseOverlay()" aria-label="Fermer">×</button>
+    </div>
+    <div class="ck-modal-intro" data-i18n="ck-modal-intro">Gérez vos préférences. Les cookies essentiels sont toujours actifs, ils sont indispensables au bon fonctionnement du site.</div>
+    <div class="ck-cat">
+      <div class="ck-cat-head">
+        <div class="ck-cat-name" data-i18n="ck-cat-essential">Essentiels</div>
+        <span class="ck-required-tag" data-i18n="ck-required">Requis</span>
+      </div>
+      <div class="ck-cat-desc" data-i18n="ck-cat-essential-desc">Nécessaires au fonctionnement du site. Toujours actifs.</div>
+    </div>
+    <div class="ck-cat">
+      <div class="ck-cat-head">
+        <div class="ck-cat-name" data-i18n="ck-cat-stats">Statistiques</div>
+        <label class="ck-toggle"><input type="checkbox" id="ckStats"><span class="ck-toggle-track"></span><span class="ck-toggle-thumb"></span></label>
+      </div>
+      <div class="ck-cat-desc" data-i18n="ck-cat-stats-desc">Nous permettent de mesurer l'audience et d'améliorer nos services.</div>
+    </div>
+    <div class="ck-cat">
+      <div class="ck-cat-head">
+        <div class="ck-cat-name" data-i18n="ck-cat-marketing">Marketing</div>
+        <label class="ck-toggle"><input type="checkbox" id="ckMarketing"><span class="ck-toggle-track"></span><span class="ck-toggle-thumb"></span></label>
+      </div>
+      <div class="ck-cat-desc" data-i18n="ck-cat-marketing-desc">Permettent d'afficher des publicités pertinentes selon vos intérêts.</div>
+    </div>
+    <div class="ck-cat">
+      <div class="ck-cat-head">
+        <div class="ck-cat-name" data-i18n="ck-cat-prefs">Préférences</div>
+        <label class="ck-toggle"><input type="checkbox" id="ckPrefs" checked><span class="ck-toggle-track"></span><span class="ck-toggle-thumb"></span></label>
+      </div>
+      <div class="ck-cat-desc" data-i18n="ck-cat-prefs-desc">Mémorisent vos préférences (langue, devise) pour personnaliser votre expérience.</div>
+    </div>
+    <div class="ck-modal-footer">
+      <button class="ck-btn-refuse-modal" onclick="ckRefuse()" data-i18n="ck-btn-refuse">Refuser</button>
+      <button class="ck-btn-save" onclick="ckSave()" data-i18n="ck-btn-save">Enregistrer mes choix</button>
+    </div>
+  </div>
+</div>
 
 </body>
 </html>
