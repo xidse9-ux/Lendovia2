@@ -1521,26 +1521,55 @@ input[type=range]::-moz-range-thumb{
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
 .project-card{animation:fadeUp .3s cubic-bezier(.4,0,.2,1) both}
 
+/* ── NAV DESKTOP ── */
+.nav-desk-links{display:none;align-items:center;gap:2px;flex:1;justify-content:center}
+.nav-desk-link{font-size:.84rem;font-weight:500;color:var(--ink);padding:7px 13px;border-radius:8px;cursor:pointer;text-decoration:none;transition:color .15s var(--ease),background .15s var(--ease);white-space:nowrap}
+.nav-desk-link:hover{color:var(--teal);background:rgba(12,59,51,.06)}
+.nav-cta-btn{display:none;align-items:center;font-size:.82rem;font-weight:700;color:#fff;padding:9px 20px;border-radius:50px;background:var(--teal);border:none;cursor:pointer;transition:all .2s var(--ease);letter-spacing:-.01em;white-space:nowrap;flex-shrink:0}
+.nav-cta-btn:hover{background:var(--teal-d);transform:translateY(-1px);box-shadow:0 4px 16px rgba(12,59,51,.28)}
+/* ── HERO DESKTOP EXTRAS ── */
+.hero-sub{display:none;font-size:.96rem;color:rgba(255,255,255,.80);line-height:1.72;margin-top:14px;max-width:430px;font-weight:400}
+.hero-trust{display:none;flex-wrap:wrap;gap:8px;margin-top:24px}
+.hero-trust-item{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);border-radius:50px;padding:5px 13px;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.90);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.hero-trust-item svg{flex-shrink:0;opacity:.85}
 /* ─── DESKTOP ─── */
 @media(min-width:768px){
-  .nav-menu{display:block;overflow:visible}
+  /* Nav: single premium row */
+  .nav-menu{display:none}
   .nav-icon-btn.menu-icon{display:none}
   .hamburger{display:none}
-  .hero-text{padding:40px 40px 32px}
-  .hero-text h1{font-size:clamp(2.4rem,4.5vw,3.2rem);letter-spacing:-.03em;}
-  .hero-float{
-    flex-direction:row;align-items:flex-start;
-    margin:32px auto 0;
-    max-width:1100px;padding:0 40px 120px;gap:48px
+  .nav-top{height:64px;padding:0 40px}
+  .nav-desk-links{display:flex}
+  .nav-cta-btn{display:flex}
+  /* Hero: true 2-column fintech layout */
+  .hero{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:0}
+  .hero-text{
+    grid-column:1;padding:64px 32px 64px 72px;
+    display:flex;flex-direction:column;justify-content:center;
+    max-width:none;z-index:1;position:relative
   }
-  .hero-float-inner{flex-direction:row;align-items:flex-start;gap:24px}
-  .promo-card{flex:0.85;min-width:0}
-  .sim-card{flex:1.15;min-width:0}
+  .hero-text h1{font-size:clamp(2.4rem,3vw,3.4rem);letter-spacing:-.03em;max-width:none}
+  .hero-sub{display:block}
+  .hero-trust{display:flex}
+  .hero-float{
+    grid-column:2;display:flex;flex-direction:column;justify-content:center;
+    margin:0;padding:48px 72px 48px 32px;gap:0;z-index:1;position:relative
+  }
+  .promo-card{display:none}
+  .sim-card{width:100%;box-shadow:0 8px 48px rgba(26,42,50,.18);flex:none;border-radius:20px}
+  /* Subtle bg depth: grid texture */
+  .hero::before{
+    content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+    background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+    background-size:64px 64px
+  }
+  .hero-img-fallback::after{
+    background:radial-gradient(ellipse 55% 90% at 75% 50%,rgba(255,255,255,.06) 0%,transparent 100%)
+  }
+  /* Other 768px rules */
   .sim-card-body{display:block}
   .sim-inline{display:none !important}
-  .sim-card-head{
-    display:flex;flex-direction:column;gap:4px;padding:22px 24px
-  }
+  .sim-card-head{display:flex;flex-direction:column;gap:4px;padding:22px 24px}
   .sim-card-head-text{flex:1}
   .project-grid{grid-template-columns:1fr 1fr;max-width:600px}
   .steps{display:grid;grid-template-columns:1fr 1fr}
@@ -1558,7 +1587,9 @@ input[type=range]::-moz-range-thumb{
   .project-section{padding:60px 48px;max-width:1180px;margin:0 auto}
   .project-grid{grid-template-columns:repeat(3,1fr);max-width:900px}
   .sim-page,.wizard,.faq-list,.contact-form-wrap,.legal-content{padding-inline:48px}
-  .hero-float{padding:0 80px}
+  .nav-top{padding:0 56px}
+  .hero-text{padding:80px 40px 80px 120px}
+  .hero-float{padding:64px 120px 64px 40px}
 }
 
 /* ─── PROJECT DETAIL PAGES ─── */
@@ -1963,20 +1994,19 @@ input[type=range]::-moz-range-thumb{
     <a class="nav-logo" href="./" aria-label="Lendovia">
       <img src="logo-dark.png?v=3" alt="Lendovia" width="152" height="33" style="display:block">
     </a>
+    <!-- Desktop links — centered, hidden on mobile -->
+    <div class="nav-desk-links">
+      <a class="nav-desk-link" href="javascript:void(0)" onclick="go('simulator')" data-i18n="nav-sim">Simulateur</a>
+      <a class="nav-desk-link" href="javascript:void(0)" onclick="go('about')" data-i18n="nav-solutions">Nos solutions</a>
+      <a class="nav-desk-link" href="javascript:void(0)" onclick="go('about')" data-i18n="nav-engagement">Notre engagement</a>
+      <a class="nav-desk-link" href="javascript:void(0)" onclick="go('faq')" data-i18n="nav-faq">FAQ</a>
+      <a class="nav-desk-link" href="javascript:void(0)" onclick="go('contact')" data-i18n="nav-contact2">Contact</a>
+    </div>
     <div class="nav-right">
+      <button class="nav-cta-btn" onclick="go('simulator')"><span data-i18n="nav-cta">Simuler →</span></button>
       <div class="nav-icon-btn menu-icon hamburger" id="hb" onclick="toggleDrawer()">
         <span></span><span></span><span></span>
       </div>
-    </div>
-  </div>
-
-  <!-- Desktop menu bar -->
-  <div class="nav-menu">
-    <div class="nav-menu-inner">
-      <a class="nav-menu-link" href="javascript:void(0)" onclick="go('simulator')" data-i18n="nav-sim">Simulateur</a>
-      <a class="nav-menu-link" href="javascript:void(0)" onclick="go('about')" data-i18n="nav-about">Nous découvrir</a>
-      <a class="nav-menu-link" href="javascript:void(0)" onclick="go('contact')" data-i18n="nav-contact">Aide & Contact</a>
-      <a class="nav-menu-link" href="javascript:void(0)" onclick="go('faq')" data-i18n="nav-faq">FAQ</a>
     </div>
   </div>
 </nav>
@@ -2007,6 +2037,25 @@ input[type=range]::-moz-range-thumb{
 
     <div class="hero-text">
       <h1 data-i18n-html="hero-title">Financez vos projets,<br><em>en toute sérénité.</em></h1>
+      <p class="hero-sub" data-i18n="hero-sub">Simulez votre financement en quelques secondes, sans engagement, avec une réponse rapide.</p>
+      <div class="hero-trust">
+        <div class="hero-trust-item">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,8 6,12 14,4"/></svg>
+          <span data-i18n="hero-trust-1">TAEG fixe 3,5 %</span>
+        </div>
+        <div class="hero-trust-item">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l2.5 2"/></svg>
+          <span data-i18n="hero-trust-3">Réponse rapide</span>
+        </div>
+        <div class="hero-trust-item">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="10" height="7" rx="1.5"/><path d="M5.5 7.5V5a2.5 2.5 0 015 0v2.5"/></svg>
+          <span data-i18n="hero-trust-4">Données sécurisées</span>
+        </div>
+        <div class="hero-trust-item">
+          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M5.5 8.5l1.5 1.5L10.5 6"/></svg>
+          <span data-i18n="hero-trust-2">100 % en ligne</span>
+        </div>
+      </div>
     </div>
 
     <!-- FLOATING CARDS -->
@@ -6940,6 +6989,17 @@ sk:{'err-proj':'Vyberte typ projektu.','err-amt-min':'Minimálna suma: 1 000 €
 };
 for(var l in extV){if(T[l])for(var k in extV[l])T[l][k]=extV[l][k];}})();
 
+(function(){var extD={
+fr:{'hero-sub':'Simulez votre financement en quelques secondes, sans engagement, avec une réponse rapide.','hero-trust-1':'TAEG fixe 3,5 %','hero-trust-2':'100 % en ligne','hero-trust-3':'Réponse rapide','hero-trust-4':'Données sécurisées','nav-solutions':'Nos solutions','nav-engagement':'Notre engagement','nav-cta':'Simuler →'},
+en:{'hero-sub':'Simulate your financing in seconds — no commitment, fast response.','hero-trust-1':'Fixed APR 3.5 %','hero-trust-2':'100 % online','hero-trust-3':'Fast response','hero-trust-4':'Secure data','nav-solutions':'Our solutions','nav-engagement':'Our commitment','nav-cta':'Simulate →'},
+de:{'hero-sub':'Simulieren Sie Ihre Finanzierung in wenigen Sekunden — unverbindlich und schnell.','hero-trust-1':'Fester TAEG 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Schnelle Antwort','hero-trust-4':'Sichere Daten','nav-solutions':'Unsere Lösungen','nav-engagement':'Unser Engagement','nav-cta':'Simulieren →'},
+es:{'hero-sub':'Simule su financiación en segundos — sin compromiso y con respuesta rápida.','hero-trust-1':'TAE fijo 3,5 %','hero-trust-2':'100 % en línea','hero-trust-3':'Respuesta rápida','hero-trust-4':'Datos seguros','nav-solutions':'Nuestras soluciones','nav-engagement':'Nuestro compromiso','nav-cta':'Simular →'},
+it:{'hero-sub':'Simuli il finanziamento in pochi secondi — senza impegno, risposta rapida.','hero-trust-1':'TAEG fisso 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Risposta rapida','hero-trust-4':'Dati sicuri','nav-solutions':'Le nostre soluzioni','nav-engagement':'Il nostro impegno','nav-cta':'Simula →'},
+pt:{'hero-sub':'Simule o seu financiamento em segundos — sem compromisso, resposta rápida.','hero-trust-1':'TAEG fixo 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Resposta rápida','hero-trust-4':'Dados seguros','nav-solutions':'As nossas soluções','nav-engagement':'O nosso compromisso','nav-cta':'Simular →'},
+sv:{'hero-sub':'Simulera din finansiering på sekunder — utan åtaganden, snabbt svar.','hero-trust-1':'Fast ränta 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Snabbt svar','hero-trust-4':'Säker data','nav-solutions':'Våra lösningar','nav-engagement':'Vårt åtagande','nav-cta':'Simulera →'},
+fi:{'hero-sub':'Simuloi rahoituksesi sekunneissa — sitoumuksetta, nopeasti.','hero-trust-1':'Kiinteä korko 3,5 %','hero-trust-2':'100 % verkossa','hero-trust-3':'Nopea vastaus','hero-trust-4':'Turvalliset tiedot','nav-solutions':'Ratkaisumme','nav-engagement':'Sitoutumisemme','nav-cta':'Simuloi →'},
+sk:{'hero-sub':'Simulujte financovanie za sekundy — bez záväzkov, rýchla odpoveď.','hero-trust-1':'Pevný RPMN 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Rýchla odpoveď','hero-trust-4':'Bezpečné údaje','nav-solutions':'Naše riešenia','nav-engagement':'Naše záväzky','nav-cta':'Simulovať →'}
+};for(var l in extD){if(T[l])for(var k in extD[l])T[l][k]=extD[l][k];}})();
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
 function applyLang(lang){
