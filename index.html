@@ -517,6 +517,83 @@ img{display:block;max-width:100%}
 .sim-faq-item.open .sim-faq-a{display:block}
 .sim-faq-item.open .sim-faq-arrow{transform:rotate(180deg)}
 
+/* ─── SIM SPLIT LAYOUT & VISUAL PANEL ─── */
+.sim-split-wrap{display:block}
+.sim-split-right{display:block}
+.sim-split-visual{display:none}
+/* Keyframes (loaded globally, used only on desktop via animation rules in @media) */
+@keyframes svpFloat{0%,100%{transform:translateY(0px)}50%{transform:translateY(-10px)}}
+@keyframes svpFloat2{0%,100%{transform:translateY(0px)}50%{transform:translateY(-6px)}}
+@keyframes svpOrb{0%,100%{opacity:.55;transform:translate(-50%,-50%) scale(1)}50%{opacity:.8;transform:translate(-50%,-50%) scale(1.07)}}
+@keyframes svpPulse{0%,100%{opacity:1}50%{opacity:.3}}
+/* SVP component base styles */
+.svp-grid-overlay{
+  position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:54px 54px
+}
+.svp-orb-1{
+  position:absolute;top:50%;left:45%;
+  transform:translate(-50%,-50%);
+  width:360px;height:360px;border-radius:50%;
+  background:radial-gradient(circle,rgba(22,120,113,.44) 0%,rgba(12,59,51,.14) 45%,transparent 70%);
+  filter:blur(54px);pointer-events:none;z-index:0
+}
+.svp-orb-2{
+  position:absolute;top:16%;left:62%;
+  width:190px;height:190px;border-radius:50%;
+  background:radial-gradient(circle,rgba(74,222,128,.14) 0%,transparent 65%);
+  filter:blur(40px);pointer-events:none;z-index:0
+}
+.svp-orb-3{
+  position:absolute;bottom:16%;left:4%;
+  width:170px;height:170px;border-radius:50%;
+  background:radial-gradient(circle,rgba(14,116,144,.18) 0%,transparent 65%);
+  filter:blur(35px);pointer-events:none;z-index:0
+}
+.svp-headline{position:absolute;top:52px;left:40px;right:32px;z-index:2}
+.svp-eyebrow{
+  font-size:.66rem;font-weight:700;letter-spacing:.11em;
+  text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:12px
+}
+.svp-title{
+  font-family:var(--ffs);font-size:1.88rem;font-weight:700;
+  color:white;line-height:1.18;letter-spacing:-.032em
+}
+.svp-title em{color:rgba(255,255,255,.5);font-style:normal}
+.svp-glass-card{
+  position:absolute;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
+  border-radius:16px;padding:15px 20px;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:2
+}
+.svp-g-lbl{
+  font-size:.61rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:rgba(255,255,255,.43);margin-bottom:5px
+}
+.svp-g-val{
+  font-family:var(--ffs);font-size:1.72rem;font-weight:800;
+  color:white;line-height:1;letter-spacing:-.03em
+}
+.svp-g-meta{font-size:.69rem;color:rgba(255,255,255,.5);margin-top:4px;line-height:1.4}
+.svp-badge{
+  position:absolute;display:flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.13);
+  border-radius:50px;padding:7px 14px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:2
+}
+.svp-badge-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;flex-shrink:0}
+.svp-badge-txt{font-size:.72rem;font-weight:600;color:rgba(255,255,255,.86)}
+.svp-separator{position:absolute;left:40px;right:40px;height:1px;background:rgba(255,255,255,.1);z-index:2}
+.svp-stats-row{
+  position:absolute;bottom:36px;left:0;right:0;
+  display:flex;justify-content:center;align-items:center;z-index:2
+}
+.svp-stat-i{display:flex;flex-direction:column;align-items:center;padding:0 20px}
+.svp-stat-v{font-family:var(--ffs);font-size:1.16rem;font-weight:800;color:white}
+.svp-stat-l{font-size:.6rem;color:rgba(255,255,255,.44);margin-top:2px;text-align:center}
+.svp-stat-d{width:1px;height:26px;background:rgba(255,255,255,.14);align-self:center;flex-shrink:0}
+
 /* ─── MICRO-ANIMATIONS ─── */
 .sim-input,.sim-select{
   transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease
@@ -1610,13 +1687,53 @@ input[type=range]::-moz-range-thumb{
   .about-stats{grid-template-columns:repeat(4,1fr)}
   footer{padding:56px 48px 32px}
   .footer-cols{grid-template-columns:2fr 1fr 1fr 1fr}
+  /* ── Simulator split layout ── */
+  .sim-split-wrap{
+    display:grid;grid-template-columns:1fr 1fr;
+    align-items:stretch;min-height:580px
+  }
+  .sim-split-visual{
+    display:block;position:relative;overflow:hidden;
+    background:linear-gradient(158deg,#0c3b33 0%,#0e4a3e 48%,#071a16 100%)
+  }
+  .sim-split-right{display:flex;flex-direction:column}
+  .svp-orb-1{animation:svpOrb 5.5s ease-in-out infinite}
+  .svp-glass-card.svp-cr{top:44%;right:28px;transform:translateY(-50%);animation:svpFloat 4.5s ease-in-out infinite}
+  .svp-glass-card.svp-cs{bottom:120px;left:28px;animation:svpFloat2 5.5s ease-in-out infinite .9s}
+  .svp-badge.svp-bl{top:190px;left:40px;animation:svpFloat 6s ease-in-out infinite 1.6s}
+  .svp-badge-dot{animation:svpPulse 2s ease-in-out infinite}
+  .svp-separator{bottom:102px}
+  /* Right column: override inner elements */
+  .sim-split-right .sim-page-header{padding:28px 32px 22px;flex-shrink:0}
+  .sim-split-right .sim-body{padding:20px 32px 36px;flex:1;background:#f7f9fb;max-width:none;margin:0}
+  .sim-split-right .sim-panel{margin-top:-10px;border-radius:16px}
+  .sim-split-right .sim-panel-section{padding:22px 24px}
+  .sim-split-right .sim-input{height:52px;font-size:.91rem;padding:0 16px;border-radius:11px}
+  .sim-split-right .sim-select{height:52px;font-size:.91rem;padding:0 38px 0 16px;border-radius:11px}
+  .sim-split-right .sim-input-wrap .sim-input{padding-right:52px}
+  .sim-split-right .sim-field-label{font-size:.72rem;color:var(--ink);margin-bottom:9px}
+  .sim-split-right .sim-field-group{margin-bottom:18px}
+  .sim-split-right .sim-btn{
+    height:52px;border-radius:11px;font-size:.95rem;
+    background:linear-gradient(135deg,#125e58 0%,#1a7a72 100%);
+    box-shadow:0 4px 18px rgba(12,59,51,.24);letter-spacing:.01em
+  }
+  .sim-split-right .sim-btn:hover{
+    background:linear-gradient(135deg,#0d4a44 0%,#146158 100%);
+    box-shadow:0 8px 28px rgba(12,59,51,.34);transform:translateY(-2px)
+  }
 }
 @media(min-width:1024px){
   .sim-form-row{flex-wrap:nowrap}
   .section{padding:60px 48px;max-width:1180px;margin:0 auto}
   .project-section{padding:60px 48px;max-width:1180px;margin:0 auto}
   .project-grid{grid-template-columns:repeat(3,1fr);max-width:900px}
-  .sim-page,.wizard,.faq-list,.contact-form-wrap,.legal-content{padding-inline:48px}
+  .wizard,.faq-list,.contact-form-wrap,.legal-content{padding-inline:48px}
+  .sim-page{padding-inline:0}
+  .sim-split-wrap{min-height:640px}
+  .sim-split-right .sim-page-header{padding:32px 40px 26px}
+  .sim-split-right .sim-body{padding:24px 40px 44px}
+  .svp-title{font-size:2.1rem}
   .nav-top{padding:0 56px;height:68px}
   .nav-logo img{height:38px;width:175px}
   .hero-text{padding:80px 40px 80px 120px}
@@ -1627,6 +1744,11 @@ input[type=range]::-moz-range-thumb{
   .hero-text{padding:96px 48px 96px 140px}
   .hero-float{padding:80px 140px 80px 48px}
   .hero-text h1{font-size:clamp(3rem,3.4vw,4rem)}
+  .sim-split-wrap{min-height:680px}
+  .sim-split-right .sim-page-header{padding:36px 48px 28px}
+  .sim-split-right .sim-body{padding:28px 48px 52px}
+  .svp-title{font-size:2.3rem}
+  .svp-g-val{font-size:1.9rem}
 }
 
 /* ─── PROJECT DETAIL PAGES ─── */
@@ -2394,6 +2516,57 @@ input[type=range]::-moz-range-thumb{
      PAGE : SIMULATOR
 ═══════════════════════════════ -->
 <div class="page" id="p-simulator">
+  <div class="sim-split-wrap">
+  <!-- ░ Visual illustration panel (desktop/tablet only) ░ -->
+  <div class="sim-split-visual" aria-hidden="true">
+    <div class="svp-grid-overlay"></div>
+    <div class="svp-orb-1"></div>
+    <div class="svp-orb-2"></div>
+    <div class="svp-orb-3"></div>
+    <!-- Headline -->
+    <div class="svp-headline">
+      <div class="svp-eyebrow" data-i18n="svp-eyebrow">Financement intelligent</div>
+      <div class="svp-title" data-i18n-html="svp-title">Votre projet,<br><em>financé simplement.</em></div>
+    </div>
+    <!-- Floating card: rate -->
+    <div class="svp-glass-card svp-cr">
+      <div class="svp-g-lbl" data-i18n="svp-taeg-lbl">TAEG fixe garanti</div>
+      <div class="svp-g-val">3,5 %</div>
+      <div class="svp-g-meta" data-i18n="svp-taeg-sub">Taux sans surprise</div>
+    </div>
+    <!-- Floating card: satisfaction -->
+    <div class="svp-glass-card svp-cs">
+      <div class="svp-g-lbl" data-i18n="svp-satis-lbl">Satisfaction client</div>
+      <div class="svp-g-val">98 %</div>
+      <div class="svp-g-meta" data-i18n="svp-satis-sub">+50 000 clients financés</div>
+    </div>
+    <!-- Live badge -->
+    <div class="svp-badge svp-bl">
+      <div class="svp-badge-dot"></div>
+      <span class="svp-badge-txt" data-i18n="svp-live">Disponible maintenant</span>
+    </div>
+    <!-- Separator -->
+    <div class="svp-separator"></div>
+    <!-- Bottom stats -->
+    <div class="svp-stats-row">
+      <div class="svp-stat-i">
+        <div class="svp-stat-v">24h</div>
+        <div class="svp-stat-l" data-i18n="svp-stat-rep">réponse garantie</div>
+      </div>
+      <div class="svp-stat-d"></div>
+      <div class="svp-stat-i">
+        <div class="svp-stat-v">100 %</div>
+        <div class="svp-stat-l" data-i18n="svp-stat-online">en ligne</div>
+      </div>
+      <div class="svp-stat-d"></div>
+      <div class="svp-stat-i">
+        <div class="svp-stat-v">0 €</div>
+        <div class="svp-stat-l" data-i18n="svp-stat-fees">frais cachés</div>
+      </div>
+    </div>
+  </div><!-- /sim-split-visual -->
+  <!-- ░ Form side ░ -->
+  <div class="sim-split-right">
   <div class="sim-page-header">
     <div class="sim-page-header-inner">
       <div class="label" data-i18n="sim-page-label">Outil de calcul</div>
@@ -2526,7 +2699,9 @@ input[type=range]::-moz-range-thumb{
       </div>
 
     </div>
-  </div>
+  </div><!-- /sim-body -->
+  </div><!-- /sim-split-right -->
+  </div><!-- /sim-split-wrap -->
 
 
   <!-- STEP 3 : Résultats style Sofinco -->
@@ -7027,15 +7202,15 @@ sk:{'err-proj':'Vyberte typ projektu.','err-amt-min':'Minimálna suma: 1 000 €
 for(var l in extV){if(T[l])for(var k in extV[l])T[l][k]=extV[l][k];}})();
 
 (function(){var extD={
-fr:{'hero-sub':'Simulez votre financement en quelques secondes, sans engagement, avec une réponse rapide.','hero-trust-1':'TAEG fixe 3,5 %','hero-trust-2':'100 % en ligne','hero-trust-3':'Réponse rapide','hero-trust-4':'Données sécurisées','nav-solutions':'Nos solutions','nav-engagement':'Notre engagement','nav-cta':'Simuler →'},
-en:{'hero-sub':'Simulate your financing in seconds — no commitment, fast response.','hero-trust-1':'Fixed APR 3.5 %','hero-trust-2':'100 % online','hero-trust-3':'Fast response','hero-trust-4':'Secure data','nav-solutions':'Our solutions','nav-engagement':'Our commitment','nav-cta':'Simulate →'},
-de:{'hero-sub':'Simulieren Sie Ihre Finanzierung in wenigen Sekunden — unverbindlich und schnell.','hero-trust-1':'Fester TAEG 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Schnelle Antwort','hero-trust-4':'Sichere Daten','nav-solutions':'Unsere Lösungen','nav-engagement':'Unser Engagement','nav-cta':'Simulieren →'},
-es:{'hero-sub':'Simule su financiación en segundos — sin compromiso y con respuesta rápida.','hero-trust-1':'TAE fijo 3,5 %','hero-trust-2':'100 % en línea','hero-trust-3':'Respuesta rápida','hero-trust-4':'Datos seguros','nav-solutions':'Nuestras soluciones','nav-engagement':'Nuestro compromiso','nav-cta':'Simular →'},
-it:{'hero-sub':'Simuli il finanziamento in pochi secondi — senza impegno, risposta rapida.','hero-trust-1':'TAEG fisso 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Risposta rapida','hero-trust-4':'Dati sicuri','nav-solutions':'Le nostre soluzioni','nav-engagement':'Il nostro impegno','nav-cta':'Simula →'},
-pt:{'hero-sub':'Simule o seu financiamento em segundos — sem compromisso, resposta rápida.','hero-trust-1':'TAEG fixo 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Resposta rápida','hero-trust-4':'Dados seguros','nav-solutions':'As nossas soluções','nav-engagement':'O nosso compromisso','nav-cta':'Simular →'},
-sv:{'hero-sub':'Simulera din finansiering på sekunder — utan åtaganden, snabbt svar.','hero-trust-1':'Fast ränta 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Snabbt svar','hero-trust-4':'Säker data','nav-solutions':'Våra lösningar','nav-engagement':'Vårt åtagande','nav-cta':'Simulera →'},
-fi:{'hero-sub':'Simuloi rahoituksesi sekunneissa — sitoumuksetta, nopeasti.','hero-trust-1':'Kiinteä korko 3,5 %','hero-trust-2':'100 % verkossa','hero-trust-3':'Nopea vastaus','hero-trust-4':'Turvalliset tiedot','nav-solutions':'Ratkaisumme','nav-engagement':'Sitoutumisemme','nav-cta':'Simuloi →'},
-sk:{'hero-sub':'Simulujte financovanie za sekundy — bez záväzkov, rýchla odpoveď.','hero-trust-1':'Pevný RPMN 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Rýchla odpoveď','hero-trust-4':'Bezpečné údaje','nav-solutions':'Naše riešenia','nav-engagement':'Naše záväzky','nav-cta':'Simulovať →'}
+fr:{'hero-sub':'Simulez votre financement en quelques secondes, sans engagement, avec une réponse rapide.','hero-trust-1':'TAEG fixe 3,5 %','hero-trust-2':'100 % en ligne','hero-trust-3':'Réponse rapide','hero-trust-4':'Données sécurisées','nav-solutions':'Nos solutions','nav-engagement':'Notre engagement','nav-cta':'Simuler →','svp-eyebrow':'Financement intelligent','svp-title':'Votre projet,<br><em>financé simplement.</em>','svp-taeg-lbl':'TAEG fixe garanti','svp-taeg-sub':'Taux sans surprise','svp-satis-lbl':'Satisfaction client','svp-satis-sub':'+50 000 clients financés','svp-live':'Disponible maintenant','svp-stat-rep':'réponse garantie','svp-stat-online':'en ligne','svp-stat-fees':'frais cachés'},
+en:{'hero-sub':'Simulate your financing in seconds — no commitment, fast response.','hero-trust-1':'Fixed APR 3.5 %','hero-trust-2':'100 % online','hero-trust-3':'Fast response','hero-trust-4':'Secure data','nav-solutions':'Our solutions','nav-engagement':'Our commitment','nav-cta':'Simulate →','svp-eyebrow':'Smart financing','svp-title':'Your project,<br><em>funded simply.</em>','svp-taeg-lbl':'Guaranteed fixed APR','svp-taeg-sub':'No surprise rate','svp-satis-lbl':'Client satisfaction','svp-satis-sub':'+50 000 clients financed','svp-live':'Available now','svp-stat-rep':'guaranteed reply','svp-stat-online':'online','svp-stat-fees':'hidden fees'},
+de:{'hero-sub':'Simulieren Sie Ihre Finanzierung in wenigen Sekunden — unverbindlich und schnell.','hero-trust-1':'Fester TAEG 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Schnelle Antwort','hero-trust-4':'Sichere Daten','nav-solutions':'Unsere Lösungen','nav-engagement':'Unser Engagement','nav-cta':'Simulieren →','svp-eyebrow':'Intelligente Finanzierung','svp-title':'Ihr Projekt,<br><em>einfach finanziert.</em>','svp-taeg-lbl':'Garantierter TAEG','svp-taeg-sub':'Kein Überraschungszins','svp-satis-lbl':'Kundenzufriedenheit','svp-satis-sub':'+50 000 finanzierte Kunden','svp-live':'Jetzt verfügbar','svp-stat-rep':'Antwort garantiert','svp-stat-online':'online','svp-stat-fees':'versteckte Gebühren'},
+es:{'hero-sub':'Simule su financiación en segundos — sin compromiso y con respuesta rápida.','hero-trust-1':'TAE fijo 3,5 %','hero-trust-2':'100 % en línea','hero-trust-3':'Respuesta rápida','hero-trust-4':'Datos seguros','nav-solutions':'Nuestras soluciones','nav-engagement':'Nuestro compromiso','nav-cta':'Simular →','svp-eyebrow':'Financiación inteligente','svp-title':'Tu proyecto,<br><em>financiado fácilmente.</em>','svp-taeg-lbl':'TAE fijo garantizado','svp-taeg-sub':'Sin sorpresas','svp-satis-lbl':'Satisfacción del cliente','svp-satis-sub':'+50 000 clientes financiados','svp-live':'Disponible ahora','svp-stat-rep':'respuesta garantizada','svp-stat-online':'en línea','svp-stat-fees':'cargos ocultos'},
+it:{'hero-sub':'Simuli il finanziamento in pochi secondi — senza impegno, risposta rapida.','hero-trust-1':'TAEG fisso 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Risposta rapida','hero-trust-4':'Dati sicuri','nav-solutions':'Le nostre soluzioni','nav-engagement':'Il nostro impegno','nav-cta':'Simula →','svp-eyebrow':'Finanziamento intelligente','svp-title':'Il tuo progetto,<br><em>finanziato semplicemente.</em>','svp-taeg-lbl':'TAEG fisso garantito','svp-taeg-sub':'Nessuna sorpresa','svp-satis-lbl':'Soddisfazione clienti','svp-satis-sub':'+50 000 clienti finanziati','svp-live':'Disponibile ora','svp-stat-rep':'risposta garantita','svp-stat-online':'online','svp-stat-fees':'costi nascosti'},
+pt:{'hero-sub':'Simule o seu financiamento em segundos — sem compromisso, resposta rápida.','hero-trust-1':'TAEG fixo 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Resposta rápida','hero-trust-4':'Dados seguros','nav-solutions':'As nossas soluções','nav-engagement':'O nosso compromisso','nav-cta':'Simular →','svp-eyebrow':'Financiamento inteligente','svp-title':'O seu projeto,<br><em>financiado simplesmente.</em>','svp-taeg-lbl':'TAEG fixo garantido','svp-taeg-sub':'Sem surpresas','svp-satis-lbl':'Satisfação do cliente','svp-satis-sub':'+50 000 clientes financiados','svp-live':'Disponível agora','svp-stat-rep':'resposta garantida','svp-stat-online':'online','svp-stat-fees':'taxas ocultas'},
+sv:{'hero-sub':'Simulera din finansiering på sekunder — utan åtaganden, snabbt svar.','hero-trust-1':'Fast ränta 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Snabbt svar','hero-trust-4':'Säker data','nav-solutions':'Våra lösningar','nav-engagement':'Vårt åtagande','nav-cta':'Simulera →','svp-eyebrow':'Smart finansiering','svp-title':'Ditt projekt,<br><em>finansierat enkelt.</em>','svp-taeg-lbl':'Garanterad fast ränta','svp-taeg-sub':'Inga överraskningar','svp-satis-lbl':'Kundnöjdhet','svp-satis-sub':'+50 000 finansierade kunder','svp-live':'Tillgänglig nu','svp-stat-rep':'svar garanterat','svp-stat-online':'online','svp-stat-fees':'dolda avgifter'},
+fi:{'hero-sub':'Simuloi rahoituksesi sekunneissa — sitoumuksetta, nopeasti.','hero-trust-1':'Kiinteä korko 3,5 %','hero-trust-2':'100 % verkossa','hero-trust-3':'Nopea vastaus','hero-trust-4':'Turvalliset tiedot','nav-solutions':'Ratkaisumme','nav-engagement':'Sitoutumisemme','nav-cta':'Simuloi →','svp-eyebrow':'Älykäs rahoitus','svp-title':'Projektisi,<br><em>rahoitettu yksinkertaisesti.</em>','svp-taeg-lbl':'Taattu kiinteä korko','svp-taeg-sub':'Ei yllätyksiä','svp-satis-lbl':'Asiakastyytyväisyys','svp-satis-sub':'+50 000 rahoitettua asiakasta','svp-live':'Saatavilla nyt','svp-stat-rep':'vastaus taattu','svp-stat-online':'verkossa','svp-stat-fees':'piilokulut'},
+sk:{'hero-sub':'Simulujte financovanie za sekundy — bez záväzkov, rýchla odpoveď.','hero-trust-1':'Pevný RPMN 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Rýchla odpoveď','hero-trust-4':'Bezpečné údaje','nav-solutions':'Naše riešenia','nav-engagement':'Naše záväzky','nav-cta':'Simulovať →','svp-eyebrow':'Inteligentné financovanie','svp-title':'Váš projekt,<br><em>financovaný jednoducho.</em>','svp-taeg-lbl':'Garantovaný pevný RPMN','svp-taeg-sub':'Bez prekvapení','svp-satis-lbl':'Spokojnosť klientov','svp-satis-sub':'+50 000 financovaných klientov','svp-live':'Dostupné teraz','svp-stat-rep':'odpoveď garantovaná','svp-stat-online':'online','svp-stat-fees':'skryté poplatky'}
 };for(var l in extD){if(T[l])for(var k in extD[l])T[l][k]=extD[l][k];}})();
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
