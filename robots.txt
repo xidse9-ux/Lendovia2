@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /fix_i18n.py
+
+Sitemap: https://lendovia.eu/sitemap.xml

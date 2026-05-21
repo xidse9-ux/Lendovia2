@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- Page principale avec toutes les versions linguistiques -->
+  <url>
+    <loc>https://lendovia.eu/</loc>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lendovia.eu/"/>
+    <xhtml:link rel="alternate" hreflang="fr"        href="https://lendovia.eu/#fr"/>
+    <xhtml:link rel="alternate" hreflang="en"        href="https://lendovia.eu/#en"/>
+    <xhtml:link rel="alternate" hreflang="de"        href="https://lendovia.eu/#de"/>
+    <xhtml:link rel="alternate" hreflang="es"        href="https://lendovia.eu/#es"/>
+    <xhtml:link rel="alternate" hreflang="it"        href="https://lendovia.eu/#it"/>
+    <xhtml:link rel="alternate" hreflang="pt"        href="https://lendovia.eu/#pt"/>
+    <xhtml:link rel="alternate" hreflang="sv"        href="https://lendovia.eu/#sv"/>
+    <xhtml:link rel="alternate" hreflang="fi"        href="https://lendovia.eu/#fi"/>
+    <xhtml:link rel="alternate" hreflang="sk"        href="https://lendovia.eu/#sk"/>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Simulateur -->
+  <url>
+    <loc>https://lendovia.eu/#fr/simulation</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lendovia.eu/#fr/simulation"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lendovia.eu/#en/simulation"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lendovia.eu/#de/simulation"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lendovia.eu/#es/simulation"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://lendovia.eu/#it/simulation"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://lendovia.eu/#pt/simulation"/>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://lendovia.eu/#sv/simulation"/>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://lendovia.eu/#fi/simulation"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://lendovia.eu/#sk/simulation"/>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Immobilier -->
+  <url>
+    <loc>https://lendovia.eu/#fr/immobilier</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lendovia.eu/#fr/immobilier"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lendovia.eu/#en/immobilier"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lendovia.eu/#de/immobilier"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lendovia.eu/#es/immobilier"/>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- FAQ -->
+  <url>
+    <loc>https://lendovia.eu/#fr/faq</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lendovia.eu/#fr/faq"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lendovia.eu/#en/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lendovia.eu/#de/faq"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lendovia.eu/#es/faq"/>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- Contact -->
+  <url>
+    <loc>https://lendovia.eu/#fr/contact</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://lendovia.eu/#fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lendovia.eu/#en/contact"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://lendovia.eu/#de/contact"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://lendovia.eu/#es/contact"/>
+    <lastmod>2026-05-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+</urlset>
