@@ -2295,7 +2295,7 @@ input[type=range]::-moz-range-thumb{
               <span data-i18n="lbl-duree-remboursement">Durée de remboursement</span>
             </div>
             <div class="sim-input-wrap">
-              <input class="sim-input" type="number" id="simFormDur" placeholder="Ex : 12" min="6" max="300" autocomplete="off">
+              <input class="sim-input" type="number" id="simFormDur" placeholder="Ex : 6 — 300" min="6" max="300" autocomplete="off">
               <span class="sim-input-suffix" data-i18n="lbl-mois">mois</span>
             </div>
           </div>
@@ -2442,7 +2442,7 @@ input[type=range]::-moz-range-thumb{
         </div>
       </div>
       <div class="wizard-nav">
-        <button class="btn-back" onclick="go('home')" data-i18n="btn-retour">Retour</button>
+        <button class="btn-back" onclick="goBack()" data-i18n="btn-retour">Retour</button>
         <button class="btn-next" id="btnNext1" onclick="wNext(2)" disabled data-i18n="btn-suivant">Suivant</button>
       </div>
     </div>
@@ -5416,8 +5416,11 @@ function getActivePage(){
   return'home';
 }
 
+var prevPage='home';
 function go(id,push){
   if(push===undefined)push=true;
+  var cur=getActivePage();
+  if(cur!==id)prevPage=cur;
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
   var el=document.getElementById(PAGES[id]);
   if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
@@ -5425,6 +5428,7 @@ function go(id,push){
   if(id!=='simulator'){var s=document.getElementById('sim3StickyCta');if(s)s.style.display='none';}
   if(push)history.pushState({page:id,lang:currentLang},'',buildURL(currentLang,id));
 }
+function goBack(){go(prevPage||'home');}
 
 window.addEventListener('popstate',function(e){
   var id=(e.state&&e.state.page)||'home';
@@ -6868,7 +6872,8 @@ document.addEventListener('click',function(){
   var parts=hash.split('/');
   var hashLang=(_SUPPORTED_LANGS.indexOf(parts[0])!==-1)?parts[0]:null;
   var hashSlug=parts.length>1?parts[1]:null;
-  var pageId=(hashSlug&&_SLUG_PAGES[hashSlug])?_SLUG_PAGES[hashSlug]:'home';
+  var rawId=(hashSlug&&_SLUG_PAGES[hashSlug])?_SLUG_PAGES[hashSlug]:'home';
+  var pageId=rawId==='sim-result'?'home':rawId;
 
   /* 2. Detect language (hash first, then localStorage, then navigator) */
   var saved;try{saved=localStorage.getItem('lendovia_lang');}catch(e){}
