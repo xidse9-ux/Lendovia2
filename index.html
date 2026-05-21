@@ -1537,12 +1537,6 @@ input[type=range]::-moz-range-thumb{
 .hero-trust-item{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);border-radius:50px;padding:5px 13px;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.90);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .2s ease,background .2s ease,border-color .2s ease;cursor:default}
 .hero-trust-item:hover{transform:translateY(-1px);background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.28)}
 .hero-trust-item svg{flex-shrink:0;opacity:.85}
-/* Hero desktop stats bar — hidden on mobile */
-.hero-desk-stats{display:none}
-.hero-stat-item{display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 22px}
-.hero-stat-val{font-family:var(--ffs);font-size:1.45rem;font-weight:800;color:var(--white);letter-spacing:-.03em;line-height:1}
-.hero-stat-label{font-size:.58rem;font-weight:500;color:rgba(255,255,255,.58);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
-.hero-stat-sep{width:1px;height:34px;background:rgba(255,255,255,.15);flex-shrink:0}
 /* ─── DESKTOP ─── */
 @keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @media(min-width:768px){
@@ -1570,13 +1564,6 @@ input[type=range]::-moz-range-thumb{
   }
   .hero-sub{display:block;font-size:.98rem;line-height:1.74;margin-top:18px;max-width:460px}
   .hero-trust{display:flex;margin-top:24px}
-  .hero-desk-stats{
-    display:flex;align-items:center;gap:0;
-    background:rgba(255,255,255,.08);
-    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-    border:1px solid rgba(255,255,255,.14);border-radius:16px;
-    padding:14px 0;margin-top:28px;width:fit-content
-  }
   .hero-float{
     grid-column:2;display:flex;flex-direction:column;justify-content:center;
     margin:0;padding:48px 72px 48px 32px;gap:0;z-index:1;position:relative;
@@ -2130,22 +2117,6 @@ input[type=range]::-moz-range-thumb{
         <div class="hero-trust-item">
           <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M5.5 8.5l1.5 1.5L10.5 6"/></svg>
           <span data-i18n="hero-trust-2">100 % en ligne</span>
-        </div>
-      </div>
-      <div class="hero-desk-stats">
-        <div class="hero-stat-item">
-          <span class="hero-stat-val" data-i18n="stat-taeg">3,5 %</span>
-          <span class="hero-stat-label" data-i18n="stat-taeg-lbl">TAEG fixe</span>
-        </div>
-        <div class="hero-stat-sep"></div>
-        <div class="hero-stat-item">
-          <span class="hero-stat-val" data-i18n="stat-delay">48 h</span>
-          <span class="hero-stat-label" data-i18n="stat-delay-lbl">Réponse garantie</span>
-        </div>
-        <div class="hero-stat-sep"></div>
-        <div class="hero-stat-item">
-          <span class="hero-stat-val" data-i18n="stat-projects">12 000+</span>
-          <span class="hero-stat-label" data-i18n="stat-projects-lbl">Projets financés</span>
         </div>
       </div>
     </div>
