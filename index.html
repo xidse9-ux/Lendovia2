@@ -517,6 +517,61 @@ img{display:block;max-width:100%}
 .sim-faq-item.open .sim-faq-a{display:block}
 .sim-faq-item.open .sim-faq-arrow{transform:rotate(180deg)}
 
+/* ─── SIM DESKTOP LAYOUT & SIDE INFO ─── */
+.sim-desk-layout{display:block}
+.sim-side-info{display:none}
+.ssi-rate-card{
+  background:linear-gradient(140deg,#0c3b33 0%,#186660 100%);
+  border-radius:16px;padding:22px 20px;color:white;position:relative;overflow:hidden
+}
+.ssi-rate-card::before{
+  content:'';position:absolute;right:-28px;top:-28px;
+  width:110px;height:110px;border-radius:50%;
+  background:rgba(255,255,255,.07);pointer-events:none
+}
+.ssi-rate-eyebrow{
+  font-size:.67rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:6px
+}
+.ssi-rate-num{
+  font-family:var(--ffs);font-size:2.6rem;font-weight:800;
+  color:white;line-height:1;margin-bottom:4px;letter-spacing:-.03em
+}
+.ssi-rate-label{font-size:.76rem;color:rgba(255,255,255,.68);line-height:1.5}
+.ssi-stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.ssi-stat-item{
+  background:white;border:1px solid var(--border);border-radius:12px;
+  padding:14px 8px;text-align:center;
+  box-shadow:0 1px 4px rgba(26,42,50,.06)
+}
+.ssi-stat-val{
+  font-family:var(--ffs);font-size:1.1rem;font-weight:800;
+  color:var(--teal);line-height:1.1;margin-bottom:3px
+}
+.ssi-stat-lbl{font-size:.63rem;color:var(--slate);line-height:1.3}
+.ssi-features-card{
+  background:white;border:1px solid var(--border);border-radius:16px;
+  padding:20px;box-shadow:0 2px 12px rgba(26,42,50,.06)
+}
+.ssi-features-title{
+  font-size:.68rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:16px
+}
+.ssi-feature{
+  display:flex;align-items:flex-start;gap:11px;
+  padding:10px 0;border-bottom:1px solid rgba(224,233,241,.7)
+}
+.ssi-feature:last-child{border-bottom:none;padding-bottom:0}
+.ssi-feature:first-child{padding-top:0}
+.ssi-feat-icon{
+  width:30px;height:30px;border-radius:8px;background:var(--teal-l);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--teal);flex-shrink:0
+}
+.ssi-feat-text{display:flex;flex-direction:column;gap:2px}
+.ssi-feat-text strong{font-size:.79rem;font-weight:600;color:var(--ink)}
+.ssi-feat-text span{font-size:.71rem;color:var(--slate);line-height:1.4}
+
 /* ─── MICRO-ANIMATIONS ─── */
 .sim-input,.sim-select{
   transition:border-color .2s ease,box-shadow .2s ease,transform .15s ease
@@ -1610,13 +1665,52 @@ input[type=range]::-moz-range-thumb{
   .about-stats{grid-template-columns:repeat(4,1fr)}
   footer{padding:56px 48px 32px}
   .footer-cols{grid-template-columns:2fr 1fr 1fr 1fr}
+  /* ── Simulator desktop ── */
+  .sim-page-header{padding:26px 48px 20px}
+  .sim-page-header-inner{max-width:1100px}
+  .sim-page-header h1{font-size:1.6rem;margin-bottom:3px}
+  .sim-page-header p{font-size:.84rem}
+  .sim-stepper{margin-top:18px;max-width:400px}
+  .sim-step-dot{width:30px;height:30px;font-size:.77rem}
+  .sim-step.sim-step-active .sim-step-dot{box-shadow:0 0 0 4px rgba(255,255,255,.22)}
+  .sim-step-label{font-size:.63rem}
+  .sim-step-line{margin-top:14px}
+  .sim-desk-layout{
+    display:grid;grid-template-columns:1fr 288px;gap:22px;
+    max-width:1100px;margin:0 auto;padding:26px 24px 64px;align-items:start
+  }
+  .sim-side-info{display:flex;flex-direction:column;gap:13px;position:sticky;top:90px}
+  .sim-body{padding:0;max-width:none;margin:0}
+  .sim-panel{margin-top:0}
+  .sim-input{height:54px;font-size:.92rem;padding:0 16px;border-radius:12px}
+  .sim-select{height:54px;font-size:.92rem;padding:0 40px 0 16px;border-radius:12px}
+  .sim-input-wrap .sim-input{padding-right:54px}
+  .sim-input-suffix{right:16px;font-size:.82rem}
+  .sim-field-group{margin-bottom:20px}
+  .sim-field-label{font-size:.73rem;color:var(--ink);margin-bottom:10px}
+  .sim-panel-section{padding:24px 28px}
+  .sim-reassurance{grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .sim-reas-item{border-radius:12px;padding:12px 10px;font-size:.68rem}
+  .sim-btn{
+    height:54px;border-radius:12px;font-size:.96rem;
+    background:linear-gradient(135deg,#125e58 0%,#1a7a72 100%);
+    box-shadow:0 4px 20px rgba(12,59,51,.26);letter-spacing:.01em
+  }
+  .sim-btn:hover{
+    background:linear-gradient(135deg,#0d4a44 0%,#146158 100%);
+    box-shadow:0 8px 32px rgba(12,59,51,.36);transform:translateY(-2px)
+  }
 }
 @media(min-width:1024px){
   .sim-form-row{flex-wrap:nowrap}
   .section{padding:60px 48px;max-width:1180px;margin:0 auto}
   .project-section{padding:60px 48px;max-width:1180px;margin:0 auto}
   .project-grid{grid-template-columns:repeat(3,1fr);max-width:900px}
-  .sim-page,.wizard,.faq-list,.contact-form-wrap,.legal-content{padding-inline:48px}
+  .wizard,.faq-list,.contact-form-wrap,.legal-content{padding-inline:48px}
+  .sim-page{padding-inline:0}
+  .sim-desk-layout{padding-inline:48px;grid-template-columns:1fr 300px;gap:28px}
+  .sim-page-header{padding:26px 56px 20px}
+  .sim-page-header-inner{max-width:none}
   .nav-top{padding:0 56px;height:68px}
   .nav-logo img{height:38px;width:175px}
   .hero-text{padding:80px 40px 80px 120px}
@@ -1627,6 +1721,8 @@ input[type=range]::-moz-range-thumb{
   .hero-text{padding:96px 48px 96px 140px}
   .hero-float{padding:80px 140px 80px 48px}
   .hero-text h1{font-size:clamp(3rem,3.4vw,4rem)}
+  .sim-desk-layout{padding-inline:72px;grid-template-columns:1fr 320px;gap:32px}
+  .sim-page-header{padding:26px 72px 20px}
 }
 
 /* ─── PROJECT DETAIL PAGES ─── */
@@ -2423,6 +2519,7 @@ input[type=range]::-moz-range-thumb{
       </div>
     </div>
   </div>
+  <div class="sim-desk-layout">
   <div class="sim-body">
     <div class="sim-panel" id="simPanel">
 
@@ -2526,7 +2623,51 @@ input[type=range]::-moz-range-thumb{
       </div>
 
     </div>
-  </div>
+  </div><!-- /sim-body -->
+  <aside class="sim-side-info" aria-hidden="true">
+    <!-- Rate highlight -->
+    <div class="ssi-rate-card">
+      <div class="ssi-rate-eyebrow" data-i18n="ssi-taux-garanti">Taux garanti</div>
+      <div class="ssi-rate-num">3,5 %</div>
+      <div class="ssi-rate-label" data-i18n="ssi-taux-sub">TAEG fixe, sans surprise</div>
+    </div>
+    <!-- Key stats -->
+    <div class="ssi-stats-grid">
+      <div class="ssi-stat-item">
+        <div class="ssi-stat-val">50 000+</div>
+        <div class="ssi-stat-lbl" data-i18n="ssi-stat-clients">clients financés</div>
+      </div>
+      <div class="ssi-stat-item">
+        <div class="ssi-stat-val">98 %</div>
+        <div class="ssi-stat-lbl" data-i18n="ssi-stat-satis">satisfaction</div>
+      </div>
+      <div class="ssi-stat-item">
+        <div class="ssi-stat-val">24h</div>
+        <div class="ssi-stat-lbl" data-i18n="ssi-stat-rep">réponse garantie</div>
+      </div>
+    </div>
+    <!-- Trust features -->
+    <div class="ssi-features-card">
+      <div class="ssi-features-title" data-i18n="ssi-why">Pourquoi Lendovia ?</div>
+      <div class="ssi-feature">
+        <div class="ssi-feat-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <div class="ssi-feat-text"><strong data-i18n="ssi-f1-title">Sans engagement</strong><span data-i18n="ssi-f1-sub">Simulez librement, sans obligation</span></div>
+      </div>
+      <div class="ssi-feature">
+        <div class="ssi-feat-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div class="ssi-feat-text"><strong data-i18n="ssi-f2-title">Données sécurisées</strong><span data-i18n="ssi-f2-sub">Chiffrement SSL, conforme RGPD</span></div>
+      </div>
+      <div class="ssi-feature">
+        <div class="ssi-feat-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div class="ssi-feat-text"><strong data-i18n="ssi-f3-title">Réponse rapide</strong><span data-i18n="ssi-f3-sub">Décision sous 24h ouvrées</span></div>
+      </div>
+      <div class="ssi-feature">
+        <div class="ssi-feat-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div class="ssi-feat-text"><strong data-i18n="ssi-f4-title">100 % en ligne</strong><span data-i18n="ssi-f4-sub">De la simulation à la signature</span></div>
+      </div>
+    </div>
+  </aside>
+  </div><!-- /sim-desk-layout -->
 
 
   <!-- STEP 3 : Résultats style Sofinco -->
@@ -7027,15 +7168,15 @@ sk:{'err-proj':'Vyberte typ projektu.','err-amt-min':'Minimálna suma: 1 000 €
 for(var l in extV){if(T[l])for(var k in extV[l])T[l][k]=extV[l][k];}})();
 
 (function(){var extD={
-fr:{'hero-sub':'Simulez votre financement en quelques secondes, sans engagement, avec une réponse rapide.','hero-trust-1':'TAEG fixe 3,5 %','hero-trust-2':'100 % en ligne','hero-trust-3':'Réponse rapide','hero-trust-4':'Données sécurisées','nav-solutions':'Nos solutions','nav-engagement':'Notre engagement','nav-cta':'Simuler →'},
-en:{'hero-sub':'Simulate your financing in seconds — no commitment, fast response.','hero-trust-1':'Fixed APR 3.5 %','hero-trust-2':'100 % online','hero-trust-3':'Fast response','hero-trust-4':'Secure data','nav-solutions':'Our solutions','nav-engagement':'Our commitment','nav-cta':'Simulate →'},
-de:{'hero-sub':'Simulieren Sie Ihre Finanzierung in wenigen Sekunden — unverbindlich und schnell.','hero-trust-1':'Fester TAEG 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Schnelle Antwort','hero-trust-4':'Sichere Daten','nav-solutions':'Unsere Lösungen','nav-engagement':'Unser Engagement','nav-cta':'Simulieren →'},
-es:{'hero-sub':'Simule su financiación en segundos — sin compromiso y con respuesta rápida.','hero-trust-1':'TAE fijo 3,5 %','hero-trust-2':'100 % en línea','hero-trust-3':'Respuesta rápida','hero-trust-4':'Datos seguros','nav-solutions':'Nuestras soluciones','nav-engagement':'Nuestro compromiso','nav-cta':'Simular →'},
-it:{'hero-sub':'Simuli il finanziamento in pochi secondi — senza impegno, risposta rapida.','hero-trust-1':'TAEG fisso 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Risposta rapida','hero-trust-4':'Dati sicuri','nav-solutions':'Le nostre soluzioni','nav-engagement':'Il nostro impegno','nav-cta':'Simula →'},
-pt:{'hero-sub':'Simule o seu financiamento em segundos — sem compromisso, resposta rápida.','hero-trust-1':'TAEG fixo 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Resposta rápida','hero-trust-4':'Dados seguros','nav-solutions':'As nossas soluções','nav-engagement':'O nosso compromisso','nav-cta':'Simular →'},
-sv:{'hero-sub':'Simulera din finansiering på sekunder — utan åtaganden, snabbt svar.','hero-trust-1':'Fast ränta 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Snabbt svar','hero-trust-4':'Säker data','nav-solutions':'Våra lösningar','nav-engagement':'Vårt åtagande','nav-cta':'Simulera →'},
-fi:{'hero-sub':'Simuloi rahoituksesi sekunneissa — sitoumuksetta, nopeasti.','hero-trust-1':'Kiinteä korko 3,5 %','hero-trust-2':'100 % verkossa','hero-trust-3':'Nopea vastaus','hero-trust-4':'Turvalliset tiedot','nav-solutions':'Ratkaisumme','nav-engagement':'Sitoutumisemme','nav-cta':'Simuloi →'},
-sk:{'hero-sub':'Simulujte financovanie za sekundy — bez záväzkov, rýchla odpoveď.','hero-trust-1':'Pevný RPMN 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Rýchla odpoveď','hero-trust-4':'Bezpečné údaje','nav-solutions':'Naše riešenia','nav-engagement':'Naše záväzky','nav-cta':'Simulovať →'}
+fr:{'hero-sub':'Simulez votre financement en quelques secondes, sans engagement, avec une réponse rapide.','hero-trust-1':'TAEG fixe 3,5 %','hero-trust-2':'100 % en ligne','hero-trust-3':'Réponse rapide','hero-trust-4':'Données sécurisées','nav-solutions':'Nos solutions','nav-engagement':'Notre engagement','nav-cta':'Simuler →','ssi-taux-garanti':'Taux garanti','ssi-taux-sub':'TAEG fixe, sans surprise','ssi-stat-clients':'clients financés','ssi-stat-satis':'satisfaction','ssi-stat-rep':'réponse garantie','ssi-why':'Pourquoi Lendovia ?','ssi-f1-title':'Sans engagement','ssi-f1-sub':'Simulez librement, sans obligation','ssi-f2-title':'Données sécurisées','ssi-f2-sub':'Chiffrement SSL, conforme RGPD','ssi-f3-title':'Réponse rapide','ssi-f3-sub':'Décision sous 24h ouvrées','ssi-f4-title':'100 % en ligne','ssi-f4-sub':'De la simulation à la signature'},
+en:{'hero-sub':'Simulate your financing in seconds — no commitment, fast response.','hero-trust-1':'Fixed APR 3.5 %','hero-trust-2':'100 % online','hero-trust-3':'Fast response','hero-trust-4':'Secure data','nav-solutions':'Our solutions','nav-engagement':'Our commitment','nav-cta':'Simulate →','ssi-taux-garanti':'Guaranteed rate','ssi-taux-sub':'Fixed APR, no surprises','ssi-stat-clients':'clients financed','ssi-stat-satis':'satisfaction','ssi-stat-rep':'response guaranteed','ssi-why':'Why Lendovia?','ssi-f1-title':'No commitment','ssi-f1-sub':'Simulate freely, no obligation','ssi-f2-title':'Secure data','ssi-f2-sub':'SSL encryption, GDPR compliant','ssi-f3-title':'Fast response','ssi-f3-sub':'Decision within 24 working hours','ssi-f4-title':'100 % online','ssi-f4-sub':'From simulation to signature'},
+de:{'hero-sub':'Simulieren Sie Ihre Finanzierung in wenigen Sekunden — unverbindlich und schnell.','hero-trust-1':'Fester TAEG 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Schnelle Antwort','hero-trust-4':'Sichere Daten','nav-solutions':'Unsere Lösungen','nav-engagement':'Unser Engagement','nav-cta':'Simulieren →','ssi-taux-garanti':'Garantierter Zinssatz','ssi-taux-sub':'Fester TAEG, keine Überraschungen','ssi-stat-clients':'finanzierte Kunden','ssi-stat-satis':'Zufriedenheit','ssi-stat-rep':'Antwort garantiert','ssi-why':'Warum Lendovia?','ssi-f1-title':'Keine Verpflichtung','ssi-f1-sub':'Simulieren ohne Verbindlichkeit','ssi-f2-title':'Sichere Daten','ssi-f2-sub':'SSL-Verschlüsselung, DSGVO-konform','ssi-f3-title':'Schnelle Antwort','ssi-f3-sub':'Entscheidung innerhalb von 24 Stunden','ssi-f4-title':'100 % online','ssi-f4-sub':'Von der Simulation bis zur Unterschrift'},
+es:{'hero-sub':'Simule su financiación en segundos — sin compromiso y con respuesta rápida.','hero-trust-1':'TAE fijo 3,5 %','hero-trust-2':'100 % en línea','hero-trust-3':'Respuesta rápida','hero-trust-4':'Datos seguros','nav-solutions':'Nuestras soluciones','nav-engagement':'Nuestro compromiso','nav-cta':'Simular →','ssi-taux-garanti':'Tasa garantizada','ssi-taux-sub':'TAE fijo, sin sorpresas','ssi-stat-clients':'clientes financiados','ssi-stat-satis':'satisfacción','ssi-stat-rep':'respuesta garantizada','ssi-why':'¿Por qué Lendovia?','ssi-f1-title':'Sin compromiso','ssi-f1-sub':'Simule libremente, sin obligación','ssi-f2-title':'Datos seguros','ssi-f2-sub':'Cifrado SSL, conforme al RGPD','ssi-f3-title':'Respuesta rápida','ssi-f3-sub':'Decisión en 24 horas laborables','ssi-f4-title':'100 % en línea','ssi-f4-sub':'De la simulación a la firma'},
+it:{'hero-sub':'Simuli il finanziamento in pochi secondi — senza impegno, risposta rapida.','hero-trust-1':'TAEG fisso 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Risposta rapida','hero-trust-4':'Dati sicuri','nav-solutions':'Le nostre soluzioni','nav-engagement':'Il nostro impegno','nav-cta':'Simula →','ssi-taux-garanti':'Tasso garantito','ssi-taux-sub':'TAEG fisso, nessuna sorpresa','ssi-stat-clients':'clienti finanziati','ssi-stat-satis':'soddisfazione','ssi-stat-rep':'risposta garantita','ssi-why':'Perché Lendovia?','ssi-f1-title':'Senza impegno','ssi-f1-sub':'Simuli liberamente, senza obblighi','ssi-f2-title':'Dati sicuri','ssi-f2-sub':'Crittografia SSL, conforme al GDPR','ssi-f3-title':'Risposta rapida','ssi-f3-sub':'Decisione entro 24 ore lavorative','ssi-f4-title':'100 % online','ssi-f4-sub':'Dalla simulazione alla firma'},
+pt:{'hero-sub':'Simule o seu financiamento em segundos — sem compromisso, resposta rápida.','hero-trust-1':'TAEG fixo 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Resposta rápida','hero-trust-4':'Dados seguros','nav-solutions':'As nossas soluções','nav-engagement':'O nosso compromisso','nav-cta':'Simular →','ssi-taux-garanti':'Taxa garantida','ssi-taux-sub':'TAEG fixo, sem surpresas','ssi-stat-clients':'clientes financiados','ssi-stat-satis':'satisfação','ssi-stat-rep':'resposta garantida','ssi-why':'Por que Lendovia?','ssi-f1-title':'Sem compromisso','ssi-f1-sub':'Simule livremente, sem obrigação','ssi-f2-title':'Dados seguros','ssi-f2-sub':'Encriptação SSL, conforme RGPD','ssi-f3-title':'Resposta rápida','ssi-f3-sub':'Decisão em 24 horas úteis','ssi-f4-title':'100 % online','ssi-f4-sub':'Da simulação à assinatura'},
+sv:{'hero-sub':'Simulera din finansiering på sekunder — utan åtaganden, snabbt svar.','hero-trust-1':'Fast ränta 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Snabbt svar','hero-trust-4':'Säker data','nav-solutions':'Våra lösningar','nav-engagement':'Vårt åtagande','nav-cta':'Simulera →','ssi-taux-garanti':'Garanterad ränta','ssi-taux-sub':'Fast ränta, inga överraskningar','ssi-stat-clients':'finansierade kunder','ssi-stat-satis':'nöjdhet','ssi-stat-rep':'svar garanterat','ssi-why':'Varför Lendovia?','ssi-f1-title':'Inget åtagande','ssi-f1-sub':'Simulera fritt, utan förpliktelse','ssi-f2-title':'Säkra data','ssi-f2-sub':'SSL-kryptering, GDPR-kompatibel','ssi-f3-title':'Snabbt svar','ssi-f3-sub':'Beslut inom 24 arbetstimmar','ssi-f4-title':'100 % online','ssi-f4-sub':'Från simulering till underskrift'},
+fi:{'hero-sub':'Simuloi rahoituksesi sekunneissa — sitoumuksetta, nopeasti.','hero-trust-1':'Kiinteä korko 3,5 %','hero-trust-2':'100 % verkossa','hero-trust-3':'Nopea vastaus','hero-trust-4':'Turvalliset tiedot','nav-solutions':'Ratkaisumme','nav-engagement':'Sitoutumisemme','nav-cta':'Simuloi →','ssi-taux-garanti':'Taattu korko','ssi-taux-sub':'Kiinteä korko, ei yllätyksiä','ssi-stat-clients':'rahoitettua asiakasta','ssi-stat-satis':'tyytyväisyys','ssi-stat-rep':'vastaus taattu','ssi-why':'Miksi Lendovia?','ssi-f1-title':'Ei sitoumusta','ssi-f1-sub':'Simuloi vapaasti, ilman velvoitetta','ssi-f2-title':'Turvalliset tiedot','ssi-f2-sub':'SSL-salaus, GDPR-yhteensopiva','ssi-f3-title':'Nopea vastaus','ssi-f3-sub':'Päätös 24 tunnin kuluessa','ssi-f4-title':'100 % verkossa','ssi-f4-sub':'Simuloinnista allekirjoitukseen'},
+sk:{'hero-sub':'Simulujte financovanie za sekundy — bez záväzkov, rýchla odpoveď.','hero-trust-1':'Pevný RPMN 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Rýchla odpoveď','hero-trust-4':'Bezpečné údaje','nav-solutions':'Naše riešenia','nav-engagement':'Naše záväzky','nav-cta':'Simulovať →','ssi-taux-garanti':'Garantovaná sadzba','ssi-taux-sub':'Pevný RPMN, žiadne prekvapenia','ssi-stat-clients':'financovaných klientov','ssi-stat-satis':'spokojnosť','ssi-stat-rep':'odpoveď garantovaná','ssi-why':'Prečo Lendovia?','ssi-f1-title':'Bez záväzkov','ssi-f1-sub':'Simulujte slobodne, bez povinností','ssi-f2-title':'Bezpečné údaje','ssi-f2-sub':'SSL šifrovanie, v súlade s GDPR','ssi-f3-title':'Rýchla odpoveď','ssi-f3-sub':'Rozhodnutie do 24 pracovných hodín','ssi-f4-title':'100 % online','ssi-f4-sub':'Od simulácie po podpis'}
 };for(var l in extD){if(T[l])for(var k in extD[l])T[l][k]=extD[l][k];}})();
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
