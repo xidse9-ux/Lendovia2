@@ -15,7 +15,7 @@
     <xhtml:link rel="alternate" hreflang="sv"        href="https://lendovia.eu/#sv"/>
     <xhtml:link rel="alternate" hreflang="fi"        href="https://lendovia.eu/#fi"/>
     <xhtml:link rel="alternate" hreflang="sk"        href="https://lendovia.eu/#sk"/>
-    <lastmod>2026-05-20</lastmod>
+    <lastmod>2026-05-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -32,7 +32,7 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://lendovia.eu/#sv/simulation"/>
     <xhtml:link rel="alternate" hreflang="fi" href="https://lendovia.eu/#fi/simulation"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://lendovia.eu/#sk/simulation"/>
-    <lastmod>2026-05-20</lastmod>
+    <lastmod>2026-05-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -44,7 +44,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://lendovia.eu/#en/immobilier"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://lendovia.eu/#de/immobilier"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://lendovia.eu/#es/immobilier"/>
-    <lastmod>2026-05-20</lastmod>
+    <lastmod>2026-05-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -56,7 +56,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://lendovia.eu/#en/faq"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://lendovia.eu/#de/faq"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://lendovia.eu/#es/faq"/>
-    <lastmod>2026-05-20</lastmod>
+    <lastmod>2026-05-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -68,7 +68,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://lendovia.eu/#en/contact"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://lendovia.eu/#de/contact"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://lendovia.eu/#es/contact"/>
-    <lastmod>2026-05-20</lastmod>
+    <lastmod>2026-05-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
