@@ -1023,6 +1023,46 @@ input[type=range]::-moz-range-thumb{
 }
 .btn-send:hover{background:var(--teal-d);transform:translateY(-2px);box-shadow:0 8px 32px rgba(18,94,88,.38)}
 .btn-send:active{transform:scale(.97);transition:transform .1s}
+/* Contact form premium */
+.cf-field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px}
+.cf-label{font-size:.6rem;font-weight:700;color:#8a9ab0;text-transform:uppercase;letter-spacing:.14em;transition:color .2s ease}
+.cf-label.cf-req::after{content:'·';color:var(--teal);margin-left:3px;font-size:1rem;line-height:0;vertical-align:-.1em}
+.cf-field:focus-within .cf-label{color:var(--teal)}
+.cf-input,.cf-select,.cf-textarea{
+  width:100%;padding:13px 15px;border:1px solid rgba(0,0,0,.10);border-radius:10px;
+  font-family:var(--ff);font-size:.92rem;color:var(--ink);background:#fafbfc;outline:none;
+  transition:border-color .22s cubic-bezier(.4,0,.2,1),box-shadow .22s cubic-bezier(.4,0,.2,1),background .22s ease;
+  -webkit-appearance:none
+}
+.cf-input::placeholder,.cf-textarea::placeholder{color:#b8c5d0}
+.cf-input:focus,.cf-select:focus,.cf-textarea:focus{
+  border-color:rgba(18,94,88,.45);background:#fff;box-shadow:0 0 0 3px rgba(18,94,88,.10)
+}
+.cf-select-wrap{position:relative}
+.cf-select-wrap::after{
+  content:'';pointer-events:none;position:absolute;right:15px;top:50%;transform:translateY(-50%);
+  width:10px;height:6px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%231a7a72'/%3E%3C/svg%3E") no-repeat center;
+  background-size:contain
+}
+.cf-select{cursor:pointer;padding-right:36px}
+.cf-select option[value=""]{color:#b8c5d0}
+.cf-textarea{resize:vertical;min-height:120px;line-height:1.65}
+.btn-cf-send{
+  position:relative;overflow:hidden;width:100%;padding:15px 24px;
+  background:linear-gradient(135deg,#125e58 0%,#1a7a72 50%,#1d8c84 100%);
+  color:#fff;border-radius:12px;font-family:var(--ffs);font-size:.95rem;font-weight:700;letter-spacing:-.01em;
+  box-shadow:0 4px 18px rgba(18,94,88,.28);
+  transition:transform .25s cubic-bezier(.4,0,.2,1),box-shadow .25s cubic-bezier(.4,0,.2,1)
+}
+.btn-cf-send::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.18) 50%,transparent 65%);
+  transform:translateX(-100%);transition:transform .55s cubic-bezier(.4,0,.2,1)
+}
+.btn-cf-send:hover::before{transform:translateX(100%)}
+.btn-cf-send:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(18,94,88,.38)}
+.btn-cf-send:active{transform:scale(.97) translateY(0);transition:transform .1s}
 /* Nav bottom */
 .wizard-nav{
   display:flex;justify-content:space-between;align-items:center;
@@ -2761,10 +2801,42 @@ footer{background:var(--ink);color:rgba(255,255,255,.55);padding:32px 20px 24px}
     <div class="contact-form">
       <div class="cf-head"><div class="cf-head-title" data-i18n="cf-title">Envoyer un message</div></div>
       <div class="cf-body">
-        <div class="field-row"><div class="field-group"><label class="field-label" data-i18n="lbl-nom">Nom</label><input class="field-input" placeholder="Votre nom" data-i18n-ph="ph-nom"></div><div class="field-group"><label class="field-label" data-i18n="lbl-email">Email</label><input class="field-input" type="email" placeholder="votre@email.com" data-i18n-ph="ph-email"></div></div>
-        <div class="field-row one"><div class="field-group"><label class="field-label" data-i18n="lbl-msg">Message</label><textarea class="field-textarea" placeholder="Votre message…" data-i18n-ph="ph-msg"></textarea></div></div>
+        <div class="cf-field">
+          <label class="cf-label cf-req" data-i18n="cf-lbl-nom">Nom complet</label>
+          <input class="cf-input" id="cfNom" type="text" autocomplete="name" data-i18n-ph="ph-cf-nom" placeholder="Jean Dupont">
+        </div>
+        <div class="cf-field">
+          <label class="cf-label cf-req" data-i18n="cf-lbl-email">E-mail</label>
+          <input class="cf-input" id="cfEmail" type="email" autocomplete="email" data-i18n-ph="ph-cf-email" placeholder="jean@example.com">
+        </div>
+        <div class="cf-field">
+          <label class="cf-label" data-i18n="cf-lbl-tel">Téléphone</label>
+          <input class="cf-input" id="cfTel" type="tel" autocomplete="tel" data-i18n-ph="ph-cf-tel" placeholder="+33 6 00 00 00 00">
+        </div>
+        <div class="cf-field">
+          <label class="cf-label" data-i18n="cf-lbl-objet">Objet</label>
+          <div class="cf-select-wrap">
+            <select class="cf-select" id="cfObjet">
+              <option value="" data-i18n="cf-objet-ph">Sélectionnez un sujet</option>
+              <option value="1" data-i18n="cf-opt1">Demande d'information générale</option>
+              <option value="2" data-i18n="cf-opt2">Simulation de prêt</option>
+              <option value="3" data-i18n="cf-opt3">Suivi de dossier</option>
+              <option value="4" data-i18n="cf-opt4">Problème technique</option>
+              <option value="5" data-i18n="cf-opt5">Question sur les taux</option>
+              <option value="6" data-i18n="cf-opt6">Demande de rappel</option>
+              <option value="7" data-i18n="cf-opt7">Réclamation</option>
+              <option value="8" data-i18n="cf-opt8">Partenariat / Collaboration</option>
+              <option value="9" data-i18n="cf-opt9">Presse &amp; Médias</option>
+              <option value="10" data-i18n="cf-opt10">Autre</option>
+            </select>
+          </div>
+        </div>
+        <div class="cf-field">
+          <label class="cf-label cf-req" data-i18n="cf-lbl-msg">Message</label>
+          <textarea class="cf-textarea" id="cfMsg" rows="5" data-i18n-ph="ph-cf-msg" placeholder="Décrivez votre demande…"></textarea>
+        </div>
       </div>
-      <div class="cf-footer"><button class="btn-send" onclick="showToast('Message envoyé. Nous vous répondrons sous 24 h.')" data-i18n="btn-send">Envoyer</button></div>
+      <div class="cf-footer"><button class="btn-cf-send" onclick="cfSubmit()"><span data-i18n="btn-cf-send">Envoyer le message</span></button></div>
     </div>
   </div>
 </div>
@@ -5403,6 +5475,17 @@ function showToast(msg){
   tt=setTimeout(()=>t.classList.remove('show'),3500);
 }
 
+function cfSubmit(){
+  var nom=(document.getElementById('cfNom')||{}).value||'';
+  var email=(document.getElementById('cfEmail')||{}).value||'';
+  var msg=(document.getElementById('cfMsg')||{}).value||'';
+  nom=nom.trim();email=email.trim();msg=msg.trim();
+  var dict=T[currentLang]||T['fr'];
+  if(!nom||!email||!msg){showToast(dict['cf-err']||'Veuillez remplir les champs obligatoires.');return;}
+  showToast(dict['toast-cf-sent']||'Message envoyé. Nous vous répondrons sous 24 h.');
+  ['cfNom','cfEmail','cfTel','cfObjet','cfMsg'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+}
+
 /* ── SIM-RESULT SOFINCO ── */
 let sr3Durations=[12,24,36],sr3Amt=0,sr3SelIdx=1;
 
@@ -6692,6 +6775,19 @@ for(var l in ext3){if(T[l])for(var k in ext3[l])T[l][k]=ext3[l][k];}})();
 'sk':{'opt-france':'Francúzsko','opt-belgique':'Belgicko','opt-suisse':'Švajčiarsko','opt-luxembourg':'Luxembursko','opt-allemagne':'Nemecko','opt-espagne':'Španielsko','opt-italie':'Taliansko','opt-portugal':'Portugalsko','opt-suede':'Švédsko','opt-finlande':'Fínsko','opt-slovaquie':'Slovensko','opt-autre':'Iné','opt-salarie':'Zamestnanec/zamestnankyňa','opt-independant':'Samostatne zárobkovo činná osoba','opt-retraite':'Dôchodca/dôchodkyňa','lbl-selectionner':'Vybrať…','ph-projet-details':'Stručne opíšte váš projekt a situáciu…'},
 };
 for(var l in ext4){if(T[l])for(var k in ext4[l])T[l][k]=ext4[l][k];}})();
+
+(function(){var extCF={
+fr:{'cf-lbl-nom':'Nom complet','cf-lbl-email':'E-mail','cf-lbl-tel':'Téléphone','cf-lbl-objet':'Objet','cf-lbl-msg':'Message','ph-cf-nom':'Jean Dupont','ph-cf-email':'jean@example.com','ph-cf-tel':'+33 6 00 00 00 00','ph-cf-msg':'Décrivez votre demande…','cf-objet-ph':'Sélectionnez un sujet','cf-opt1':"Demande d'information générale",'cf-opt2':'Simulation de prêt','cf-opt3':'Suivi de dossier','cf-opt4':'Problème technique','cf-opt5':'Question sur les taux','cf-opt6':'Demande de rappel','cf-opt7':'Réclamation','cf-opt8':'Partenariat / Collaboration','cf-opt9':'Presse & Médias','cf-opt10':'Autre','btn-cf-send':'Envoyer le message','toast-cf-sent':'Message envoyé. Nous vous répondrons sous 24 h.','cf-err':'Veuillez remplir les champs obligatoires.'},
+en:{'cf-lbl-nom':'Full name','cf-lbl-email':'E-mail','cf-lbl-tel':'Phone','cf-lbl-objet':'Subject','cf-lbl-msg':'Message','ph-cf-nom':'John Smith','ph-cf-email':'john@example.com','ph-cf-tel':'+44 7000 000000','ph-cf-msg':'Describe your request…','cf-objet-ph':'Select a subject','cf-opt1':'General information request','cf-opt2':'Loan simulation','cf-opt3':'Application follow-up','cf-opt4':'Technical issue','cf-opt5':'Questions about rates','cf-opt6':'Callback request','cf-opt7':'Complaint','cf-opt8':'Partnership / Collaboration','cf-opt9':'Press & Media','cf-opt10':'Other','btn-cf-send':'Send message','toast-cf-sent':"Message sent. We'll get back to you within 24 hours.",'cf-err':'Please fill in all required fields.'},
+de:{'cf-lbl-nom':'Vollständiger Name','cf-lbl-email':'E-Mail','cf-lbl-tel':'Telefon','cf-lbl-objet':'Betreff','cf-lbl-msg':'Nachricht','ph-cf-nom':'Max Mustermann','ph-cf-email':'max@beispiel.de','ph-cf-tel':'+49 160 0000000','ph-cf-msg':'Beschreiben Sie Ihre Anfrage…','cf-objet-ph':'Thema auswählen','cf-opt1':'Allgemeine Informationsanfrage','cf-opt2':'Kreditberechnung','cf-opt3':'Antragsstatus','cf-opt4':'Technisches Problem','cf-opt5':'Fragen zu Zinssätzen','cf-opt6':'Rückrufanfrage','cf-opt7':'Beschwerde','cf-opt8':'Partnerschaft / Kooperation','cf-opt9':'Presse & Medien','cf-opt10':'Sonstiges','btn-cf-send':'Nachricht senden','toast-cf-sent':'Nachricht gesendet. Wir antworten innerhalb von 24 Stunden.','cf-err':'Bitte füllen Sie alle Pflichtfelder aus.'},
+es:{'cf-lbl-nom':'Nombre completo','cf-lbl-email':'Correo electrónico','cf-lbl-tel':'Teléfono','cf-lbl-objet':'Asunto','cf-lbl-msg':'Mensaje','ph-cf-nom':'Juan García','ph-cf-email':'juan@ejemplo.com','ph-cf-tel':'+34 600 000 000','ph-cf-msg':'Describa su solicitud…','cf-objet-ph':'Seleccione un asunto','cf-opt1':'Solicitud de información general','cf-opt2':'Simulación de préstamo','cf-opt3':'Seguimiento de solicitud','cf-opt4':'Problema técnico','cf-opt5':'Preguntas sobre tasas','cf-opt6':'Solicitud de llamada','cf-opt7':'Reclamación','cf-opt8':'Asociación / Colaboración','cf-opt9':'Prensa & Medios','cf-opt10':'Otro','btn-cf-send':'Enviar mensaje','toast-cf-sent':'Mensaje enviado. Le responderemos en menos de 24 horas.','cf-err':'Por favor, complete los campos obligatorios.'},
+it:{'cf-lbl-nom':'Nome completo','cf-lbl-email':'E-mail','cf-lbl-tel':'Telefono','cf-lbl-objet':'Oggetto','cf-lbl-msg':'Messaggio','ph-cf-nom':'Mario Rossi','ph-cf-email':'mario@esempio.it','ph-cf-tel':'+39 333 0000000','ph-cf-msg':'Descrivi la tua richiesta…','cf-objet-ph':'Seleziona un oggetto','cf-opt1':'Richiesta di informazioni generali','cf-opt2':'Simulazione di prestito','cf-opt3':'Stato della pratica','cf-opt4':'Problema tecnico','cf-opt5':'Domande sui tassi','cf-opt6':'Richiesta di richiamata','cf-opt7':'Reclamo','cf-opt8':'Partnership / Collaborazione','cf-opt9':'Stampa & Media','cf-opt10':'Altro','btn-cf-send':'Invia messaggio','toast-cf-sent':'Messaggio inviato. Vi risponderemo entro 24 ore.','cf-err':'Compila tutti i campi obbligatori.'},
+pt:{'cf-lbl-nom':'Nome completo','cf-lbl-email':'E-mail','cf-lbl-tel':'Telefone','cf-lbl-objet':'Assunto','cf-lbl-msg':'Mensagem','ph-cf-nom':'João Silva','ph-cf-email':'joao@exemplo.pt','ph-cf-tel':'+351 900 000 000','ph-cf-msg':'Descreva o seu pedido…','cf-objet-ph':'Selecione um assunto','cf-opt1':'Pedido de informação geral','cf-opt2':'Simulação de empréstimo','cf-opt3':'Acompanhamento de processo','cf-opt4':'Problema técnico','cf-opt5':'Perguntas sobre taxas','cf-opt6':'Pedido de contacto','cf-opt7':'Reclamação','cf-opt8':'Parceria / Colaboração','cf-opt9':'Imprensa & Média','cf-opt10':'Outro','btn-cf-send':'Enviar mensagem','toast-cf-sent':'Mensagem enviada. Responderemos em menos de 24 horas.','cf-err':'Por favor, preencha os campos obrigatórios.'},
+sv:{'cf-lbl-nom':'Fullständigt namn','cf-lbl-email':'E-post','cf-lbl-tel':'Telefon','cf-lbl-objet':'Ämne','cf-lbl-msg':'Meddelande','ph-cf-nom':'Erik Andersson','ph-cf-email':'erik@exempel.se','ph-cf-tel':'+46 70 000 00 00','ph-cf-msg':'Beskriv din förfrågan…','cf-objet-ph':'Välj ett ämne','cf-opt1':'Allmän informationsbegäran','cf-opt2':'Lånesimulering','cf-opt3':'Ärendestatus','cf-opt4':'Tekniskt problem','cf-opt5':'Frågor om räntor','cf-opt6':'Återuppringningsbegäran','cf-opt7':'Klagomål','cf-opt8':'Partnerskap / Samarbete','cf-opt9':'Press & Media','cf-opt10':'Övrigt','btn-cf-send':'Skicka meddelande','toast-cf-sent':'Meddelande skickat. Vi svarar inom 24 timmar.','cf-err':'Vänligen fyll i alla obligatoriska fält.'},
+fi:{'cf-lbl-nom':'Koko nimi','cf-lbl-email':'Sähköposti','cf-lbl-tel':'Puhelin','cf-lbl-objet':'Aihe','cf-lbl-msg':'Viesti','ph-cf-nom':'Mikko Virtanen','ph-cf-email':'mikko@esimerkki.fi','ph-cf-tel':'+358 40 000 0000','ph-cf-msg':'Kuvaile pyyntöäsi…','cf-objet-ph':'Valitse aihe','cf-opt1':'Yleinen tietopyyntö','cf-opt2':'Lainasimulointi','cf-opt3':'Hakemuksen seuranta','cf-opt4':'Tekninen ongelma','cf-opt5':'Kysymykset koroista','cf-opt6':'Takaisinsoittopyyntö','cf-opt7':'Valitus','cf-opt8':'Kumppanuus / Yhteistyö','cf-opt9':'Lehdistö & Media','cf-opt10':'Muu','btn-cf-send':'Lähetä viesti','toast-cf-sent':'Viesti lähetetty. Vastaamme 24 tunnin kuluessa.','cf-err':'Täytä kaikki pakolliset kentät.'},
+sk:{'cf-lbl-nom':'Celé meno','cf-lbl-email':'E-mail','cf-lbl-tel':'Telefón','cf-lbl-objet':'Predmet','cf-lbl-msg':'Správa','ph-cf-nom':'Ján Novák','ph-cf-email':'jan@priklad.sk','ph-cf-tel':'+421 900 000 000','ph-cf-msg':'Opíšte svoju požiadavku…','cf-objet-ph':'Vyberte predmet','cf-opt1':'Všeobecná žiadosť o informácie','cf-opt2':'Simulácia úveru','cf-opt3':'Sledovanie žiadosti','cf-opt4':'Technický problém','cf-opt5':'Otázky o úrokových sadzbách','cf-opt6':'Žiadosť o spätné zavolanie','cf-opt7':'Sťažnosť','cf-opt8':'Partnerstvo / Spolupráca','cf-opt9':'Tlač & Médiá','cf-opt10':'Iné','btn-cf-send':'Odoslať správu','toast-cf-sent':'Správa odoslaná. Odpovieme do 24 hodín.','cf-err':'Vyplňte všetky povinné polia.'}
+};
+for(var l in extCF){if(T[l])for(var k in extCF[l])T[l][k]=extCF[l][k];}})();
 
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
