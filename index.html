@@ -2467,7 +2467,7 @@ input[type=range]::-moz-range-thumb{
             <input type="number" class="slider-num" id="wDurNum" min="6" max="300" step="6" placeholder="60" oninput="syncWDur(this)">
             <span class="slider-unit" data-i18n="lbl-mois">mois</span>
           </div>
-          <div class="range-meta"><span>6 mois</span><span>300 mois</span></div>
+          <div class="range-meta"><span>6 mois</span></div>
         </div>
         <!-- Mini result -->
         <div style="background:var(--teal-l);border:1px solid rgba(12,59,51,.2);border-radius:var(--r-lg);padding:16px 20px;margin-top:4px;display:flex;justify-content:space-between;align-items:center">
@@ -5425,6 +5425,7 @@ function go(id,push){
   var el=document.getElementById(PAGES[id]);
   if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
   if(id==='simulator'){doSim();simGoStep(1);}
+  if(id==='apply')wFromSimulator=false;
   if(id!=='simulator'){var s=document.getElementById('sim3StickyCta');if(s)s.style.display='none';}
   if(push)history.pushState({page:id,lang:currentLang},'',buildURL(currentLang,id));
 }
@@ -5594,6 +5595,7 @@ function goApplyFromSimulator(){
   if(wAmtNum)wAmtNum.value=amt;
   if(wDurNum)wDurNum.value=dur;
   go('apply');
+  wFromSimulator=true;
   wNext(3);
 }
 function goApplyFromSim(){
@@ -5603,13 +5605,13 @@ function goApplyFromSim(){
   const amt=+(_sea&&_sea.value||25000);
   var _sed=document.getElementById('srEditDur');
   const dur=typeof sr3Durations!=='undefined'?sr3Durations[sr3SelIdx]:+(_sed&&_sed.value||60);
-  // Synchronise les variables du wizard pour que wNext(3) lise les bonnes valeurs
   wProjSelected=type;
   const wAmtEl=document.getElementById('wAmt');
   const wDurEl=document.getElementById('wDur');
   if(wAmtEl){wAmtEl.value=amt;pct(wAmtEl);}
   if(wDurEl){wDurEl.value=dur;pct(wDurEl);}
   go('apply');
+  wFromSimulator=true;
   wNext(3);
 }
 
@@ -5859,7 +5861,8 @@ function wNext(step){
   }
   window.scrollTo({top:0,behavior:'smooth'});
 }
-function wBack(step){wNext(step);}
+var wFromSimulator=false;
+function wBack(step){if(wFromSimulator){goBack();}else{wNext(step);}}
 function wSubmit(){
   const req=['fLn','fFn','fEm','fPh','fCo'];
   if(req.some(function(id){var e=document.getElementById(id);return !e||!e.value.trim();})){showToast('Veuillez remplir tous les champs obligatoires.');return;}
