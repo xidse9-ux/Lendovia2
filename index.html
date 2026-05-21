@@ -1533,10 +1533,6 @@ input[type=range]::-moz-range-thumb{
 .nav-cta-btn:hover{background:#0F7A6A;transform:translateY(-1px);box-shadow:0 6px 22px rgba(11,90,78,.36)}
 /* ── HERO DESKTOP EXTRAS ── */
 .hero-sub{display:none;font-size:.96rem;color:rgba(255,255,255,.80);line-height:1.72;margin-top:14px;max-width:430px;font-weight:400}
-.hero-trust{display:none;flex-wrap:wrap;gap:8px;margin-top:24px}
-.hero-trust-item{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.18);border-radius:50px;padding:5px 13px;font-size:.74rem;font-weight:600;color:rgba(255,255,255,.90);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:transform .2s ease,background .2s ease,border-color .2s ease;cursor:default}
-.hero-trust-item:hover{transform:translateY(-1px);background:rgba(255,255,255,.17);border-color:rgba(255,255,255,.28)}
-.hero-trust-item svg{flex-shrink:0;opacity:.85}
 /* ─── DESKTOP ─── */
 @keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 @media(min-width:768px){
@@ -1563,7 +1559,6 @@ input[type=range]::-moz-range-thumb{
     letter-spacing:-.04em;line-height:1.04;max-width:none
   }
   .hero-sub{display:block;font-size:.98rem;line-height:1.74;margin-top:18px;max-width:460px}
-  .hero-trust{display:flex;margin-top:24px}
   .hero-float{
     grid-column:2;display:flex;flex-direction:column;justify-content:center;
     margin:0;padding:48px 72px 48px 32px;gap:0;z-index:1;position:relative;
@@ -2101,24 +2096,6 @@ input[type=range]::-moz-range-thumb{
     <div class="hero-text">
       <h1 data-i18n-html="hero-title">Financez vos projets,<br><em>en toute sérénité.</em></h1>
       <p class="hero-sub" data-i18n="hero-sub">Simulez votre financement en quelques secondes, sans engagement, avec une réponse rapide.</p>
-      <div class="hero-trust">
-        <div class="hero-trust-item">
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,8 6,12 14,4"/></svg>
-          <span data-i18n="hero-trust-1">TAEG fixe 3,5 %</span>
-        </div>
-        <div class="hero-trust-item">
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l2.5 2"/></svg>
-          <span data-i18n="hero-trust-3">Réponse rapide</span>
-        </div>
-        <div class="hero-trust-item">
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="10" height="7" rx="1.5"/><path d="M5.5 7.5V5a2.5 2.5 0 015 0v2.5"/></svg>
-          <span data-i18n="hero-trust-4">Données sécurisées</span>
-        </div>
-        <div class="hero-trust-item">
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M5.5 8.5l1.5 1.5L10.5 6"/></svg>
-          <span data-i18n="hero-trust-2">100 % en ligne</span>
-        </div>
-      </div>
     </div>
 
     <!-- FLOATING CARDS -->
