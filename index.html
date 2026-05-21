@@ -1305,15 +1305,23 @@ input[type=range]::-moz-range-thumb{
 .lp-footer-wrap .lang-picker-drop{
   top:auto;bottom:calc(100% + 10px)
 }
-/* Lang picker slim footer variant */
+/* Lang picker — footer dark integration */
 .lp-footer-wrap .lang-picker-btn{
-  background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.1);
-  color:rgba(255,255,255,.6)
+  background:rgba(255,255,255,.05);
+  border-color:rgba(255,255,255,.07);
+  color:rgba(255,255,255,.45);
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none
 }
 .lp-footer-wrap .lang-picker-btn:hover{
-  background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);
-  color:white
+  background:rgba(255,255,255,.09);
+  border-color:rgba(255,255,255,.12);
+  box-shadow:none;
+  color:rgba(255,255,255,.7)
 }
+.lp-footer-wrap .lp-btn-code{color:rgba(255,255,255,.5)}
+.lp-footer-wrap .lp-chevron{color:rgba(255,255,255,.3);opacity:1}
 
 /* ─── TOAST ─── */
 .toast{
