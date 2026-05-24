@@ -7397,7 +7397,7 @@ function sim1Update(){
   var dispD=document.getElementById('s1DurDisplay');
   var fa=document.getElementById('simFormAmt');
   var fd=document.getElementById('simFormDur');
-  var lm=(T[currentLang]||T['fr'])['lbl-mois']||'mois';
+  var lm=typeof T!=='undefined'?((T[currentLang]||T['fr'])['lbl-mois']||'mois'):'mois';
   if(dispA)dispA.textContent=fmtN(a)+' €';
   if(dispD)dispD.textContent=d+' '+lm;
   if(fa)fa.value=a;
