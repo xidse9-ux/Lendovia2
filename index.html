@@ -19,15 +19,15 @@
 <link rel="canonical" href="https://lendovia.eu/">
 
 <!-- ── HREFLANG MULTILINGUE ── -->
-<link rel="alternate" hreflang="fr"       href="https://lendovia.eu/fr">
-<link rel="alternate" hreflang="en"       href="https://lendovia.eu/en">
-<link rel="alternate" hreflang="de"       href="https://lendovia.eu/de">
-<link rel="alternate" hreflang="es"       href="https://lendovia.eu/es">
-<link rel="alternate" hreflang="it"       href="https://lendovia.eu/it">
-<link rel="alternate" hreflang="pt"       href="https://lendovia.eu/pt">
-<link rel="alternate" hreflang="sv"       href="https://lendovia.eu/sv">
-<link rel="alternate" hreflang="fi"       href="https://lendovia.eu/fi">
-<link rel="alternate" hreflang="sk"       href="https://lendovia.eu/sk">
+<link rel="alternate" hreflang="fr"       href="https://lendovia.eu/#fr">
+<link rel="alternate" hreflang="en"       href="https://lendovia.eu/#en">
+<link rel="alternate" hreflang="de"       href="https://lendovia.eu/#de">
+<link rel="alternate" hreflang="es"       href="https://lendovia.eu/#es">
+<link rel="alternate" hreflang="it"       href="https://lendovia.eu/#it">
+<link rel="alternate" hreflang="pt"       href="https://lendovia.eu/#pt">
+<link rel="alternate" hreflang="sv"       href="https://lendovia.eu/#sv">
+<link rel="alternate" hreflang="fi"       href="https://lendovia.eu/#fi">
+<link rel="alternate" hreflang="sk"       href="https://lendovia.eu/#sk">
 <link rel="alternate" hreflang="x-default" href="https://lendovia.eu/">
 
 <!-- ── OPEN GRAPH ── -->
@@ -6209,9 +6209,9 @@ var _SLUG_PAGES={};
 })();
 function buildURL(lang,page){
   var sm=_SLUGS[page];
-  if(!sm)return'/'+lang;
+  if(!sm)return'#'+lang;
   var slug=sm[lang]!==undefined?sm[lang]:(sm.fr||'');
-  return'/'+lang+(slug?'/'+slug:'');
+  return'#'+lang+(slug?'/'+slug:'');
 }
 function lookupPage(lang,slug){
   if(!slug)return'home';
@@ -7826,22 +7826,22 @@ document.addEventListener('click',function(e){
   }
 });
 
-/* ── INIT : PATH ROUTING + LANGUAGE DETECTION ── */
+/* ── INIT : HASH ROUTING + LANGUAGE DETECTION ── */
 (function(){
-  /* 1. Parse path: /fr  or  /fr/simulation  or  /fr/solutions/credit-immobilier */
-  var path=window.location.pathname.replace(/^\/+|\/+$/g,'');
-  var parts=path?path.split('/'):[];
-  var pathLang=(_SUPPORTED_LANGS.indexOf(parts[0])!==-1)?parts[0]:null;
-  var pathSlug=parts.length>1?parts.slice(1).join('/'):null;
-  var rawId=pathSlug?lookupPage(pathLang||'fr',pathSlug):null;
+  /* 1. Parse hash: #fr  or  #fr/simulation  or  #fr/solutions/credit-immobilier */
+  var hash=window.location.hash.replace(/^#/,'').replace(/\/+$/,'');
+  var parts=hash?hash.split('/'):[];
+  var hashLang=(_SUPPORTED_LANGS.indexOf(parts[0])!==-1)?parts[0]:null;
+  var hashSlug=parts.length>1?parts.slice(1).join('/'):null;
+  var rawId=hashSlug?lookupPage(hashLang||'fr',hashSlug):null;
   if(!rawId)rawId='home';
   var pageId=rawId==='sim-result'?'home':rawId;
 
-  /* 2. Detect language (path first, then localStorage, then navigator) */
+  /* 2. Detect language (hash first, then localStorage, then navigator) */
   var saved;try{saved=localStorage.getItem('lendovia_lang');}catch(e){}
   var lang='fr';
-  if(pathLang){
-    lang=pathLang;
+  if(hashLang){
+    lang=hashLang;
     try{localStorage.setItem('lendovia_lang',lang);}catch(e){}
   } else if(saved&&_SUPPORTED_LANGS.indexOf(saved)!==-1){
     lang=saved;
