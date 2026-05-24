@@ -5783,14 +5783,13 @@ input[type=range]::-moz-range-thumb{
      FOOTER
 ═══════════════════════════════ -->
 <footer>
-  <!-- Brand area -->
-  <div class="footer-top">
+  <div class="footer-brand-area">
     <div class="footer-brand">
       <div class="footer-brand-logo">
         <img src="logo-white.png?v=3" alt="Lendovia" width="166" height="36" style="display:block">
       </div>
       <div class="footer-brand-tagline" data-i18n="footer-tagline">Solution de financement transparente et sécurisée. Taux fixe 3,5 %. 100 % en ligne.</div>
-      <div class="footer-signature">Votre sérénité financière, notre engagement.</div>
+      <div class="footer-signature" data-i18n="ft-sig">Votre sérénité financière, notre engagement.</div>
       <div class="footer-socials">
         <a href="javascript:void(0)" class="footer-social-btn" aria-label="LinkedIn">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
@@ -5802,36 +5801,122 @@ input[type=range]::-moz-range-thumb{
     </div>
   </div>
 
-  <!-- Divider -->
-  <div class="footer-divider"></div>
-
-  <!-- Grid de navigation -->
-  <div class="footer-cols">
-    <div class="footer-col">
-      <h5 data-i18n="footer-nav-title">Navigation</h5>
-      <ul>
-        <li><a class="footer-link" href="javascript:void(0)" onclick="go('home')" data-i18n="footer-home">Accueil</a></li>
-        <li class="footer-sim-item"><a class="footer-link" href="javascript:void(0)" onclick="go('simulator')" data-i18n="nav-sim">Simulateur</a></li>
-        <li><a class="footer-link" href="javascript:void(0)" onclick="go('about')" data-i18n="footer-about">À propos</a></li>
-        <li><a class="footer-link" href="javascript:void(0)" onclick="go('engagement')" data-i18n="footer-engagement">Notre engagement</a></li>
-        <li><a class="footer-link" href="javascript:void(0)" onclick="go('contact')" data-i18n="footer-contact">Contact</a></li>
-      </ul>
+  <!-- Main columns grid -->
+  <div class="footer-main">
+    <!-- DESKTOP brand col (hidden on mobile/tablet — brand is above) -->
+    <div class="footer-brand footer-brand-desk" style="display:none">
+      <div class="footer-brand-logo">
+        <img src="logo-white.png?v=3" alt="Lendovia" width="166" height="36" style="display:block">
+      </div>
+      <div class="footer-brand-tagline" data-i18n="footer-tagline">Solution de financement transparente et sécurisée. Taux fixe 3,5 %. 100 % en ligne.</div>
+      <div class="footer-signature" data-i18n="ft-sig">Votre sérénité financière, notre engagement.</div>
+      <div class="footer-socials">
+        <a href="javascript:void(0)" class="footer-social-btn" aria-label="LinkedIn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </a>
+        <a href="javascript:void(0)" class="footer-social-btn" aria-label="Twitter / X">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
     </div>
-    <div class="footer-col">
-      <h5 data-i18n="footer-legal-title">Légal</h5>
-      <ul>
-        <li><a class="footer-link" href="javascript:void(0)" onclick="go('legal')" data-i18n="footer-legal-link">Mentions légales</a></li>
-        <li><a class="footer-link" href="javascript:void(0)" onclick="go('privacy')" data-i18n="footer-privacy">Confidentialité</a></li>
-        <li><a class="footer-link" href="javascript:void(0)" onclick="go('cgu')" data-i18n="footer-cgu">CGU</a></li>
-        <li><a class="footer-link" href="javascript:void(0)" onclick="go('faq')" data-i18n="nav-faq">FAQ</a></li>
-      </ul>
+
+    <!-- 1. Navigation -->
+    <div class="footer-acc-section">
+      <button class="footer-acc-toggle" onclick="toggleFooterAcc(this)" aria-expanded="false">
+        <h5 data-i18n="ft-nav">Navigation</h5>
+        <svg class="footer-acc-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="footer-acc-panel">
+        <ul>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('home')" data-i18n="footer-home">Accueil</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('simulator')" data-i18n="nav-sim">Simulateur</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('home')" data-i18n="nav-solutions">Nos solutions</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('about')" data-i18n="footer-about">À propos</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('engagement')" data-i18n="footer-engagement">Notre engagement</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('contact')" data-i18n="footer-contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 2. Solutions -->
+    <div class="footer-acc-section">
+      <button class="footer-acc-toggle" onclick="toggleFooterAcc(this)" aria-expanded="false">
+        <h5 data-i18n="ft-solutions">Solutions de financement</h5>
+        <svg class="footer-acc-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="footer-acc-panel">
+        <ul>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('project-immo')" data-i18n="ft-sol-immo">Crédit immobilier</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('project-mobilite')" data-i18n="ft-sol-mob">Crédit mobilité</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('project-travaux-premium')" data-i18n="ft-sol-trav">Crédit travaux</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('project-vie')" data-i18n="ft-sol-perso">Projets personnels</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('simulator')" data-i18n="ft-sol-invest">Investissement</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('simulator')" data-i18n="ft-sol-pro">Professionnel</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3. Aide & accompagnement -->
+    <div class="footer-acc-section">
+      <button class="footer-acc-toggle" onclick="toggleFooterAcc(this)" aria-expanded="false">
+        <h5 data-i18n="ft-help">Aide &amp; accompagnement</h5>
+        <svg class="footer-acc-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="footer-acc-panel">
+        <ul>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('faq')" data-i18n="nav-faq">FAQ</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('home')" data-i18n="ft-help-how">Comment ça fonctionne</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('apply')" data-i18n="ft-help-suivi">Suivi de demande</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('contact')" data-i18n="ft-help-assist">Assistance client</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('faq')" data-i18n="ft-help-guide">Guide du financement</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 4. Légal & sécurité -->
+    <div class="footer-acc-section">
+      <button class="footer-acc-toggle" onclick="toggleFooterAcc(this)" aria-expanded="false">
+        <h5 data-i18n="ft-legal">Légal &amp; sécurité</h5>
+        <svg class="footer-acc-chevron" width="12" height="8" viewBox="0 0 12 8" fill="none"><path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="footer-acc-panel">
+        <ul>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('legal')" data-i18n="footer-legal-link">Mentions légales</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('privacy')" data-i18n="ft-legal-priv">Politique de confidentialité</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('privacy')" data-i18n="ft-legal-cookies">Politique cookies</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('cgu')" data-i18n="footer-cgu">CGU</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="openCookieSettings()" data-i18n="ft-legal-ck">Gestion des cookies</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('privacy')" data-i18n="ft-legal-data">Protection des données</a></li>
+          <li><a class="footer-link" href="javascript:void(0)" onclick="go('contact')" data-i18n="ft-legal-rec">Réclamations</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trust badges -->
+  <div class="footer-trust">
+    <div class="footer-trust-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span data-i18n="ft-trust-ssl">Sécurité SSL</span>
+    </div>
+    <div class="footer-trust-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      <span data-i18n="ft-trust-rgpd">Conformité RGPD</span>
+    </div>
+    <div class="footer-trust-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      <span data-i18n="ft-trust-rate">Taux transparent</span>
+    </div>
+    <div class="footer-trust-badge">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span data-i18n="ft-trust-lang">Service multilingue</span>
     </div>
   </div>
 
   <!-- Avertissement légal -->
   <div class="footer-warn" data-i18n="footer-warn">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Lendovia n'accorde aucun prêt sans analyse préalable du dossier. TAEG fixe 3,5 % — exemple représentatif : 10 000 € sur 60 mois, mensualité 181,62 €, coût total 897 €.</div>
 
-  <!-- Bottom bar : copyright + langue -->
+  <!-- Bottom bar -->
   <div class="footer-bottom">
     <span>© 2026 Lendovia. <span data-i18n="footer-rights">Tous droits réservés.</span></span>
     <div class="lp-footer-wrap">
@@ -5855,7 +5940,6 @@ input[type=range]::-moz-range-thumb{
       </div>
     </div>
   </div>
-
 </footer>
 
 <!-- TOAST -->
@@ -5923,6 +6007,25 @@ function go(id,push){
   if(push)history.pushState({page:id,lang:currentLang},'',buildURL(currentLang,id));
 }
 function goBack(){go(prevPage||'home');}
+function toggleFooterAcc(btn){
+  var panel=btn.nextElementSibling;
+  var isOpen=btn.classList.contains('open');
+  document.querySelectorAll('.footer-acc-toggle.open').forEach(function(b){
+    b.classList.remove('open');
+    b.setAttribute('aria-expanded','false');
+    b.nextElementSibling.style.maxHeight='';
+  });
+  if(!isOpen){
+    btn.classList.add('open');
+    btn.setAttribute('aria-expanded','true');
+    panel.style.maxHeight=panel.scrollHeight+'px';
+  }
+}
+function openCookieSettings(){
+  /* placeholder — can be wired to a cookie consent manager */
+  var el=document.querySelector('.cookie-banner');
+  if(el){el.style.display='flex';}
+}
 
 window.addEventListener('popstate',function(e){
   var id=(e.state&&e.state.page)||'home';
@@ -7356,6 +7459,17 @@ sv:{'hero-sub':'Simulera din finansiering på sekunder — utan åtaganden, snab
 fi:{'hero-sub':'Simuloi rahoituksesi sekunneissa — sitoumuksetta, nopeasti.','hero-trust-1':'Kiinteä korko 3,5 %','hero-trust-2':'100 % verkossa','hero-trust-3':'Nopea vastaus','hero-trust-4':'Turvalliset tiedot','nav-solutions':'Ratkaisumme','nav-engagement':'Sitoutumisemme','nav-cta':'Simuloi →','stat-taeg':'3,5 %','stat-taeg-lbl':'Kiinteä korko','stat-delay':'48 h','stat-delay-lbl':'Vastaus taattu','stat-projects':'12 000+','stat-projects-lbl':'Rahoitettua projektia'},
 sk:{'hero-sub':'Simulujte financovanie za sekundy — bez záväzkov, rýchla odpoveď.','hero-trust-1':'Pevný RPMN 3,5 %','hero-trust-2':'100 % online','hero-trust-3':'Rýchla odpoveď','hero-trust-4':'Bezpečné údaje','nav-solutions':'Naše riešenia','nav-engagement':'Naše záväzky','nav-cta':'Simulovať →','stat-taeg':'3,5 %','stat-taeg-lbl':'Pevný RPMN','stat-delay':'48 h','stat-delay-lbl':'Odpoveď zaručená','stat-projects':'12 000+','stat-projects-lbl':'Financovaných projektov'}
 };for(var l in extD){if(T[l])for(var k in extD[l])T[l][k]=extD[l][k];}})();
+(function(){var extFT={
+fr:{'ft-sig':'Votre sérénité financière, notre engagement.','ft-nav':'Navigation','ft-solutions':'Solutions de financement','ft-help':'Aide & accompagnement','ft-legal':'Légal & sécurité','ft-sol-immo':'Crédit immobilier','ft-sol-mob':'Crédit mobilité','ft-sol-trav':'Crédit travaux','ft-sol-perso':'Projets personnels','ft-sol-invest':'Investissement','ft-sol-pro':'Professionnel','ft-help-how':'Comment ça fonctionne','ft-help-suivi':'Suivi de demande','ft-help-assist':'Assistance client','ft-help-guide':'Guide du financement','ft-legal-priv':'Politique de confidentialité','ft-legal-cookies':'Politique cookies','ft-legal-ck':'Gestion des cookies','ft-legal-data':'Protection des données','ft-legal-rec':'Réclamations','ft-trust-ssl':'Sécurité SSL','ft-trust-rgpd':'Conformité RGPD','ft-trust-rate':'Taux transparent','ft-trust-lang':'Service multilingue'},
+en:{'ft-sig':'Your financial peace of mind, our commitment.','ft-nav':'Navigation','ft-solutions':'Financing solutions','ft-help':'Help & support','ft-legal':'Legal & security','ft-sol-immo':'Home loan','ft-sol-mob':'Mobility credit','ft-sol-trav':'Home improvement loan','ft-sol-perso':'Personal projects','ft-sol-invest':'Investment','ft-sol-pro':'Professional','ft-help-how':'How it works','ft-help-suivi':'Application tracking','ft-help-assist':'Customer support','ft-help-guide':'Financing guide','ft-legal-priv':'Privacy policy','ft-legal-cookies':'Cookie policy','ft-legal-ck':'Cookie settings','ft-legal-data':'Data protection','ft-legal-rec':'Complaints','ft-trust-ssl':'SSL security','ft-trust-rgpd':'GDPR compliance','ft-trust-rate':'Transparent rate','ft-trust-lang':'Multilingual service'},
+de:{'ft-sig':'Ihre finanzielle Sicherheit, unser Engagement.','ft-nav':'Navigation','ft-solutions':'Finanzierungslösungen','ft-help':'Hilfe & Begleitung','ft-legal':'Rechtliches & Sicherheit','ft-sol-immo':'Immobilienkredit','ft-sol-mob':'Mobilitätskredit','ft-sol-trav':'Renovierungskredit','ft-sol-perso':'Persönliche Projekte','ft-sol-invest':'Investition','ft-sol-pro':'Geschäftlich','ft-help-how':'So funktioniert es','ft-help-suivi':'Antragsverfolgung','ft-help-assist':'Kundendienst','ft-help-guide':'Finanzierungsratgeber','ft-legal-priv':'Datenschutzrichtlinie','ft-legal-cookies':'Cookie-Richtlinie','ft-legal-ck':'Cookie-Einstellungen','ft-legal-data':'Datenschutz','ft-legal-rec':'Beschwerden','ft-trust-ssl':'SSL-Sicherheit','ft-trust-rgpd':'DSGVO-Konformität','ft-trust-rate':'Transparenter Zinssatz','ft-trust-lang':'Mehrsprachiger Service'},
+es:{'ft-sig':'Su tranquilidad financiera, nuestro compromiso.','ft-nav':'Navegación','ft-solutions':'Soluciones de financiación','ft-help':'Ayuda & acompañamiento','ft-legal':'Legal & seguridad','ft-sol-immo':'Crédito hipotecario','ft-sol-mob':'Crédito movilidad','ft-sol-trav':'Crédito reformas','ft-sol-perso':'Proyectos personales','ft-sol-invest':'Inversión','ft-sol-pro':'Profesional','ft-help-how':'Cómo funciona','ft-help-suivi':'Seguimiento de solicitud','ft-help-assist':'Asistencia al cliente','ft-help-guide':'Guía de financiación','ft-legal-priv':'Política de privacidad','ft-legal-cookies':'Política de cookies','ft-legal-ck':'Gestión de cookies','ft-legal-data':'Protección de datos','ft-legal-rec':'Reclamaciones','ft-trust-ssl':'Seguridad SSL','ft-trust-rgpd':'Conformidad RGPD','ft-trust-rate':'Tasa transparente','ft-trust-lang':'Servicio multilingüe'},
+it:{'ft-sig':'La vostra serenità finanziaria, il nostro impegno.','ft-nav':'Navigazione','ft-solutions':'Soluzioni di finanziamento','ft-help':'Aiuto & accompagnamento','ft-legal':'Legale & sicurezza','ft-sol-immo':'Credito immobiliare','ft-sol-mob':'Credito mobilità','ft-sol-trav':'Credito lavori','ft-sol-perso':'Progetti personali','ft-sol-invest':'Investimento','ft-sol-pro':'Professionale','ft-help-how':'Come funziona','ft-help-suivi':'Tracciamento richiesta','ft-help-assist':'Assistenza clienti','ft-help-guide':'Guida al finanziamento','ft-legal-priv':'Politica sulla privacy','ft-legal-cookies':'Politica sui cookie','ft-legal-ck':'Gestione cookie','ft-legal-data':'Protezione dei dati','ft-legal-rec':'Reclami','ft-trust-ssl':'Sicurezza SSL','ft-trust-rgpd':'Conformità GDPR','ft-trust-rate':'Tasso trasparente','ft-trust-lang':'Servizio multilingue'},
+pt:{'ft-sig':'A sua tranquilidade financeira, o nosso compromisso.','ft-nav':'Navegação','ft-solutions':'Soluções de financiamento','ft-help':'Ajuda & acompanhamento','ft-legal':'Legal & segurança','ft-sol-immo':'Crédito imobiliário','ft-sol-mob':'Crédito mobilidade','ft-sol-trav':'Crédito obras','ft-sol-perso':'Projetos pessoais','ft-sol-invest':'Investimento','ft-sol-pro':'Profissional','ft-help-how':'Como funciona','ft-help-suivi':'Seguimento do pedido','ft-help-assist':'Assistência ao cliente','ft-help-guide':'Guia de financiamento','ft-legal-priv':'Política de privacidade','ft-legal-cookies':'Política de cookies','ft-legal-ck':'Gestão de cookies','ft-legal-data':'Proteção de dados','ft-legal-rec':'Reclamações','ft-trust-ssl':'Segurança SSL','ft-trust-rgpd':'Conformidade RGPD','ft-trust-rate':'Taxa transparente','ft-trust-lang':'Serviço multilingue'},
+sv:{'ft-sig':'Din ekonomiska trygghet, vårt åtagande.','ft-nav':'Navigation','ft-solutions':'Finansieringslösningar','ft-help':'Hjälp & stöd','ft-legal':'Juridiskt & säkerhet','ft-sol-immo':'Bostadslån','ft-sol-mob':'Mobilitetskreditiv','ft-sol-trav':'Renoveringslån','ft-sol-perso':'Personliga projekt','ft-sol-invest':'Investering','ft-sol-pro':'Professionell','ft-help-how':'Hur det fungerar','ft-help-suivi':'Ansökningsstatus','ft-help-assist':'Kundsupport','ft-help-guide':'Finansieringsguide','ft-legal-priv':'Integritetspolicy','ft-legal-cookies':'Cookiepolicy','ft-legal-ck':'Cookieinställningar','ft-legal-data':'Dataskydd','ft-legal-rec':'Klagomål','ft-trust-ssl':'SSL-säkerhet','ft-trust-rgpd':'GDPR-efterlevnad','ft-trust-rate':'Transparent ränta','ft-trust-lang':'Flerspråkig service'},
+fi:{'ft-sig':'Taloudellinen mielenrauha, meidän sitoutumisemme.','ft-nav':'Navigointi','ft-solutions':'Rahoitusratkaisut','ft-help':'Apu & tuki','ft-legal':'Oikeudellinen & turvallisuus','ft-sol-immo':'Asuntolaina','ft-sol-mob':'Liikkuvuusluotto','ft-sol-trav':'Remonttilaina','ft-sol-perso':'Henkilökohtaiset projektit','ft-sol-invest':'Sijoitus','ft-sol-pro':'Ammatillinen','ft-help-how':'Miten se toimii','ft-help-suivi':'Hakemuksen seuranta','ft-help-assist':'Asiakastuki','ft-help-guide':'Rahoitusopas','ft-legal-priv':'Tietosuojakäytäntö','ft-legal-cookies':'Evästekäytäntö','ft-legal-ck':'Evästeasetukset','ft-legal-data':'Tietosuoja','ft-legal-rec':'Valitukset','ft-trust-ssl':'SSL-suojaus','ft-trust-rgpd':'GDPR-vaatimustenmukaisuus','ft-trust-rate':'Läpinäkyvä korko','ft-trust-lang':'Monikielinen palvelu'},
+sk:{'ft-sig':'Vaša finančná pohoda, náš záväzok.','ft-nav':'Navigácia','ft-solutions':'Finančné riešenia','ft-help':'Pomoc & sprevádzanie','ft-legal':'Právne & bezpečnosť','ft-sol-immo':'Hypotekárny úver','ft-sol-mob':'Úver na mobilitu','ft-sol-trav':'Úver na rekonštrukciu','ft-sol-perso':'Osobné projekty','ft-sol-invest':'Investícia','ft-sol-pro':'Profesionálny','ft-help-how':'Ako to funguje','ft-help-suivi':'Sledovanie žiadosti','ft-help-assist':'Zákaznícka podpora','ft-help-guide':'Sprievodca financovaním','ft-legal-priv':'Zásady ochrany súkromia','ft-legal-cookies':'Zásady cookies','ft-legal-ck':'Nastavenia cookies','ft-legal-data':'Ochrana údajov','ft-legal-rec':'Sťažnosti','ft-trust-ssl':'SSL bezpečnosť','ft-trust-rgpd':'Súlad s GDPR','ft-trust-rate':'Transparentná sadzba','ft-trust-lang':'Viacjazyčná služba'}
+};for(var l in extFT){if(T[l])for(var k in extFT[l])T[l][k]=extFT[l][k];}})();
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
 function applyLang(lang){
