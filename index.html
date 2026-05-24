@@ -9364,6 +9364,17 @@ function pickLang(lang){
 function setLang(lang){pickLang(lang);}
 document.addEventListener('click',function(e){
   document.querySelectorAll('.lang-picker').forEach(function(p){p.classList.remove('open');});
+  /* In-page TOC anchors (legal/privacy/cgu sidebars): scroll smoothly without hash change */
+  var toc=e.target.closest('.legal-toc a');
+  if(toc){
+    e.preventDefault();
+    var hf=toc.getAttribute('href');
+    if(hf&&hf.charAt(0)==='#'){
+      var tgt=document.getElementById(hf.slice(1));
+      if(tgt)tgt.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    return;
+  }
   /* SPA navigation: intercept footer/nav links with data-ft-page to prevent full page reload */
   var a=e.target.closest('a[data-ft-page]');
   if(a){
