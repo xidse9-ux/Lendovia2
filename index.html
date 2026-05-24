@@ -625,6 +625,36 @@ footer::after{
 @media(min-width:768px){
   .sim-reassurance{grid-template-columns:repeat(4,1fr)}
 }
+/* Simulator desktop – horizontal fields & nav cards */
+.sim-nav-cards{display:none}
+.sim-nav-card{
+  flex:1;display:flex;align-items:center;gap:16px;
+  background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-lg);
+  padding:20px 22px;cursor:pointer;text-align:left;
+  transition:border-color .2s,box-shadow .2s,transform .15s;
+  box-shadow:0 2px 8px rgba(15,23,42,.04)
+}
+.sim-nav-card:hover{border-color:var(--teal);box-shadow:0 4px 20px rgba(15,122,106,.12);transform:translateY(-2px)}
+.sim-nav-card-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:var(--teal-l);color:var(--teal);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0
+}
+.sim-nav-card-body{flex:1}
+.sim-nav-card-title{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:3px}
+.sim-nav-card-sub{font-size:.78rem;color:var(--slate);line-height:1.45}
+.sim-nav-card-arrow{color:var(--teal);opacity:.7;flex-shrink:0}
+@media(min-width:768px){
+  #simStep1 .sim-desk-fields{
+    display:grid;grid-template-columns:1fr 1fr 1fr;
+    align-items:end;gap:16px
+  }
+  #simStep1 .sim-desk-fields .sim-field-group{margin-bottom:0!important}
+  .sim-nav-cards{
+    display:flex;gap:16px;
+    padding:20px 24px 24px;border-top:1px solid var(--border)
+  }
+}
 
 /* ─── PAGE RÉSULTATS SIMULATION ─── */
 .sr-header{
@@ -2492,6 +2522,7 @@ input[type=range]::-moz-range-thumb{
       <!-- STEP 1 : Formulaire compact -->
       <div id="simStep1">
         <div class="sim-panel-section">
+          <div class="sim-desk-fields">
           <div class="sim-field-group">
             <div class="sim-field-label">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
@@ -2532,6 +2563,7 @@ input[type=range]::-moz-range-thumb{
               <span class="sim-input-suffix" data-i18n="lbl-mois">mois</span>
             </div>
           </div>
+          </div>
         </div>
         <div class="sim-panel-section" style="border-bottom:none">
           <button class="sim-btn" onclick="simFormSubmit()" data-i18n="btn-simuler">Simuler votre crédit</button>
@@ -2553,6 +2585,29 @@ input[type=range]::-moz-range-thumb{
               <span data-i18n="lbl-reponse-rapide">Réponse rapide</span>
             </div>
           </div>
+        </div>
+        <!-- Desktop nav cards -->
+        <div class="sim-nav-cards">
+          <button class="sim-nav-card" onclick="go('contact')">
+            <div class="sim-nav-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="sim-nav-card-body">
+              <div class="sim-nav-card-title" data-i18n="sim-nav-contact-title">Nous contacter</div>
+              <div class="sim-nav-card-sub" data-i18n="sim-nav-contact-sub">Notre équipe répond sous 24h ouvrées.</div>
+            </div>
+            <div class="sim-nav-card-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+          </button>
+          <button class="sim-nav-card" onclick="go('faq')">
+            <div class="sim-nav-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="sim-nav-card-body">
+              <div class="sim-nav-card-title" data-i18n="sim-nav-faq-title">FAQ</div>
+              <div class="sim-nav-card-sub" data-i18n="sim-nav-faq-sub">Trouvez rapidement les réponses à vos questions.</div>
+            </div>
+            <div class="sim-nav-card-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
+          </button>
         </div>
       </div>
 
@@ -7171,6 +7226,17 @@ sk:{'err-proj':'Vyberte typ projektu.','err-amt-min':'Minimálna suma: 1 000 €
 };
 for(var l in extV){if(T[l])for(var k in extV[l])T[l][k]=extV[l][k];}})();
 
+(function(){var extSN={
+fr:{'sim-nav-contact-title':'Nous contacter','sim-nav-contact-sub':'Notre équipe répond sous 24h ouvrées.','sim-nav-faq-title':'Questions fréquentes','sim-nav-faq-sub':'Trouvez rapidement les réponses à vos questions.'},
+en:{'sim-nav-contact-title':'Contact us','sim-nav-contact-sub':'Our team replies within 24 business hours.','sim-nav-faq-title':'Frequently asked questions','sim-nav-faq-sub':'Quickly find answers to your questions.'},
+de:{'sim-nav-contact-title':'Kontakt aufnehmen','sim-nav-contact-sub':'Unser Team antwortet innerhalb von 24 Wertstunden.','sim-nav-faq-title':'Häufige Fragen','sim-nav-faq-sub':'Finden Sie schnell Antworten auf Ihre Fragen.'},
+es:{'sim-nav-contact-title':'Contactar','sim-nav-contact-sub':'Nuestro equipo responde en 24 horas laborables.','sim-nav-faq-title':'Preguntas frecuentes','sim-nav-faq-sub':'Encuentre rápidamente respuestas a sus preguntas.'},
+it:{'sim-nav-contact-title':'Contattaci','sim-nav-contact-sub':'Il nostro team risponde entro 24 ore lavorative.','sim-nav-faq-title':'Domande frequenti','sim-nav-faq-sub':'Trova rapidamente le risposte alle tue domande.'},
+pt:{'sim-nav-contact-title':'Contactar-nos','sim-nav-contact-sub':'A nossa equipa responde em 24 horas úteis.','sim-nav-faq-title':'Perguntas frequentes','sim-nav-faq-sub':'Encontre rapidamente respostas às suas perguntas.'},
+sv:{'sim-nav-contact-title':'Kontakta oss','sim-nav-contact-sub':'Vårt team svarar inom 24 arbetstimmar.','sim-nav-faq-title':'Vanliga frågor','sim-nav-faq-sub':'Hitta snabbt svar på dina frågor.'},
+fi:{'sim-nav-contact-title':'Ota yhteyttä','sim-nav-contact-sub':'Tiimimme vastaa 24 työtunnin kuluessa.','sim-nav-faq-title':'Usein kysytyt kysymykset','sim-nav-faq-sub':'Löydä nopeasti vastaukset kysymyksiisi.'},
+sk:{'sim-nav-contact-title':'Kontaktujte nás','sim-nav-contact-sub':'Náš tím odpovedá do 24 pracovných hodín.','sim-nav-faq-title':'Časté otázky','sim-nav-faq-sub':'Rýchlo nájdite odpovede na vaše otázky.'},
+};for(var l in extSN){if(T[l])for(var k in extSN[l])T[l][k]=extSN[l][k];}})();
 (function(){var extCF={
 fr:{'cli-title':'Parlons de votre projet','cli-sub':'Notre équipe est disponible pour répondre à toutes vos questions, en 9 langues.','cie-secure-txt':'Données chiffrées · Conformité RGPD','faq-cta-title':'Pas trouvé votre réponse ?','faq-cta-sub':'Notre équipe multilingue vous répond sous 24h ouvrées.'},
 en:{'cli-title':"Let's talk about your project",'cli-sub':'Our team is available to answer your questions in 9 languages.','cie-secure-txt':'Encrypted data · GDPR compliance','faq-cta-title':"Didn't find your answer?",'faq-cta-sub':'Our multilingual team replies within 24 business hours.'},
