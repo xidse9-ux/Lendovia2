@@ -1349,8 +1349,10 @@ input[type=range]::-moz-range-thumb{
 .ch-name{font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mist);margin-bottom:4px}
 .ch-val{font-size:.88rem;color:var(--ink);font-weight:600;letter-spacing:-.01em}
 .contact-left-intro{display:none}
-.cli-title{font-family:var(--ffs);font-size:1.55rem;font-weight:700;color:white;letter-spacing:-.025em;line-height:1.2}
-.cli-sub{font-size:.85rem;color:rgba(255,255,255,.72);margin-top:10px;line-height:1.6}
+.cli-title{font-family:var(--ffs);font-size:1.55rem;font-weight:700;color:var(--ink);letter-spacing:-.025em;line-height:1.2}
+.cli-sub{font-size:.85rem;color:var(--slate);margin-top:10px;line-height:1.6}
+.contact-illustration{display:none}
+.contact-illustration svg{width:100%;height:auto;display:block}
 .contact-desk-wrap{background:var(--white)}
 .contact-header-inner{padding:0}
 .contact-left{background:var(--surface)}
@@ -1634,7 +1636,7 @@ input[type=range]::-moz-range-thumb{
   .testi-list{display:grid;grid-template-columns:1fr 1fr}
   .trust-grid{grid-template-columns:repeat(4,1fr)}
   .w-proj-grid{grid-template-columns:1fr 1fr 1fr}
-  .contact-channels{grid-template-columns:1fr 1fr;padding:28px 0 16px;max-width:640px}
+  .contact-channels{grid-template-columns:1fr;padding:28px 0 16px;max-width:480px}
   .about-stats{grid-template-columns:repeat(4,1fr)}
   footer{padding:56px 48px 32px}
   .footer-cols{grid-template-columns:2fr 1fr 1fr 1fr}
@@ -1659,14 +1661,16 @@ input[type=range]::-moz-range-thumb{
   .faq-mobile-cta{display:none}
   .contact-desk-wrap{display:grid;grid-template-columns:1fr 1.55fr;align-items:stretch}
   .contact-left{padding:40px 36px 56px 56px;display:flex;flex-direction:column;gap:0;background:var(--surface)}
-  .contact-left-intro{display:none}
-  .contact-channels{grid-template-columns:1fr;padding:0 0 0;max-width:none;margin:0;gap:14px}
-  .ch-card{background:#fff;border:1px solid var(--border);box-shadow:0 1px 2px rgba(14,27,46,.04),0 4px 16px rgba(14,27,46,.07);padding:20px 22px;gap:16px}
-  .ch-card:hover{box-shadow:0 2px 4px rgba(14,27,46,.06),0 10px 28px rgba(14,27,46,.10)}
-  .ch-icon{background:rgba(15,122,106,.08);color:var(--teal);width:44px;height:44px;border-radius:12px}
-  .ch-name{color:var(--mist)}
-  .ch-val{color:var(--ink);font-size:.92rem}
-  .cie-secure{padding:0;margin-top:auto;padding-top:28px;color:var(--slate);font-size:.76rem}
+  .contact-left-intro{display:block;margin-bottom:8px}
+  .contact-illustration{display:flex;justify-content:center;align-items:center;flex:1;padding:8px 0 16px}
+  .contact-illustration svg{max-width:240px}
+  .contact-channels{grid-template-columns:1fr;padding:0;max-width:none;margin:0;gap:14px}
+  .ch-card{background:#fff;border:1px solid var(--border);box-shadow:0 1px 3px rgba(14,27,46,.05),0 6px 20px rgba(14,27,46,.08);padding:22px 24px;gap:18px;border-radius:16px}
+  .ch-card:hover{box-shadow:0 2px 6px rgba(14,27,46,.07),0 12px 32px rgba(14,27,46,.12);transform:translateY(-2px)}
+  .ch-icon{background:rgba(15,122,106,.09);color:var(--teal);width:48px;height:48px;border-radius:14px}
+  .ch-name{color:var(--mist);font-size:.62rem}
+  .ch-val{color:var(--ink);font-size:1rem;font-weight:700}
+  .cie-secure{padding:0;margin-top:auto;padding-top:24px;color:var(--slate);font-size:.76rem}
   .contact-right{padding:40px 56px 56px 40px;background:var(--white)}
   .contact-form-wrap{padding:0;max-width:none;margin:0}
   .contact-header{padding:72px 0 48px}
@@ -3092,7 +3096,37 @@ input[type=range]::-moz-range-thumb{
     <div class="contact-left">
       <div class="contact-left-intro">
         <div class="cli-title" data-i18n="cli-title">Parlons de votre projet</div>
-        <div class="cli-sub" data-i18n="cli-sub">Notre équipe est là pour répondre à toutes vos questions, en 9 langues.</div>
+        <div class="cli-sub" data-i18n="cli-sub">Notre équipe est disponible pour répondre à toutes vos questions, en 9 langues.</div>
+      </div>
+      <div class="contact-illustration">
+        <svg viewBox="0 0 280 230" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="140" cy="115" r="96" fill="rgba(15,122,106,.06)"/>
+          <circle cx="140" cy="115" r="66" fill="rgba(15,122,106,.05)"/>
+          <circle cx="140" cy="90" r="30" fill="rgba(15,122,106,.18)" stroke="rgba(11,90,78,.15)" stroke-width="1.5"/>
+          <circle cx="131" cy="87" r="3" fill="rgba(11,90,78,.55)"/>
+          <circle cx="149" cy="87" r="3" fill="rgba(11,90,78,.55)"/>
+          <path d="M131 99 Q140 106 149 99" stroke="rgba(11,90,78,.5)" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M110 83 Q140 60 170 83" stroke="rgba(11,90,78,.65)" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+          <rect x="103" y="81" width="13" height="20" rx="6.5" fill="rgba(11,90,78,.55)"/>
+          <rect x="164" y="81" width="13" height="20" rx="6.5" fill="rgba(11,90,78,.55)"/>
+          <line x1="109" y1="96" x2="98" y2="110" stroke="rgba(11,90,78,.45)" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="95" cy="113" r="5" fill="rgba(201,162,39,.75)"/>
+          <ellipse cx="140" cy="158" rx="42" ry="22" fill="rgba(15,122,106,.13)" stroke="rgba(15,122,106,.18)" stroke-width="1.5"/>
+          <rect x="182" y="68" width="70" height="40" rx="14" fill="white" stroke="rgba(15,122,106,.18)" stroke-width="1.5"/>
+          <polygon points="182,85 172,92 182,92" fill="white"/>
+          <rect x="192" y="80" width="48" height="5" rx="2.5" fill="rgba(15,122,106,.22)"/>
+          <rect x="192" y="91" width="34" height="5" rx="2.5" fill="rgba(15,122,106,.15)"/>
+          <rect x="28" y="88" width="66" height="36" rx="12" fill="rgba(15,122,106,.1)" stroke="rgba(15,122,106,.14)" stroke-width="1.5"/>
+          <polygon points="94,100 102,107 94,107" fill="rgba(15,122,106,.1)"/>
+          <rect x="38" y="99" width="42" height="5" rx="2.5" fill="rgba(15,122,106,.28)"/>
+          <rect x="38" y="110" width="28" height="5" rx="2.5" fill="rgba(15,122,106,.18)"/>
+          <circle cx="58" cy="52" r="7" fill="rgba(201,162,39,.35)"/>
+          <circle cx="222" cy="44" r="5" fill="rgba(15,122,106,.28)"/>
+          <circle cx="238" cy="150" r="6" fill="rgba(201,162,39,.28)"/>
+          <circle cx="42" cy="152" r="4" fill="rgba(15,122,106,.22)"/>
+          <circle cx="180" cy="180" r="4" fill="rgba(15,122,106,.18)"/>
+          <circle cx="100" cy="185" r="3" fill="rgba(201,162,39,.22)"/>
+        </svg>
       </div>
       <div class="contact-channels">
         <div class="ch-card">
