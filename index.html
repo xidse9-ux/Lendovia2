@@ -631,6 +631,27 @@ footer::after{
 .sim-nav-cards{display:none}
 .sim1-sec-desk{display:none}
 .sim1-security-row{padding:16px 24px 20px}
+/* ── SIM STEP 1 PREMIUM: sliders + live preview ── */
+.sim1-proj-row{margin-bottom:20px}
+.sim1-desk-inner{display:block}
+.sim1-slider-block{margin-bottom:22px}
+.sim1-slider-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sim1-slider-label{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;font-weight:600;color:var(--ink-soft)}
+.sim1-slider-val{font-size:1.2rem;font-weight:700;color:var(--teal);font-family:var(--ffs)}
+.sim1-slider-marks{display:flex;justify-content:space-between;margin-top:5px}
+.sim1-slider-marks span{font-size:.67rem;color:var(--mist)}
+.sim1-preview-col{display:none}
+.sim1-preview-card{background:linear-gradient(145deg,var(--teal-d) 0%,var(--teal) 100%);border-radius:var(--r-xl);padding:22px 20px;box-shadow:0 8px 32px rgba(14,85,80,.28),inset 0 1px 0 rgba(255,255,255,.1)}
+.sim1-preview-chip{font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:10px}
+.sim1-preview-mo-wrap{display:flex;align-items:baseline;gap:5px;margin-bottom:2px}
+.sim1-preview-mo{font-family:var(--ffs);font-size:2.8rem;color:var(--white);line-height:1}
+.sim1-preview-mo-unit{font-size:.85rem;color:rgba(255,255,255,.65)}
+.sim1-preview-rows{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.sim1-preview-row{background:rgba(255,255,255,.1);border-radius:8px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(255,255,255,.07)}
+.sim1-preview-row-lbl{font-size:.72rem;color:rgba(255,255,255,.6)}
+.sim1-preview-row-val{font-size:.88rem;font-weight:700;color:var(--white)}
+.sim1-preview-rate{color:var(--gold)!important}
+.sim1-preview-note{font-size:.65rem;color:rgba(255,255,255,.38);margin-top:12px;text-align:center;line-height:1.45}
 .sim-nav-card{
   display:flex;align-items:center;gap:14px;
   background:var(--white);border:1.5px solid var(--border);border-radius:var(--r-lg);
@@ -691,6 +712,10 @@ footer::after{
   #simStep1 .sim-desk-fields .sim-field-group:first-child{grid-column:1/3}
   #simStep1 .sim-desk-fields .sim-field-group{margin-bottom:0!important}
   .sim1-btn-sec>.sim-btn{margin:0 auto;display:block}
+  /* sim1 sliders + preview */
+  .sim1-desk-inner{display:grid;grid-template-columns:1fr 220px;gap:0 28px;align-items:start}
+  .sim1-preview-col{display:block;position:sticky;top:24px}
+  .sim1-form-col .sim-btn{width:100%}
 }
 /* ── Desktop (1024px+) ── */
 @media(min-width:1024px){
@@ -704,6 +729,8 @@ footer::after{
   .sim-nav-card{padding:20px 22px}
   .sim1-sec-desk{padding:16px 40px}
   .sim1-sec-desk .sim-reassurance{gap:12px 48px}
+  .sim1-desk-inner{grid-template-columns:1fr 260px;gap:0 40px}
+  .sim1-preview-mo{font-size:3.2rem}
 }
 
 /* ─── PAGE RÉSULTATS SIMULATION ─── */
@@ -2827,11 +2854,11 @@ input[type=range]::-moz-range-thumb{
   <div class="sim-body">
     <div class="sim-panel" id="simPanel">
 
-      <!-- STEP 1 : Formulaire compact -->
+      <!-- STEP 1 : Sliders visuels + aperçu mensualité en direct -->
       <div id="simStep1">
         <div class="sim-panel-section sim1-fields-sec">
-          <div class="sim-desk-fields">
-          <div class="sim-field-group">
+          <!-- Projet : toujours pleine largeur -->
+          <div class="sim-field-group sim1-proj-row">
             <div class="sim-field-label">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
               <span data-i18n="lbl-votre-projet">Votre projet</span>
@@ -2854,29 +2881,74 @@ input[type=range]::-moz-range-thumb{
               <div class="sim-select-arrow"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg></div>
             </div>
           </div>
-          <div class="sim-field-group">
-            <div class="sim-field-label">
-              <span style="font-size:.85rem;font-weight:700;color:var(--teal)">€</span>
-              <span data-i18n="lbl-montant-souhaite">Montant souhaité</span>
+          <!-- Grille desktop : sliders gauche | aperçu droite -->
+          <div class="sim1-desk-inner">
+            <!-- Colonne gauche : sliders + bouton -->
+            <div class="sim1-form-col">
+              <!-- Slider montant -->
+              <div class="sim1-slider-block">
+                <div class="sim1-slider-header">
+                  <span class="sim1-slider-label">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                    <span data-i18n="lbl-montant-souhaite">Montant souhaité</span>
+                  </span>
+                  <span class="sim1-slider-val" id="s1AmtDisplay">10&nbsp;000&nbsp;€</span>
+                </div>
+                <input type="range" id="s1Amt" min="1000" max="200000" step="500" value="10000" oninput="sim1Update()" style="--p:4.5%">
+                <div class="sim1-slider-marks">
+                  <span>1&nbsp;000&nbsp;€</span><span>100&nbsp;000&nbsp;€</span><span>200&nbsp;000&nbsp;€</span>
+                </div>
+              </div>
+              <!-- Slider durée -->
+              <div class="sim1-slider-block">
+                <div class="sim1-slider-header">
+                  <span class="sim1-slider-label">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span data-i18n="lbl-duree-remboursement">Durée de remboursement</span>
+                  </span>
+                  <span class="sim1-slider-val" id="s1DurDisplay">24&nbsp;mois</span>
+                </div>
+                <input type="range" id="s1Dur" min="6" max="300" step="6" value="24" oninput="sim1Update()" style="--p:6.1%">
+                <div class="sim1-slider-marks">
+                  <span>6&nbsp;<span data-i18n="lbl-mois">mois</span></span>
+                  <span>12&nbsp;ans</span>
+                  <span>25&nbsp;ans</span>
+                </div>
+              </div>
+              <!-- Inputs cachés : compatibilité simFormSubmit() -->
+              <input type="hidden" id="simFormAmt" value="10000">
+              <input type="hidden" id="simFormDur" value="24">
+              <!-- CTA -->
+              <button class="sim-btn" onclick="simFormSubmit()" data-i18n="btn-simuler">Simuler votre crédit</button>
             </div>
-            <input class="sim-input" type="number" id="simFormAmt" placeholder="Ex : 1000" min="1000" max="200000" autocomplete="off">
-          </div>
-          <div class="sim-field-group" style="margin-bottom:20px">
-            <div class="sim-field-label">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              <span data-i18n="lbl-duree-remboursement">Durée de remboursement</span>
+            <!-- Colonne droite : aperçu live (desktop uniquement) -->
+            <div class="sim1-preview-col">
+              <div class="sim1-preview-card">
+                <div class="sim1-preview-chip" data-i18n="sim1-preview-label">Votre estimation</div>
+                <div class="sim1-preview-mo-wrap">
+                  <span class="sim1-preview-mo" id="s1PreviewMo">247</span>
+                  <span class="sim1-preview-mo-unit">€&nbsp;<span data-i18n="sim1-preview-unit">/mois</span></span>
+                </div>
+                <div class="sim1-preview-rows">
+                  <div class="sim1-preview-row">
+                    <span class="sim1-preview-row-lbl" data-i18n="sim1-preview-total">Coût total</span>
+                    <span class="sim1-preview-row-val" id="s1PreviewTotal">—</span>
+                  </div>
+                  <div class="sim1-preview-row">
+                    <span class="sim1-preview-row-lbl" data-i18n="sim1-preview-interests">Intérêts</span>
+                    <span class="sim1-preview-row-val" id="s1PreviewCost">—</span>
+                  </div>
+                  <div class="sim1-preview-row">
+                    <span class="sim1-preview-row-lbl">TAEG</span>
+                    <span class="sim1-preview-row-val sim1-preview-rate">3,5&nbsp;%</span>
+                  </div>
+                </div>
+                <div class="sim1-preview-note" data-i18n="sim1-preview-note">Estimation indicative — sans engagement</div>
+              </div>
             </div>
-            <div class="sim-input-wrap">
-              <input class="sim-input" type="number" id="simFormDur" placeholder="Ex : 6" min="6" max="300" autocomplete="off">
-              <span class="sim-input-suffix" data-i18n="lbl-mois">mois</span>
-            </div>
-          </div>
           </div>
         </div>
-        <div class="sim-panel-section sim1-btn-sec" style="border-bottom:none">
-          <button class="sim-btn" onclick="simFormSubmit()" data-i18n="btn-simuler">Simuler votre crédit</button>
-        </div>
-        <!-- Security badges: mobile only (inside panel) -->
+        <!-- Badges sécurité : mobile uniquement -->
         <div class="sim1-security-row sim1-sec-mobile">
           <div class="sim-reassurance">
             <div class="sim-reas-item">
@@ -7313,6 +7385,33 @@ function doSim(){
 }
 doSim();
 
+/* ── SIM STEP 1: live preview with sliders ── */
+function sim1Update(){
+  var s1a=document.getElementById('s1Amt');
+  var s1d=document.getElementById('s1Dur');
+  if(!s1a||!s1d)return;
+  var a=+s1a.value,d=+s1d.value;
+  pct(s1a);pct(s1d);
+  var fmtN=function(n){return new Intl.NumberFormat('fr-FR').format(Math.round(n));};
+  var dispA=document.getElementById('s1AmtDisplay');
+  var dispD=document.getElementById('s1DurDisplay');
+  var fa=document.getElementById('simFormAmt');
+  var fd=document.getElementById('simFormDur');
+  var lm=(T[currentLang]||T['fr'])['lbl-mois']||'mois';
+  if(dispA)dispA.textContent=fmtN(a)+' €';
+  if(dispD)dispD.textContent=d+' '+lm;
+  if(fa)fa.value=a;
+  if(fd)fd.value=d;
+  var r=calcLoan(a,d);
+  var pmo=document.getElementById('s1PreviewMo');
+  var ptot=document.getElementById('s1PreviewTotal');
+  var pcost=document.getElementById('s1PreviewCost');
+  if(pmo)pmo.textContent=fmtN(r.mo);
+  if(ptot)ptot.textContent=fmtN(r.total)+' €';
+  if(pcost)pcost.textContent=fmtN(r.cost)+' €';
+}
+sim1Update();
+
 let simProjLabel='';
 function simSelectProj(el){
   document.querySelectorAll('.sim-proj-card').forEach(c=>c.classList.remove('active'));
@@ -9260,6 +9359,19 @@ sk:{
 'hlp-guide-cta-sub':'Použite náš simulátor pre okamžitý odhad — zadarmo a bez záväzku.'
 }
 };for(var l in hlpKeys){if(T[l])for(var k in hlpKeys[l])T[l][k]=hlpKeys[l][k];}})();
+
+/* ── Sim step-1 preview i18n ── */
+(function(){var s1k={
+fr:{'sim1-preview-label':'Votre estimation','sim1-preview-unit':'/mois','sim1-preview-total':'Coût total','sim1-preview-interests':'Intérêts','sim1-preview-note':'Estimation indicative — sans engagement'},
+en:{'sim1-preview-label':'Your estimate','sim1-preview-unit':'/month','sim1-preview-total':'Total cost','sim1-preview-interests':'Interest','sim1-preview-note':'Indicative estimate — no commitment'},
+de:{'sim1-preview-label':'Ihre Schätzung','sim1-preview-unit':'/Monat','sim1-preview-total':'Gesamtkosten','sim1-preview-interests':'Zinsen','sim1-preview-note':'Indikative Schätzung — unverbindlich'},
+es:{'sim1-preview-label':'Su estimación','sim1-preview-unit':'/mes','sim1-preview-total':'Coste total','sim1-preview-interests':'Intereses','sim1-preview-note':'Estimación indicativa — sin compromiso'},
+it:{'sim1-preview-label':'La tua stima','sim1-preview-unit':'/mese','sim1-preview-total':'Costo totale','sim1-preview-interests':'Interessi','sim1-preview-note':'Stima indicativa — senza impegno'},
+pt:{'sim1-preview-label':'A sua estimativa','sim1-preview-unit':'/mês','sim1-preview-total':'Custo total','sim1-preview-interests':'Juros','sim1-preview-note':'Estimativa indicativa — sem compromisso'},
+sv:{'sim1-preview-label':'Din uppskattning','sim1-preview-unit':'/månad','sim1-preview-total':'Total kostnad','sim1-preview-interests':'Ränta','sim1-preview-note':'Indikativ uppskattning — utan åtagande'},
+fi:{'sim1-preview-label':'Arviosi','sim1-preview-unit':'/kk','sim1-preview-total':'Kokonaiskustannus','sim1-preview-interests':'Korot','sim1-preview-note':'Suuntaa-antava arvio — ei sitoutumista'},
+sk:{'sim1-preview-label':'Váš odhad','sim1-preview-unit':'/mes.','sim1-preview-total':'Celkové náklady','sim1-preview-interests':'Úroky','sim1-preview-note':'Indikatívny odhad — bez záväzku'}
+};for(var l in s1k){if(T[l])for(var k in s1k[l])T[l][k]=s1k[l][k];}})();
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
 function applyLang(lang){
