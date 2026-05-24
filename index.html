@@ -1378,6 +1378,141 @@ input[type=range]::-moz-range-thumb{
   font-size:.82rem;color:var(--teal-d);margin-bottom:24px;line-height:1.6
 }
 
+/* ─── LEGAL PAGE 2-COLUMN LAYOUT ─── */
+.legal-page-header{
+  background:linear-gradient(135deg,var(--teal-d) 0%,var(--teal) 100%);
+  padding:48px 24px 32px
+}
+.legal-page-header-inner{max-width:1200px;margin:0 auto}
+.legal-page-header .chip{
+  background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.25);
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.72rem;font-weight:700;padding:5px 12px;border-radius:20px;
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px
+}
+.legal-page-header h1{
+  font-family:var(--ffs);font-size:clamp(1.7rem,4vw,2.4rem);
+  font-weight:700;letter-spacing:-.03em;color:#fff;margin-bottom:6px
+}
+.legal-header-subtitle{font-size:.82rem;color:rgba(255,255,255,.7)}
+.legal-layout{
+  display:grid;grid-template-columns:1fr;gap:24px;
+  max-width:1200px;margin:0 auto;padding:28px 20px 60px
+}
+.legal-main{}
+.legal-body h2{
+  font-family:var(--ffs);font-size:1.08rem;color:var(--ink);
+  margin:28px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--teal-l);font-weight:600
+}
+.legal-body h2:first-child{margin-top:0}
+.legal-body h3{
+  font-family:var(--ffs);font-size:.95rem;color:var(--teal-d);
+  margin:20px 0 8px;font-weight:600
+}
+.legal-body p{font-size:.84rem;line-height:1.85;color:var(--slate);margin-bottom:12px}
+.legal-body ul,.legal-body ol{padding-left:20px;margin-bottom:12px}
+.legal-body li{font-size:.84rem;line-height:1.8;color:var(--slate);margin-bottom:6px}
+.legal-body strong{color:var(--ink);font-weight:600}
+.legal-body .legal-var{
+  background:rgba(255,200,0,.15);border:1px dashed rgba(200,150,0,.4);
+  border-radius:4px;padding:1px 5px;color:#8a6000;font-size:.8rem
+}
+.legal-credit-warning{
+  background:#fff8e1;border-left:4px solid #f59e0b;
+  border-radius:0 var(--r) var(--r) 0;
+  padding:14px 16px;margin-bottom:24px;
+  font-size:.82rem;color:#7c5000;line-height:1.6
+}
+.legal-page-cta{
+  display:flex;flex-wrap:wrap;gap:12px;margin-top:32px;
+  padding-top:24px;border-top:1px solid var(--border)
+}
+.legal-page-cta .btn-dark,.legal-page-cta .btn-outline-teal{
+  flex:1 1 200px;text-align:center;text-decoration:none;
+  display:flex;align-items:center;justify-content:center;padding:13px 20px
+}
+.btn-outline-teal{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 22px;border-radius:var(--r);font-size:.85rem;font-weight:600;
+  border:2px solid var(--teal);color:var(--teal);background:transparent;
+  cursor:pointer;text-decoration:none;transition:background .2s,color .2s
+}
+.btn-outline-teal:hover{background:var(--teal);color:#fff}
+.legal-sidebar{display:none}
+.legal-sidebar-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--r);padding:20px;margin-bottom:16px
+}
+.legal-sidebar-box h4{
+  font-family:var(--ffs);font-size:.9rem;color:var(--ink);
+  font-weight:600;margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border)
+}
+.legal-toc a{
+  display:block;font-size:.8rem;color:var(--slate);text-decoration:none;
+  padding:4px 0;border-bottom:none;transition:color .15s
+}
+.legal-toc a:hover{color:var(--teal)}
+.legal-sidebar-cta{text-align:center}
+.legal-sidebar-cta .sidebar-cta-icon{font-size:1.8rem;margin-bottom:8px}
+.legal-sidebar-cta p{font-size:.82rem;color:var(--slate);margin-bottom:12px}
+.legal-sidebar-cta .btn-dark,.legal-sidebar-cta .btn-outline-teal{
+  display:block;width:100%;text-align:center;text-decoration:none;
+  margin-bottom:8px;padding:11px;box-sizing:border-box
+}
+.btn-sm{padding:9px 16px!important;font-size:.8rem!important}
+/* Cookie toggle UI */
+.cookie-pref-panel{
+  max-width:1200px;margin:0 auto;padding:28px 20px 0;display:grid;gap:0
+}
+.cookie-pref-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 0;border-bottom:1px solid var(--border)
+}
+.cookie-pref-row strong{font-size:.88rem;color:var(--ink);display:block}
+.cookie-pref-row p{font-size:.78rem;color:var(--slate);margin:2px 0 0}
+.cookie-toggle{position:relative;display:inline-block;width:44px;height:24px;flex-shrink:0;margin-left:16px}
+.cookie-toggle input{opacity:0;width:0;height:0}
+.cookie-toggle-slider{
+  position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;
+  background:#ddd;border-radius:24px;transition:.2s
+}
+.cookie-toggle-slider::before{
+  position:absolute;content:"";height:18px;width:18px;
+  left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.2s
+}
+.cookie-toggle input:checked + .cookie-toggle-slider{background:var(--teal)}
+.cookie-toggle input:checked + .cookie-toggle-slider::before{transform:translateX(20px)}
+.cookie-toggle-locked{opacity:.5;cursor:not-allowed}
+.cookie-pref-actions{
+  display:flex;flex-wrap:wrap;gap:12px;padding:20px 0;
+  justify-content:flex-end
+}
+.cookie-pref-actions button{cursor:pointer}
+/* Tablet */
+@media(min-width:768px){
+  .legal-layout{padding:36px 40px 60px}
+  .cookie-pref-panel{padding:36px 40px 0}
+  .legal-page-header{padding:56px 40px 36px}
+  .legal-body p,.legal-body li{font-size:.875rem}
+}
+/* Desktop */
+@media(min-width:1024px){
+  .legal-layout{
+    grid-template-columns:1fr 300px;gap:40px;
+    padding:48px 48px 80px
+  }
+  .cookie-pref-panel{padding:48px 48px 0;max-width:1200px}
+  .legal-page-header{padding:64px 48px 40px}
+  .legal-sidebar{display:block}
+  .legal-sidebar-box{position:sticky;top:80px}
+}
+@media(min-width:1440px){
+  .legal-layout{padding:48px 64px 80px}
+  .cookie-pref-panel{padding:48px 64px 0}
+  .legal-page-header{padding:64px 64px 40px}
+}
+
 /* ─── FAQ ─── */
 .faq-page-header{background:var(--teal);padding:48px 24px 32px}
 .faq-page-header h1{font-family:var(--ffs);font-size:clamp(1.65rem,4vw,2.1rem);font-weight:600;letter-spacing:-.025em;color:var(--white)}
@@ -5304,36 +5439,98 @@ input[type=range]::-moz-range-thumb{
      PAGES LÉGALES
 ═══════════════════════════════ -->
 <div class="page" id="p-legal">
-  <div class="legal-page-header"><div class="chip">📋 Légal</div><h1>Mentions légales</h1></div>
-  <div class="legal-content">
-    <div class="legal-intro-box">Dernière mise à jour : mai 2025. Ces mentions légales s'appliquent à l'ensemble du site lendovia.eu.</div>
-    <h3>1. Éditeur du site</h3><p><strong>Lendovia SAS</strong> — Capital de 500 000 € — RCS XXXX XXX XXX<br>Siège social : [Adresse], France — Email : support@lendovia.eu</p>
-    <h3>2. Activité réglementée</h3><p>Lendovia exerce une activité de crédit soumise à la réglementation applicable aux établissements financiers et aux organismes de financement.</p>
-    <h3>3. Propriété intellectuelle</h3><p>Tous les éléments du site sont la propriété exclusive de Lendovia SAS. Toute reproduction sans autorisation est interdite.</p>
-    <h3>4. Responsabilité</h3><p>Les informations publiées sont fournies à titre informatif et ne constituent pas un conseil financier. Un crédit vous engage et doit être remboursé.</p>
+  <div class="legal-page-header">
+    <div class="legal-page-header-inner">
+      <div class="chip" data-i18n="pg-legal-chip">📋 LÉGAL</div>
+      <h1 data-i18n="pg-legal-h1">Mentions légales</h1>
+      <p class="legal-header-subtitle" data-i18n="pg-legal-sub">Dernière mise à jour : mai 2025</p>
+    </div>
+  </div>
+  <div class="legal-layout">
+    <div class="legal-main">
+      <div class="legal-credit-warning" data-i18n-html="legal-credit-warn-html"></div>
+      <div class="legal-body" data-i18n-html="pg-legal-body"></div>
+      <div class="legal-page-cta">
+        <a class="btn-dark" data-ft-page="simulator" href="#fr/simulation" data-i18n="btn-faire-sim">Faire ma simulation</a>
+        <a class="btn-outline-teal" data-ft-page="contact" href="#fr/contact" data-i18n="btn-support">Contacter le support</a>
+      </div>
+    </div>
+    <aside class="legal-sidebar">
+      <div class="legal-sidebar-box">
+        <h4 data-i18n="sidebar-summary">Sommaire</h4>
+        <nav class="legal-toc" data-i18n-html="pg-legal-toc"></nav>
+      </div>
+      <div class="legal-sidebar-box legal-sidebar-cta">
+        <div class="sidebar-cta-icon">💬</div>
+        <p data-i18n="sidebar-help">Besoin d'aide ?</p>
+        <a class="btn-dark btn-sm" data-ft-page="contact" href="#fr/contact" data-i18n="btn-support">Contacter le support</a>
+        <a class="btn-outline-teal btn-sm" data-ft-page="simulator" href="#fr/simulation" data-i18n="btn-faire-sim">Faire ma simulation</a>
+      </div>
+    </aside>
   </div>
 </div>
 
 <div class="page" id="p-privacy">
-  <div class="legal-page-header"><div class="chip">🔒 Données</div><h1>Politique de confidentialité</h1></div>
-  <div class="legal-content">
-    <div class="legal-intro-box">Lendovia traite vos données conformément au RGPD (UE 2016/679).</div>
-    <h3>1. Responsable du traitement</h3><p>Lendovia SAS — DPO : dpo@lendovia.eu</p>
-    <h3>2. Données collectées</h3><p>Nom, prénom, email, téléphone, pays, informations relatives à votre demande de financement.</p>
-    <h3>3. Finalités</h3><ul><li>Traitement de votre demande de prêt</li><li>Communication relative à votre dossier</li><li>Amélioration de nos services</li></ul>
-    <h3>4. Vos droits</h3><p>Accès, rectification, effacement, portabilité : dpo@lendovia.eu</p>
-    <h3>5. Sécurité</h3><p>Données chiffrées en transit (TLS), accès contrôlés, audits réguliers.</p>
+  <div class="legal-page-header">
+    <div class="legal-page-header-inner">
+      <div class="chip" data-i18n="pg-privacy-chip">🔒 DONNÉES</div>
+      <h1 data-i18n="pg-privacy-h1">Politique de confidentialité</h1>
+      <p class="legal-header-subtitle" data-i18n="pg-privacy-sub">Conforme au RGPD — Règlement (UE) 2016/679</p>
+    </div>
+  </div>
+  <div class="legal-layout">
+    <div class="legal-main">
+      <div class="legal-credit-warning" data-i18n-html="legal-credit-warn-html"></div>
+      <div class="legal-body" data-i18n-html="pg-privacy-body"></div>
+      <div class="legal-page-cta">
+        <a class="btn-dark" data-ft-page="simulator" href="#fr/simulation" data-i18n="btn-faire-sim">Faire ma simulation</a>
+        <a class="btn-outline-teal" data-ft-page="contact" href="#fr/contact" data-i18n="btn-support">Contacter le support</a>
+      </div>
+    </div>
+    <aside class="legal-sidebar">
+      <div class="legal-sidebar-box">
+        <h4 data-i18n="sidebar-summary">Sommaire</h4>
+        <nav class="legal-toc" data-i18n-html="pg-privacy-toc"></nav>
+      </div>
+      <div class="legal-sidebar-box legal-sidebar-cta">
+        <div class="sidebar-cta-icon">💬</div>
+        <p data-i18n="sidebar-help">Besoin d'aide ?</p>
+        <a class="btn-dark btn-sm" data-ft-page="contact" href="#fr/contact" data-i18n="btn-support">Contacter le support</a>
+        <a class="btn-outline-teal btn-sm" data-ft-page="simulator" href="#fr/simulation" data-i18n="btn-faire-sim">Faire ma simulation</a>
+      </div>
+    </aside>
   </div>
 </div>
 
 <div class="page" id="p-cgu">
-  <div class="legal-page-header"><div class="chip">📄 Contractuel</div><h1>Conditions générales d'utilisation</h1></div>
-  <div class="legal-content">
-    <div class="legal-intro-box">En utilisant ce site, vous acceptez les présentes CGU.</div>
-    <h3>1. Objet</h3><p>Les présentes CGU définissent les modalités d'accès et d'utilisation du site lendovia.eu.</p>
-    <h3>2. Simulation</h3><p>Les résultats du simulateur sont indicatifs et ne constituent pas une offre de crédit ni un engagement contractuel.</p>
-    <h3>3. Obligations</h3><p>L'utilisateur s'engage à fournir des informations exactes et complètes lors de toute demande.</p>
-    <h3>4. Droit applicable</h3><p>Les présentes CGU sont régies par le droit français.</p>
+  <div class="legal-page-header">
+    <div class="legal-page-header-inner">
+      <div class="chip" data-i18n="pg-cgu-chip">📄 CONTRACTUEL</div>
+      <h1 data-i18n="pg-cgu-h1">Conditions générales d'utilisation</h1>
+      <p class="legal-header-subtitle" data-i18n="pg-cgu-sub">En vigueur à compter du 1er mai 2025</p>
+    </div>
+  </div>
+  <div class="legal-layout">
+    <div class="legal-main">
+      <div class="legal-credit-warning" data-i18n-html="legal-credit-warn-html"></div>
+      <div class="legal-body" data-i18n-html="pg-cgu-body"></div>
+      <div class="legal-page-cta">
+        <a class="btn-dark" data-ft-page="simulator" href="#fr/simulation" data-i18n="btn-faire-sim">Faire ma simulation</a>
+        <a class="btn-outline-teal" data-ft-page="contact" href="#fr/contact" data-i18n="btn-support">Contacter le support</a>
+      </div>
+    </div>
+    <aside class="legal-sidebar">
+      <div class="legal-sidebar-box">
+        <h4 data-i18n="sidebar-summary">Sommaire</h4>
+        <nav class="legal-toc" data-i18n-html="pg-cgu-toc"></nav>
+      </div>
+      <div class="legal-sidebar-box legal-sidebar-cta">
+        <div class="sidebar-cta-icon">💬</div>
+        <p data-i18n="sidebar-help">Besoin d'aide ?</p>
+        <a class="btn-dark btn-sm" data-ft-page="contact" href="#fr/contact" data-i18n="btn-support">Contacter le support</a>
+        <a class="btn-outline-teal btn-sm" data-ft-page="simulator" href="#fr/simulation" data-i18n="btn-faire-sim">Faire ma simulation</a>
+      </div>
+    </aside>
   </div>
 </div>
 
