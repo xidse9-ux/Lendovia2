@@ -5780,6 +5780,197 @@ input[type=range]::-moz-range-thumb{
 </div>
 
 <!-- ═══════════════════════════════
+     PAGE : SOLUTIONS OVERVIEW
+═══════════════════════════════ -->
+<div class="page" id="p-solutions">
+  <div class="about-header" style="background:linear-gradient(135deg,var(--teal-d) 0%,var(--teal-m) 100%)">
+    <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:8px" data-i18n="pg-solutions-label">Nos solutions</div>
+    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)" data-i18n="pg-solutions-h1">Solutions de financement</h1>
+    <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-top:8px" data-i18n="pg-solutions-sub">Des solutions sur mesure pour tous vos projets de vie.</p>
+  </div>
+  <div class="content-section">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 0 16px">
+      <button class="sim-nav-card" onclick="go('project-immo')" style="flex-direction:column;align-items:flex-start;gap:6px">
+        <div style="font-weight:700;color:var(--ink);font-size:.95rem" data-i18n="ft-sol-immo">Crédit immobilier</div>
+      </button>
+      <button class="sim-nav-card" onclick="go('project-mobilite')" style="flex-direction:column;align-items:flex-start;gap:6px">
+        <div style="font-weight:700;color:var(--ink);font-size:.95rem" data-i18n="ft-sol-mob">Crédit mobilité</div>
+      </button>
+      <button class="sim-nav-card" onclick="go('project-travaux-premium')" style="flex-direction:column;align-items:flex-start;gap:6px">
+        <div style="font-weight:700;color:var(--ink);font-size:.95rem" data-i18n="ft-sol-trav">Crédit travaux</div>
+      </button>
+      <button class="sim-nav-card" onclick="go('project-vie')" style="flex-direction:column;align-items:flex-start;gap:6px">
+        <div style="font-weight:700;color:var(--ink);font-size:.95rem" data-i18n="ft-sol-perso">Projets personnels</div>
+      </button>
+      <button class="sim-nav-card" onclick="go('sol-invest')" style="flex-direction:column;align-items:flex-start;gap:6px">
+        <div style="font-weight:700;color:var(--ink);font-size:.95rem" data-i18n="ft-sol-invest">Investissement</div>
+      </button>
+      <button class="sim-nav-card" onclick="go('pro-offer')" style="flex-direction:column;align-items:flex-start;gap:6px">
+        <div style="font-weight:700;color:var(--ink);font-size:.95rem" data-i18n="ft-sol-pro">Professionnel</div>
+      </button>
+    </div>
+    <button class="btn-dark" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : INVESTISSEMENT
+═══════════════════════════════ -->
+<div class="page" id="p-sol-invest">
+  <div class="proj-page-header">
+    <button class="proj-back-btn" onclick="go('solutions')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      <span data-i18n="btn-retour">Retour</span>
+    </button>
+  </div>
+  <div class="proj-hero-grad" style="background:linear-gradient(140deg,#1a2a4a 0%,#2a4a8a 100%)">
+    <div class="proj-hero-icon">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+    </div>
+    <div class="proj-hero-tag" data-i18n="pg-invest-tag">Financement investissement</div>
+    <h1 class="proj-hero-title" data-i18n="pg-invest-h1">Investissement</h1>
+  </div>
+  <div class="proj-content">
+    <p class="proj-desc" data-i18n="pg-invest-desc">Faites fructifier votre patrimoine avec un financement adapté à vos objectifs d'investissement. Taux fixe, montants flexibles, réponse rapide.</p>
+    <div class="proj-features-title" data-i18n="pg-invest-feat-title">Ce que nous finançons</div>
+    <ul class="proj-features">
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span data-i18n="pg-invest-f1">Investissement locatif immobilier</span></li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span data-i18n="pg-invest-f2">Acquisition de parts de SCPI</span></li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span data-i18n="pg-invest-f3">Financement de portefeuille financier</span></li>
+      <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span data-i18n="pg-invest-f4">Taux fixe 3,5 % — sans frais cachés</span></li>
+    </ul>
+    <div class="proj-ctas">
+      <button class="btn-proj-sim" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
+      <button class="btn-proj-contact" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : COMMENT ÇA FONCTIONNE
+═══════════════════════════════ -->
+<div class="page" id="p-how-it-works">
+  <div class="about-header" style="background:linear-gradient(135deg,var(--teal-d) 0%,#0d4a3e 100%)">
+    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)" data-i18n="pg-how-h1">Comment ça fonctionne ?</h1>
+    <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-top:8px" data-i18n="pg-how-sub">Un processus simple, transparent et entièrement en ligne.</p>
+  </div>
+  <div class="content-section">
+    <div class="content-highlights">
+      <div class="content-highlight"><span class="content-highlight-ico">1️⃣</span><span data-i18n="step1-title">Simulez</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">2️⃣</span><span data-i18n="step2-title">Soumettez votre demande</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">3️⃣</span><span data-i18n="step3-title">Analyse du dossier</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">4️⃣</span><span data-i18n="step4-title">Versement des fonds</span></div>
+    </div>
+    <button class="btn-dark" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : SUIVI DE DEMANDE
+═══════════════════════════════ -->
+<div class="page" id="p-app-tracking">
+  <div class="about-header" style="background:linear-gradient(135deg,var(--teal-d) 0%,#0d4a3e 100%)">
+    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)" data-i18n="pg-track-h1">Suivi de demande</h1>
+    <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-top:8px" data-i18n="pg-track-sub">Consultez l'avancement de votre dossier de financement en temps réel.</p>
+  </div>
+  <div class="content-section">
+    <p class="content-body" data-i18n="pg-track-body">Pour suivre votre demande de financement, connectez-vous à votre espace client ou contactez directement notre équipe qui vous répondra sous 24 heures ouvrées.</p>
+    <div class="content-highlights">
+      <div class="content-highlight"><span class="content-highlight-ico">📧</span><span data-i18n="pg-track-f1">Notifications par email à chaque étape</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">📞</span><span data-i18n="pg-track-f2">Conseiller dédié joignable directement</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">⚡</span><span data-i18n="pg-track-f3">Réponse de principe sous 48 h ouvrées</span></div>
+    </div>
+    <button class="btn-dark" onclick="go('contact')" data-i18n="footer-contact">Contact</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : ASSISTANCE CLIENT
+═══════════════════════════════ -->
+<div class="page" id="p-cust-support">
+  <div class="about-header" style="background:linear-gradient(135deg,var(--teal-d) 0%,#0d4a3e 100%)">
+    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)" data-i18n="pg-support-h1">Assistance client</h1>
+    <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-top:8px" data-i18n="pg-support-sub">Notre équipe multilingue est à votre disposition pour toutes vos questions.</p>
+  </div>
+  <div class="content-section">
+    <p class="content-body" data-i18n="pg-support-body">Disponibles en 9 langues, nos conseillers vous accompagnent de la simulation jusqu'au versement des fonds. Réponse garantie sous 24 heures ouvrées.</p>
+    <div class="content-highlights">
+      <div class="content-highlight"><span class="content-highlight-ico">🌍</span><span data-i18n="pg-support-f1">Service disponible en 9 langues</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">🕐</span><span data-i18n="pg-support-f2">Réponse sous 24 h ouvrées</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">🔒</span><span data-i18n="pg-support-f3">Échanges sécurisés et confidentiels</span></div>
+    </div>
+    <button class="btn-dark" onclick="go('contact')" data-i18n="footer-contact">Contact</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : GUIDE DU FINANCEMENT
+═══════════════════════════════ -->
+<div class="page" id="p-fin-guide">
+  <div class="about-header" style="background:linear-gradient(135deg,var(--teal-d) 0%,#0d4a3e 100%)">
+    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)" data-i18n="pg-guide-h1">Guide du financement</h1>
+    <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-top:8px" data-i18n="pg-guide-sub">Tout ce que vous devez savoir avant de contracter un crédit.</p>
+  </div>
+  <div class="content-section">
+    <p class="content-body" data-i18n="pg-guide-body">Comprendre le TAEG, choisir la bonne durée, évaluer sa capacité de remboursement — notre guide vous accompagne pas à pas pour prendre les meilleures décisions financières.</p>
+    <div class="content-highlights">
+      <div class="content-highlight"><span class="content-highlight-ico">📊</span><span data-i18n="pg-guide-f1">Comprendre le TAEG et le coût total</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">🧮</span><span data-i18n="pg-guide-f2">Calculer sa capacité d'emprunt</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">📋</span><span data-i18n="pg-guide-f3">Les documents nécessaires à votre dossier</span></div>
+      <div class="content-highlight"><span class="content-highlight-ico">✅</span><span data-i18n="pg-guide-f4">Délai de rétractation et droits légaux</span></div>
+    </div>
+    <button class="btn-dark" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : POLITIQUE COOKIES
+═══════════════════════════════ -->
+<div class="page" id="p-cookie-pol">
+  <div class="legal-content">
+    <h1 data-i18n="pg-cookie-pol-h1">Politique cookies</h1>
+    <p data-i18n="pg-cookie-pol-body">Lendovia utilise des cookies strictement nécessaires au fonctionnement du site. Aucun cookie publicitaire ou de profilage n'est utilisé. Les cookies de session permettent la mémorisation de votre langue et préférences de navigation. Conformément au RGPD, vous pouvez à tout moment gérer vos préférences.</p>
+    <button class="btn-dark" onclick="go('simulator')" data-i18n="btn-faire-sim" style="margin-top:24px">Faire ma simulation</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : PROTECTION DES DONNÉES
+═══════════════════════════════ -->
+<div class="page" id="p-data-prot">
+  <div class="legal-content">
+    <h1 data-i18n="pg-data-prot-h1">Protection des données</h1>
+    <p data-i18n="pg-data-prot-body">Lendovia traite vos données personnelles conformément au Règlement Général sur la Protection des Données (RGPD). Vos données sont chiffrées, stockées en Europe et ne sont jamais revendues à des tiers. Vous disposez d'un droit d'accès, de rectification et de suppression de vos données.</p>
+    <button class="btn-dark" onclick="go('contact')" data-i18n="footer-contact" style="margin-top:24px">Contact</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : RÉCLAMATIONS
+═══════════════════════════════ -->
+<div class="page" id="p-complaints">
+  <div class="legal-content">
+    <h1 data-i18n="pg-complaints-h1">Réclamations</h1>
+    <p data-i18n="pg-complaints-body">En cas d'insatisfaction, vous pouvez déposer une réclamation auprès de notre service client. Nous nous engageons à traiter votre réclamation dans un délai de 10 jours ouvrés. Si la réponse ne vous satisfait pas, vous pouvez saisir le Médiateur bancaire compétent.</p>
+    <button class="btn-dark" onclick="go('contact')" data-i18n="footer-contact" style="margin-top:24px">Nous contacter</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     PAGE : GESTION DES COOKIES
+═══════════════════════════════ -->
+<div class="page" id="p-cookie-set">
+  <div class="legal-content">
+    <h1 data-i18n="pg-cookie-set-h1">Gestion des cookies</h1>
+    <p data-i18n="pg-cookie-set-body">Lendovia utilise uniquement des cookies fonctionnels essentiels. Ces cookies permettent le bon fonctionnement du site et la mémorisation de vos préférences linguistiques. Vous pouvez effacer ces cookies à tout moment via les paramètres de votre navigateur.</p>
+    <div style="margin-top:24px;padding:16px;background:var(--surface);border-radius:var(--r);border:1px solid var(--border)">
+      <p style="font-size:.84rem;color:var(--slate)" data-i18n="pg-cookie-set-info">Cookies activés : fonctionnels (langue, session) — aucun cookie publicitaire.</p>
+    </div>
+    <button class="btn-dark" onclick="go('home')" data-i18n="footer-home" style="margin-top:24px">Accueil</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
      FOOTER
 ═══════════════════════════════ -->
 <footer>
@@ -5881,13 +6072,13 @@ input[type=range]::-moz-range-thumb{
       </button>
       <div class="footer-acc-panel">
         <ul>
-          <li><a class="footer-link" href="javascript:void(0)" onclick="go('legal')" data-i18n="footer-legal-link">Mentions légales</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" onclick="go('privacy')" data-i18n="ft-legal-priv">Politique de confidentialité</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" onclick="go('privacy')" data-i18n="ft-legal-cookies">Politique cookies</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" onclick="go('cgu')" data-i18n="footer-cgu">CGU</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" onclick="openCookieSettings()" data-i18n="ft-legal-ck">Gestion des cookies</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" onclick="go('privacy')" data-i18n="ft-legal-data">Protection des données</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" onclick="go('contact')" data-i18n="ft-legal-rec">Réclamations</a></li>
+          <li><a class="footer-link" href="/fr/mentions-legales" onclick="go('legal')" data-ft-page="legal" data-i18n="footer-legal-link">Mentions légales</a></li>
+          <li><a class="footer-link" href="/fr/politique-confidentialite" onclick="go('privacy')" data-ft-page="privacy" data-i18n="ft-legal-priv">Politique de confidentialité</a></li>
+          <li><a class="footer-link" href="/fr/politique-cookies" onclick="go('cookie-pol')" data-ft-page="cookie-pol" data-i18n="ft-legal-cookies">Politique cookies</a></li>
+          <li><a class="footer-link" href="/fr/cgu" onclick="go('cgu')" data-ft-page="cgu" data-i18n="footer-cgu">CGU</a></li>
+          <li><a class="footer-link" href="/fr/gestion-cookies" onclick="go('cookie-set')" data-ft-page="cookie-set" data-i18n="ft-legal-ck">Gestion des cookies</a></li>
+          <li><a class="footer-link" href="/fr/protection-donnees" onclick="go('data-prot')" data-ft-page="data-prot" data-i18n="ft-legal-data">Protection des données</a></li>
+          <li><a class="footer-link" href="/fr/reclamations" onclick="go('complaints')" data-ft-page="complaints" data-i18n="ft-legal-rec">Réclamations</a></li>
         </ul>
       </div>
     </div>
@@ -7511,6 +7702,17 @@ sv:{'ft-sig':'Din ekonomiska trygghet, vårt åtagande.','ft-nav':'Navigation','
 fi:{'ft-sig':'Taloudellinen mielenrauha, meidän sitoutumisemme.','ft-nav':'Navigointi','ft-solutions':'Rahoitusratkaisut','ft-help':'Apu & tuki','ft-legal':'Oikeudellinen & turvallisuus','ft-sol-immo':'Asuntolaina','ft-sol-mob':'Liikkuvuusluotto','ft-sol-trav':'Remonttilaina','ft-sol-perso':'Henkilökohtaiset projektit','ft-sol-invest':'Sijoitus','ft-sol-pro':'Ammatillinen','ft-help-how':'Miten se toimii','ft-help-suivi':'Hakemuksen seuranta','ft-help-assist':'Asiakastuki','ft-help-guide':'Rahoitusopas','ft-legal-priv':'Tietosuojakäytäntö','ft-legal-cookies':'Evästekäytäntö','ft-legal-ck':'Evästeasetukset','ft-legal-data':'Tietosuoja','ft-legal-rec':'Valitukset','ft-trust-ssl':'SSL-suojaus','ft-trust-rgpd':'GDPR-vaatimustenmukaisuus','ft-trust-rate':'Läpinäkyvä korko','ft-trust-lang':'Monikielinen palvelu'},
 sk:{'ft-sig':'Vaša finančná pohoda, náš záväzok.','ft-nav':'Navigácia','ft-solutions':'Finančné riešenia','ft-help':'Pomoc & sprevádzanie','ft-legal':'Právne & bezpečnosť','ft-sol-immo':'Hypotekárny úver','ft-sol-mob':'Úver na mobilitu','ft-sol-trav':'Úver na rekonštrukciu','ft-sol-perso':'Osobné projekty','ft-sol-invest':'Investícia','ft-sol-pro':'Profesionálny','ft-help-how':'Ako to funguje','ft-help-suivi':'Sledovanie žiadosti','ft-help-assist':'Zákaznícka podpora','ft-help-guide':'Sprievodca financovaním','ft-legal-priv':'Zásady ochrany súkromia','ft-legal-cookies':'Zásady cookies','ft-legal-ck':'Nastavenia cookies','ft-legal-data':'Ochrana údajov','ft-legal-rec':'Sťažnosti','ft-trust-ssl':'SSL bezpečnosť','ft-trust-rgpd':'Súlad s GDPR','ft-trust-rate':'Transparentná sadzba','ft-trust-lang':'Viacjazyčná služba'}
 };for(var l in extFT){if(T[l])for(var k in extFT[l])T[l][k]=extFT[l][k];}})();
+(function(){var extPG={
+fr:{'pg-solutions-label':'Nos solutions','pg-solutions-h1':'Solutions de financement','pg-solutions-sub':'Des solutions sur mesure pour tous vos projets de vie.','pg-invest-tag':'Financement investissement','pg-invest-h1':'Investissement','pg-invest-desc':'Faites fructifier votre patrimoine avec un financement adapté à vos objectifs d\'investissement. Taux fixe, montants flexibles, réponse rapide.','pg-invest-feat-title':'Ce que nous finançons','pg-invest-f1':'Investissement locatif immobilier','pg-invest-f2':'Acquisition de parts de SCPI','pg-invest-f3':'Financement de portefeuille financier','pg-invest-f4':'Taux fixe 3,5 % — sans frais cachés','pg-how-h1':'Comment ça fonctionne ?','pg-how-sub':'Un processus simple, transparent et entièrement en ligne.','pg-track-h1':'Suivi de demande','pg-track-sub':'Consultez l\'avancement de votre dossier en temps réel.','pg-track-body':'Pour suivre votre demande, contactez directement notre équipe qui vous répondra sous 24 h ouvrées.','pg-track-f1':'Notifications par email à chaque étape','pg-track-f2':'Conseiller dédié joignable directement','pg-track-f3':'Réponse de principe sous 48 h ouvrées','pg-support-h1':'Assistance client','pg-support-sub':'Notre équipe multilingue est à votre disposition.','pg-support-body':'Disponibles en 9 langues, nos conseillers vous accompagnent de la simulation jusqu\'au versement des fonds.','pg-support-f1':'Service disponible en 9 langues','pg-support-f2':'Réponse sous 24 h ouvrées','pg-support-f3':'Échanges sécurisés et confidentiels','pg-guide-h1':'Guide du financement','pg-guide-sub':'Tout ce que vous devez savoir avant de contracter un crédit.','pg-guide-body':'Comprendre le TAEG, choisir la bonne durée, évaluer sa capacité de remboursement.','pg-guide-f1':'Comprendre le TAEG et le coût total','pg-guide-f2':'Calculer sa capacité d\'emprunt','pg-guide-f3':'Les documents nécessaires à votre dossier','pg-guide-f4':'Délai de rétractation et droits légaux','pg-cookie-pol-h1':'Politique cookies','pg-cookie-pol-body':'Lendovia utilise des cookies strictement nécessaires. Aucun cookie publicitaire n\'est utilisé. Conforme RGPD.','pg-data-prot-h1':'Protection des données','pg-data-prot-body':'Vos données sont chiffrées, stockées en Europe et ne sont jamais revendues à des tiers. Droits RGPD garantis.','pg-complaints-h1':'Réclamations','pg-complaints-body':'Réclamation traitée sous 10 jours ouvrés. En cas d\'insatisfaction, saisine du Médiateur bancaire possible.','pg-cookie-set-h1':'Gestion des cookies','pg-cookie-set-body':'Uniquement des cookies fonctionnels essentiels. Effaçables à tout moment via votre navigateur.','pg-cookie-set-info':'Cookies activés : fonctionnels (langue, session) — aucun cookie publicitaire.'},
+en:{'pg-solutions-label':'Our solutions','pg-solutions-h1':'Financing solutions','pg-solutions-sub':'Tailored solutions for all your life projects.','pg-invest-tag':'Investment financing','pg-invest-h1':'Investment','pg-invest-desc':'Grow your assets with financing tailored to your investment goals. Fixed rate, flexible amounts, fast response.','pg-invest-feat-title':'What we finance','pg-invest-f1':'Real estate investment','pg-invest-f2':'REIT share acquisition','pg-invest-f3':'Financial portfolio financing','pg-invest-f4':'Fixed rate 3.5% — no hidden fees','pg-how-h1':'How it works','pg-how-sub':'A simple, transparent, fully online process.','pg-track-h1':'Application tracking','pg-track-sub':'Check the progress of your financing application in real time.','pg-track-body':'To track your application, contact our team directly and we will respond within 24 business hours.','pg-track-f1':'Email notifications at each step','pg-track-f2':'Dedicated advisor directly reachable','pg-track-f3':'Decision within 48 business hours','pg-support-h1':'Customer support','pg-support-sub':'Our multilingual team is at your service.','pg-support-body':'Available in 9 languages, our advisors guide you from simulation to fund disbursement.','pg-support-f1':'Service available in 9 languages','pg-support-f2':'Response within 24 business hours','pg-support-f3':'Secure and confidential exchanges','pg-guide-h1':'Financing guide','pg-guide-sub':'Everything you need to know before taking out a loan.','pg-guide-body':'Understanding APR, choosing the right term, assessing your repayment capacity.','pg-guide-f1':'Understanding APR and total cost','pg-guide-f2':'Calculating your borrowing capacity','pg-guide-f3':'Documents required for your application','pg-guide-f4':'Cooling-off period and legal rights','pg-cookie-pol-h1':'Cookie policy','pg-cookie-pol-body':'Lendovia uses only strictly necessary cookies. No advertising cookies are used. GDPR compliant.','pg-data-prot-h1':'Data protection','pg-data-prot-body':'Your data is encrypted, stored in Europe and never sold to third parties. GDPR rights guaranteed.','pg-complaints-h1':'Complaints','pg-complaints-body':'Complaints handled within 10 business days. If unsatisfied, you may contact the banking ombudsman.','pg-cookie-set-h1':'Cookie settings','pg-cookie-set-body':'Only essential functional cookies. Can be deleted at any time via your browser settings.','pg-cookie-set-info':'Enabled cookies: functional (language, session) — no advertising cookies.'},
+de:{'pg-solutions-label':'Unsere Lösungen','pg-solutions-h1':'Finanzierungslösungen','pg-solutions-sub':'Maßgeschneiderte Lösungen für all Ihre Lebensprojekte.','pg-invest-tag':'Investitionsfinanzierung','pg-invest-h1':'Investition','pg-invest-desc':'Bauen Sie Ihr Vermögen mit einer auf Ihre Anlageziele zugeschnittenen Finanzierung auf.','pg-invest-feat-title':'Was wir finanzieren','pg-invest-f1':'Immobilieninvestition','pg-invest-f2':'REIT-Anteilserwerb','pg-invest-f3':'Finanzportfolio-Finanzierung','pg-invest-f4':'Fester Zinssatz 3,5 % — keine versteckten Gebühren','pg-how-h1':'So funktioniert es','pg-how-sub':'Ein einfacher, transparenter, vollständig online abgewickelter Prozess.','pg-track-h1':'Antragsverfolgung','pg-track-sub':'Verfolgen Sie den Fortschritt Ihres Finanzierungsantrags in Echtzeit.','pg-track-body':'Um Ihren Antrag zu verfolgen, kontaktieren Sie unser Team direkt.','pg-track-f1':'E-Mail-Benachrichtigungen bei jedem Schritt','pg-track-f2':'Dedizierter Berater direkt erreichbar','pg-track-f3':'Entscheidung innerhalb von 48 Werktagen','pg-support-h1':'Kundendienst','pg-support-sub':'Unser mehrsprachiges Team steht Ihnen zur Verfügung.','pg-support-body':'In 9 Sprachen verfügbar, begleiten unsere Berater Sie von der Simulation bis zur Auszahlung.','pg-support-f1':'Service in 9 Sprachen verfügbar','pg-support-f2':'Antwort innerhalb von 24 Werktagen','pg-support-f3':'Sichere und vertrauliche Kommunikation','pg-guide-h1':'Finanzierungsratgeber','pg-guide-sub':'Alles, was Sie vor einem Kredit wissen müssen.','pg-guide-body':'TAEG verstehen, die richtige Laufzeit wählen, Ihre Rückzahlungsfähigkeit bewerten.','pg-guide-f1':'TAEG und Gesamtkosten verstehen','pg-guide-f2':'Ihre Kreditkapazität berechnen','pg-guide-f3':'Für Ihren Antrag erforderliche Dokumente','pg-guide-f4':'Widerrufsfrist und gesetzliche Rechte','pg-cookie-pol-h1':'Cookie-Richtlinie','pg-cookie-pol-body':'Lendovia verwendet nur unbedingt notwendige Cookies. Keine Werbe-Cookies. DSGVO-konform.','pg-data-prot-h1':'Datenschutz','pg-data-prot-body':'Ihre Daten werden verschlüsselt, in Europa gespeichert und nie an Dritte verkauft.','pg-complaints-h1':'Beschwerden','pg-complaints-body':'Beschwerden werden innerhalb von 10 Werktagen bearbeitet.','pg-cookie-set-h1':'Cookie-Einstellungen','pg-cookie-set-body':'Nur wesentliche funktionale Cookies. Jederzeit über Ihren Browser löschbar.','pg-cookie-set-info':'Aktive Cookies: funktional (Sprache, Sitzung) — keine Werbe-Cookies.'},
+es:{'pg-solutions-label':'Nuestras soluciones','pg-solutions-h1':'Soluciones de financiación','pg-solutions-sub':'Soluciones a medida para todos sus proyectos de vida.','pg-invest-tag':'Financiación de inversiones','pg-invest-h1':'Inversión','pg-invest-desc':'Haga crecer su patrimonio con una financiación adaptada a sus objetivos de inversión.','pg-invest-feat-title':'Lo que financiamos','pg-invest-f1':'Inversión inmobiliaria','pg-invest-f2':'Adquisición de participaciones REIT','pg-invest-f3':'Financiación de cartera financiera','pg-invest-f4':'Tasa fija 3,5 % — sin comisiones ocultas','pg-how-h1':'Cómo funciona','pg-how-sub':'Un proceso simple, transparente y totalmente en línea.','pg-track-h1':'Seguimiento de solicitud','pg-track-sub':'Consulte el avance de su solicitud de financiación en tiempo real.','pg-track-body':'Para hacer seguimiento, contacte directamente a nuestro equipo.','pg-track-f1':'Notificaciones por email en cada etapa','pg-track-f2':'Asesor dedicado directamente accesible','pg-track-f3':'Respuesta en 48 horas hábiles','pg-support-h1':'Asistencia al cliente','pg-support-sub':'Nuestro equipo multilingüe está a su disposición.','pg-support-body':'Disponibles en 9 idiomas, nuestros asesores le acompañan de la simulación al desembolso.','pg-support-f1':'Servicio disponible en 9 idiomas','pg-support-f2':'Respuesta en 24 horas hábiles','pg-support-f3':'Intercambios seguros y confidenciales','pg-guide-h1':'Guía de financiación','pg-guide-sub':'Todo lo que necesita saber antes de contratar un crédito.','pg-guide-body':'Entender el TAE, elegir el plazo correcto, evaluar su capacidad de reembolso.','pg-guide-f1':'Entender el TAE y el coste total','pg-guide-f2':'Calcular su capacidad de endeudamiento','pg-guide-f3':'Documentos necesarios para su solicitud','pg-guide-f4':'Período de desistimiento y derechos legales','pg-cookie-pol-h1':'Política de cookies','pg-cookie-pol-body':'Lendovia usa solo cookies estrictamente necesarias. Sin cookies publicitarias. Conforme al RGPD.','pg-data-prot-h1':'Protección de datos','pg-data-prot-body':'Sus datos están cifrados, almacenados en Europa y nunca se venden a terceros.','pg-complaints-h1':'Reclamaciones','pg-complaints-body':'Las reclamaciones se procesan en 10 días hábiles.','pg-cookie-set-h1':'Gestión de cookies','pg-cookie-set-body':'Solo cookies funcionales esenciales. Eliminables en cualquier momento desde su navegador.','pg-cookie-set-info':'Cookies activas: funcionales (idioma, sesión) — sin cookies publicitarias.'},
+it:{'pg-solutions-label':'Le nostre soluzioni','pg-solutions-h1':'Soluzioni di finanziamento','pg-solutions-sub':'Soluzioni su misura per tutti i vostri progetti di vita.','pg-invest-tag':'Finanziamento investimenti','pg-invest-h1':'Investimento','pg-invest-desc':'Accrescete il vostro patrimonio con un finanziamento adatto ai vostri obiettivi di investimento.','pg-invest-feat-title':'Cosa finanziamo','pg-invest-f1':'Investimento immobiliare','pg-invest-f2':'Acquisto di quote REIT','pg-invest-f3':'Finanziamento di portafoglio finanziario','pg-invest-f4':'Tasso fisso 3,5 % — senza costi nascosti','pg-how-h1':'Come funziona','pg-how-sub':'Un processo semplice, trasparente e interamente online.','pg-track-h1':'Tracciamento richiesta','pg-track-sub':'Consultate l\'avanzamento della vostra richiesta in tempo reale.','pg-track-body':'Per seguire la vostra richiesta, contattate direttamente il nostro team.','pg-track-f1':'Notifiche email ad ogni fase','pg-track-f2':'Consulente dedicato direttamente raggiungibile','pg-track-f3':'Risposta entro 48 ore lavorative','pg-support-h1':'Assistenza clienti','pg-support-sub':'Il nostro team multilingue è a vostra disposizione.','pg-support-body':'Disponibili in 9 lingue, i nostri consulenti vi accompagnano dalla simulazione all\'erogazione.','pg-support-f1':'Servizio disponibile in 9 lingue','pg-support-f2':'Risposta entro 24 ore lavorative','pg-support-f3':'Scambi sicuri e riservati','pg-guide-h1':'Guida al finanziamento','pg-guide-sub':'Tutto quello che dovete sapere prima di richiedere un credito.','pg-guide-body':'Comprendere il TAEG, scegliere la durata giusta, valutare la capacità di rimborso.','pg-guide-f1':'Comprendere il TAEG e il costo totale','pg-guide-f2':'Calcolare la capacità di indebitamento','pg-guide-f3':'Documenti necessari per la richiesta','pg-guide-f4':'Periodo di recesso e diritti legali','pg-cookie-pol-h1':'Politica sui cookie','pg-cookie-pol-body':'Lendovia utilizza solo cookie strettamente necessari. Nessun cookie pubblicitario. Conforme al GDPR.','pg-data-prot-h1':'Protezione dei dati','pg-data-prot-body':'I vostri dati sono criptati, conservati in Europa e non vengono mai venduti a terzi.','pg-complaints-h1':'Reclami','pg-complaints-body':'I reclami vengono trattati entro 10 giorni lavorativi.','pg-cookie-set-h1':'Gestione cookie','pg-cookie-set-body':'Solo cookie funzionali essenziali. Eliminabili in qualsiasi momento dal browser.','pg-cookie-set-info':'Cookie attivi: funzionali (lingua, sessione) — nessun cookie pubblicitario.'},
+pt:{'pg-solutions-label':'As nossas soluções','pg-solutions-h1':'Soluções de financiamento','pg-solutions-sub':'Soluções à medida para todos os seus projetos de vida.','pg-invest-tag':'Financiamento de investimentos','pg-invest-h1':'Investimento','pg-invest-desc':'Faça crescer o seu património com um financiamento adaptado aos seus objetivos de investimento.','pg-invest-feat-title':'O que financiamos','pg-invest-f1':'Investimento imobiliário','pg-invest-f2':'Aquisição de unidades de REIT','pg-invest-f3':'Financiamento de carteira financeira','pg-invest-f4':'Taxa fixa 3,5 % — sem custos ocultos','pg-how-h1':'Como funciona','pg-how-sub':'Um processo simples, transparente e totalmente online.','pg-track-h1':'Seguimento de pedido','pg-track-sub':'Consulte o progresso do seu pedido de financiamento em tempo real.','pg-track-body':'Para acompanhar o seu pedido, contacte diretamente a nossa equipa.','pg-track-f1':'Notificações por email em cada etapa','pg-track-f2':'Consultor dedicado diretamente acessível','pg-track-f3':'Resposta em 48 horas úteis','pg-support-h1':'Assistência ao cliente','pg-support-sub':'A nossa equipa multilingue está à sua disposição.','pg-support-body':'Disponíveis em 9 idiomas, os nossos consultores acompanham-no da simulação ao desembolso.','pg-support-f1':'Serviço disponível em 9 idiomas','pg-support-f2':'Resposta em 24 horas úteis','pg-support-f3':'Trocas seguras e confidenciais','pg-guide-h1':'Guia de financiamento','pg-guide-sub':'Tudo o que precisa de saber antes de contratar um crédito.','pg-guide-body':'Compreender a TAEG, escolher o prazo certo, avaliar a capacidade de reembolso.','pg-guide-f1':'Compreender a TAEG e o custo total','pg-guide-f2':'Calcular a capacidade de endividamento','pg-guide-f3':'Documentos necessários para o pedido','pg-guide-f4':'Período de reflexão e direitos legais','pg-cookie-pol-h1':'Política de cookies','pg-cookie-pol-body':'A Lendovia usa apenas cookies estritamente necessários. Sem cookies publicitários. Conforme ao RGPD.','pg-data-prot-h1':'Proteção de dados','pg-data-prot-body':'Os seus dados são encriptados, armazenados na Europa e nunca vendidos a terceiros.','pg-complaints-h1':'Reclamações','pg-complaints-body':'As reclamações são tratadas em 10 dias úteis.','pg-cookie-set-h1':'Gestão de cookies','pg-cookie-set-body':'Apenas cookies funcionais essenciais. Eliminados a qualquer momento pelo browser.','pg-cookie-set-info':'Cookies ativos: funcionais (idioma, sessão) — sem cookies publicitários.'},
+sv:{'pg-solutions-label':'Våra lösningar','pg-solutions-h1':'Finansieringslösningar','pg-solutions-sub':'Skräddarsydda lösningar för alla dina livsprojekt.','pg-invest-tag':'Investeringsfinansiering','pg-invest-h1':'Investering','pg-invest-desc':'Väx ditt kapital med finansiering anpassad till dina investeringsmål.','pg-invest-feat-title':'Vad vi finansierar','pg-invest-f1':'Fastighetsinvestering','pg-invest-f2':'Förvärv av REIT-andelar','pg-invest-f3':'Finansiering av finansiell portfölj','pg-invest-f4':'Fast ränta 3,5 % — inga dolda avgifter','pg-how-h1':'Hur det fungerar','pg-how-sub':'En enkel, transparent och helt online-baserad process.','pg-track-h1':'Ansökningsstatus','pg-track-sub':'Kontrollera framstegen för din finansieringsansökan i realtid.','pg-track-body':'För att följa din ansökan, kontakta vårt team direkt.','pg-track-f1':'E-postmeddelanden vid varje steg','pg-track-f2':'Dedikerad rådgivare direkt tillgänglig','pg-track-f3':'Beslut inom 48 arbetsdagar','pg-support-h1':'Kundsupport','pg-support-sub':'Vårt flerspråkiga team finns till ditt förfogande.','pg-support-body':'Tillgängliga på 9 språk, guidar våra rådgivare dig från simulering till utbetalning.','pg-support-f1':'Tjänst tillgänglig på 9 språk','pg-support-f2':'Svar inom 24 arbetsdagar','pg-support-f3':'Säkra och konfidentiella utbyten','pg-guide-h1':'Finansieringsguide','pg-guide-sub':'Allt du behöver veta innan du tar ett lån.','pg-guide-body':'Förstå räntan, välja rätt löptid, bedöma din återbetalningsförmåga.','pg-guide-f1':'Förstå räntan och totalkostnaden','pg-guide-f2':'Beräkna din lånekvalitet','pg-guide-f3':'Dokument som krävs för din ansökan','pg-guide-f4':'Ångerperiod och juridiska rättigheter','pg-cookie-pol-h1':'Cookiepolicy','pg-cookie-pol-body':'Lendovia använder endast strikt nödvändiga cookies. Inga reklamcookies. GDPR-kompatibel.','pg-data-prot-h1':'Dataskydd','pg-data-prot-body':'Din data är krypterad, lagrad i Europa och säljs aldrig till tredje part.','pg-complaints-h1':'Klagomål','pg-complaints-body':'Klagomål hanteras inom 10 arbetsdagar.','pg-cookie-set-h1':'Cookieinställningar','pg-cookie-set-body':'Endast väsentliga funktionella cookies. Kan raderas när som helst via din webbläsare.','pg-cookie-set-info':'Aktiva cookies: funktionella (språk, session) — inga reklamcookies.'},
+fi:{'pg-solutions-label':'Ratkaisumme','pg-solutions-h1':'Rahoitusratkaisut','pg-solutions-sub':'Räätälöidyt ratkaisut kaikkiin elämänprojekteihisi.','pg-invest-tag':'Sijoitusrahoitus','pg-invest-h1':'Sijoitus','pg-invest-desc':'Kasvata omaisuuttasi sijoitustavoitteisiisi räätälöidyllä rahoituksella.','pg-invest-feat-title':'Mitä rahoitamme','pg-invest-f1':'Kiinteistösijoitus','pg-invest-f2':'REIT-osuuksien hankinta','pg-invest-f3':'Sijoitussalkun rahoitus','pg-invest-f4':'Kiinteä korko 3,5 % — ei piilomaksuja','pg-how-h1':'Miten toimii','pg-how-sub':'Yksinkertainen, läpinäkyvä ja täysin verkossa toimiva prosessi.','pg-track-h1':'Hakemuksen seuranta','pg-track-sub':'Seuraa rahoitushakemuksesi etenemistä reaaliajassa.','pg-track-body':'Seurataksesi hakemustasi, ota yhteyttä tiimiimme suoraan.','pg-track-f1':'Sähköposti-ilmoitukset joka vaiheessa','pg-track-f2':'Omistettu neuvoja suoraan tavoitettavissa','pg-track-f3':'Päätös 48 arkipäivässä','pg-support-h1':'Asiakastuki','pg-support-sub':'Monikielinen tiimimme on käytettävissäsi.','pg-support-body':'9 kielessä saatavilla, neuvonantajamme opastavat sinua simuloinnista varojen maksamiseen.','pg-support-f1':'Palvelu saatavilla 9 kielellä','pg-support-f2':'Vastaus 24 arkipäivässä','pg-support-f3':'Turvalliset ja luottamukselliset viestit','pg-guide-h1':'Rahoitusopas','pg-guide-sub':'Kaikki mitä sinun tulee tietää ennen lainan ottamista.','pg-guide-body':'Ymmärrä korko, valitse oikea laina-aika, arvioi takaisinmaksukykyäsi.','pg-guide-f1':'Ymmärrä korko ja kokonaiskustannus','pg-guide-f2':'Laske lainauskapasiteettisi','pg-guide-f3':'Hakemukseen tarvittavat asiakirjat','pg-guide-f4':'Peruuttamisaika ja lakisääteiset oikeudet','pg-cookie-pol-h1':'Evästekäytäntö','pg-cookie-pol-body':'Lendovia käyttää vain välttämättömiä evästeitä. Ei mainosevästeitä. GDPR-yhteensopiva.','pg-data-prot-h1':'Tietosuoja','pg-data-prot-body':'Tietosi on salattu, tallennettu Eurooppaan eikä koskaan myydä kolmansille osapuolille.','pg-complaints-h1':'Valitukset','pg-complaints-body':'Valitukset käsitellään 10 arkipäivässä.','pg-cookie-set-h1':'Evästeasetukset','pg-cookie-set-body':'Vain olennaiset toiminnalliset evästeet. Poistettavissa milloin tahansa selaimesi kautta.','pg-cookie-set-info':'Aktiiviset evästeet: toiminnalliset (kieli, istunto) — ei mainosevästeitä.'},
+sk:{'pg-solutions-label':'Naše riešenia','pg-solutions-h1':'Finančné riešenia','pg-solutions-sub':'Riešenia na mieru pre všetky vaše životné projekty.','pg-invest-tag':'Financovanie investícií','pg-invest-h1':'Investícia','pg-invest-desc':'Zhodnocujte svoj majetok s financovaním prispôsobeným vašim investičným cieľom.','pg-invest-feat-title':'Čo financujeme','pg-invest-f1':'Investícia do nehnuteľností','pg-invest-f2':'Nadobudnutie podielov REIT','pg-invest-f3':'Financovanie finančného portfólia','pg-invest-f4':'Pevná sadzba 3,5 % — bez skrytých poplatkov','pg-how-h1':'Ako to funguje','pg-how-sub':'Jednoduchý, transparentný a plne online proces.','pg-track-h1':'Sledovanie žiadosti','pg-track-sub':'Sledujte postup svojej žiadosti o financovanie v reálnom čase.','pg-track-body':'Na sledovanie žiadosti kontaktujte náš tím priamo.','pg-track-f1':'E-mailové upozornenia pri každom kroku','pg-track-f2':'Dedikovaný poradca priamo dostupný','pg-track-f3':'Rozhodnutie do 48 pracovných dní','pg-support-h1':'Zákaznícka podpora','pg-support-sub':'Náš viacjazyčný tím je k vašim službám.','pg-support-body':'Dostupní v 9 jazykoch, naši poradcovia vás sprevádzajú od simulácie po vyplatenie.','pg-support-f1':'Služba dostupná v 9 jazykoch','pg-support-f2':'Odpoveď do 24 pracovných dní','pg-support-f3':'Bezpečná a dôverná komunikácia','pg-guide-h1':'Sprievodca financovaním','pg-guide-sub':'Všetko, čo potrebujete vedieť pred uzatvorením úveru.','pg-guide-body':'Pochopiť RPMN, zvoliť správnu dobu, posúdiť schopnosť splácania.','pg-guide-f1':'Pochopiť RPMN a celkové náklady','pg-guide-f2':'Vypočítať kapacitu požičiavania','pg-guide-f3':'Dokumenty potrebné pre žiadosť','pg-guide-f4':'Lehota na rozmyslenie a zákonné práva','pg-cookie-pol-h1':'Zásady cookies','pg-cookie-pol-body':'Lendovia používa len nevyhnutne potrebné cookies. Žiadne reklamné cookies. V súlade s GDPR.','pg-data-prot-h1':'Ochrana údajov','pg-data-prot-body':'Vaše údaje sú šifrované, uložené v Európe a nikdy nie sú predávané tretím stranám.','pg-complaints-h1':'Sťažnosti','pg-complaints-body':'Sťažnosti sú vybavené do 10 pracovných dní.','pg-cookie-set-h1':'Nastavenia cookies','pg-cookie-set-body':'Len základné funkčné cookies. Vymazateľné kedykoľvek cez prehliadač.','pg-cookie-set-info':'Aktívne cookies: funkčné (jazyk, relácia) — žiadne reklamné cookies.'}
+};for(var l in extPG){if(T[l])for(var k in extPG[l])T[l][k]=extPG[l][k];}})();
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
 function applyLang(lang){
@@ -7604,6 +7806,11 @@ function pickLang(lang){
   applyLang(lang);
   updateLangPickers(lang);
   updateMeta(lang);
+  /* Update footer link hrefs */
+  document.querySelectorAll('a[data-ft-page]').forEach(function(a){
+    var pg=a.getAttribute('data-ft-page');
+    if(pg)a.href=buildURL(lang,pg);
+  });
   document.querySelectorAll('.lang-picker').forEach(function(p){p.classList.remove('open');});
   history.replaceState({page:getActivePage(),lang:lang},'',buildURL(lang,getActivePage()));
 }
@@ -7648,6 +7855,11 @@ document.addEventListener('click',function(){
   updateLangPickers(lang);
   updateMeta(lang);
   go(pageId,false);
+  /* Update footer hrefs for initial lang */
+  document.querySelectorAll('a[data-ft-page]').forEach(function(a){
+    var pg=a.getAttribute('data-ft-page');
+    if(pg)a.href=buildURL(lang,pg);
+  });
   document.body.style.visibility='visible';
 })();
 
