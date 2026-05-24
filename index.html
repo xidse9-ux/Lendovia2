@@ -1600,6 +1600,106 @@ input[type=range]::-moz-range-thumb{
 .about-stat-num{font-family:var(--ffs);font-size:1.8rem;color:var(--teal)}
 .about-stat-label{font-size:.74rem;color:var(--slate);margin-top:2px}
 
+/* ─── HELP PAGES PREMIUM ─── */
+.hlp-hero{ background:linear-gradient(135deg,var(--teal-d) 0%,#0a3d34 50%,#0d4a3e 100%); padding:48px 20px 40px; position:relative; overflow:hidden }
+.hlp-hero::before{ content:''; position:absolute; top:-60px; right:-80px; width:300px; height:300px; background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%); pointer-events:none }
+.hlp-hero-inner{ max-width:720px; margin:0 auto; position:relative; z-index:1 }
+.hlp-hero-chip{ display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:100px; padding:5px 14px; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.9); margin-bottom:18px }
+.hlp-hero h1{ font-family:var(--ffs); font-size:clamp(1.7rem,4vw,2.4rem); font-weight:700; color:#fff; line-height:1.15; margin-bottom:12px }
+.hlp-hero-sub{ font-size:.93rem; color:rgba(255,255,255,.7); line-height:1.6; max-width:560px }
+.hlp-trust-strip{ display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:24px }
+.hlp-trust-badge{ display:flex; align-items:center; gap:6px; font-size:.74rem; font-weight:600; color:rgba(255,255,255,.8) }
+.hlp-trust-badge svg{ color:rgba(255,255,255,.6) }
+.hlp-body{ max-width:1100px; margin:0 auto; padding:40px 20px 80px }
+.hlp-section{ margin-bottom:48px }
+.hlp-section-title{ font-family:var(--ffs); font-size:1.25rem; font-weight:700; color:var(--ink); margin-bottom:6px }
+.hlp-section-sub{ font-size:.87rem; color:var(--slate); line-height:1.6; margin-bottom:24px }
+.hlp-steps{ display:flex; flex-direction:column; gap:0 }
+.hlp-step{ display:flex; gap:16px; position:relative; padding-bottom:32px }
+.hlp-step:last-child{ padding-bottom:0 }
+.hlp-step-left{ display:flex; flex-direction:column; align-items:center; flex-shrink:0 }
+.hlp-step-num{ width:40px; height:40px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.85rem; font-weight:800; flex-shrink:0; position:relative; z-index:1 }
+.hlp-step-line{ width:2px; flex:1; background:linear-gradient(to bottom,var(--teal),var(--border)); margin-top:4px; min-height:24px }
+.hlp-step:last-child .hlp-step-line{ display:none }
+.hlp-step-body{ flex:1; background:var(--white); border:1px solid var(--border); border-radius:var(--r-xl); padding:20px 22px; box-shadow:0 2px 12px rgba(15,23,42,.06); transition:box-shadow .2s var(--ease),transform .2s var(--ease) }
+.hlp-step-body:hover{ box-shadow:0 6px 24px rgba(15,23,42,.1); transform:translateY(-1px) }
+.hlp-step-icon{ width:36px; height:36px; border-radius:10px; background:var(--teal-l); display:flex; align-items:center; justify-content:center; color:var(--teal); margin-bottom:12px }
+.hlp-step-title{ font-size:.97rem; font-weight:700; color:var(--ink); margin-bottom:4px }
+.hlp-step-desc{ font-size:.84rem; color:var(--slate); line-height:1.6 }
+.hlp-step-meta{ display:flex; gap:12px; margin-top:10px; flex-wrap:wrap }
+.hlp-step-tag{ display:inline-flex; align-items:center; gap:5px; background:var(--teal-l); color:var(--teal); border-radius:100px; padding:3px 10px; font-size:.72rem; font-weight:700 }
+.hlp-grid{ display:grid; grid-template-columns:1fr; gap:14px }
+.hlp-card{ background:var(--white); border:1px solid var(--border); border-radius:var(--r-xl); padding:20px 22px; display:flex; gap:16px; align-items:flex-start; box-shadow:0 2px 10px rgba(15,23,42,.05); transition:box-shadow .2s var(--ease),transform .2s var(--ease) }
+.hlp-card:hover{ box-shadow:0 6px 24px rgba(15,23,42,.1); transform:translateY(-2px) }
+.hlp-card-icon{ width:42px; height:42px; border-radius:12px; background:var(--teal-l); display:flex; align-items:center; justify-content:center; color:var(--teal); flex-shrink:0 }
+.hlp-card-body{ flex:1 }
+.hlp-card-title{ font-size:.93rem; font-weight:700; color:var(--ink); margin-bottom:4px }
+.hlp-card-desc{ font-size:.83rem; color:var(--slate); line-height:1.55 }
+.hlp-card-tag{ display:inline-block; margin-top:8px; background:var(--teal-l); color:var(--teal); font-size:.7rem; font-weight:700; padding:2px 10px; border-radius:100px }
+.hlp-tracker{ display:flex; flex-direction:column; gap:0 }
+.hlp-tracker-step{ display:flex; gap:14px; padding-bottom:24px; position:relative }
+.hlp-tracker-step:last-child{ padding-bottom:0 }
+.hlp-tracker-dot-col{ display:flex; flex-direction:column; align-items:center; flex-shrink:0 }
+.hlp-tracker-dot{ width:14px; height:14px; border-radius:50%; background:var(--teal); flex-shrink:0; position:relative; z-index:1; margin-top:3px }
+.hlp-tracker-dot.inactive{ background:var(--border) }
+.hlp-tracker-line{ width:2px; flex:1; background:var(--border); margin-top:4px; min-height:16px }
+.hlp-tracker-step:last-child .hlp-tracker-line{ display:none }
+.hlp-tracker-label{ font-size:.88rem; font-weight:600; color:var(--ink) }
+.hlp-tracker-time{ font-size:.76rem; color:var(--slate); margin-top:2px }
+.hlp-security{ background:linear-gradient(135deg,rgba(11,90,78,.05) 0%,rgba(11,90,78,.02) 100%); border:1px solid rgba(11,90,78,.15); border-radius:var(--r-xl); padding:22px 24px; display:flex; gap:16px; align-items:flex-start }
+.hlp-security-icon{ width:44px; height:44px; border-radius:12px; background:rgba(11,90,78,.1); display:flex; align-items:center; justify-content:center; color:var(--teal); flex-shrink:0 }
+.hlp-security-title{ font-size:.93rem; font-weight:700; color:var(--teal-d); margin-bottom:4px }
+.hlp-security-desc{ font-size:.82rem; color:var(--ink-soft); line-height:1.55 }
+.hlp-faq{ display:flex; flex-direction:column; gap:8px }
+.hlp-faq-item{ background:var(--white); border:1px solid var(--border); border-radius:var(--r); overflow:hidden }
+.hlp-faq-q{ width:100%; display:flex; align-items:center; justify-content:space-between; padding:16px 18px; font-size:.88rem; font-weight:600; color:var(--ink); text-align:left; background:none; border:none; cursor:pointer; gap:10px }
+.hlp-faq-q svg{ flex-shrink:0; color:var(--teal); transition:transform .2s }
+.hlp-faq-item.open .hlp-faq-q svg{ transform:rotate(180deg) }
+.hlp-faq-a{ display:none; padding:0 18px 16px; font-size:.83rem; color:var(--slate); line-height:1.6 }
+.hlp-faq-item.open .hlp-faq-a{ display:block }
+.hlp-contact-grid{ display:grid; grid-template-columns:1fr; gap:14px }
+.hlp-contact-card{ background:var(--white); border:1px solid var(--border); border-radius:var(--r-xl); padding:22px; box-shadow:0 2px 10px rgba(15,23,42,.05); transition:box-shadow .2s,transform .2s; text-align:center }
+.hlp-contact-card:hover{ box-shadow:0 6px 24px rgba(15,23,42,.1); transform:translateY(-2px) }
+.hlp-contact-card-icon{ width:52px; height:52px; border-radius:16px; background:var(--teal-l); display:flex; align-items:center; justify-content:center; color:var(--teal); margin:0 auto 14px }
+.hlp-contact-card-title{ font-size:.97rem; font-weight:700; color:var(--ink); margin-bottom:6px }
+.hlp-contact-card-val{ font-size:.9rem; color:var(--teal); font-weight:600; margin-bottom:4px }
+.hlp-contact-card-sub{ font-size:.8rem; color:var(--slate) }
+.hlp-lang-grid{ display:flex; flex-wrap:wrap; gap:8px }
+.hlp-lang-pill{ display:inline-flex; align-items:center; gap:6px; background:var(--surface); border:1px solid var(--border); border-radius:100px; padding:5px 14px; font-size:.8rem; font-weight:600; color:var(--ink-soft) }
+.hlp-guide-card{ background:var(--white); border:1px solid var(--border); border-radius:var(--r-xl); padding:22px; box-shadow:0 2px 10px rgba(15,23,42,.05); transition:box-shadow .2s,transform .2s }
+.hlp-guide-card:hover{ box-shadow:0 6px 24px rgba(15,23,42,.1); transform:translateY(-2px) }
+.hlp-guide-card-num{ width:30px; height:30px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.78rem; font-weight:800; margin-bottom:14px }
+.hlp-guide-card-title{ font-size:.95rem; font-weight:700; color:var(--ink); margin-bottom:8px }
+.hlp-guide-card-body{ font-size:.83rem; color:var(--slate); line-height:1.6 }
+.hlp-guide-card-example{ margin-top:12px; padding:10px 14px; background:var(--teal-l); border-radius:10px; font-size:.8rem; color:var(--teal-d); line-height:1.5 }
+.hlp-cta{ background:linear-gradient(135deg,var(--teal-d) 0%,#0f7a6a 100%); border-radius:var(--r-xl); padding:32px 24px; text-align:center; margin-top:48px }
+.hlp-cta-title{ font-family:var(--ffs); font-size:1.3rem; font-weight:700; color:#fff; margin-bottom:8px }
+.hlp-cta-sub{ font-size:.87rem; color:rgba(255,255,255,.7); margin-bottom:20px }
+.hlp-cta-btns{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap }
+.hlp-cta-btn-primary{ background:#fff; color:var(--teal-d); border:none; border-radius:var(--r); padding:13px 24px; font-size:.9rem; font-weight:700; cursor:pointer; transition:all .2s; font-family:var(--ff) }
+.hlp-cta-btn-primary:hover{ transform:translateY(-1px); box-shadow:0 6px 20px rgba(0,0,0,.15) }
+.hlp-cta-btn-secondary{ background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.3); border-radius:var(--r); padding:13px 24px; font-size:.9rem; font-weight:700; cursor:pointer; transition:all .2s; font-family:var(--ff) }
+.hlp-cta-btn-secondary:hover{ background:rgba(255,255,255,.2) }
+.hlp-highlight-strip{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:32px }
+.hlp-highlight-item{ background:var(--white); border:1px solid var(--border); border-radius:var(--r); padding:14px 16px; display:flex; gap:10px; align-items:center }
+.hlp-highlight-item-icon{ color:var(--teal); flex-shrink:0 }
+.hlp-highlight-item-val{ font-size:.97rem; font-weight:800; color:var(--ink) }
+.hlp-highlight-item-lbl{ font-size:.73rem; color:var(--slate) }
+.hlp-guide-grid{ display:flex; flex-direction:column; gap:16px }
+@media(min-width:768px){
+  .hlp-hero{ padding:60px 32px 52px }
+  .hlp-body{ padding:56px 40px 100px }
+  .hlp-grid{ grid-template-columns:1fr 1fr }
+  .hlp-contact-grid{ grid-template-columns:repeat(3,1fr) }
+  .hlp-steps{ gap:0 }
+  .hlp-guide-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px }
+}
+@media(min-width:1024px){
+  .hlp-hero{ padding:72px 48px 60px }
+  .hlp-hero h1{ font-size:2.6rem }
+  .hlp-body{ max-width:1200px; padding:64px 64px 120px }
+}
+
 /* ─── CONTENT PAGES ─── */
 .content-section{padding:28px 20px;max-width:680px;margin:0 auto}
 .content-hero-block{border-radius:var(--r-xl);padding:36px 24px;text-align:center;margin-bottom:24px;color:white;position:relative;overflow:hidden}
@@ -6047,18 +6147,129 @@ input[type=range]::-moz-range-thumb{
      PAGE : COMMENT ÇA FONCTIONNE
 ═══════════════════════════════ -->
 <div class="page" id="p-how-it-works">
-  <div class="about-header" style="background:linear-gradient(135deg,var(--teal-d) 0%,#0d4a3e 100%)">
-    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)" data-i18n="pg-how-h1">Comment ça fonctionne ?</h1>
-    <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-top:8px" data-i18n="pg-how-sub">Un processus simple, transparent et entièrement en ligne.</p>
-  </div>
-  <div class="content-section">
-    <div class="content-highlights">
-      <div class="content-highlight"><span class="content-highlight-ico">1️⃣</span><span data-i18n="step1-title">Simulez</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">2️⃣</span><span data-i18n="step2-title">Soumettez votre demande</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">3️⃣</span><span data-i18n="step3-title">Analyse du dossier</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">4️⃣</span><span data-i18n="step4-title">Versement des fonds</span></div>
+  <!-- HERO -->
+  <div class="hlp-hero">
+    <div class="hlp-hero-inner">
+      <div class="hlp-hero-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span data-i18n="pg-how-chip">PROCESSUS</span>
+      </div>
+      <h1 data-i18n="pg-how-h1">Comment ça fonctionne ?</h1>
+      <p class="hlp-hero-sub" data-i18n="pg-how-sub">Un processus simple, transparent et entièrement en ligne.</p>
+      <div class="hlp-trust-strip">
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="lbl-ssl">SSL sécurisé</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="lbl-rgpd">Conforme RGPD</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="lbl-reponse-rapide">Réponse rapide</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="hlp-9-langs">9 langues</span></div>
+      </div>
     </div>
-    <button class="btn-dark" data-i18n="btn-faire-sim">Faire ma simulation</button>
+  </div>
+
+  <!-- BODY -->
+  <div class="hlp-body">
+
+    <!-- Highlights strip -->
+    <div class="hlp-highlight-strip">
+      <div class="hlp-highlight-item">
+        <div class="hlp-highlight-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div><div class="hlp-highlight-item-val" data-i18n="hlp-how-stat1-val">5 min</div><div class="hlp-highlight-item-lbl" data-i18n="hlp-how-stat1-lbl">Pour simuler</div></div>
+      </div>
+      <div class="hlp-highlight-item">
+        <div class="hlp-highlight-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div><div class="hlp-highlight-item-val" data-i18n="hlp-how-stat2-val">48 h</div><div class="hlp-highlight-item-lbl" data-i18n="hlp-how-stat2-lbl">Réponse de principe</div></div>
+      </div>
+      <div class="hlp-highlight-item">
+        <div class="hlp-highlight-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+        <div><div class="hlp-highlight-item-val" data-i18n="hlp-how-stat3-val">24–48 h</div><div class="hlp-highlight-item-lbl" data-i18n="hlp-how-stat3-lbl">Versement</div></div>
+      </div>
+      <div class="hlp-highlight-item">
+        <div class="hlp-highlight-item-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div><div class="hlp-highlight-item-val" data-i18n="hlp-how-stat4-val">100 %</div><div class="hlp-highlight-item-lbl" data-i18n="hlp-how-stat4-lbl">En ligne</div></div>
+      </div>
+    </div>
+
+    <!-- Steps -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="hlp-how-steps-title">Les 4 étapes de votre financement</h2>
+      <p class="hlp-section-sub" data-i18n="hlp-how-steps-sub">De la simulation au versement — tout se passe en ligne, rapidement.</p>
+      <div class="hlp-steps">
+        <div class="hlp-step">
+          <div class="hlp-step-left"><div class="hlp-step-num">1</div><div class="hlp-step-line"></div></div>
+          <div class="hlp-step-body">
+            <div class="hlp-step-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+            <div class="hlp-step-title" data-i18n="step1-title">Simulez</div>
+            <div class="hlp-step-desc" data-i18n="hlp-step1-desc">Entrez votre montant, votre durée et votre type de projet. Notre simulateur calcule instantanément votre mensualité estimée. Aucune inscription requise.</div>
+            <div class="hlp-step-meta"><span class="hlp-step-tag"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="hlp-step1-time">~ 5 minutes</span></span><span class="hlp-step-tag"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="hlp-step1-tag">Sans engagement</span></span></div>
+          </div>
+        </div>
+        <div class="hlp-step">
+          <div class="hlp-step-left"><div class="hlp-step-num">2</div><div class="hlp-step-line"></div></div>
+          <div class="hlp-step-body">
+            <div class="hlp-step-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+            <div class="hlp-step-title" data-i18n="step2-title">Soumettez votre demande</div>
+            <div class="hlp-step-desc" data-i18n="hlp-step2-desc">Remplissez le formulaire en ligne avec vos coordonnées et votre situation. Téléchargez vos pièces justificatives directement depuis votre mobile ou ordinateur.</div>
+            <div class="hlp-step-meta"><span class="hlp-step-tag"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="hlp-step2-time">~ 10 minutes</span></span><span class="hlp-step-tag"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="hlp-step2-tag">100 % sécurisé</span></span></div>
+          </div>
+        </div>
+        <div class="hlp-step">
+          <div class="hlp-step-left"><div class="hlp-step-num">3</div><div class="hlp-step-line"></div></div>
+          <div class="hlp-step-body">
+            <div class="hlp-step-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+            <div class="hlp-step-title" data-i18n="step3-title">Analyse du dossier</div>
+            <div class="hlp-step-desc" data-i18n="hlp-step3-desc">Nos conseillers étudient votre dossier et vous contactent sous 48 heures ouvrées. Vous recevez une réponse de principe par email avec votre offre personnalisée.</div>
+            <div class="hlp-step-meta"><span class="hlp-step-tag"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="hlp-step3-time">48 h ouvrées</span></span></div>
+          </div>
+        </div>
+        <div class="hlp-step">
+          <div class="hlp-step-left"><div class="hlp-step-num">4</div><div class="hlp-step-line"></div></div>
+          <div class="hlp-step-body">
+            <div class="hlp-step-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div>
+            <div class="hlp-step-title" data-i18n="step4-title">Versement des fonds</div>
+            <div class="hlp-step-desc" data-i18n="hlp-step4-desc">Après signature électronique de l'offre et expiration du délai légal de rétractation (14 jours), les fonds sont virés sur votre compte en 24 à 48 heures ouvrées.</div>
+            <div class="hlp-step-meta"><span class="hlp-step-tag"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="hlp-step4-time">24–48 h</span></span><span class="hlp-step-tag"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="hlp-step4-tag">Virement sécurisé</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Documents -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="hlp-docs-title">Documents nécessaires</h2>
+      <p class="hlp-section-sub" data-i18n="hlp-docs-sub">Préparez ces documents pour accélérer le traitement de votre dossier.</p>
+      <div class="hlp-grid">
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-doc1-title">Pièce d'identité</div><div class="hlp-card-desc" data-i18n="hlp-doc1-desc">Carte nationale d'identité ou passeport en cours de validité.</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-doc2-title">Justificatif de domicile</div><div class="hlp-card-desc" data-i18n="hlp-doc2-desc">Facture d'énergie, quittance de loyer ou relevé bancaire (moins de 3 mois).</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-doc3-title">Justificatifs de revenus</div><div class="hlp-card-desc" data-i18n="hlp-doc3-desc">3 derniers bulletins de salaire ou dernière déclaration fiscale.</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-doc4-title">Relevé d'identité bancaire</div><div class="hlp-card-desc" data-i18n="hlp-doc4-desc">RIB du compte sur lequel vous souhaitez recevoir les fonds.</div></div></div>
+      </div>
+    </div>
+
+    <!-- Security box -->
+    <div class="hlp-security" style="margin-bottom:48px">
+      <div class="hlp-security-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><div class="hlp-security-title" data-i18n="hlp-security-title">Vos données sont protégées</div><div class="hlp-security-desc" data-i18n="hlp-how-security-desc">Toutes vos informations transitent via une connexion SSL chiffrée et sont traitées conformément au RGPD. Aucune donnée n'est partagée sans votre accord.</div></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="hlp-faq-title">Questions fréquentes</h2>
+      <div class="hlp-faq">
+        <div class="hlp-faq-item"><button class="hlp-faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="hlp-how-faq1-q">La simulation crée-t-elle un engagement ?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="hlp-faq-a" data-i18n="hlp-how-faq1-a">Non. Le simulateur est un outil indicatif, sans aucun engagement de votre part. Il ne génère pas de contrat et n'impacte pas votre score de crédit.</div></div>
+        <div class="hlp-faq-item"><button class="hlp-faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="hlp-how-faq2-q">Combien de temps dure le processus complet ?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="hlp-faq-a" data-i18n="hlp-how-faq2-a">De la simulation au versement, comptez en général 2 à 4 semaines selon la complétude de votre dossier et le respect du délai légal de rétractation de 14 jours.</div></div>
+        <div class="hlp-faq-item"><button class="hlp-faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="hlp-how-faq3-q">Puis-je faire plusieurs simulations ?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="hlp-faq-a" data-i18n="hlp-how-faq3-a">Oui, vous pouvez effectuer autant de simulations que vous le souhaitez, gratuitement et sans limite. Chaque simulation est indépendante et sans engagement.</div></div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="hlp-cta">
+      <div class="hlp-cta-title" data-i18n="hlp-how-cta-title">Prêt à commencer ?</div>
+      <div class="hlp-cta-sub" data-i18n="hlp-how-cta-sub">Simulez votre financement en 5 minutes — gratuit et sans engagement.</div>
+      <div class="hlp-cta-btns">
+        <button class="hlp-cta-btn-primary" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
+        <button class="hlp-cta-btn-secondary" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter</button>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -6066,18 +6277,68 @@ input[type=range]::-moz-range-thumb{
      PAGE : SUIVI DE DEMANDE
 ═══════════════════════════════ -->
 <div class="page" id="p-app-tracking">
-  <div class="about-header" style="background:linear-gradient(135deg,var(--teal-d) 0%,#0d4a3e 100%)">
-    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)" data-i18n="pg-track-h1">Suivi de demande</h1>
-    <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-top:8px" data-i18n="pg-track-sub">Consultez l'avancement de votre dossier de financement en temps réel.</p>
-  </div>
-  <div class="content-section">
-    <p class="content-body" data-i18n="pg-track-body">Pour suivre votre demande de financement, connectez-vous à votre espace client ou contactez directement notre équipe qui vous répondra sous 24 heures ouvrées.</p>
-    <div class="content-highlights">
-      <div class="content-highlight"><span class="content-highlight-ico">📧</span><span data-i18n="pg-track-f1">Notifications par email à chaque étape</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">📞</span><span data-i18n="pg-track-f2">Conseiller dédié joignable directement</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">⚡</span><span data-i18n="pg-track-f3">Réponse de principe sous 48 h ouvrées</span></div>
+  <div class="hlp-hero">
+    <div class="hlp-hero-inner">
+      <div class="hlp-hero-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span data-i18n="pg-track-chip">SUIVI</span></div>
+      <h1 data-i18n="pg-track-h1">Suivi de demande</h1>
+      <p class="hlp-hero-sub" data-i18n="pg-track-sub">Consultez l'avancement de votre dossier en temps réel.</p>
+      <div class="hlp-trust-strip">
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="hlp-notif-email">Notifications email</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="hlp-conseiller-dedie">Conseiller dédié</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="hlp-reponse-48h">Réponse 48h</span></div>
+      </div>
     </div>
-    <button class="btn-dark" data-i18n="footer-contact">Contact</button>
+  </div>
+  <div class="hlp-body">
+
+    <!-- Intro -->
+    <div class="hlp-section">
+      <p class="hlp-section-sub" style="font-size:.93rem;color:var(--ink-soft)" data-i18n="pg-track-body">Pour suivre votre demande, contactez directement notre équipe qui vous répondra sous 24 h ouvrées.</p>
+    </div>
+
+    <!-- Status tracker -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="hlp-track-status-title">Étapes de votre dossier</h2>
+      <p class="hlp-section-sub" data-i18n="hlp-track-status-sub">Voici les différentes étapes par lesquelles votre demande de financement passe.</p>
+      <div class="hlp-tracker">
+        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot"></div><div class="hlp-tracker-line"></div></div><div style="flex:1"><div class="hlp-tracker-label" data-i18n="hlp-track-s1">Simulation réalisée</div><div class="hlp-tracker-time" data-i18n="hlp-track-s1-t">Immédiat</div></div></div>
+        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot"></div><div class="hlp-tracker-line"></div></div><div style="flex:1"><div class="hlp-tracker-label" data-i18n="hlp-track-s2">Demande soumise</div><div class="hlp-tracker-time" data-i18n="hlp-track-s2-t">Après envoi du formulaire</div></div></div>
+        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot inactive"></div><div class="hlp-tracker-line"></div></div><div style="flex:1"><div class="hlp-tracker-label" data-i18n="hlp-track-s3">Analyse en cours</div><div class="hlp-tracker-time" data-i18n="hlp-track-s3-t">24 à 48 h ouvrées</div></div></div>
+        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot inactive"></div><div class="hlp-tracker-line"></div></div><div style="flex:1"><div class="hlp-tracker-label" data-i18n="hlp-track-s4">Offre envoyée</div><div class="hlp-tracker-time" data-i18n="hlp-track-s4-t">Par email — délai de rétractation 14 jours</div></div></div>
+        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot inactive"></div></div><div style="flex:1"><div class="hlp-tracker-label" data-i18n="hlp-track-s5">Fonds versés</div><div class="hlp-tracker-time" data-i18n="hlp-track-s5-t">24 à 48 h après signature</div></div></div>
+      </div>
+    </div>
+
+    <!-- Notification cards -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="hlp-track-notif-title">Restez informé à chaque étape</h2>
+      <div class="hlp-grid">
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="pg-track-f1">Notifications par email</div><div class="hlp-card-desc" data-i18n="hlp-track-email-desc">Vous recevez un email à chaque étape clé : réception du dossier, décision, offre, versement.</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="pg-track-f2">Conseiller dédié</div><div class="hlp-card-desc" data-i18n="hlp-track-advisor-desc">Un conseiller personnel est assigné à votre dossier et reste joignable tout au long du processus.</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-track-contact-title">Contactez-nous directement</div><div class="hlp-card-desc" data-i18n="hlp-track-contact-desc">Pour toute question sur l'avancement de votre dossier, notre équipe répond sous 24 h ouvrées.</div><div class="hlp-card-tag" data-i18n="hlp-track-contact-tag">support@lendovia.eu</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="pg-track-f3">Réponse rapide</div><div class="hlp-card-desc" data-i18n="hlp-track-fast-desc">Notre objectif : vous répondre sous 48 h ouvrées pour toute demande d'information sur votre dossier.</div></div></div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="hlp-faq-title">Questions fréquentes</h2>
+      <div class="hlp-faq">
+        <div class="hlp-faq-item"><button class="hlp-faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="hlp-track-faq1-q">Comment savoir si mon dossier est complet ?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="hlp-faq-a" data-i18n="hlp-track-faq1-a">Vous recevez un email de confirmation dès que votre dossier est considéré comme complet. Si des documents manquent, notre équipe vous contacte dans les 24 h ouvrées.</div></div>
+        <div class="hlp-faq-item"><button class="hlp-faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="hlp-track-faq2-q">Puis-je modifier ma demande après envoi ?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="hlp-faq-a" data-i18n="hlp-track-faq2-a">Oui, contactez notre équipe par email à support@lendovia.eu. Nous pouvons mettre à jour certains éléments de votre dossier selon l'avancement de l'analyse.</div></div>
+        <div class="hlp-faq-item"><button class="hlp-faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="hlp-track-faq3-q">Que se passe-t-il si ma demande est refusée ?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="hlp-faq-a" data-i18n="hlp-track-faq3-a">En cas de refus, vous en êtes informé par email. Notre conseiller peut vous expliquer les raisons et vous orienter vers d'autres solutions adaptées à votre situation.</div></div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="hlp-cta">
+      <div class="hlp-cta-title" data-i18n="hlp-track-cta-title">Une question sur votre dossier ?</div>
+      <div class="hlp-cta-sub" data-i18n="hlp-track-cta-sub">Notre équipe est disponible en 9 langues, du lundi au vendredi.</div>
+      <div class="hlp-cta-btns">
+        <button class="hlp-cta-btn-primary" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter</button>
+        <button class="hlp-cta-btn-secondary" onclick="go('simulator')" data-i18n="btn-faire-sim">Nouvelle simulation</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -6085,18 +6346,100 @@ input[type=range]::-moz-range-thumb{
      PAGE : ASSISTANCE CLIENT
 ═══════════════════════════════ -->
 <div class="page" id="p-cust-support">
-  <div class="about-header" style="background:linear-gradient(135deg,var(--teal-d) 0%,#0d4a3e 100%)">
-    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)" data-i18n="pg-support-h1">Assistance client</h1>
-    <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-top:8px" data-i18n="pg-support-sub">Notre équipe multilingue est à votre disposition pour toutes vos questions.</p>
-  </div>
-  <div class="content-section">
-    <p class="content-body" data-i18n="pg-support-body">Disponibles en 9 langues, nos conseillers vous accompagnent de la simulation jusqu'au versement des fonds. Réponse garantie sous 24 heures ouvrées.</p>
-    <div class="content-highlights">
-      <div class="content-highlight"><span class="content-highlight-ico">🌍</span><span data-i18n="pg-support-f1">Service disponible en 9 langues</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">🕐</span><span data-i18n="pg-support-f2">Réponse sous 24 h ouvrées</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">🔒</span><span data-i18n="pg-support-f3">Échanges sécurisés et confidentiels</span></div>
+  <div class="hlp-hero">
+    <div class="hlp-hero-inner">
+      <div class="hlp-hero-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="pg-support-chip">ASSISTANCE</span></div>
+      <h1 data-i18n="pg-support-h1">Assistance client</h1>
+      <p class="hlp-hero-sub" data-i18n="pg-support-sub">Notre équipe multilingue est à votre disposition.</p>
+      <div class="hlp-trust-strip">
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="hlp-9-langs">9 langues</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="lbl-reponse-rapide">Réponse rapide</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="lbl-ssl">SSL sécurisé</span></div>
+      </div>
     </div>
-    <button class="btn-dark" data-i18n="footer-contact">Contact</button>
+  </div>
+  <div class="hlp-body">
+    <div class="hlp-section">
+      <p class="hlp-section-sub" style="font-size:.93rem;color:var(--ink-soft)" data-i18n="pg-support-body">Disponibles en 9 langues, nos conseillers vous accompagnent de la simulation jusqu'au versement des fonds.</p>
+    </div>
+
+    <!-- Contact cards -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="hlp-support-contact-title">Nous contacter</h2>
+      <div class="hlp-contact-grid">
+        <div class="hlp-contact-card">
+          <div class="hlp-contact-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="hlp-contact-card-title" data-i18n="hlp-support-email-title">Email</div>
+          <div class="hlp-contact-card-val">support@lendovia.eu</div>
+          <div class="hlp-contact-card-sub" data-i18n="hlp-support-email-sub">Réponse sous 24 h ouvrées</div>
+        </div>
+        <div class="hlp-contact-card">
+          <div class="hlp-contact-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="hlp-contact-card-title" data-i18n="hlp-support-hours-title">Horaires</div>
+          <div class="hlp-contact-card-val" data-i18n="hlp-support-hours-val">Lun – Ven</div>
+          <div class="hlp-contact-card-sub" data-i18n="hlp-support-hours-sub">9 h – 18 h (CET)</div>
+        </div>
+        <div class="hlp-contact-card">
+          <div class="hlp-contact-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div class="hlp-contact-card-title" data-i18n="hlp-support-langs-title">Langues</div>
+          <div class="hlp-contact-card-val" data-i18n="hlp-support-langs-val">9 langues</div>
+          <div class="hlp-contact-card-sub" data-i18n="hlp-support-langs-sub">FR · EN · DE · ES · IT · PT · SV · FI · SK</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features grid -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="hlp-support-feat-title">Ce que nous proposons</h2>
+      <div class="hlp-grid">
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="pg-support-f1">9 langues disponibles</div><div class="hlp-card-desc" data-i18n="hlp-support-f1-desc">Français, anglais, allemand, espagnol, italien, portugais, suédois, finnois et slovaque.</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="pg-support-f2">Réponse sous 24 h ouvrées</div><div class="hlp-card-desc" data-i18n="hlp-support-f2-desc">Nous nous engageons à répondre à toutes les demandes dans les 24 heures ouvrées.</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="pg-support-f3">Échanges sécurisés</div><div class="hlp-card-desc" data-i18n="hlp-support-f3-desc">Tous nos échanges sont chiffrés SSL. Vos données personnelles restent strictement confidentielles.</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-support-personal-title">Conseiller personnel</div><div class="hlp-card-desc" data-i18n="hlp-support-personal-desc">Un conseiller est assigné à votre dossier et vous accompagne de la simulation au versement.</div></div></div>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="hlp-support-lang-title">Langues de support disponibles</h2>
+      <div class="hlp-lang-grid">
+        <div class="hlp-lang-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Français</div>
+        <div class="hlp-lang-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>English</div>
+        <div class="hlp-lang-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Deutsch</div>
+        <div class="hlp-lang-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Español</div>
+        <div class="hlp-lang-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Italiano</div>
+        <div class="hlp-lang-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Português</div>
+        <div class="hlp-lang-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Svenska</div>
+        <div class="hlp-lang-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Suomi</div>
+        <div class="hlp-lang-pill"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Slovenčina</div>
+      </div>
+    </div>
+
+    <!-- Security -->
+    <div class="hlp-security" style="margin-bottom:48px">
+      <div class="hlp-security-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><div class="hlp-security-title" data-i18n="hlp-security-title">Vos données sont protégées</div><div class="hlp-security-desc" data-i18n="hlp-support-security-desc">Conformément au RGPD, vos données ne sont jamais partagées à des fins commerciales. Tous nos conseillers sont soumis à un strict devoir de confidentialité.</div></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="hlp-faq-title">Questions fréquentes</h2>
+      <div class="hlp-faq">
+        <div class="hlp-faq-item"><button class="hlp-faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="hlp-sup-faq1-q">Dans quelle langue puis-je contacter le support ?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="hlp-faq-a" data-i18n="hlp-sup-faq1-a">Notre équipe répond en français, anglais, allemand, espagnol, italien, portugais, suédois, finnois et slovaque. Écrivez-nous dans votre langue et nous vous répondrons dans la même.</div></div>
+        <div class="hlp-faq-item"><button class="hlp-faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="hlp-sup-faq2-q">Y a-t-il un support téléphonique ?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="hlp-faq-a" data-i18n="hlp-sup-faq2-a">Le support s'effectue principalement par email pour garantir la traçabilité et la sécurité de vos échanges. Pour les dossiers complexes, un rendez-vous téléphonique peut être organisé.</div></div>
+        <div class="hlp-faq-item"><button class="hlp-faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="hlp-sup-faq3-q">Comment protégez-vous mes informations ?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="hlp-faq-a" data-i18n="hlp-sup-faq3-a">Toutes les communications sont chiffrées SSL. Nos systèmes sont conformes au RGPD et font l'objet d'audits de sécurité réguliers. Vos données ne sont jamais vendues à des tiers.</div></div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="hlp-cta">
+      <div class="hlp-cta-title" data-i18n="hlp-support-cta-title">Besoin d'aide ?</div>
+      <div class="hlp-cta-sub" data-i18n="hlp-support-cta-sub">Notre équipe multilingue répond sous 24 h ouvrées.</div>
+      <div class="hlp-cta-btns">
+        <button class="hlp-cta-btn-primary" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter</button>
+        <button class="hlp-cta-btn-secondary" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire une simulation</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -6104,19 +6447,101 @@ input[type=range]::-moz-range-thumb{
      PAGE : GUIDE DU FINANCEMENT
 ═══════════════════════════════ -->
 <div class="page" id="p-fin-guide">
-  <div class="about-header" style="background:linear-gradient(135deg,var(--teal-d) 0%,#0d4a3e 100%)">
-    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)" data-i18n="pg-guide-h1">Guide du financement</h1>
-    <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-top:8px" data-i18n="pg-guide-sub">Tout ce que vous devez savoir avant de contracter un crédit.</p>
-  </div>
-  <div class="content-section">
-    <p class="content-body" data-i18n="pg-guide-body">Comprendre le TAEG, choisir la bonne durée, évaluer sa capacité de remboursement — notre guide vous accompagne pas à pas pour prendre les meilleures décisions financières.</p>
-    <div class="content-highlights">
-      <div class="content-highlight"><span class="content-highlight-ico">📊</span><span data-i18n="pg-guide-f1">Comprendre le TAEG et le coût total</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">🧮</span><span data-i18n="pg-guide-f2">Calculer sa capacité d'emprunt</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">📋</span><span data-i18n="pg-guide-f3">Les documents nécessaires à votre dossier</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">✅</span><span data-i18n="pg-guide-f4">Délai de rétractation et droits légaux</span></div>
+  <div class="hlp-hero">
+    <div class="hlp-hero-inner">
+      <div class="hlp-hero-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span data-i18n="pg-guide-chip">GUIDE</span></div>
+      <h1 data-i18n="pg-guide-h1">Guide du financement</h1>
+      <p class="hlp-hero-sub" data-i18n="pg-guide-sub">Tout ce que vous devez savoir avant de contracter un crédit.</p>
+      <div class="hlp-trust-strip">
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-i18n="hlp-guide-verified">Informations vérifiées</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="lbl-rgpd">Conforme RGPD</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span data-i18n="hlp-guide-free">Gratuit</span></div>
+      </div>
     </div>
-    <button class="btn-dark" data-i18n="btn-faire-sim">Faire ma simulation</button>
+  </div>
+  <div class="hlp-body">
+    <div class="hlp-section">
+      <p class="hlp-section-sub" style="font-size:.93rem;color:var(--ink-soft)" data-i18n="pg-guide-body">Comprendre le TAEG, choisir la bonne durée, évaluer sa capacité de remboursement — notre guide vous accompagne pas à pas.</p>
+    </div>
+
+    <!-- Guide cards -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="hlp-guide-main-title">Les essentiels du crédit</h2>
+      <div class="hlp-guide-grid">
+        <div class="hlp-guide-card">
+          <div class="hlp-guide-card-num">1</div>
+          <div class="hlp-guide-card-title" data-i18n="pg-guide-f1">Comprendre le TAEG</div>
+          <div class="hlp-guide-card-body" data-i18n="hlp-guide-taeg-desc">Le Taux Annuel Effectif Global (TAEG) représente le coût total du crédit exprimé en pourcentage annuel. Il inclut le taux d'intérêt nominal, les frais de dossier et tous les coûts obligatoires.</div>
+          <div class="hlp-guide-card-example" data-i18n="hlp-guide-taeg-ex">Exemple : pour 10 000 € sur 60 mois à 3,5 % TAEG — mensualité de 181,62 €, coût total des intérêts 897 €.</div>
+        </div>
+        <div class="hlp-guide-card">
+          <div class="hlp-guide-card-num">2</div>
+          <div class="hlp-guide-card-title" data-i18n="pg-guide-f2">Capacité d'emprunt</div>
+          <div class="hlp-guide-card-body" data-i18n="hlp-guide-capacity-desc">Votre capacité d'emprunt dépend de vos revenus et de vos charges actuelles. En général, le taux d'endettement maximum recommandé est de 33 % de vos revenus nets mensuels.</div>
+          <div class="hlp-guide-card-example" data-i18n="hlp-guide-capacity-ex">Exemple : avec 3 000 € de revenus nets, vous pouvez consacrer jusqu'à ~990 € par mois au remboursement de crédits.</div>
+        </div>
+        <div class="hlp-guide-card">
+          <div class="hlp-guide-card-num">3</div>
+          <div class="hlp-guide-card-title" data-i18n="hlp-guide-duration-title">Choisir la bonne durée</div>
+          <div class="hlp-guide-card-body" data-i18n="hlp-guide-duration-desc">Une durée plus longue réduit vos mensualités mais augmente le coût total. Une durée plus courte coûte moins cher au total, mais les mensualités sont plus élevées. Trouvez l'équilibre selon votre budget.</div>
+          <div class="hlp-guide-card-example" data-i18n="hlp-guide-duration-ex">Pour 10 000 € à 3,5 % — 24 mois : 431 €/mois, coût total 342 € — 60 mois : 182 €/mois, coût total 897 €.</div>
+        </div>
+        <div class="hlp-guide-card">
+          <div class="hlp-guide-card-num">4</div>
+          <div class="hlp-guide-card-title" data-i18n="pg-guide-f4">Délai de rétractation</div>
+          <div class="hlp-guide-card-body" data-i18n="hlp-guide-retract-desc">Après réception de l'offre de crédit, vous bénéficiez d'un délai légal de rétractation de 14 jours calendaires. Vous pouvez refuser l'offre sans justification ni pénalité pendant cette période.</div>
+          <div class="hlp-guide-card-example" data-i18n="hlp-guide-retract-ex">Ce délai est obligatoire et protège vos droits en tant que consommateur, conformément à la directive européenne sur le crédit à la consommation.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Documents section -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="pg-guide-f3">Documents nécessaires</h2>
+      <div class="hlp-grid">
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-doc1-title">Pièce d'identité</div><div class="hlp-card-desc" data-i18n="hlp-doc1-desc">Carte nationale d'identité ou passeport en cours de validité.</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-doc3-title">Justificatifs de revenus</div><div class="hlp-card-desc" data-i18n="hlp-doc3-desc">3 derniers bulletins de salaire ou dernière déclaration fiscale.</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-doc2-title">Justificatif de domicile</div><div class="hlp-card-desc" data-i18n="hlp-doc2-desc">Facture d'énergie, quittance de loyer (moins de 3 mois).</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-doc4-title">RIB bancaire</div><div class="hlp-card-desc" data-i18n="hlp-doc4-desc">Relevé d'identité bancaire du compte destinataire des fonds.</div></div></div>
+      </div>
+    </div>
+
+    <!-- Tips -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="hlp-guide-tips-title">Conseils avant d'emprunter</h2>
+      <div class="hlp-grid">
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-tip1-title">Simulez avant de décider</div><div class="hlp-card-desc" data-i18n="hlp-tip1-desc">Utilisez notre simulateur pour tester différents montants et durées. Comparez le coût total de chaque option.</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-tip2-title">Évaluez votre budget</div><div class="hlp-card-desc" data-i18n="hlp-tip2-desc">Calculez vos revenus et charges mensuels. La mensualité ne doit pas dépasser 33 % de vos revenus nets.</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="10"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-tip3-title">Préparez vos documents</div><div class="hlp-card-desc" data-i18n="hlp-tip3-desc">Un dossier complet dès le départ accélère considérablement le traitement de votre demande.</div></div></div>
+        <div class="hlp-card"><div class="hlp-card-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><div class="hlp-card-body"><div class="hlp-card-title" data-i18n="hlp-tip4-title">Vérifiez le TAEG total</div><div class="hlp-card-desc" data-i18n="hlp-tip4-desc">Comparez toujours le TAEG total, pas seulement le taux nominal. Chez Lendovia, le TAEG fixe est de 3,5 % — sans frais cachés.</div></div></div>
+      </div>
+    </div>
+
+    <!-- Legal note -->
+    <div class="hlp-security" style="margin-bottom:48px">
+      <div class="hlp-security-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div><div class="hlp-security-title" data-i18n="hlp-guide-legal-title">Information légale</div><div class="hlp-security-desc" data-i18n="hlp-guide-legal-desc">Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Les informations de ce guide sont fournies à titre éducatif et ne constituent pas un conseil financier.</div></div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="hlp-section">
+      <h2 class="hlp-section-title" data-i18n="hlp-faq-title">Questions fréquentes</h2>
+      <div class="hlp-faq">
+        <div class="hlp-faq-item"><button class="hlp-faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="hlp-guide-faq1-q">Quelle est la différence entre taux nominal et TAEG ?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="hlp-faq-a" data-i18n="hlp-guide-faq1-a">Le taux nominal est le taux d'intérêt pur appliqué au capital. Le TAEG inclut en plus tous les frais obligatoires (frais de dossier, assurances obligatoires...). C'est le TAEG qu'il faut comparer.</div></div>
+        <div class="hlp-faq-item"><button class="hlp-faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="hlp-guide-faq2-q">Y a-t-il des frais de remboursement anticipé ?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="hlp-faq-a" data-i18n="hlp-guide-faq2-a">Le remboursement anticipé est possible à tout moment. Des indemnités peuvent s'appliquer dans les limites fixées par la réglementation. Les conditions exactes sont précisées dans votre contrat.</div></div>
+        <div class="hlp-faq-item"><button class="hlp-faq-q" onclick="this.parentElement.classList.toggle('open')"><span data-i18n="hlp-guide-faq3-q">Comment est calculée ma mensualité ?</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg></button><div class="hlp-faq-a" data-i18n="hlp-guide-faq3-a">La mensualité est calculée selon la formule d'amortissement constant. Elle dépend du montant emprunté, de la durée et du TAEG. Notre simulateur effectue ce calcul instantanément.</div></div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="hlp-cta">
+      <div class="hlp-cta-title" data-i18n="hlp-guide-cta-title">Prêt à simuler votre financement ?</div>
+      <div class="hlp-cta-sub" data-i18n="hlp-guide-cta-sub">Utilisez notre simulateur pour obtenir une estimation instantanée — gratuit et sans engagement.</div>
+      <div class="hlp-cta-btns">
+        <button class="hlp-cta-btn-primary" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
+        <button class="hlp-cta-btn-secondary" onclick="go('contact')" data-i18n="btn-contacter">Contacter un conseiller</button>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -8316,6 +8741,525 @@ sk:{'pg-solutions-label':'Naše riešenia','pg-solutions-h1':'Finančné riešen
 'pg-complaints-toc':'<a href="#rec-s1">1. Podanie sťažnosti</a><a href="#rec-s2">2. Spracovanie</a><a href="#rec-s3">3. Mediácia</a><a href="#rec-s4">4. Príslušný orgán</a>',
 'pg-complaints-body':'<h2 id="rec-s1">1. Podanie sťažnosti</h2><p>Ak nie ste spokojní s našimi službami, môžete podať sťažnosť:</p><ul><li><strong>E-mail:</strong> <a href="mailto:staznosti@lendovia.eu">staznosti@lendovia.eu</a></li><li><strong>Všeobecný e-mail:</strong> <a href="mailto:support@lendovia.eu">support@lendovia.eu</a></li><li><strong>Poštou:</strong> <span class="legal-var">[OBCHODNY_NAZOV]</span>, Oddelenie sťažností, <span class="legal-var">[ADRESA_SIDLA]</span></li></ul><p>Prosíme uveďte: meno, e-mail, číslo spisu, popis problému.</p><h2 id="rec-s2">2. Spracovanie</h2><p>Potvrdenie prijatia <strong>do 2 pracovných dní</strong>. Úplná odpoveď <strong>do 10 pracovných dní</strong>.</p><h2 id="rec-s3">3. Mediácia</h2><p>Ak naša odpoveď nie je uspokojivá, môžete sa bezplatne obrátiť na mediátora do 1 roka od písomnej sťažnosti.</p><h2 id="rec-s4">4. Príslušný orgán</h2><p>Na Slovensku: Národná banka Slovenska — <a href="mailto:support@lendovia.eu">support@lendovia.eu</a></p>'}
 };for(var l in extPG){if(T[l])for(var k in extPG[l])T[l][k]=extPG[l][k];}})();
+/* ── Help-pages i18n keys ── */
+(function(){var hlpKeys={
+fr:{
+'hlp-faq-title':'Questions fréquentes',
+'hlp-9-langs':'9 langues',
+'hlp-notif-email':'Notifications email',
+'hlp-conseiller-dedie':'Conseiller dédié',
+'hlp-reponse-48h':'Réponse 48h',
+'hlp-security-title':'Vos données sont protégées',
+'pg-how-chip':'PROCESSUS',
+'hlp-how-stat1-val':'5 min','hlp-how-stat1-lbl':'Pour simuler',
+'hlp-how-stat2-val':'48 h','hlp-how-stat2-lbl':'Réponse de principe',
+'hlp-how-stat3-val':'24–48 h','hlp-how-stat3-lbl':'Versement',
+'hlp-how-stat4-val':'100 %','hlp-how-stat4-lbl':'En ligne',
+'hlp-how-steps-title':'Les 4 étapes de votre financement',
+'hlp-how-steps-sub':'De la simulation au versement — tout se passe en ligne, rapidement.',
+'hlp-step1-desc':'Entrez votre montant, votre durée et votre type de projet. Notre simulateur calcule instantanément votre mensualité estimée. Aucune inscription requise.',
+'hlp-step1-time':'~ 5 minutes','hlp-step1-tag':'Sans engagement',
+'hlp-step2-desc':'Remplissez le formulaire en ligne avec vos coordonnées et votre situation. Téléchargez vos pièces justificatives directement depuis votre mobile ou ordinateur.',
+'hlp-step2-time':'~ 10 minutes','hlp-step2-tag':'100 % sécurisé',
+'hlp-step3-desc':'Nos conseillers étudient votre dossier et vous contactent sous 48 heures ouvrées. Vous recevez une réponse de principe par email avec votre offre personnalisée.',
+'hlp-step3-time':'48 h ouvrées',
+'hlp-step4-desc':'Après signature électronique de l\'offre et expiration du délai légal de rétractation (14 jours), les fonds sont virés sur votre compte en 24 à 48 heures ouvrées.',
+'hlp-step4-time':'24–48 h','hlp-step4-tag':'Virement sécurisé',
+'hlp-docs-title':'Documents nécessaires',
+'hlp-docs-sub':'Préparez ces documents pour accélérer le traitement de votre dossier.',
+'hlp-doc1-title':'Pièce d\'identité','hlp-doc1-desc':'Carte nationale d\'identité ou passeport en cours de validité.',
+'hlp-doc2-title':'Justificatif de domicile','hlp-doc2-desc':'Facture d\'énergie, quittance de loyer ou relevé bancaire (moins de 3 mois).',
+'hlp-doc3-title':'Justificatifs de revenus','hlp-doc3-desc':'3 derniers bulletins de salaire ou dernière déclaration fiscale.',
+'hlp-doc4-title':'Relevé d\'identité bancaire','hlp-doc4-desc':'RIB du compte sur lequel vous souhaitez recevoir les fonds.',
+'hlp-how-security-desc':'Toutes vos informations transitent via une connexion SSL chiffrée et sont traitées conformément au RGPD. Aucune donnée n\'est partagée sans votre accord.',
+'hlp-how-faq1-q':'La simulation crée-t-elle un engagement ?',
+'hlp-how-faq1-a':'Non. Le simulateur est un outil indicatif, sans aucun engagement de votre part. Il ne génère pas de contrat et n\'impacte pas votre score de crédit.',
+'hlp-how-faq2-q':'Combien de temps dure le processus complet ?',
+'hlp-how-faq2-a':'De la simulation au versement, comptez en général 2 à 4 semaines selon la complétude de votre dossier et le respect du délai légal de rétractation de 14 jours.',
+'hlp-how-faq3-q':'Puis-je faire plusieurs simulations ?',
+'hlp-how-faq3-a':'Oui, vous pouvez effectuer autant de simulations que vous le souhaitez, gratuitement et sans limite. Chaque simulation est indépendante et sans engagement.',
+'hlp-how-cta-title':'Prêt à commencer ?',
+'hlp-how-cta-sub':'Simulez votre financement en 5 minutes — gratuit et sans engagement.',
+'pg-track-chip':'SUIVI',
+'hlp-track-status-title':'Étapes de votre dossier',
+'hlp-track-status-sub':'Voici les différentes étapes par lesquelles votre demande de financement passe.',
+'hlp-track-s1':'Simulation réalisée','hlp-track-s1-t':'Immédiat',
+'hlp-track-s2':'Demande soumise','hlp-track-s2-t':'Après envoi du formulaire',
+'hlp-track-s3':'Analyse en cours','hlp-track-s3-t':'24 à 48 h ouvrées',
+'hlp-track-s4':'Offre envoyée','hlp-track-s4-t':'Par email — délai de rétractation 14 jours',
+'hlp-track-s5':'Fonds versés','hlp-track-s5-t':'24 à 48 h après signature',
+'hlp-track-notif-title':'Restez informé à chaque étape',
+'hlp-track-email-desc':'Vous recevez un email à chaque étape clé : réception du dossier, décision, offre, versement.',
+'hlp-track-advisor-desc':'Un conseiller personnel est assigné à votre dossier et reste joignable tout au long du processus.',
+'hlp-track-contact-title':'Contactez-nous directement',
+'hlp-track-contact-desc':'Pour toute question sur l\'avancement de votre dossier, notre équipe répond sous 24 h ouvrées.',
+'hlp-track-contact-tag':'support@lendovia.eu',
+'hlp-track-fast-desc':'Notre objectif : vous répondre sous 48 h ouvrées pour toute demande d\'information sur votre dossier.',
+'hlp-track-faq1-q':'Comment savoir si mon dossier est complet ?',
+'hlp-track-faq1-a':'Vous recevez un email de confirmation dès que votre dossier est considéré comme complet. Si des documents manquent, notre équipe vous contacte dans les 24 h ouvrées.',
+'hlp-track-faq2-q':'Puis-je modifier ma demande après envoi ?',
+'hlp-track-faq2-a':'Oui, contactez notre équipe par email à support@lendovia.eu. Nous pouvons mettre à jour certains éléments de votre dossier selon l\'avancement de l\'analyse.',
+'hlp-track-faq3-q':'Que se passe-t-il si ma demande est refusée ?',
+'hlp-track-faq3-a':'En cas de refus, vous en êtes informé par email. Notre conseiller peut vous expliquer les raisons et vous orienter vers d\'autres solutions adaptées à votre situation.',
+'hlp-track-cta-title':'Une question sur votre dossier ?',
+'hlp-track-cta-sub':'Notre équipe est disponible en 9 langues, du lundi au vendredi.',
+'pg-support-chip':'ASSISTANCE',
+'hlp-support-contact-title':'Nous contacter',
+'hlp-support-email-title':'Email','hlp-support-email-sub':'Réponse sous 24 h ouvrées',
+'hlp-support-hours-title':'Horaires','hlp-support-hours-val':'Lun – Ven','hlp-support-hours-sub':'9 h – 18 h (CET)',
+'hlp-support-langs-title':'Langues','hlp-support-langs-val':'9 langues','hlp-support-langs-sub':'FR · EN · DE · ES · IT · PT · SV · FI · SK',
+'hlp-support-feat-title':'Ce que nous proposons',
+'hlp-support-f1-desc':'Français, anglais, allemand, espagnol, italien, portugais, suédois, finnois et slovaque.',
+'hlp-support-f2-desc':'Nous nous engageons à répondre à toutes les demandes dans les 24 heures ouvrées.',
+'hlp-support-f3-desc':'Tous nos échanges sont chiffrés SSL. Vos données personnelles restent strictement confidentielles.',
+'hlp-support-personal-title':'Conseiller personnel',
+'hlp-support-personal-desc':'Un conseiller est assigné à votre dossier et vous accompagne de la simulation au versement.',
+'hlp-support-lang-title':'Langues de support disponibles',
+'hlp-support-security-desc':'Conformément au RGPD, vos données ne sont jamais partagées à des fins commerciales. Tous nos conseillers sont soumis à un strict devoir de confidentialité.',
+'hlp-sup-faq1-q':'Dans quelle langue puis-je contacter le support ?',
+'hlp-sup-faq1-a':'Notre équipe répond en français, anglais, allemand, espagnol, italien, portugais, suédois, finnois et slovaque. Écrivez-nous dans votre langue et nous vous répondrons dans la même.',
+'hlp-sup-faq2-q':'Y a-t-il un support téléphonique ?',
+'hlp-sup-faq2-a':'Le support s\'effectue principalement par email pour garantir la traçabilité et la sécurité de vos échanges. Pour les dossiers complexes, un rendez-vous téléphonique peut être organisé.',
+'hlp-sup-faq3-q':'Comment protégez-vous mes informations ?',
+'hlp-sup-faq3-a':'Toutes les communications sont chiffrées SSL. Nos systèmes sont conformes au RGPD et font l\'objet d\'audits de sécurité réguliers. Vos données ne sont jamais vendues à des tiers.',
+'hlp-support-cta-title':'Besoin d\'aide ?',
+'hlp-support-cta-sub':'Notre équipe multilingue répond sous 24 h ouvrées.',
+'pg-guide-chip':'GUIDE',
+'hlp-guide-verified':'Informations vérifiées','hlp-guide-free':'Gratuit',
+'hlp-guide-main-title':'Les essentiels du crédit',
+'hlp-guide-taeg-desc':'Le Taux Annuel Effectif Global (TAEG) représente le coût total du crédit exprimé en pourcentage annuel. Il inclut le taux d\'intérêt nominal, les frais de dossier et tous les coûts obligatoires.',
+'hlp-guide-taeg-ex':'Exemple : pour 10 000 € sur 60 mois à 3,5 % TAEG — mensualité de 181,62 €, coût total des intérêts 897 €.',
+'hlp-guide-capacity-desc':'Votre capacité d\'emprunt dépend de vos revenus et de vos charges actuelles. En général, le taux d\'endettement maximum recommandé est de 33 % de vos revenus nets mensuels.',
+'hlp-guide-capacity-ex':'Exemple : avec 3 000 € de revenus nets, vous pouvez consacrer jusqu\'à ~990 € par mois au remboursement de crédits.',
+'hlp-guide-duration-title':'Choisir la bonne durée',
+'hlp-guide-duration-desc':'Une durée plus longue réduit vos mensualités mais augmente le coût total. Une durée plus courte coûte moins cher au total, mais les mensualités sont plus élevées. Trouvez l\'équilibre selon votre budget.',
+'hlp-guide-duration-ex':'Pour 10 000 € à 3,5 % — 24 mois : 431 €/mois, coût total 342 € — 60 mois : 182 €/mois, coût total 897 €.',
+'hlp-guide-retract-desc':'Après réception de l\'offre de crédit, vous bénéficiez d\'un délai légal de rétractation de 14 jours calendaires. Vous pouvez refuser l\'offre sans justification ni pénalité pendant cette période.',
+'hlp-guide-retract-ex':'Ce délai est obligatoire et protège vos droits en tant que consommateur, conformément à la directive européenne sur le crédit à la consommation.',
+'hlp-guide-tips-title':'Conseils avant d\'emprunter',
+'hlp-tip1-title':'Simulez avant de décider','hlp-tip1-desc':'Utilisez notre simulateur pour tester différents montants et durées. Comparez le coût total de chaque option.',
+'hlp-tip2-title':'Évaluez votre budget','hlp-tip2-desc':'Calculez vos revenus et charges mensuels. La mensualité ne doit pas dépasser 33 % de vos revenus nets.',
+'hlp-tip3-title':'Préparez vos documents','hlp-tip3-desc':'Un dossier complet dès le départ accélère considérablement le traitement de votre demande.',
+'hlp-tip4-title':'Vérifiez le TAEG total','hlp-tip4-desc':'Comparez toujours le TAEG total, pas seulement le taux nominal. Chez Lendovia, le TAEG fixe est de 3,5 % — sans frais cachés.',
+'hlp-guide-legal-title':'Information légale',
+'hlp-guide-legal-desc':'Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager. Les informations de ce guide sont fournies à titre éducatif et ne constituent pas un conseil financier.',
+'hlp-guide-faq1-q':'Quelle est la différence entre taux nominal et TAEG ?',
+'hlp-guide-faq1-a':'Le taux nominal est le taux d\'intérêt pur appliqué au capital. Le TAEG inclut en plus tous les frais obligatoires (frais de dossier, assurances obligatoires...). C\'est le TAEG qu\'il faut comparer.',
+'hlp-guide-faq2-q':'Y a-t-il des frais de remboursement anticipé ?',
+'hlp-guide-faq2-a':'Le remboursement anticipé est possible à tout moment. Des indemnités peuvent s\'appliquer dans les limites fixées par la réglementation. Les conditions exactes sont précisées dans votre contrat.',
+'hlp-guide-faq3-q':'Comment est calculée ma mensualité ?',
+'hlp-guide-faq3-a':'La mensualité est calculée selon la formule d\'amortissement constant. Elle dépend du montant emprunté, de la durée et du TAEG. Notre simulateur effectue ce calcul instantanément.',
+'hlp-guide-cta-title':'Prêt à simuler votre financement ?',
+'hlp-guide-cta-sub':'Utilisez notre simulateur pour obtenir une estimation instantanée — gratuit et sans engagement.'
+},
+en:{
+'hlp-faq-title':'Frequently asked questions',
+'hlp-9-langs':'9 languages',
+'hlp-notif-email':'Email notifications',
+'hlp-conseiller-dedie':'Dedicated advisor',
+'hlp-reponse-48h':'Response within 48h',
+'hlp-security-title':'Your data is protected',
+'pg-how-chip':'PROCESS',
+'hlp-how-stat1-val':'5 min','hlp-how-stat1-lbl':'To simulate',
+'hlp-how-stat2-val':'48 h','hlp-how-stat2-lbl':'Decision in principle',
+'hlp-how-stat3-val':'24–48 h','hlp-how-stat3-lbl':'Disbursement',
+'hlp-how-stat4-val':'100 %','hlp-how-stat4-lbl':'Online',
+'hlp-how-steps-title':'Your 4 financing steps',
+'hlp-how-steps-sub':'From simulation to disbursement — everything online, quickly.',
+'hlp-step1-desc':'Enter your amount, desired term and project type. Our simulator instantly calculates your estimated monthly payment. No registration required.',
+'hlp-step1-time':'~ 5 minutes','hlp-step1-tag':'No commitment',
+'hlp-step2-desc':'Complete the online form with your details and situation. Upload your supporting documents directly from your phone or computer.',
+'hlp-step2-time':'~ 10 minutes','hlp-step2-tag':'100% secure',
+'hlp-step3-desc':'Our experts analyse your file and contact you within 48 business hours. You receive a decision in principle by email with your personalised offer.',
+'hlp-step3-time':'48 business hours',
+'hlp-step4-desc':'After electronic signing and expiry of the legal cooling-off period (14 days), funds are transferred directly to your bank account within 24 to 48 business hours.',
+'hlp-step4-time':'24–48 h','hlp-step4-tag':'Secure transfer',
+'hlp-docs-title':'Required documents',
+'hlp-docs-sub':'Prepare these documents to speed up your application processing.',
+'hlp-doc1-title':'Identity document','hlp-doc1-desc':'Valid national identity card or passport.',
+'hlp-doc2-title':'Proof of address','hlp-doc2-desc':'Recent utility bill, rent receipt or bank statement (less than 3 months old).',
+'hlp-doc3-title':'Proof of income','hlp-doc3-desc':'Last 3 payslips or most recent tax return.',
+'hlp-doc4-title':'Bank account details','hlp-doc4-desc':'Bank details (IBAN) of the account where you wish to receive the funds.',
+'hlp-how-security-desc':'All your information is transmitted via an encrypted SSL connection and processed in accordance with GDPR. No data is shared without your consent.',
+'hlp-how-faq1-q':'Does the simulation create a commitment?',
+'hlp-how-faq1-a':'No. The simulator is an indicative tool with no commitment on your part. It does not generate a contract and does not impact your credit score.',
+'hlp-how-faq2-q':'How long does the full process take?',
+'hlp-how-faq2-a':'From simulation to disbursement, generally 2 to 4 weeks depending on the completeness of your file and the 14-day legal cooling-off period.',
+'hlp-how-faq3-q':'Can I run multiple simulations?',
+'hlp-how-faq3-a':'Yes, you can run as many simulations as you like, free of charge and without limit. Each simulation is independent and non-binding.',
+'hlp-how-cta-title':'Ready to start?',
+'hlp-how-cta-sub':'Simulate your financing in 5 minutes — free and no commitment.',
+'pg-track-chip':'TRACKING',
+'hlp-track-status-title':'Application stages',
+'hlp-track-status-sub':'Here are the different stages your financing application goes through.',
+'hlp-track-s1':'Simulation done','hlp-track-s1-t':'Immediately',
+'hlp-track-s2':'Application submitted','hlp-track-s2-t':'After form submission',
+'hlp-track-s3':'Analysis in progress','hlp-track-s3-t':'24 to 48 business hours',
+'hlp-track-s4':'Offer sent','hlp-track-s4-t':'By email — 14-day cooling-off period',
+'hlp-track-s5':'Funds disbursed','hlp-track-s5-t':'24 to 48 h after signing',
+'hlp-track-notif-title':'Stay informed at every step',
+'hlp-track-email-desc':'You receive an email at each key stage: file received, decision, offer, disbursement.',
+'hlp-track-advisor-desc':'A personal advisor is assigned to your file and remains reachable throughout the process.',
+'hlp-track-contact-title':'Contact us directly',
+'hlp-track-contact-desc':'For any question about your application progress, our team responds within 24 business hours.',
+'hlp-track-contact-tag':'support@lendovia.eu',
+'hlp-track-fast-desc':'Our goal: respond within 48 business hours for any information request about your file.',
+'hlp-track-faq1-q':'How do I know if my file is complete?',
+'hlp-track-faq1-a':'You receive a confirmation email once your file is considered complete. If documents are missing, our team contacts you within 24 business hours.',
+'hlp-track-faq2-q':'Can I modify my application after submission?',
+'hlp-track-faq2-a':'Yes, contact our team by email at support@lendovia.eu. We can update certain elements of your file depending on the progress of the analysis.',
+'hlp-track-faq3-q':'What happens if my application is rejected?',
+'hlp-track-faq3-a':'In case of rejection, you are notified by email. Our advisor can explain the reasons and guide you towards other solutions suited to your situation.',
+'hlp-track-cta-title':'A question about your application?',
+'hlp-track-cta-sub':'Our team is available in 9 languages, Monday to Friday.',
+'pg-support-chip':'SUPPORT',
+'hlp-support-contact-title':'Contact us',
+'hlp-support-email-title':'Email','hlp-support-email-sub':'Response within 24 business hours',
+'hlp-support-hours-title':'Business hours','hlp-support-hours-val':'Mon – Fri','hlp-support-hours-sub':'9 am – 6 pm (CET)',
+'hlp-support-langs-title':'Languages','hlp-support-langs-val':'9 languages','hlp-support-langs-sub':'FR · EN · DE · ES · IT · PT · SV · FI · SK',
+'hlp-support-feat-title':'What we offer',
+'hlp-support-f1-desc':'French, English, German, Spanish, Italian, Portuguese, Swedish, Finnish and Slovak.',
+'hlp-support-f2-desc':'We are committed to responding to all requests within 24 business hours.',
+'hlp-support-f3-desc':'All our exchanges are SSL encrypted. Your personal data remains strictly confidential.',
+'hlp-support-personal-title':'Personal advisor',
+'hlp-support-personal-desc':'An advisor is assigned to your file and guides you from simulation to disbursement.',
+'hlp-support-lang-title':'Available support languages',
+'hlp-support-security-desc':'In accordance with GDPR, your data is never shared for commercial purposes. All our advisors are subject to strict confidentiality obligations.',
+'hlp-sup-faq1-q':'In which language can I contact support?',
+'hlp-sup-faq1-a':'Our team responds in French, English, German, Spanish, Italian, Portuguese, Swedish, Finnish and Slovak. Write to us in your language and we will reply in the same.',
+'hlp-sup-faq2-q':'Is there telephone support?',
+'hlp-sup-faq2-a':'Support is primarily by email to ensure traceability and security. For complex cases, a telephone appointment can be arranged.',
+'hlp-sup-faq3-q':'How do you protect my information?',
+'hlp-sup-faq3-a':'All communications are SSL encrypted. Our systems comply with GDPR and undergo regular security audits. Your data is never sold to third parties.',
+'hlp-support-cta-title':'Need help?',
+'hlp-support-cta-sub':'Our multilingual team responds within 24 business hours.',
+'pg-guide-chip':'GUIDE',
+'hlp-guide-verified':'Verified information','hlp-guide-free':'Free',
+'hlp-guide-main-title':'Credit essentials',
+'hlp-guide-taeg-desc':'The Annual Percentage Rate (APR) represents the total cost of the loan expressed as an annual percentage. It includes the nominal interest rate, arrangement fees and all mandatory costs.',
+'hlp-guide-taeg-ex':'Example: for €10,000 over 60 months at 3.5% APR — monthly payment €181.62, total interest cost €897.',
+'hlp-guide-capacity-desc':'Your borrowing capacity depends on your net income and current outgoings. The maximum recommended debt-to-income ratio is generally 33% of your net monthly income.',
+'hlp-guide-capacity-ex':'Example: with €3,000 net income, you can dedicate up to ~€990 per month to loan repayments.',
+'hlp-guide-duration-title':'Choosing the right term',
+'hlp-guide-duration-desc':'A longer term reduces your monthly payments but increases the total cost. A shorter term costs less overall but monthly payments are higher. Find the balance for your budget.',
+'hlp-guide-duration-ex':'For €10,000 at 3.5% — 24 months: €431/month, total cost €342 — 60 months: €182/month, total cost €897.',
+'hlp-guide-retract-desc':'After receiving the credit offer, you have a legal cooling-off period of 14 calendar days. You may refuse the offer without justification or penalty during this period.',
+'hlp-guide-retract-ex':'This period is mandatory and protects your rights as a consumer, in accordance with the European directive on consumer credit.',
+'hlp-guide-tips-title':'Tips before borrowing',
+'hlp-tip1-title':'Simulate before deciding','hlp-tip1-desc':'Use our simulator to test different amounts and terms. Compare the total cost of each option.',
+'hlp-tip2-title':'Evaluate your budget','hlp-tip2-desc':'Calculate your monthly income and outgoings. The monthly payment should not exceed 33% of your net income.',
+'hlp-tip3-title':'Prepare your documents','hlp-tip3-desc':'A complete file from the outset considerably speeds up the processing of your application.',
+'hlp-tip4-title':'Check the total APR','hlp-tip4-desc':'Always compare the total APR, not just the nominal rate. At Lendovia, the fixed APR is 3.5% — no hidden fees.',
+'hlp-guide-legal-title':'Legal information',
+'hlp-guide-legal-desc':'A loan is a commitment and must be repaid. Check your repayment capacity before committing. The information in this guide is provided for educational purposes and does not constitute financial advice.',
+'hlp-guide-faq1-q':'What is the difference between nominal rate and APR?',
+'hlp-guide-faq1-a':'The nominal rate is the pure interest rate applied to the capital. The APR also includes all mandatory fees (arrangement fees, mandatory insurance...). APR is what you should compare.',
+'hlp-guide-faq2-q':'Are there early repayment fees?',
+'hlp-guide-faq2-a':'Early repayment is possible at any time. Charges may apply within the regulatory limits. The exact conditions are specified in your contract.',
+'hlp-guide-faq3-q':'How is my monthly payment calculated?',
+'hlp-guide-faq3-a':'The monthly payment is calculated using the constant amortisation formula. It depends on the amount borrowed, the term and the APR. Our simulator performs this calculation instantly.',
+'hlp-guide-cta-title':'Ready to simulate your financing?',
+'hlp-guide-cta-sub':'Use our simulator for an instant estimate — free and no commitment.'
+},
+de:{
+'hlp-faq-title':'Häufige Fragen',
+'hlp-9-langs':'9 Sprachen',
+'hlp-notif-email':'E-Mail-Benachrichtigungen',
+'hlp-conseiller-dedie':'Dedizierter Berater',
+'hlp-reponse-48h':'Antwort in 48h',
+'hlp-security-title':'Ihre Daten sind geschützt',
+'pg-how-chip':'PROZESS',
+'hlp-how-stat1-val':'5 Min.','hlp-how-stat1-lbl':'Zum Simulieren',
+'hlp-how-stat2-val':'48 h','hlp-how-stat2-lbl':'Grundsatzentscheidung',
+'hlp-how-stat3-val':'24–48 h','hlp-how-stat3-lbl':'Auszahlung',
+'hlp-how-stat4-val':'100 %','hlp-how-stat4-lbl':'Online',
+'hlp-how-steps-title':'Ihre 4 Finanzierungsschritte',
+'hlp-how-steps-sub':'Von der Simulation bis zur Auszahlung — alles online, schnell.',
+'hlp-step1-desc':'Geben Sie Ihren Betrag, die gewünschte Laufzeit und Ihr Projekttyp ein. Unser Simulator berechnet sofort Ihre geschätzte Monatsrate. Keine Registrierung erforderlich.',
+'hlp-step1-time':'~ 5 Minuten','hlp-step1-tag':'Ohne Verpflichtung',
+'hlp-step2-desc':'Füllen Sie das Online-Formular mit Ihren Daten und Ihrer Situation aus. Laden Sie Ihre Belege direkt von Ihrem Telefon oder Computer hoch.',
+'hlp-step2-time':'~ 10 Minuten','hlp-step2-tag':'100 % sicher',
+'hlp-step3-desc':'Unsere Experten prüfen Ihren Antrag und kontaktieren Sie innerhalb von 48 Werktagen. Sie erhalten per E-Mail eine Grundsatzentscheidung mit Ihrem personalisierten Angebot.',
+'hlp-step3-time':'48 Werktage',
+'hlp-step4-desc':'Nach elektronischer Unterzeichnung und Ablauf der gesetzlichen Widerrufsfrist (14 Tage) werden die Mittel innerhalb von 24 bis 48 Werktagen auf Ihr Konto überwiesen.',
+'hlp-step4-time':'24–48 h','hlp-step4-tag':'Sichere Überweisung',
+'hlp-docs-title':'Erforderliche Dokumente',
+'hlp-docs-sub':'Bereiten Sie diese Dokumente vor, um die Bearbeitung Ihres Antrags zu beschleunigen.',
+'hlp-doc1-title':'Ausweisdokument','hlp-doc1-desc':'Gültiger Personalausweis oder Reisepass.',
+'hlp-doc2-title':'Adressnachweis','hlp-doc2-desc':'Aktuelle Energierechnung, Mietquittung oder Kontoauszug (weniger als 3 Monate alt).',
+'hlp-doc3-title':'Einkommensnachweise','hlp-doc3-desc':'Letzte 3 Gehaltsabrechnungen oder aktueller Steuerbescheid.',
+'hlp-doc4-title':'Bankverbindung','hlp-doc4-desc':'IBAN des Kontos, auf das Sie die Mittel erhalten möchten.',
+'hlp-how-security-desc':'Alle Ihre Daten werden über eine verschlüsselte SSL-Verbindung übertragen und gemäß DSGVO verarbeitet. Keine Daten werden ohne Ihre Zustimmung weitergegeben.',
+'hlp-how-cta-title':'Bereit loszulegen?',
+'hlp-how-cta-sub':'Simulieren Sie Ihre Finanzierung in 5 Minuten — kostenlos und ohne Verpflichtung.',
+'pg-track-chip':'VERFOLGUNG',
+'hlp-track-status-title':'Phasen Ihres Antrags',
+'hlp-track-status-sub':'Hier sind die verschiedenen Phasen, die Ihr Finanzierungsantrag durchläuft.',
+'hlp-track-s1':'Simulation abgeschlossen','hlp-track-s1-t':'Sofort',
+'hlp-track-s2':'Antrag eingereicht','hlp-track-s2-t':'Nach Formulareinreichung',
+'hlp-track-s3':'Analyse läuft','hlp-track-s3-t':'24 bis 48 Werktage',
+'hlp-track-s4':'Angebot verschickt','hlp-track-s4-t':'Per E-Mail — 14-tägige Widerrufsfrist',
+'hlp-track-s5':'Mittel ausgezahlt','hlp-track-s5-t':'24 bis 48 h nach Unterzeichnung',
+'hlp-track-notif-title':'Bleiben Sie bei jedem Schritt informiert',
+'hlp-track-cta-title':'Eine Frage zu Ihrem Antrag?',
+'hlp-track-cta-sub':'Unser Team ist in 9 Sprachen verfügbar, Montag bis Freitag.',
+'pg-support-chip':'SUPPORT',
+'hlp-support-contact-title':'Kontakt',
+'hlp-support-email-title':'E-Mail','hlp-support-email-sub':'Antwort innerhalb von 24 Werktagen',
+'hlp-support-hours-title':'Öffnungszeiten','hlp-support-hours-val':'Mo – Fr','hlp-support-hours-sub':'9 – 18 Uhr (MEZ)',
+'hlp-support-langs-title':'Sprachen','hlp-support-langs-val':'9 Sprachen',
+'hlp-support-feat-title':'Was wir anbieten',
+'hlp-support-personal-title':'Persönlicher Berater',
+'hlp-support-lang-title':'Verfügbare Supportsprachen',
+'hlp-support-cta-title':'Brauchen Sie Hilfe?',
+'hlp-support-cta-sub':'Unser mehrsprachiges Team antwortet innerhalb von 24 Werktagen.',
+'pg-guide-chip':'RATGEBER',
+'hlp-guide-verified':'Geprüfte Informationen','hlp-guide-free':'Kostenlos',
+'hlp-guide-main-title':'Kreditgrundlagen',
+'hlp-guide-duration-title':'Die richtige Laufzeit wählen',
+'hlp-guide-tips-title':'Tipps vor der Kreditaufnahme',
+'hlp-tip1-title':'Simulieren Sie zuerst','hlp-tip2-title':'Ihr Budget bewerten',
+'hlp-tip3-title':'Dokumente vorbereiten','hlp-tip4-title':'TAEG prüfen',
+'hlp-guide-legal-title':'Rechtliche Hinweise',
+'hlp-guide-cta-title':'Bereit, Ihre Finanzierung zu simulieren?',
+'hlp-guide-cta-sub':'Nutzen Sie unseren Simulator für eine sofortige Schätzung — kostenlos und ohne Verpflichtung.'
+},
+es:{
+'hlp-faq-title':'Preguntas frecuentes',
+'hlp-9-langs':'9 idiomas',
+'hlp-notif-email':'Notificaciones por email',
+'hlp-conseiller-dedie':'Asesor dedicado',
+'hlp-reponse-48h':'Respuesta en 48h',
+'hlp-security-title':'Sus datos están protegidos',
+'pg-how-chip':'PROCESO',
+'hlp-how-stat1-val':'5 min','hlp-how-stat1-lbl':'Para simular',
+'hlp-how-stat2-val':'48 h','hlp-how-stat2-lbl':'Respuesta de principio',
+'hlp-how-stat3-val':'24–48 h','hlp-how-stat3-lbl':'Desembolso',
+'hlp-how-stat4-val':'100 %','hlp-how-stat4-lbl':'En línea',
+'hlp-how-steps-title':'Sus 4 pasos de financiación',
+'hlp-how-steps-sub':'De la simulación al desembolso — todo online, rápidamente.',
+'hlp-step1-desc':'Introduzca su importe, el plazo deseado y el tipo de proyecto. Nuestro simulador calcula al instante su cuota mensual estimada. Sin registro requerido.',
+'hlp-step1-time':'~ 5 minutos','hlp-step1-tag':'Sin compromiso',
+'hlp-step2-desc':'Complete el formulario online con sus datos y situación. Suba sus documentos justificativos directamente desde su móvil u ordenador.',
+'hlp-step2-time':'~ 10 minutos','hlp-step2-tag':'100% seguro',
+'hlp-step3-desc':'Nuestros expertos analizan su expediente y le contactan en 48 horas hábiles. Recibe una respuesta de principio por email con su oferta personalizada.',
+'hlp-step3-time':'48 horas hábiles',
+'hlp-step4-desc':'Tras la firma electrónica y el transcurso del período legal de desistimiento (14 días), los fondos se transfieren directamente a su cuenta en 24 a 48 horas hábiles.',
+'hlp-step4-time':'24–48 h','hlp-step4-tag':'Transferencia segura',
+'hlp-docs-title':'Documentos necesarios',
+'hlp-doc1-title':'Documento de identidad','hlp-doc2-title':'Justificante de domicilio',
+'hlp-doc3-title':'Justificantes de ingresos','hlp-doc4-title':'Datos bancarios',
+'hlp-how-cta-title':'¿Listo para empezar?',
+'hlp-how-cta-sub':'Simule su financiación en 5 minutos — gratuito y sin compromiso.',
+'pg-track-chip':'SEGUIMIENTO',
+'hlp-track-status-title':'Etapas de su solicitud',
+'hlp-track-s1':'Simulación realizada','hlp-track-s1-t':'Inmediatamente',
+'hlp-track-s2':'Solicitud enviada','hlp-track-s2-t':'Tras enviar el formulario',
+'hlp-track-s3':'Análisis en curso','hlp-track-s3-t':'24 a 48 horas hábiles',
+'hlp-track-s4':'Oferta enviada','hlp-track-s4-t':'Por email — período de desistimiento 14 días',
+'hlp-track-s5':'Fondos desembolsados','hlp-track-s5-t':'24 a 48 h tras la firma',
+'hlp-track-cta-title':'¿Tiene alguna pregunta sobre su solicitud?',
+'hlp-track-cta-sub':'Nuestro equipo está disponible en 9 idiomas, de lunes a viernes.',
+'pg-support-chip':'ASISTENCIA',
+'hlp-support-contact-title':'Contáctenos',
+'hlp-support-email-title':'Email','hlp-support-email-sub':'Respuesta en 24 horas hábiles',
+'hlp-support-hours-title':'Horario','hlp-support-hours-val':'Lun – Vie','hlp-support-hours-sub':'9 h – 18 h (CET)',
+'hlp-support-langs-title':'Idiomas','hlp-support-langs-val':'9 idiomas',
+'hlp-support-cta-title':'¿Necesita ayuda?',
+'hlp-support-cta-sub':'Nuestro equipo multilingüe responde en 24 horas hábiles.',
+'pg-guide-chip':'GUÍA',
+'hlp-guide-verified':'Información verificada','hlp-guide-free':'Gratuito',
+'hlp-guide-main-title':'Fundamentos del crédito',
+'hlp-guide-duration-title':'Elegir el plazo correcto',
+'hlp-guide-tips-title':'Consejos antes de pedir un crédito',
+'hlp-guide-cta-title':'¿Listo para simular su financiación?',
+'hlp-guide-cta-sub':'Use nuestro simulador para una estimación instantánea — gratuito y sin compromiso.'
+},
+it:{
+'hlp-faq-title':'Domande frequenti',
+'hlp-9-langs':'9 lingue',
+'hlp-notif-email':'Notifiche email',
+'hlp-conseiller-dedie':'Consulente dedicato',
+'hlp-reponse-48h':'Risposta entro 48h',
+'hlp-security-title':'I vostri dati sono protetti',
+'pg-how-chip':'PROCESSO',
+'hlp-how-stat1-lbl':'Per simulare','hlp-how-stat2-lbl':'Risposta di principio',
+'hlp-how-stat3-lbl':'Erogazione','hlp-how-stat4-lbl':'Online',
+'hlp-how-steps-title':'I vostri 4 passi di finanziamento',
+'hlp-how-steps-sub':'Dalla simulazione all\'erogazione — tutto online, velocemente.',
+'hlp-step1-tag':'Senza impegno','hlp-step2-tag':'100% sicuro',
+'hlp-step3-time':'48 ore lavorative','hlp-step4-tag':'Bonifico sicuro',
+'hlp-docs-title':'Documenti necessari',
+'hlp-doc1-title':'Documento d\'identità','hlp-doc2-title':'Prova di residenza',
+'hlp-doc3-title':'Prove di reddito','hlp-doc4-title':'Dati bancari',
+'hlp-how-cta-title':'Pronti a iniziare?',
+'hlp-how-cta-sub':'Simulate il vostro finanziamento in 5 minuti — gratuito e senza impegno.',
+'pg-track-chip':'TRACCIAMENTO',
+'hlp-track-status-title':'Fasi della vostra richiesta',
+'hlp-track-s1':'Simulazione effettuata','hlp-track-s1-t':'Immediatamente',
+'hlp-track-s2':'Richiesta inviata','hlp-track-s3':'Analisi in corso',
+'hlp-track-s4':'Offerta inviata','hlp-track-s5':'Fondi erogati',
+'hlp-track-cta-title':'Una domanda sulla vostra richiesta?',
+'hlp-track-cta-sub':'Il nostro team è disponibile in 9 lingue, dal lunedì al venerdì.',
+'pg-support-chip':'ASSISTENZA',
+'hlp-support-contact-title':'Contattateci',
+'hlp-support-email-title':'Email','hlp-support-email-sub':'Risposta entro 24 ore lavorative',
+'hlp-support-hours-title':'Orari','hlp-support-hours-val':'Lun – Ven','hlp-support-hours-sub':'9 – 18 (CET)',
+'hlp-support-langs-title':'Lingue','hlp-support-langs-val':'9 lingue',
+'hlp-support-cta-title':'Avete bisogno di aiuto?',
+'hlp-support-cta-sub':'Il nostro team multilingue risponde entro 24 ore lavorative.',
+'pg-guide-chip':'GUIDA',
+'hlp-guide-verified':'Informazioni verificate','hlp-guide-free':'Gratuito',
+'hlp-guide-main-title':'Fondamenti del credito',
+'hlp-guide-duration-title':'Scegliere la durata giusta',
+'hlp-guide-tips-title':'Consigli prima di chiedere un credito',
+'hlp-guide-cta-title':'Pronti a simulare il vostro finanziamento?',
+'hlp-guide-cta-sub':'Utilizzate il nostro simulatore per una stima istantanea — gratuito e senza impegno.'
+},
+pt:{
+'hlp-faq-title':'Perguntas frequentes',
+'hlp-9-langs':'9 idiomas',
+'hlp-notif-email':'Notificações por email',
+'hlp-conseiller-dedie':'Consultor dedicado',
+'hlp-reponse-48h':'Resposta em 48h',
+'hlp-security-title':'Os seus dados estão protegidos',
+'pg-how-chip':'PROCESSO',
+'hlp-how-stat1-lbl':'Para simular','hlp-how-stat2-lbl':'Resposta de princípio',
+'hlp-how-stat3-lbl':'Desembolso','hlp-how-stat4-lbl':'Online',
+'hlp-how-steps-title':'Os seus 4 passos de financiamento',
+'hlp-how-steps-sub':'Da simulação ao desembolso — tudo online, rapidamente.',
+'hlp-step1-tag':'Sem compromisso','hlp-step2-tag':'100% seguro',
+'hlp-step3-time':'48 horas úteis','hlp-step4-tag':'Transferência segura',
+'hlp-docs-title':'Documentos necessários',
+'hlp-doc1-title':'Documento de identidade','hlp-doc2-title':'Comprovativo de morada',
+'hlp-doc3-title':'Comprovativos de rendimentos','hlp-doc4-title':'Dados bancários',
+'hlp-how-cta-title':'Pronto para começar?',
+'hlp-how-cta-sub':'Simule o seu financiamento em 5 minutos — gratuito e sem compromisso.',
+'pg-track-chip':'ACOMPANHAMENTO',
+'hlp-track-status-title':'Etapas do seu pedido',
+'hlp-track-s1':'Simulação concluída','hlp-track-s1-t':'Imediatamente',
+'hlp-track-s2':'Pedido enviado','hlp-track-s3':'Análise em curso',
+'hlp-track-s4':'Oferta enviada','hlp-track-s5':'Fundos desembolsados',
+'hlp-track-cta-title':'Tem alguma pergunta sobre o seu pedido?',
+'hlp-track-cta-sub':'A nossa equipa está disponível em 9 idiomas, de segunda a sexta.',
+'pg-support-chip':'ASSISTÊNCIA',
+'hlp-support-contact-title':'Contacte-nos',
+'hlp-support-email-title':'Email','hlp-support-email-sub':'Resposta em 24 horas úteis',
+'hlp-support-hours-title':'Horário','hlp-support-hours-val':'Seg – Sex','hlp-support-hours-sub':'9 h – 18 h (CET)',
+'hlp-support-langs-title':'Idiomas','hlp-support-langs-val':'9 idiomas',
+'hlp-support-cta-title':'Precisa de ajuda?',
+'hlp-support-cta-sub':'A nossa equipa multilingue responde em 24 horas úteis.',
+'pg-guide-chip':'GUIA',
+'hlp-guide-verified':'Informações verificadas','hlp-guide-free':'Gratuito',
+'hlp-guide-main-title':'Fundamentos do crédito',
+'hlp-guide-duration-title':'Escolher o prazo certo',
+'hlp-guide-tips-title':'Dicas antes de contratar um crédito',
+'hlp-guide-cta-title':'Pronto para simular o seu financiamento?',
+'hlp-guide-cta-sub':'Use o nosso simulador para uma estimativa instantânea — gratuito e sem compromisso.'
+},
+sv:{
+'hlp-faq-title':'Vanliga frågor',
+'hlp-9-langs':'9 språk',
+'hlp-notif-email':'E-postmeddelanden',
+'hlp-conseiller-dedie':'Dedikerad rådgivare',
+'hlp-reponse-48h':'Svar inom 48h',
+'hlp-security-title':'Dina uppgifter är skyddade',
+'pg-how-chip':'PROCESS',
+'hlp-how-stat1-lbl':'Att simulera','hlp-how-stat2-lbl':'Principbeslut',
+'hlp-how-stat3-lbl':'Utbetalning','hlp-how-stat4-lbl':'Online',
+'hlp-how-steps-title':'Dina 4 finansieringssteg',
+'hlp-how-steps-sub':'Från simulering till utbetalning — allt online, snabbt.',
+'hlp-step1-tag':'Utan åtagande','hlp-step2-tag':'100% säkert',
+'hlp-step3-time':'48 arbetstimmar','hlp-step4-tag':'Säker överföring',
+'hlp-docs-title':'Nödvändiga dokument',
+'hlp-how-cta-title':'Redo att börja?',
+'hlp-how-cta-sub':'Simulera din finansiering på 5 minuter — gratis och utan åtagande.',
+'pg-track-chip':'SPÅRNING',
+'hlp-track-s1':'Simulering klar','hlp-track-s1-t':'Omedelbart',
+'hlp-track-s2':'Ansökan inlämnad','hlp-track-s3':'Analys pågår',
+'hlp-track-s4':'Erbjudande skickat','hlp-track-s5':'Medel utbetalda',
+'hlp-track-cta-title':'En fråga om din ansökan?',
+'hlp-track-cta-sub':'Vårt team finns tillgängligt på 9 språk, måndag till fredag.',
+'pg-support-chip':'SUPPORT',
+'hlp-support-email-title':'E-post','hlp-support-hours-val':'Mån – Fre',
+'hlp-support-langs-val':'9 språk',
+'hlp-support-cta-title':'Behöver du hjälp?',
+'hlp-support-cta-sub':'Vårt flerspråkiga team svarar inom 24 arbetstimmar.',
+'pg-guide-chip':'GUIDE',
+'hlp-guide-verified':'Verifierad information','hlp-guide-free':'Gratis',
+'hlp-guide-main-title':'Kreditgrunder',
+'hlp-guide-cta-title':'Redo att simulera din finansiering?',
+'hlp-guide-cta-sub':'Använd vår simulator för en omedelbar uppskattning — gratis och utan åtagande.'
+},
+fi:{
+'hlp-faq-title':'Usein kysytyt kysymykset',
+'hlp-9-langs':'9 kieltä',
+'hlp-notif-email':'Sähköposti-ilmoitukset',
+'hlp-conseiller-dedie':'Oma neuvoja',
+'hlp-reponse-48h':'Vastaus 48h sisällä',
+'hlp-security-title':'Tietosi ovat suojattuja',
+'pg-how-chip':'PROSESSI',
+'hlp-how-stat1-lbl':'Simulointiin','hlp-how-stat2-lbl':'Päätös periaatteessa',
+'hlp-how-stat3-lbl':'Maksaminen','hlp-how-stat4-lbl':'Verkossa',
+'hlp-how-steps-title':'4 rahoitusvaiheesi',
+'hlp-how-steps-sub':'Simuloinnista maksamiseen — kaikki verkossa, nopeasti.',
+'hlp-step1-tag':'Ilman sitoutumista','hlp-step2-tag':'100% turvallinen',
+'hlp-step3-time':'48 työtuntia','hlp-step4-tag':'Turvallinen siirto',
+'hlp-docs-title':'Tarvittavat asiakirjat',
+'hlp-how-cta-title':'Valmis aloittamaan?',
+'hlp-how-cta-sub':'Simuloi rahoitustasi 5 minuutissa — ilmaiseksi ja ilman sitoutumista.',
+'pg-track-chip':'SEURANTA',
+'hlp-track-s1':'Simulointi tehty','hlp-track-s1-t':'Heti',
+'hlp-track-s2':'Hakemus lähetetty','hlp-track-s3':'Analyysi käynnissä',
+'hlp-track-s4':'Tarjous lähetetty','hlp-track-s5':'Varat maksettu',
+'hlp-track-cta-title':'Kysymys hakemuksestasi?',
+'hlp-track-cta-sub':'Tiimimme on käytettävissä 9 kielellä, maanantaista perjantaihin.',
+'pg-support-chip':'TUKI',
+'hlp-support-email-title':'Sähköposti','hlp-support-hours-val':'Ma – Pe',
+'hlp-support-langs-val':'9 kieltä',
+'hlp-support-cta-title':'Tarvitsetko apua?',
+'hlp-support-cta-sub':'Monikielinen tiimimme vastaa 24 tunnin sisällä.',
+'pg-guide-chip':'OPAS',
+'hlp-guide-verified':'Tarkistettu tieto','hlp-guide-free':'Ilmainen',
+'hlp-guide-main-title':'Lainan perusteet',
+'hlp-guide-cta-title':'Valmis simuloimaan rahoitustasi?',
+'hlp-guide-cta-sub':'Käytä simulaattoriamme välittömään arvioon — ilmaiseksi ja ilman sitoutumista.'
+},
+sk:{
+'hlp-faq-title':'Často kladené otázky',
+'hlp-9-langs':'9 jazykov',
+'hlp-notif-email':'E-mailové oznámenia',
+'hlp-conseiller-dedie':'Dedikovaný poradca',
+'hlp-reponse-48h':'Odpoveď do 48h',
+'hlp-security-title':'Vaše údaje sú chránené',
+'pg-how-chip':'PROCES',
+'hlp-how-stat1-lbl':'Na simuláciu','hlp-how-stat2-lbl':'Rozhodnutie v zásade',
+'hlp-how-stat3-lbl':'Vyplatenie','hlp-how-stat4-lbl':'Online',
+'hlp-how-steps-title':'Vaše 4 kroky financovania',
+'hlp-how-steps-sub':'Od simulácie po vyplatenie — všetko online, rýchlo.',
+'hlp-step1-tag':'Bez záväzku','hlp-step2-tag':'100% bezpečné',
+'hlp-step3-time':'48 pracovných hodín','hlp-step4-tag':'Bezpečný prevod',
+'hlp-docs-title':'Potrebné dokumenty',
+'hlp-how-cta-title':'Pripravení začať?',
+'hlp-how-cta-sub':'Simulujte svoje financovanie za 5 minút — zadarmo a bez záväzku.',
+'pg-track-chip':'SLEDOVANIE',
+'hlp-track-s1':'Simulácia dokončená','hlp-track-s1-t':'Okamžite',
+'hlp-track-s2':'Žiadosť odoslaná','hlp-track-s3':'Analýza prebieha',
+'hlp-track-s4':'Ponuka odoslaná','hlp-track-s5':'Prostriedky vyplatené',
+'hlp-track-cta-title':'Máte otázku o svojej žiadosti?',
+'hlp-track-cta-sub':'Náš tím je k dispozícii v 9 jazykoch, od pondelka do piatku.',
+'pg-support-chip':'PODPORA',
+'hlp-support-email-title':'E-mail','hlp-support-hours-val':'Po – Pi',
+'hlp-support-langs-val':'9 jazykov',
+'hlp-support-cta-title':'Potrebujete pomoc?',
+'hlp-support-cta-sub':'Náš viacjazyčný tím odpovedá do 24 pracovných hodín.',
+'pg-guide-chip':'SPRIEVODCA',
+'hlp-guide-verified':'Overené informácie','hlp-guide-free':'Bezplatné',
+'hlp-guide-main-title':'Základy úveru',
+'hlp-guide-cta-title':'Pripravení simulovať svoje financovanie?',
+'hlp-guide-cta-sub':'Použite náš simulátor pre okamžitý odhad — zadarmo a bez záväzku.'
+}
+};for(var l in hlpKeys){if(T[l])for(var k in hlpKeys[l])T[l][k]=hlpKeys[l][k];}})();
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
 function applyLang(lang){
