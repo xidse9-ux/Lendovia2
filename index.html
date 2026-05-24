@@ -1312,6 +1312,22 @@ input[type=range]::-moz-range-thumb{
 .faq-a{max-height:0;overflow:hidden;transition:max-height .4s var(--ease)}
 .faq-a p{padding:0 20px 22px;font-size:.88rem;line-height:1.85;color:var(--slate)}
 .faq-item.open .faq-a{max-height:400px}
+.faq-header-inner{padding:0}
+.faq-desk-wrap{}
+.faq-sidebar{display:none}
+.faq-main{}
+.faq-sec{margin-bottom:0}
+.faq-sec-title{display:none}
+.faq-sidebar-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.faq-sidebar-stat{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:16px 10px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.fss-val{font-family:var(--ffs);font-size:1.7rem;font-weight:700;color:var(--teal);line-height:1}
+.fss-lbl{font-size:.68rem;color:var(--slate);margin-top:5px;line-height:1.3;text-align:center}
+.faq-sidebar-cta{background:linear-gradient(135deg,var(--teal-d) 0%,var(--teal-m) 100%);border-radius:var(--r-lg);padding:22px 20px;display:flex;flex-direction:column;gap:0;color:white;margin-top:auto}
+.faq-cta-icon{color:rgba(255,255,255,.7);margin-bottom:10px}
+.faq-cta-title{font-size:.92rem;font-weight:700;color:white}
+.faq-cta-sub{font-size:.75rem;color:rgba(255,255,255,.72);margin-top:4px;line-height:1.45}
+.faq-cta-btn{display:inline-block;margin-top:16px;background:white;color:var(--teal);border:none;border-radius:var(--r);padding:10px 18px;font-size:.82rem;font-weight:700;cursor:pointer;transition:background .2s;font-family:var(--ff)}
+.faq-cta-btn:hover{background:var(--teal-l)}
 
 /* ─── GLOBAL STICKY CTA ─── */
 
@@ -1633,7 +1649,18 @@ input[type=range]::-moz-range-thumb{
   .section h2{font-size:clamp(2rem,2.6vw,2.6rem)}
   .project-section{padding:72px 56px;max-width:1240px;margin:0 auto}
   .project-grid{grid-template-columns:repeat(3,1fr);max-width:900px}
-  .sim-page,.wizard,.faq-list,.legal-content{padding-inline:48px}
+  .sim-page,.wizard,.legal-content{padding-inline:48px}
+  .faq-page-header{padding:72px 0 48px}
+  .faq-header-inner{padding:0 56px}
+  .faq-page-header h1{font-size:clamp(2.2rem,2.8vw,3rem)}
+  .faq-desk-wrap{display:grid;grid-template-columns:300px 1fr;align-items:start}
+  .faq-sidebar{display:flex;flex-direction:column;gap:18px;padding:40px 32px 56px 56px;background:var(--surface);min-height:640px}
+  .faq-main{padding:32px 56px 56px 40px;background:var(--white)}
+  .faq-list{max-width:none;margin:0;padding:0}
+  .faq-sec{margin-bottom:4px}
+  .faq-sec-title{display:block;font-family:var(--ffs);font-size:.88rem;font-weight:700;color:var(--teal);letter-spacing:.06em;text-transform:uppercase;padding:28px 20px 10px;border-bottom:1px solid var(--teal-l);margin-bottom:0}
+  .faq-sec:first-child .faq-sec-title{padding-top:0}
+  .faq-mobile-cta{display:none}
   .contact-desk-wrap{display:grid;grid-template-columns:1fr 1.55fr;align-items:stretch}
   .contact-left{padding:40px 36px 56px 56px;display:flex;flex-direction:column;gap:0;min-height:560px}
   .contact-channels{grid-template-columns:1fr;padding:0 0 16px;max-width:none;margin:0;gap:12px}
@@ -1671,6 +1698,11 @@ input[type=range]::-moz-range-thumb{
   .pp-card-body{padding:22px 22px 26px}
   .pp-head{margin-bottom:80px}
   .pp-title{font-size:3rem}
+  .faq-page-header{padding:88px 0 56px}
+  .faq-header-inner{padding:0 80px}
+  .faq-desk-wrap{grid-template-columns:320px 1fr}
+  .faq-sidebar{padding:48px 40px 64px 80px}
+  .faq-main{padding:40px 80px 64px 48px}
   .contact-header{padding:88px 0 56px}
   .contact-header-inner{padding:0 80px}
   .contact-left{padding:48px 44px 64px 80px}
@@ -2892,24 +2924,61 @@ input[type=range]::-moz-range-thumb{
 ═══════════════════════════════ -->
 <div class="page" id="p-faq">
   <div class="faq-page-header">
-    <h1 data-i18n="faq-title">Questions fréquentes</h1>
-    <p data-i18n="faq-sub">Retrouvez les réponses aux questions les plus courantes sur nos services.</p>
+    <div class="faq-header-inner">
+      <h1 data-i18n="faq-title">Questions fréquentes</h1>
+      <p data-i18n="faq-sub">Retrouvez les réponses aux questions les plus courantes sur nos services.</p>
+    </div>
   </div>
-  <div class="faq-list">
-    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-1">Quels types de prêts propose Lendovia ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-1">Lendovia propose des prêts personnels, des financements auto, travaux, voyage et professionnel, ainsi que du regroupement de crédits. Tous nos prêts sont à taux fixe de 3,5 % annuel, pour des montants de 1 000 € à 200 000 € sur 6 à 300 mois.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-2">Quel est le taux annuel appliqué ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-2">Lendovia applique un taux annuel fixe de 3,5 % sur l'ensemble de ses produits. Ce taux est garanti pendant toute la durée du remboursement. Le TAEG définitif sera précisé dans votre offre personnalisée après étude du dossier.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-3">Quel délai entre l'accord et le versement des fonds ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-3">Après acceptation de votre offre et expiration du délai légal de rétractation (14 jours), les fonds sont versés sur votre compte bancaire sous 24 à 48 heures ouvrées.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-4">Comment effectuer ma demande de crédit ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-4">Tout se fait en ligne, en quelques minutes. Simulez votre prêt, choisissez votre offre, remplissez le formulaire et téléchargez vos pièces justificatives. Vous recevrez une réponse de principe sous 48 heures ouvrées.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-5">Quels documents dois-je fournir ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-5">En général : une pièce d'identité valide, un justificatif de domicile récent, vos 3 derniers bulletins de salaire ou avis d'imposition, et un RIB. Des documents complémentaires peuvent être demandés selon votre profil.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-6">La simulation crée-t-elle un engagement ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-6">Non. Le simulateur est un outil indicatif, sans aucun engagement de votre part. Il ne génère pas de contrat et n'impacte pas votre score de crédit.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-7">Puis-je rembourser par anticipation ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-7">Oui, le remboursement anticipé est possible à tout moment. Des indemnités peuvent s'appliquer dans les limites réglementaires. Les conditions exactes sont précisées dans votre contrat.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-8">Jusqu'à quel âge peut-on emprunter ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-8">Il n'y a pas de limite d'âge fixe pour emprunter avec Lendovia. L'étude de dossier prend en compte votre situation financière globale. Des conditions spécifiques peuvent s'appliquer selon l'âge pour les prêts assurés.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-9">Mes données sont-elles sécurisées ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-9">Oui. Toutes vos données sont transmises via une connexion chiffrée SSL et traitées conformément au RGPD. Vos informations ne sont jamais cédées à des tiers à des fins commerciales.</p></div></div>
-    <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-10">Dans quels pays Lendovia opère-t-il ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-10">Lendovia est disponible en France, Belgique, Allemagne, Espagne, Italie, Portugal, Suède, Finlande et Slovaquie. Notre équipe est disponible dans chacune de ces langues.</p></div></div>
-  </div>
-  <div style="padding:28px 20px;text-align:center;padding-bottom:80px">
-    <p style="font-size:.88rem;color:var(--slate);margin-bottom:14px" data-i18n="faq-not-found">Vous n'avez pas trouvé votre réponse ?</p>
-    <button class="btn-coral" style="padding:13px 28px;border-radius:var(--r);display:inline-block;width:auto" onclick="go('contact')" data-i18n="btn-contacter-nous">Nous contacter</button>
+  <div class="faq-desk-wrap">
+    <aside class="faq-sidebar">
+      <div class="faq-sidebar-stats">
+        <div class="faq-sidebar-stat"><span class="fss-val">3,5%</span><span class="fss-lbl">TAEG fixe annuel</span></div>
+        <div class="faq-sidebar-stat"><span class="fss-val">48h</span><span class="fss-lbl">Réponse garantie</span></div>
+        <div class="faq-sidebar-stat"><span class="fss-val">9</span><span class="fss-lbl">Pays couverts</span></div>
+      </div>
+      <div class="faq-sidebar-cta">
+        <div class="faq-cta-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div class="faq-cta-title" data-i18n="faq-cta-title">Pas trouvé votre réponse ?</div>
+        <div class="faq-cta-sub" data-i18n="faq-cta-sub">Notre équipe multilingue vous répond sous 24h ouvrées.</div>
+        <button class="faq-cta-btn" onclick="go('contact')" data-i18n="btn-contacter-nous">Nous contacter</button>
+      </div>
+    </aside>
+    <div class="faq-main">
+      <div class="faq-sec">
+        <div class="faq-sec-title">Prêts &amp; produits</div>
+        <div class="faq-list">
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-1">Quels types de prêts propose Lendovia ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-1">Lendovia propose des prêts personnels, des financements auto, travaux, voyage et professionnel, ainsi que du regroupement de crédits. Tous nos prêts sont à taux fixe de 3,5 % annuel, pour des montants de 1 000 € à 200 000 € sur 6 à 300 mois.</p></div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-2">Quel est le taux annuel appliqué ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-2">Lendovia applique un taux annuel fixe de 3,5 % sur l'ensemble de ses produits. Ce taux est garanti pendant toute la durée du remboursement. Le TAEG définitif sera précisé dans votre offre personnalisée après étude du dossier.</p></div></div>
+        </div>
+      </div>
+      <div class="faq-sec">
+        <div class="faq-sec-title">Délais &amp; processus</div>
+        <div class="faq-list">
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-3">Quel délai entre l'accord et le versement des fonds ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-3">Après acceptation de votre offre et expiration du délai légal de rétractation (14 jours), les fonds sont versés sur votre compte bancaire sous 24 à 48 heures ouvrées.</p></div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-4">Comment effectuer ma demande de crédit ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-4">Tout se fait en ligne, en quelques minutes. Simulez votre prêt, choisissez votre offre, remplissez le formulaire et téléchargez vos pièces justificatives. Vous recevrez une réponse de principe sous 48 heures ouvrées.</p></div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-5">Quels documents dois-je fournir ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-5">En général : une pièce d'identité valide, un justificatif de domicile récent, vos 3 derniers bulletins de salaire ou avis d'imposition, et un RIB. Des documents complémentaires peuvent être demandés selon votre profil.</p></div></div>
+        </div>
+      </div>
+      <div class="faq-sec">
+        <div class="faq-sec-title">Conditions &amp; modalités</div>
+        <div class="faq-list">
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-6">La simulation crée-t-elle un engagement ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-6">Non. Le simulateur est un outil indicatif, sans aucun engagement de votre part. Il ne génère pas de contrat et n'impacte pas votre score de crédit.</p></div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-7">Puis-je rembourser par anticipation ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-7">Oui, le remboursement anticipé est possible à tout moment. Des indemnités peuvent s'appliquer dans les limites réglementaires. Les conditions exactes sont précisées dans votre contrat.</p></div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-8">Jusqu'à quel âge peut-on emprunter ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-8">Il n'y a pas de limite d'âge fixe pour emprunter avec Lendovia. L'étude de dossier prend en compte votre situation financière globale. Des conditions spécifiques peuvent s'appliquer selon l'âge pour les prêts assurés.</p></div></div>
+        </div>
+      </div>
+      <div class="faq-sec">
+        <div class="faq-sec-title">Sécurité &amp; disponibilité</div>
+        <div class="faq-list">
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-9">Mes données sont-elles sécurisées ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-9">Oui. Toutes vos données sont transmises via une connexion chiffrée SSL et traitées conformément au RGPD. Vos informations ne sont jamais cédées à des tiers à des fins commerciales.</p></div></div>
+          <div class="faq-item"><div class="faq-q" onclick="toggleFaq(this)"><span class="faq-q-text" data-i18n="faq-q-10">Dans quels pays Lendovia opère-t-il ?</span><div class="faq-toggle">+</div></div><div class="faq-a"><p data-i18n="faq-a-10">Lendovia est disponible en France, Belgique, Allemagne, Espagne, Italie, Portugal, Suède, Finlande et Slovaquie. Notre équipe est disponible dans chacune de ces langues.</p></div></div>
+        </div>
+      </div>
+      <div style="padding:28px 0 20px;text-align:center" class="faq-mobile-cta">
+        <p style="font-size:.88rem;color:var(--slate);margin-bottom:14px" data-i18n="faq-not-found">Vous n'avez pas trouvé votre réponse ?</p>
+        <button class="btn-coral" style="padding:13px 28px;border-radius:var(--r);display:inline-block;width:auto" onclick="go('contact')" data-i18n="btn-contacter-nous">Nous contacter</button>
+      </div>
+    </div>
   </div>
 </div>
 
