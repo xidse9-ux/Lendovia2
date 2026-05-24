@@ -649,22 +649,25 @@ footer::after{
 @media(min-width:768px){
   .sim-body{
     display:grid;
-    grid-template-columns:1fr 280px;
-    gap:24px;
+    grid-template-columns:minmax(340px,540px) 260px;
+    gap:32px;
+    justify-content:center;
     align-items:start;
     padding-top:44px;
-    max-width:960px;
+    max-width:900px;
   }
   .sim-panel{grid-column:1}
   .sim-nav-cards{
-    display:flex;flex-direction:column;gap:14px;
+    display:flex;flex-direction:column;gap:16px;
     grid-column:2;
-    position:sticky;top:20px;
+    position:sticky;top:24px;
   }
   #simStep1 .sim-desk-fields{
-    display:grid;grid-template-columns:1fr 1fr 1fr;
-    align-items:end;gap:16px
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px
   }
+  #simStep1 .sim-desk-fields .sim-field-group:first-child{grid-column:1/3}
   #simStep1 .sim-desk-fields .sim-field-group{margin-bottom:0!important}
   .sim1-btn-sec>.sim-btn{margin:0 auto;display:block}
   .sim1-security-row{border-top:1px solid var(--border);padding:18px 24px}
