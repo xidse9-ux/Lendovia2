@@ -2354,18 +2354,18 @@ input[type=range]::-moz-range-thumb{
 <!-- NAVBAR -->
 <nav class="nav" id="navbar">
   <div class="nav-top">
-    <a class="nav-logo" href="./" aria-label="Lendovia">
+    <a class="nav-logo" href="#fr" data-ft-page="home" aria-label="Lendovia">
       <img src="logo-dark.png?v=3" alt="Lendovia" width="152" height="33" style="display:block">
     </a>
     <!-- Desktop links — centered, hidden on mobile -->
     <div class="nav-desk-links">
-      <a class="nav-desk-link" href="javascript:void(0)" data-i18n="nav-home">Accueil</a>
-      <a class="nav-desk-link" href="javascript:void(0)" data-i18n="nav-apropos">À propos</a>
-      <a class="nav-desk-link" href="javascript:void(0)" data-i18n="nav-faq">FAQ</a>
-      <a class="nav-desk-link" href="javascript:void(0)" data-i18n="nav-contact2">Contact</a>
+      <a class="nav-desk-link" href="#fr" data-ft-page="home" data-i18n="nav-home">Accueil</a>
+      <a class="nav-desk-link" href="#fr/a-propos" data-ft-page="about" data-i18n="nav-apropos">À propos</a>
+      <a class="nav-desk-link" href="#fr/faq" data-ft-page="faq" data-i18n="nav-faq">FAQ</a>
+      <a class="nav-desk-link" href="#fr/contact" data-ft-page="contact" data-i18n="nav-contact2">Contact</a>
     </div>
     <div class="nav-right">
-      <button class="nav-cta-btn"><span data-i18n="nav-cta">Simuler →</span></button>
+      <button class="nav-cta-btn" onclick="go('simulator')"><span data-i18n="nav-cta">Simuler →</span></button>
       <div class="nav-icon-btn menu-icon hamburger" id="hb" onclick="toggleDrawer()">
         <span></span><span></span><span></span>
       </div>
@@ -2376,12 +2376,12 @@ input[type=range]::-moz-range-thumb{
 <!-- MOBILE DRAWER -->
 <div class="mobile-drawer" id="drawer">
   <button class="drawer-close-btn" onclick="closeDrawer()" aria-label="Fermer">×</button>
-  <a class="drawer-link" href="javascript:void(0)" data-i18n="nav-home">Accueil</a>
-  <a class="drawer-link" href="javascript:void(0)" data-i18n="nav-apropos">À propos</a>
-  <a class="drawer-link" href="javascript:void(0)" data-i18n="nav-faq">FAQ</a>
-  <a class="drawer-link" href="javascript:void(0)" data-i18n="nav-contact2">Contact</a>
+  <a class="drawer-link" href="#fr" data-ft-page="home" data-i18n="nav-home">Accueil</a>
+  <a class="drawer-link" href="#fr/a-propos" data-ft-page="about" data-i18n="nav-apropos">À propos</a>
+  <a class="drawer-link" href="#fr/faq" data-ft-page="faq" data-i18n="nav-faq">FAQ</a>
+  <a class="drawer-link" href="#fr/contact" data-ft-page="contact" data-i18n="nav-contact2">Contact</a>
   <div class="drawer-cta-wrap">
-    <button class="btn-coral" style="padding:14px;border-radius:var(--r)" data-i18n="drw-btn">Simuler mon prêt</button>
+    <button class="btn-coral" style="padding:14px;border-radius:var(--r)" onclick="closeDrawer();go('simulator')" data-i18n="drw-btn">Simuler mon prêt</button>
   </div>
 </div>
 
