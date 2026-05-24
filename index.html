@@ -2274,11 +2274,6 @@ input[type=range]::-moz-range-thumb{
             </div>
           </div>
           <button class="sim-btn" onclick="homeSimulate()" data-i18n="hero-sim-btn">Simuler votre crédit</button>
-          <div class="sim-trust-line">
-            <span class="sim-trust-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="rgba(15,122,106,.1)"/><path d="M3.5 6l1.5 1.5 3.5-3" stroke="var(--teal)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="lbl-reponse-rapide">Réponse rapide</span></span>
-            <span class="sim-trust-dot">·</span>
-            <span class="sim-trust-item"><svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="6" fill="rgba(15,122,106,.1)"/><path d="M3.5 6l1.5 1.5 3.5-3" stroke="var(--teal)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="lbl-sans-engagement">Sans engagement</span></span>
-          </div>
         </div>
 
         <!-- Résultats inline -->
@@ -5665,7 +5660,6 @@ input[type=range]::-moz-range-thumb{
       <ul>
         <li><a class="footer-link" href="javascript:void(0)" onclick="go('home')" data-i18n="footer-home">Accueil</a></li>
         <li><a class="footer-link" href="javascript:void(0)" onclick="go('simulator')" data-i18n="nav-sim">Simulateur</a></li>
-        <li><a class="footer-link" href="javascript:void(0)" onclick="go('apply')" data-i18n="footer-apply">Demande</a></li>
         <li><a class="footer-link" href="javascript:void(0)" onclick="go('about')" data-i18n="footer-about">À propos</a></li>
         <li><a class="footer-link" href="javascript:void(0)" onclick="go('engagement')" data-i18n="footer-engagement">Notre engagement</a></li>
         <li><a class="footer-link" href="javascript:void(0)" onclick="go('contact')" data-i18n="footer-contact">Contact</a></li>
@@ -7177,6 +7171,17 @@ sk:{'err-proj':'Vyberte typ projektu.','err-amt-min':'Minimálna suma: 1 000 €
 };
 for(var l in extV){if(T[l])for(var k in extV[l])T[l][k]=extV[l][k];}})();
 
+(function(){var extCF={
+fr:{'cli-title':'Parlons de votre projet','cli-sub':'Notre équipe est disponible pour répondre à toutes vos questions, en 9 langues.','cie-secure-txt':'Données chiffrées · Conformité RGPD','faq-cta-title':'Pas trouvé votre réponse ?','faq-cta-sub':'Notre équipe multilingue vous répond sous 24h ouvrées.'},
+en:{'cli-title':"Let's talk about your project",'cli-sub':'Our team is available to answer your questions in 9 languages.','cie-secure-txt':'Encrypted data · GDPR compliance','faq-cta-title':"Didn't find your answer?",'faq-cta-sub':'Our multilingual team replies within 24 business hours.'},
+de:{'cli-title':'Sprechen wir über Ihr Projekt','cli-sub':'Unser Team beantwortet Ihre Fragen in 9 Sprachen.','cie-secure-txt':'Verschlüsselte Daten · DSGVO-konform','faq-cta-title':'Antwort nicht gefunden?','faq-cta-sub':'Unser mehrsprachiges Team antwortet innerhalb von 24 Wertstunden.'},
+es:{'cli-title':'Hablemos de su proyecto','cli-sub':'Nuestro equipo está disponible para responder sus preguntas en 9 idiomas.','cie-secure-txt':'Datos cifrados · Cumplimiento RGPD','faq-cta-title':'¿No encontró su respuesta?','faq-cta-sub':'Nuestro equipo multilingüe responde en 24 horas laborables.'},
+it:{'cli-title':'Parliamo del tuo progetto','cli-sub':'Il nostro team è disponibile per rispondere alle tue domande in 9 lingue.','cie-secure-txt':'Dati crittografati · Conformità GDPR','faq-cta-title':'Non hai trovato la tua risposta?','faq-cta-sub':'Il nostro team multilingue risponde entro 24 ore lavorative.'},
+pt:{'cli-title':'Falemos do seu projeto','cli-sub':'A nossa equipa está disponível para responder às suas perguntas em 9 idiomas.','cie-secure-txt':'Dados encriptados · Conformidade RGPD','faq-cta-title':'Não encontrou a sua resposta?','faq-cta-sub':'A nossa equipa multilingue responde em 24 horas úteis.'},
+sv:{'cli-title':'Låt oss prata om ditt projekt','cli-sub':'Vårt team svarar på dina frågor på 9 språk.','cie-secure-txt':'Krypterad data · GDPR-efterlevnad','faq-cta-title':'Hittade du inte ditt svar?','faq-cta-sub':'Vårt flerspråkiga team svarar inom 24 arbetstimmar.'},
+fi:{'cli-title':'Puhutaan projektistasi','cli-sub':'Tiimimme on käytettävissä vastaamaan kysymyksiisi 9 kielellä.','cie-secure-txt':'Salatut tiedot · GDPR-vaatimustenmukaisuus','faq-cta-title':'Etkö löytänyt vastaustasi?','faq-cta-sub':'Monikielinen tiimimme vastaa 24 työtunnin kuluessa.'},
+sk:{'cli-title':'Porozprávajme sa o vašom projekte','cli-sub':'Náš tím odpovedá na vaše otázky v 9 jazykoch.','cie-secure-txt':'Šifrované údaje · Súlad s GDPR','faq-cta-title':'Nenašli ste svoju odpoveď?','faq-cta-sub':'Náš viacjazyčný tím odpovedá do 24 pracovných hodín.'},
+};for(var l in extCF){if(T[l])for(var k in extCF[l])T[l][k]=extCF[l][k];}})();
 (function(){var extD={
 fr:{'hero-sub':'Simulez votre financement en quelques secondes, sans engagement, avec une réponse rapide.','hero-trust-1':'TAEG fixe 3,5 %','hero-trust-2':'100 % en ligne','hero-trust-3':'Réponse rapide','hero-trust-4':'Données sécurisées','nav-solutions':'Nos solutions','nav-engagement':'Notre engagement','nav-cta':'Simuler →','stat-taeg':'3,5 %','stat-taeg-lbl':'TAEG fixe','stat-delay':'48 h','stat-delay-lbl':'Réponse garantie','stat-projects':'12 000+','stat-projects-lbl':'Projets financés'},
 en:{'hero-sub':'Simulate your financing in seconds — no commitment, fast response.','hero-trust-1':'Fixed APR 3.5 %','hero-trust-2':'100 % online','hero-trust-3':'Fast response','hero-trust-4':'Secure data','nav-solutions':'Our solutions','nav-engagement':'Our commitment','nav-cta':'Simulate →','stat-taeg':'3.5 %','stat-taeg-lbl':'Fixed APR','stat-delay':'48 h','stat-delay-lbl':'Guaranteed reply','stat-projects':'12,000+','stat-projects-lbl':'Projects financed'},
