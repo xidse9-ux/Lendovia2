@@ -628,6 +628,7 @@ footer::after{
 }
 /* Simulator desktop – horizontal fields & nav cards */
 .sim-nav-cards{display:none}
+.sim1-sec-desk{display:none}
 .sim1-security-row{padding:16px 24px 20px}
 .sim-nav-card{
   display:flex;align-items:center;gap:14px;
@@ -650,18 +651,30 @@ footer::after{
   .sim-body{
     display:grid;
     grid-template-columns:minmax(340px,540px) 260px;
-    gap:32px;
+    grid-template-rows:auto auto;
+    gap:24px 32px;
     justify-content:center;
     align-items:start;
     padding-top:44px;
     max-width:900px;
   }
-  .sim-panel{grid-column:1}
+  .sim-panel{grid-column:1;grid-row:1}
   .sim-nav-cards{
     display:flex;flex-direction:column;gap:16px;
-    grid-column:2;
+    grid-column:2;grid-row:1;
     position:sticky;top:24px;
   }
+  .sim1-sec-mobile{display:none!important}
+  .sim1-sec-desk{
+    display:block;
+    grid-column:1/3;grid-row:2;
+    background:var(--white);
+    border:1px solid rgba(224,233,241,.9);
+    border-radius:var(--r-xl);
+    padding:18px 28px;
+    box-shadow:0 4px 24px rgba(15,23,42,.08),0 1px 2px rgba(15,23,42,.04);
+  }
+  .sim1-sec-desk .sim-reassurance{justify-content:center}
   #simStep1 .sim-desk-fields{
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -670,7 +683,6 @@ footer::after{
   #simStep1 .sim-desk-fields .sim-field-group:first-child{grid-column:1/3}
   #simStep1 .sim-desk-fields .sim-field-group{margin-bottom:0!important}
   .sim1-btn-sec>.sim-btn{margin:0 auto;display:block}
-  .sim1-security-row{border-top:1px solid var(--border);padding:18px 24px}
 }
 
 /* ─── PAGE RÉSULTATS SIMULATION ─── */
@@ -2582,11 +2594,11 @@ input[type=range]::-moz-range-thumb{
           </div>
           </div>
         </div>
-        <div class="sim-panel-section sim1-btn-sec">
+        <div class="sim-panel-section sim1-btn-sec" style="border-bottom:none">
           <button class="sim-btn" onclick="simFormSubmit()" data-i18n="btn-simuler">Simuler votre crédit</button>
         </div>
-        <!-- Security badges bottom -->
-        <div class="sim1-security-row">
+        <!-- Security badges: mobile only (inside panel) -->
+        <div class="sim1-security-row sim1-sec-mobile">
           <div class="sim-reassurance">
             <div class="sim-reas-item">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -2663,6 +2675,27 @@ input[type=range]::-moz-range-thumb{
         </div>
         <div class="sim-nav-card-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
       </button>
+    </div>
+    <!-- Security badges: full-width row below both columns (desktop) -->
+    <div class="sim1-security-row sim1-sec-desk">
+      <div class="sim-reassurance">
+        <div class="sim-reas-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-i18n="lbl-ssl">SSL sécurisé</span>
+        </div>
+        <div class="sim-reas-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <span data-i18n="lbl-sans-engagement">Sans engagement</span>
+        </div>
+        <div class="sim-reas-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="lbl-rgpd">Conforme RGPD</span>
+        </div>
+        <div class="sim-reas-item">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          <span data-i18n="lbl-reponse-rapide">Réponse rapide</span>
+        </div>
+      </div>
     </div>
   </div>
 
