@@ -7815,8 +7815,15 @@ function pickLang(lang){
   history.replaceState({page:getActivePage(),lang:lang},'',buildURL(lang,getActivePage()));
 }
 function setLang(lang){pickLang(lang);}
-document.addEventListener('click',function(){
+document.addEventListener('click',function(e){
   document.querySelectorAll('.lang-picker').forEach(function(p){p.classList.remove('open');});
+  /* SPA navigation: intercept footer/nav links with data-ft-page to prevent full page reload */
+  var a=e.target.closest('a[data-ft-page]');
+  if(a){
+    e.preventDefault();
+    var pg=a.getAttribute('data-ft-page');
+    if(pg)go(pg);
+  }
 });
 
 /* ── INIT : PATH ROUTING + LANGUAGE DETECTION ── */
