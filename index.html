@@ -866,10 +866,27 @@ footer::after{
   padding-top:18px;border-top:1px solid #e8edf0;
   display:flex;flex-direction:column;align-items:center;gap:16px
 }
-.ctm-tp-inline{
-  cursor:default;border-color:#e0e7ed;
-  padding:8px 16px;gap:5px
+.ctm-tp-inline{cursor:default;border-color:#e0e7ed;padding:8px 16px;gap:5px}
+/* Badge Trustpilot statique – identique au screenshot */
+.ctm-tp-static{
+  display:inline-flex;flex-direction:column;align-items:center;gap:8px;
+  border:1.5px solid #dce6f0;border-radius:14px;
+  padding:16px 32px;background:#fff;
+  pointer-events:none;user-select:none
 }
+.ctm-tp-name{
+  font-size:.92rem;font-weight:700;color:#191919;
+  letter-spacing:-.01em
+}
+.ctm-tp-stars{display:flex;gap:4px}
+.ctm-tp-star{
+  width:28px;height:28px;border-radius:5px;
+  background:#00b67a;color:#fff;
+  font-size:1rem;line-height:1;
+  display:flex;align-items:center;justify-content:center
+}
+.ctm-tp-label{font-size:.8rem;color:#555}
+.ctm-tp-label strong{color:#191919}
 .ctm-reassurance-row{
   display:grid;grid-template-columns:1fr 1fr;
   gap:8px;margin-top:0;width:100%
@@ -3060,19 +3077,16 @@ input[type=range]::-moz-range-thumb{
 
         <!-- Avis & confiance – même composants que le site -->
         <div class="ctm-trust-strip">
-          <div class="tp-badge ctm-tp-inline">
-            <div class="tp-badge-header">
-              <span class="tp-star-icon">★</span>
-              <span class="tp-brand-txt">Trustpilot</span>
+          <div class="ctm-tp-static">
+            <div class="ctm-tp-name">Trustpilot</div>
+            <div class="ctm-tp-stars">
+              <div class="ctm-tp-star">&#9733;</div>
+              <div class="ctm-tp-star">&#9733;</div>
+              <div class="ctm-tp-star">&#9733;</div>
+              <div class="ctm-tp-star">&#9733;</div>
+              <div class="ctm-tp-star">&#9733;</div>
             </div>
-            <div class="tp-badge-stars">
-              <div class="tp-star-box">★</div>
-              <div class="tp-star-box">★</div>
-              <div class="tp-star-box">★</div>
-              <div class="tp-star-box">★</div>
-              <div class="tp-star-box">★</div>
-            </div>
-            <div class="tp-badge-label"><strong>Excellent</strong> · 4,6 / 5 · +5 000 avis</div>
+            <div class="ctm-tp-label"><strong>Excellent</strong> &middot; 4,6 / 5 &middot; +5 000 avis</div>
           </div>
           <div class="sim-reassurance ctm-reassurance-row">
             <div class="sim-reas-item">
