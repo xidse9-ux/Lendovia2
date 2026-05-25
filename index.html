@@ -3093,6 +3093,12 @@ input[type=range]::-moz-range-thumb{
   </div>
 
 
+  <!-- Hidden range inputs required by doSim() and simGoStep() – do not remove -->
+  <input type="range" id="sAmt" min="1000" max="200000" step="500" value="10000" style="position:absolute;visibility:hidden;pointer-events:none" aria-hidden="true" tabindex="-1">
+  <input type="range" id="sDur" min="6" max="300" step="6" value="36" style="position:absolute;visibility:hidden;pointer-events:none" aria-hidden="true" tabindex="-1">
+  <input type="number" id="sAmtNum" style="display:none" aria-hidden="true">
+  <input type="number" id="sDurNum" style="display:none" aria-hidden="true">
+
   <!-- STEP 3 : Résultats style Sofinco -->
   <div id="simStep3" style="display:none;padding-bottom:90px;max-width:500px;margin:0 auto;background:var(--teal-l)">
     <div class="sim3-header">
