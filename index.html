@@ -155,17 +155,6 @@
 html{scroll-behavior:smooth;overflow-x:clip;width:100%}
 body{font-family:var(--ff);font-size:16px;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:clip;width:100%;line-height:1.6;-webkit-user-select:none;-moz-user-select:none;user-select:none}
 input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-select:text;user-select:text}
-#offlineToast{
-  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
-  background:#1a1a2e;color:#fff;
-  display:flex;align-items:center;gap:9px;
-  padding:12px 22px;border-radius:50px;
-  font-size:.82rem;font-weight:600;font-family:var(--ff);
-  box-shadow:0 6px 28px rgba(0,0,0,.45);
-  z-index:99999;white-space:nowrap;
-  opacity:0;transition:opacity .25s,transform .25s;pointer-events:none
-}
-#offlineToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 h1,h2,h3,h4,h5,h6{font-family:var(--ffs);font-weight:800;line-height:1.2;letter-spacing:-.01em}
 p{line-height:1.65}
 a{text-decoration:none;color:inherit}
@@ -2824,7 +2813,7 @@ input[type=range]::-moz-range-thumb{
 <!-- NAVBAR -->
 <nav class="nav" id="navbar">
   <div class="nav-top">
-    <a class="nav-logo" href="javascript:void(0)" onclick="safeNav('home')" aria-label="Lendovia" oncontextmenu="return false" ondragstart="return false">
+    <a class="nav-logo" href="javascript:void(0)" onclick="go('home')" aria-label="Lendovia" oncontextmenu="return false" ondragstart="return false">
       <img src="logo-dark.png?v=3" alt="Lendovia" width="152" height="33" style="display:block" draggable="false" oncontextmenu="return false">
     </a>
     <!-- Desktop links — centered, hidden on mobile -->
@@ -2835,7 +2824,7 @@ input[type=range]::-moz-range-thumb{
       <a class="nav-desk-link" href="#fr/contact" data-ft-page="contact" data-i18n="nav-contact2">Contact</a>
     </div>
     <div class="nav-right">
-      <button class="nav-cta-btn" onclick="safeNav('simulator')"><span data-i18n="nav-cta">Simuler →</span></button>
+      <button class="nav-cta-btn" onclick="go('simulator')"><span data-i18n="nav-cta">Simuler →</span></button>
       <div class="nav-icon-btn menu-icon hamburger" id="hb" onclick="toggleDrawer()">
         <span></span><span></span><span></span>
       </div>
@@ -2930,7 +2919,7 @@ input[type=range]::-moz-range-thumb{
                 <div class="home-desk-item"><span class="home-desk-lbl" data-i18n="lbl-cout">Coût</span><span class="home-desk-val" id="hDeskCost">—</span></div>
               </div>
               <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
-                <button class="sim-btn" onclick="safeNav('contact')" data-i18n="btn-demande">Faire ma demande</button>
+                <button class="sim-btn" onclick="go('contact')" data-i18n="btn-demande">Faire ma demande</button>
                 <button onclick="homeResetDesktop()" style="padding:10px 14px;border-radius:var(--r);font-size:.82rem;font-weight:600;color:var(--teal);border:1.5px solid var(--teal);background:transparent;cursor:pointer;white-space:nowrap;transition:background .15s" onmouseover="this.style.background='var(--teal-l)'" onmouseout="this.style.background='transparent'" data-i18n="btn-modifier">Modifier</button>
               </div>
             </div>
@@ -2990,7 +2979,7 @@ input[type=range]::-moz-range-thumb{
             <div class="home-result-item"><div class="home-result-item-lbl" data-i18n="lbl-duree">Durée</div><div class="home-result-item-val" id="hResDur">—</div></div>
             <div class="home-result-item"><div class="home-result-item-lbl" data-i18n="lbl-cout-total">Coût total</div><div class="home-result-item-val" id="hResCost">—</div></div>
           </div>
-          <button class="sim-btn" onclick="safeNav('contact')" style="width:100%;margin-top:14px" data-i18n="btn-demande">Faire ma demande →</button>
+          <button class="sim-btn" onclick="go('contact')" style="width:100%;margin-top:14px" data-i18n="btn-demande">Faire ma demande →</button>
           <button onclick="homeReset()" style="width:100%;margin-top:8px;padding:11px;border-radius:var(--r);font-size:.85rem;font-weight:600;color:var(--teal);border:1.5px solid var(--teal);background:transparent;cursor:pointer;transition:background .15s" onmouseover="this.style.background='var(--teal-l)'" onmouseout="this.style.background='transparent'" data-i18n="btn-modifier-sim">Modifier ma simulation</button>
         </div>
       </div>
@@ -3028,7 +3017,7 @@ input[type=range]::-moz-range-thumb{
       <div class="pp-grid">
 
         <!-- Carte 1 : Immobilier -->
-        <div class="pp-card" onclick="safeNav('project-immo')">
+        <div class="pp-card" onclick="go('project-immo')">
           <div class="pp-card-header">
             <h3 class="pp-card-title" data-i18n="card1-title">Financez votre projet immobilier</h3>
           </div>
@@ -3042,7 +3031,7 @@ input[type=range]::-moz-range-thumb{
         </div>
 
         <!-- Carte 2 : Mobilité -->
-        <div class="pp-card" onclick="safeNav('project-mobilite')">
+        <div class="pp-card" onclick="go('project-mobilite')">
           <div class="pp-card-header">
             <h3 class="pp-card-title" data-i18n="card2-title">Donnez vie à votre mobilité</h3>
           </div>
@@ -3056,7 +3045,7 @@ input[type=range]::-moz-range-thumb{
         </div>
 
         <!-- Carte 3 : Travaux -->
-        <div class="pp-card" onclick="safeNav('project-travaux-premium')">
+        <div class="pp-card" onclick="go('project-travaux-premium')">
           <div class="pp-card-header">
             <h3 class="pp-card-title" data-i18n="card3-title">Réinventez votre intérieur</h3>
           </div>
@@ -3070,7 +3059,7 @@ input[type=range]::-moz-range-thumb{
         </div>
 
         <!-- Carte 4 : Projets de vie -->
-        <div class="pp-card" onclick="safeNav('project-vie')">
+        <div class="pp-card" onclick="go('project-vie')">
           <div class="pp-card-header">
             <h3 class="pp-card-title" data-i18n="card4-title">Réalisez vos projets personnels</h3>
           </div>
@@ -3115,7 +3104,7 @@ input[type=range]::-moz-range-thumb{
   <!-- Trustpilot badge -->
   <div style="text-align:center;margin-top:32px;padding-top:28px;border-top:1px solid var(--border);padding-left:20px;padding-right:20px;padding-bottom:20px">
       <h2 style="font-family:var(--ffs);font-size:1.9rem;color:var(--ink);margin:0 0 20px;line-height:1.2" data-i18n="avis-title">Avis &amp; témoignages</h2>
-      <div class="tp-badge" style="display:inline-flex;margin-bottom:18px;cursor:pointer" onclick="safeNav('avis')" title="Voir les avis">
+      <div class="tp-badge" style="display:inline-flex;margin-bottom:18px;cursor:pointer" onclick="go('avis')" title="Voir les avis">
         <div class="tp-badge-header">
           <span class="tp-brand-txt">Trustpilot</span>
         </div>
@@ -3129,7 +3118,7 @@ input[type=range]::-moz-range-thumb{
         <div class="tp-badge-label"><strong>Excellent</strong> · 4,6 / 5 · +5 000 avis</div>
       </div>
       <div>
-        <button style="background:none;border:2px solid var(--ink);border-radius:14px;padding:14px 28px;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s,color .15s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='none';this.style.color='var(--ink)'" onclick="safeNav('avis')" data-i18n="btn-voir-avis">Voir tous les témoignages</button>
+        <button style="background:none;border:2px solid var(--ink);border-radius:14px;padding:14px 28px;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s,color .15s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='none';this.style.color='var(--ink)'" onclick="go('avis')" data-i18n="btn-voir-avis">Voir tous les témoignages</button>
       </div>
     </div>
 
@@ -3144,7 +3133,7 @@ input[type=range]::-moz-range-thumb{
       <div class="step-item"><div class="step-num">4</div><div class="step-text"><h4 data-i18n="step4-title">Versement des fonds</h4><p data-i18n="step4-desc">Après acceptation et délai légal de réflexion, les fonds sont versés directement sur votre compte.</p></div></div>
     </div>
     <div style="text-align:center;margin-top:28px">
-      <button class="btn-coral" onclick="safeNav('simulator')" style="padding:14px 36px;border-radius:var(--r);display:inline-block;width:auto" data-i18n="drw-btn">Simuler mon prêt</button>
+      <button class="btn-coral" onclick="go('simulator')" style="padding:14px 36px;border-radius:var(--r);display:inline-block;width:auto" data-i18n="drw-btn">Simuler mon prêt</button>
     </div>
   </div>
 
@@ -3299,7 +3288,7 @@ input[type=range]::-moz-range-thumb{
     </div>
     <!-- Nav cards: right column (desktop only) -->
     <div class="sim-nav-cards">
-      <button class="sim-nav-card" onclick="safeNav('contact')">
+      <button class="sim-nav-card" onclick="go('contact')">
         <div class="sim-nav-card-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         </div>
@@ -3309,7 +3298,7 @@ input[type=range]::-moz-range-thumb{
         </div>
         <div class="sim-nav-card-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></div>
       </button>
-      <button class="sim-nav-card" onclick="safeNav('faq')">
+      <button class="sim-nav-card" onclick="go('faq')">
         <div class="sim-nav-card-icon">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         </div>
@@ -3508,7 +3497,7 @@ input[type=range]::-moz-range-thumb{
         <div class="success-icon">✓</div>
         <h2 data-i18n="success-title">Demande enregistrée !</h2>
         <p data-i18n-html="success-body">Votre demande a bien été reçue. Un conseiller Lendovia analysera votre dossier et vous contactera sous <strong>48 heures ouvrées</strong> par email ou téléphone.</p>
-        <button class="btn-coral" onclick="safeNav('home')" style="margin-top:24px;padding:14px 32px;border-radius:var(--r);display:inline-block;width:auto" data-i18n="btn-retour-accueil">Retour à l'accueil</button>
+        <button class="btn-coral" onclick="go('home')" style="margin-top:24px;padding:14px 32px;border-radius:var(--r);display:inline-block;width:auto" data-i18n="btn-retour-accueil">Retour à l'accueil</button>
       </div>
     </div>
   </div>
@@ -3537,7 +3526,7 @@ input[type=range]::-moz-range-thumb{
           <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-immo-f2">Mensualités fixes et prévisibles</span></div>
           <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-immo-f3">Remboursement anticipé possible</span></div>
         </div>
-        <button class="btn-coral" onclick="safeNav('simulator')" style="width:100%;padding:12px;border-radius:var(--r)" data-i18n="btn-faire-demande">Faire une demande</button>
+        <button class="btn-coral" onclick="go('simulator')" style="width:100%;padding:12px;border-radius:var(--r)" data-i18n="btn-faire-demande">Faire une demande</button>
       </div>
     </div>
     <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(15,23,42,.07)">
@@ -3552,7 +3541,7 @@ input[type=range]::-moz-range-thumb{
           <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-perso-f2">Pas de justificatif d'utilisation</span></div>
           <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-perso-f3">Réponse sous 48 h ouvrées</span></div>
         </div>
-        <button class="btn-coral" onclick="safeNav('simulator')" style="width:100%;padding:12px;border-radius:var(--r)" data-i18n="btn-faire-demande">Faire une demande</button>
+        <button class="btn-coral" onclick="go('simulator')" style="width:100%;padding:12px;border-radius:var(--r)" data-i18n="btn-faire-demande">Faire une demande</button>
       </div>
     </div>
     <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(15,23,42,.07)">
@@ -3566,7 +3555,7 @@ input[type=range]::-moz-range-thumb{
           <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-voyage-f1">De 500 € à 30 000 € · 6 à 60 mois</span></div>
           <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-voyage-f2">Déblocage rapide des fonds</span></div>
         </div>
-        <button class="btn-coral" onclick="safeNav('simulator')" style="width:100%;padding:12px;border-radius:var(--r)" data-i18n="btn-faire-demande">Faire une demande</button>
+        <button class="btn-coral" onclick="go('simulator')" style="width:100%;padding:12px;border-radius:var(--r)" data-i18n="btn-faire-demande">Faire une demande</button>
       </div>
     </div>
     <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;box-shadow:0 2px 12px rgba(15,23,42,.07)">
@@ -3580,7 +3569,7 @@ input[type=range]::-moz-range-thumb{
           <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-pro-f1">De 5 000 € à 200 000 € · 12 à 120 mois</span></div>
           <div style="display:flex;gap:8px;font-size:.8rem;color:var(--slate)"><span style="color:var(--teal)">✓</span><span data-i18n="loan-pro-f2">Adapté aux indépendants et PME</span></div>
         </div>
-        <button class="btn-coral" onclick="safeNav('simulator')" style="width:100%;padding:12px;border-radius:var(--r)" data-i18n="btn-faire-demande">Faire une demande</button>
+        <button class="btn-coral" onclick="go('simulator')" style="width:100%;padding:12px;border-radius:var(--r)" data-i18n="btn-faire-demande">Faire une demande</button>
       </div>
     </div>
   </div>
@@ -3630,8 +3619,8 @@ input[type=range]::-moz-range-thumb{
       <div class="hlp-cta-title" data-i18n="hlp-how-cta-title">Prêt à commencer ?</div>
       <div class="hlp-cta-sub" data-i18n="hlp-how-cta-sub">Simulez votre financement en 5 minutes — gratuit et sans engagement.</div>
       <div class="hlp-cta-btns">
-        <button class="hlp-cta-btn-primary" onclick="safeNav('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
-        <button class="hlp-cta-btn-secondary" onclick="safeNav('contact')" data-i18n="btn-contacter">Nous contacter</button>
+        <button class="hlp-cta-btn-primary" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
+        <button class="hlp-cta-btn-secondary" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter</button>
       </div>
     </div>
   </div>
@@ -3678,7 +3667,7 @@ input[type=range]::-moz-range-thumb{
       </div>
     </div>
     <div style="text-align:center;padding-bottom:80px">
-      <button class="btn-dark" onclick="safeNav('simulator')" data-i18n="btn-sim-gratuit">Simuler mon prêt gratuitement</button>
+      <button class="btn-dark" onclick="go('simulator')" data-i18n="btn-sim-gratuit">Simuler mon prêt gratuitement</button>
     </div>
   </div>
 </div>
@@ -3711,7 +3700,7 @@ input[type=range]::-moz-range-thumb{
       <div class="content-highlight"><div class="content-highlight-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span data-i18n="pro-hl4">Conseiller dédié tout au long du parcours</span></div>
     </div>
     <div style="text-align:center;padding-bottom:80px">
-      <button class="btn-dark" onclick="safeNav('contact')" data-i18n="btn-demande-pro">Faire une demande professionnelle</button>
+      <button class="btn-dark" onclick="go('contact')" data-i18n="btn-demande-pro">Faire une demande professionnelle</button>
     </div>
   </div>
 </div>
@@ -3732,7 +3721,7 @@ input[type=range]::-moz-range-thumb{
         <div class="faq-cta-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
         <div class="faq-cta-title" data-i18n="faq-cta-title">Pas trouvé votre réponse ?</div>
         <div class="faq-cta-sub" data-i18n="faq-cta-sub">Notre équipe multilingue vous répond sous 24h ouvrées.</div>
-        <button class="faq-cta-btn" onclick="safeNav('contact')" data-i18n="btn-contacter-nous">Nous contacter</button>
+        <button class="faq-cta-btn" onclick="go('contact')" data-i18n="btn-contacter-nous">Nous contacter</button>
       </div>
     </aside>
     <div class="faq-main">
@@ -3768,7 +3757,7 @@ input[type=range]::-moz-range-thumb{
       </div>
       <div style="padding:28px 0 20px;text-align:center" class="faq-mobile-cta">
         <p style="font-size:.88rem;color:var(--slate);margin-bottom:14px" data-i18n="faq-not-found">Vous n'avez pas trouvé votre réponse ?</p>
-        <button class="btn-coral" onclick="safeNav('contact')" style="padding:13px 28px;border-radius:var(--r);display:inline-block;width:auto" data-i18n="btn-contacter-nous">Nous contacter</button>
+        <button class="btn-coral" onclick="go('contact')" style="padding:13px 28px;border-radius:var(--r);display:inline-block;width:auto" data-i18n="btn-contacter-nous">Nous contacter</button>
       </div>
     </div>
   </div>
@@ -6108,7 +6097,7 @@ input[type=range]::-moz-range-thumb{
     </ul>
     <div class="proj-ctas">
       <button class="btn-proj-sim" onclick="goToApply('Famille & loisirs')">Faire ma simulation</button>
-      <button class="btn-proj-contact" onclick="safeNav('contact')" data-i18n="btn-contacter">Nous contacter pour en savoir plus</button>
+      <button class="btn-proj-contact" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter pour en savoir plus</button>
     </div>
   </div>
 </div>
@@ -6141,7 +6130,7 @@ input[type=range]::-moz-range-thumb{
     </ul>
     <div class="proj-ctas">
       <button class="btn-proj-sim" onclick="goToApply('Auto')">Faire ma simulation</button>
-      <button class="btn-proj-contact" onclick="safeNav('contact')" data-i18n="btn-contacter">Nous contacter pour en savoir plus</button>
+      <button class="btn-proj-contact" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter pour en savoir plus</button>
     </div>
   </div>
 </div>
@@ -6174,7 +6163,7 @@ input[type=range]::-moz-range-thumb{
     </ul>
     <div class="proj-ctas">
       <button class="btn-proj-sim" onclick="goToApply('Travaux')">Faire ma simulation</button>
-      <button class="btn-proj-contact" onclick="safeNav('contact')" data-i18n="btn-contacter">Nous contacter pour en savoir plus</button>
+      <button class="btn-proj-contact" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter pour en savoir plus</button>
     </div>
   </div>
 </div>
@@ -6207,7 +6196,7 @@ input[type=range]::-moz-range-thumb{
     </ul>
     <div class="proj-ctas">
       <button class="btn-proj-sim" onclick="goToApply('Voyage')">Faire ma simulation</button>
-      <button class="btn-proj-contact" onclick="safeNav('contact')" data-i18n="btn-contacter">Nous contacter pour en savoir plus</button>
+      <button class="btn-proj-contact" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter pour en savoir plus</button>
     </div>
   </div>
 </div>
@@ -6240,7 +6229,7 @@ input[type=range]::-moz-range-thumb{
     </ul>
     <div class="proj-ctas">
       <button class="btn-proj-sim" onclick="goToApply('Professionnel')">Faire ma simulation</button>
-      <button class="btn-proj-contact" onclick="safeNav('contact')" data-i18n="btn-contacter">Nous contacter pour en savoir plus</button>
+      <button class="btn-proj-contact" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter pour en savoir plus</button>
     </div>
   </div>
 </div>
@@ -6273,7 +6262,7 @@ input[type=range]::-moz-range-thumb{
     </ul>
     <div class="proj-ctas">
       <button class="btn-proj-sim" onclick="goToApply('Regroupement de crédits')">Faire ma simulation</button>
-      <button class="btn-proj-contact" onclick="safeNav('contact')" data-i18n="btn-contacter">Nous contacter pour en savoir plus</button>
+      <button class="btn-proj-contact" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter pour en savoir plus</button>
     </div>
   </div>
 </div>
@@ -6290,7 +6279,7 @@ input[type=range]::-moz-range-thumb{
       <div class="pj-hero-label" data-i18n="immo-hero-label">Financement immobilier</div>
       <h1 class="pj-hero-title" data-i18n="immo-hero-title">Financez votre projet immobilier</h1>
       <p class="pj-hero-sub" data-i18n="immo-hero-sub">Des solutions flexibles pour concrétiser l'achat de votre bien.</p>
-      <button class="pj-hero-cta" onclick="safeNav('simulator')" data-i18n="btn-faire-sim">Faire une simulation &#x2192;</button>
+      <button class="pj-hero-cta" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire une simulation &#x2192;</button>
     </div>
   </div>
   <div class="pj-body">
@@ -6333,7 +6322,7 @@ input[type=range]::-moz-range-thumb{
     <div class="pj-cta-block">
       <h3 data-i18n="pj-cta-title">Prêt à concrétiser votre projet ?</h3>
       <p data-i18n="pj-cta-sub">Simulez votre financement en 2 minutes, sans engagement.</p>
-      <button class="pj-cta-btn" onclick="safeNav('simulator')" data-i18n="btn-sim-financement">Simuler votre crédit &#x2192;</button>
+      <button class="pj-cta-btn" onclick="go('simulator')" data-i18n="btn-sim-financement">Simuler votre crédit &#x2192;</button>
     </div>
   </div>
 </div>
@@ -6350,7 +6339,7 @@ input[type=range]::-moz-range-thumb{
       <div class="pj-hero-label" data-i18n="mob-hero-label">Financement mobilité</div>
       <h1 class="pj-hero-title" data-i18n="mob-hero-title">Donnez vie à votre mobilité</h1>
       <p class="pj-hero-sub" data-i18n="mob-hero-sub">Voiture, moto, véhicule électrique — nous finançons votre mobilité.</p>
-      <button class="pj-hero-cta" onclick="safeNav('simulator')" data-i18n="btn-faire-sim">Faire une simulation &#x2192;</button>
+      <button class="pj-hero-cta" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire une simulation &#x2192;</button>
     </div>
   </div>
   <div class="pj-body">
@@ -6393,7 +6382,7 @@ input[type=range]::-moz-range-thumb{
     <div class="pj-cta-block">
       <h3 data-i18n="pj-cta-title">Prêt à concrétiser votre projet ?</h3>
       <p data-i18n="pj-cta-sub">Simulez votre financement en 2 minutes, sans engagement.</p>
-      <button class="pj-cta-btn" onclick="safeNav('simulator')" data-i18n="btn-sim-financement">Simuler votre crédit &#x2192;</button>
+      <button class="pj-cta-btn" onclick="go('simulator')" data-i18n="btn-sim-financement">Simuler votre crédit &#x2192;</button>
     </div>
   </div>
 </div>
@@ -6410,7 +6399,7 @@ input[type=range]::-moz-range-thumb{
       <div class="pj-hero-label" data-i18n="trav-hero-label">Financement travaux</div>
       <h1 class="pj-hero-title" data-i18n="trav-hero-title">Réinventez votre intérieur</h1>
       <p class="pj-hero-sub" data-i18n="trav-hero-sub">Rénovation, extension, cuisine — transformez votre espace de vie.</p>
-      <button class="pj-hero-cta" onclick="safeNav('simulator')" data-i18n="btn-faire-sim">Faire une simulation &#x2192;</button>
+      <button class="pj-hero-cta" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire une simulation &#x2192;</button>
     </div>
   </div>
   <div class="pj-body">
@@ -6453,7 +6442,7 @@ input[type=range]::-moz-range-thumb{
     <div class="pj-cta-block">
       <h3 data-i18n="pj-cta-title">Prêt à concrétiser votre projet ?</h3>
       <p data-i18n="pj-cta-sub">Simulez votre financement en 2 minutes, sans engagement.</p>
-      <button class="pj-cta-btn" onclick="safeNav('simulator')" data-i18n="btn-sim-financement">Simuler votre crédit &#x2192;</button>
+      <button class="pj-cta-btn" onclick="go('simulator')" data-i18n="btn-sim-financement">Simuler votre crédit &#x2192;</button>
     </div>
   </div>
 </div>
@@ -6470,7 +6459,7 @@ input[type=range]::-moz-range-thumb{
       <div class="pj-hero-label" data-i18n="vie-hero-label">Projets personnels</div>
       <h1 class="pj-hero-title" data-i18n="vie-hero-title">Réalisez vos projets de vie</h1>
       <p class="pj-hero-sub" data-i18n="vie-hero-sub">Voyage, études, mariage, santé — nous finançons vos projets les plus importants.</p>
-      <button class="pj-hero-cta" onclick="safeNav('simulator')" data-i18n="btn-faire-sim">Faire une simulation &#x2192;</button>
+      <button class="pj-hero-cta" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire une simulation &#x2192;</button>
     </div>
   </div>
   <div class="pj-body">
@@ -6513,7 +6502,7 @@ input[type=range]::-moz-range-thumb{
     <div class="pj-cta-block">
       <h3 data-i18n="pj-cta-title">Prêt à concrétiser votre projet ?</h3>
       <p data-i18n="pj-cta-sub">Simulez votre financement en 2 minutes, sans engagement.</p>
-      <button class="pj-cta-btn" onclick="safeNav('simulator')" data-i18n="btn-sim-financement">Simuler votre crédit &#x2192;</button>
+      <button class="pj-cta-btn" onclick="go('simulator')" data-i18n="btn-sim-financement">Simuler votre crédit &#x2192;</button>
     </div>
   </div>
 </div>
@@ -6529,20 +6518,20 @@ input[type=range]::-moz-range-thumb{
   </div>
   <div class="content-section">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 0 16px">
-      <button class="sim-nav-card" onclick="safeNav('project-immo')" style="flex-direction:column;align-items:flex-start;gap:6px">
+      <button class="sim-nav-card" onclick="go('project-immo')" style="flex-direction:column;align-items:flex-start;gap:6px">
         <div style="font-weight:700;color:var(--ink);font-size:.95rem" data-i18n="ft-sol-immo">Crédit immobilier</div>
       </button>
-      <button class="sim-nav-card" onclick="safeNav('project-mobilite')" style="flex-direction:column;align-items:flex-start;gap:6px">
+      <button class="sim-nav-card" onclick="go('project-mobilite')" style="flex-direction:column;align-items:flex-start;gap:6px">
         <div style="font-weight:700;color:var(--ink);font-size:.95rem" data-i18n="ft-sol-mob">Crédit mobilité</div>
       </button>
-      <button class="sim-nav-card" onclick="safeNav('project-travaux-premium')" style="flex-direction:column;align-items:flex-start;gap:6px">
+      <button class="sim-nav-card" onclick="go('project-travaux-premium')" style="flex-direction:column;align-items:flex-start;gap:6px">
         <div style="font-weight:700;color:var(--ink);font-size:.95rem" data-i18n="ft-sol-trav">Crédit travaux</div>
       </button>
-      <button class="sim-nav-card" onclick="safeNav('project-vie')" style="flex-direction:column;align-items:flex-start;gap:6px">
+      <button class="sim-nav-card" onclick="go('project-vie')" style="flex-direction:column;align-items:flex-start;gap:6px">
         <div style="font-weight:700;color:var(--ink);font-size:.95rem" data-i18n="ft-sol-perso">Projets personnels</div>
       </button>
     </div>
-    <button class="btn-dark" onclick="safeNav('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
+    <button class="btn-dark" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
   </div>
 </div>
 
@@ -6573,8 +6562,8 @@ input[type=range]::-moz-range-thumb{
       <li><div class="proj-feat-check"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div><span data-i18n="pg-invest-f4">Taux fixe 3,5 % — sans frais cachés</span></li>
     </ul>
     <div class="proj-ctas">
-      <button class="btn-proj-sim" onclick="safeNav('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
-      <button class="btn-proj-contact" onclick="safeNav('contact')" data-i18n="btn-contacter">Nous contacter</button>
+      <button class="btn-proj-sim" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
+      <button class="btn-proj-contact" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter</button>
     </div>
   </div>
 </div>
@@ -6675,8 +6664,8 @@ input[type=range]::-moz-range-thumb{
       <div class="hlp-cta-title" data-i18n="hlp-how-cta-title">Prêt à commencer ?</div>
       <div class="hlp-cta-sub" data-i18n="hlp-how-cta-sub">Simulez votre financement en 5 minutes — gratuit et sans engagement.</div>
       <div class="hlp-cta-btns">
-        <button class="hlp-cta-btn-primary" onclick="safeNav('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
-        <button class="hlp-cta-btn-secondary" onclick="safeNav('contact')" data-i18n="btn-contacter">Nous contacter</button>
+        <button class="hlp-cta-btn-primary" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
+        <button class="hlp-cta-btn-secondary" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter</button>
       </div>
     </div>
 
@@ -6740,8 +6729,8 @@ input[type=range]::-moz-range-thumb{
       <div class="hlp-cta-title" data-i18n="hlp-track-cta-title">Une question sur votre dossier ?</div>
       <div class="hlp-cta-sub" data-i18n="hlp-track-cta-sub">Notre équipe est disponible en 9 langues, du lundi au vendredi.</div>
       <div class="hlp-cta-btns">
-        <button class="hlp-cta-btn-primary" onclick="safeNav('contact')" data-i18n="btn-contacter">Nous contacter</button>
-        <button class="hlp-cta-btn-secondary" onclick="safeNav('simulator')" data-i18n="btn-faire-sim">Nouvelle simulation</button>
+        <button class="hlp-cta-btn-primary" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter</button>
+        <button class="hlp-cta-btn-secondary" onclick="go('simulator')" data-i18n="btn-faire-sim">Nouvelle simulation</button>
       </div>
     </div>
   </div>
@@ -6772,7 +6761,7 @@ input[type=range]::-moz-range-thumb{
           <div class="hlp-contact-card-title" data-i18n="hlp-support-email-title">Email</div>
           <div class="hlp-contact-card-val">support@lendovia.eu</div>
           <div class="hlp-contact-card-sub" data-i18n="hlp-support-email-sub">Réponse sous 24 h ouvrées</div>
-          <button onclick="safeNav('contact')" style="margin-top:18px;background:var(--teal);color:#fff;border:none;border-radius:50px;padding:9px 22px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:var(--ff);transition:background .2s,transform .2s" onmouseover="this.style.background='var(--teal-d)';this.style.transform='translateY(-1px)'" onmouseout="this.style.background='var(--teal)';this.style.transform=''" data-i18n="btn-contacter">Nous contacter</button>
+          <button onclick="go('contact')" style="margin-top:18px;background:var(--teal);color:#fff;border:none;border-radius:50px;padding:9px 22px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:var(--ff);transition:background .2s,transform .2s" onmouseover="this.style.background='var(--teal-d)';this.style.transform='translateY(-1px)'" onmouseout="this.style.background='var(--teal)';this.style.transform=''" data-i18n="btn-contacter">Nous contacter</button>
         </div>
       </div>
     </div>
@@ -6825,8 +6814,8 @@ input[type=range]::-moz-range-thumb{
       <div class="hlp-cta-title" data-i18n="hlp-support-cta-title">Besoin d'aide ?</div>
       <div class="hlp-cta-sub" data-i18n="hlp-support-cta-sub">Notre équipe multilingue répond sous 24 h ouvrées.</div>
       <div class="hlp-cta-btns">
-        <button class="hlp-cta-btn-primary" onclick="safeNav('contact')" data-i18n="btn-contacter">Nous contacter</button>
-        <button class="hlp-cta-btn-secondary" onclick="safeNav('simulator')" data-i18n="btn-faire-sim">Faire une simulation</button>
+        <button class="hlp-cta-btn-primary" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter</button>
+        <button class="hlp-cta-btn-secondary" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire une simulation</button>
       </div>
     </div>
   </div>
@@ -6922,8 +6911,8 @@ input[type=range]::-moz-range-thumb{
       <div class="hlp-cta-title" data-i18n="hlp-guide-cta-title">Prêt à simuler votre financement ?</div>
       <div class="hlp-cta-sub" data-i18n="hlp-guide-cta-sub">Utilisez notre simulateur pour obtenir une estimation instantanée — gratuit et sans engagement.</div>
       <div class="hlp-cta-btns">
-        <button class="hlp-cta-btn-primary" onclick="safeNav('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
-        <button class="hlp-cta-btn-secondary" onclick="safeNav('contact')" data-i18n="btn-contacter">Contacter un conseiller</button>
+        <button class="hlp-cta-btn-primary" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
+        <button class="hlp-cta-btn-secondary" onclick="go('contact')" data-i18n="btn-contacter">Contacter un conseiller</button>
       </div>
     </div>
   </div>
@@ -7242,10 +7231,10 @@ input[type=range]::-moz-range-thumb{
       </button>
       <div class="footer-acc-panel">
         <ul>
-          <li><button class="footer-link" onclick="safeNav('home')" data-ft-page="home" data-i18n="footer-home">Accueil</button></li>
-          <li><button class="footer-link" onclick="safeNav('simulator')" data-ft-page="simulator" data-i18n="nav-sim">Simulateur</button></li>
-          <li><button class="footer-link" onclick="safeNav('about')" data-ft-page="about" data-i18n="footer-about">À propos</button></li>
-          <li><button class="footer-link" onclick="safeNav('contact')" data-ft-page="contact" data-i18n="footer-contact">Contact</button></li>
+          <li><button class="footer-link" onclick="go('home')" data-ft-page="home" data-i18n="footer-home">Accueil</button></li>
+          <li><button class="footer-link" onclick="go('simulator')" data-ft-page="simulator" data-i18n="nav-sim">Simulateur</button></li>
+          <li><button class="footer-link" onclick="go('about')" data-ft-page="about" data-i18n="footer-about">À propos</button></li>
+          <li><button class="footer-link" onclick="go('contact')" data-ft-page="contact" data-i18n="footer-contact">Contact</button></li>
         </ul>
       </div>
     </div>
@@ -7258,10 +7247,10 @@ input[type=range]::-moz-range-thumb{
       </button>
       <div class="footer-acc-panel">
         <ul>
-          <li><button class="footer-link" onclick="safeNav('project-immo')" data-ft-page="project-immo" data-i18n="ft-sol-immo">Crédit immobilier</button></li>
-          <li><button class="footer-link" onclick="safeNav('project-mobilite')" data-ft-page="project-mobilite" data-i18n="ft-sol-mob">Crédit mobilité</button></li>
-          <li><button class="footer-link" onclick="safeNav('project-travaux-premium')" data-ft-page="project-travaux-premium" data-i18n="ft-sol-trav">Crédit travaux</button></li>
-          <li><button class="footer-link" onclick="safeNav('project-vie')" data-ft-page="project-vie" data-i18n="ft-sol-perso">Projets personnels</button></li>
+          <li><button class="footer-link" onclick="go('project-immo')" data-ft-page="project-immo" data-i18n="ft-sol-immo">Crédit immobilier</button></li>
+          <li><button class="footer-link" onclick="go('project-mobilite')" data-ft-page="project-mobilite" data-i18n="ft-sol-mob">Crédit mobilité</button></li>
+          <li><button class="footer-link" onclick="go('project-travaux-premium')" data-ft-page="project-travaux-premium" data-i18n="ft-sol-trav">Crédit travaux</button></li>
+          <li><button class="footer-link" onclick="go('project-vie')" data-ft-page="project-vie" data-i18n="ft-sol-perso">Projets personnels</button></li>
         </ul>
       </div>
     </div>
@@ -7274,11 +7263,11 @@ input[type=range]::-moz-range-thumb{
       </button>
       <div class="footer-acc-panel">
         <ul>
-          <li><button class="footer-link" onclick="safeNav('faq')" data-ft-page="faq" data-i18n="nav-faq">FAQ</button></li>
-          <li><button class="footer-link" onclick="safeNav('how-it-works')" data-ft-page="how-it-works" data-i18n="ft-help-how">Comment ça fonctionne</button></li>
-          <li><button class="footer-link" onclick="safeNav('app-tracking')" data-ft-page="app-tracking" data-i18n="ft-help-suivi">Suivi de demande</button></li>
-          <li><button class="footer-link" onclick="safeNav('cust-support')" data-ft-page="cust-support" data-i18n="ft-help-assist">Assistance client</button></li>
-          <li><button class="footer-link" onclick="safeNav('fin-guide')" data-ft-page="fin-guide" data-i18n="ft-help-guide">Guide du financement</button></li>
+          <li><button class="footer-link" onclick="go('faq')" data-ft-page="faq" data-i18n="nav-faq">FAQ</button></li>
+          <li><button class="footer-link" onclick="go('how-it-works')" data-ft-page="how-it-works" data-i18n="ft-help-how">Comment ça fonctionne</button></li>
+          <li><button class="footer-link" onclick="go('app-tracking')" data-ft-page="app-tracking" data-i18n="ft-help-suivi">Suivi de demande</button></li>
+          <li><button class="footer-link" onclick="go('cust-support')" data-ft-page="cust-support" data-i18n="ft-help-assist">Assistance client</button></li>
+          <li><button class="footer-link" onclick="go('fin-guide')" data-ft-page="fin-guide" data-i18n="ft-help-guide">Guide du financement</button></li>
         </ul>
       </div>
     </div>
@@ -7291,13 +7280,13 @@ input[type=range]::-moz-range-thumb{
       </button>
       <div class="footer-acc-panel" style="max-height:400px">
         <ul style="align-items:center;text-align:center">
-          <li><button class="footer-link" onclick="safeNav('legal')" data-ft-page="legal" data-i18n="footer-legal-link">Mentions légales</button></li>
-          <li><button class="footer-link" onclick="safeNav('privacy')" data-ft-page="privacy" data-i18n="ft-legal-priv">Politique de confidentialité</button></li>
-          <li><button class="footer-link" onclick="safeNav('cookie-pol')" data-ft-page="cookie-pol" data-i18n="ft-legal-cookies">Politique cookies</button></li>
-          <li><button class="footer-link" onclick="safeNav('cgu')" data-ft-page="cgu" data-i18n="footer-cgu">CGU</button></li>
-          <li><button class="footer-link" onclick="safeNav('cookie-set')" data-ft-page="cookie-set" data-i18n="ft-legal-ck">Gestion des cookies</button></li>
-          <li><button class="footer-link" onclick="safeNav('data-prot')" data-ft-page="data-prot" data-i18n="ft-legal-data">Protection des données</button></li>
-          <li><button class="footer-link" onclick="safeNav('complaints')" data-ft-page="complaints" data-i18n="ft-legal-rec">Réclamations</button></li>
+          <li><button class="footer-link" onclick="go('legal')" data-ft-page="legal" data-i18n="footer-legal-link">Mentions légales</button></li>
+          <li><button class="footer-link" onclick="go('privacy')" data-ft-page="privacy" data-i18n="ft-legal-priv">Politique de confidentialité</button></li>
+          <li><button class="footer-link" onclick="go('cookie-pol')" data-ft-page="cookie-pol" data-i18n="ft-legal-cookies">Politique cookies</button></li>
+          <li><button class="footer-link" onclick="go('cgu')" data-ft-page="cgu" data-i18n="footer-cgu">CGU</button></li>
+          <li><button class="footer-link" onclick="go('cookie-set')" data-ft-page="cookie-set" data-i18n="ft-legal-ck">Gestion des cookies</button></li>
+          <li><button class="footer-link" onclick="go('data-prot')" data-ft-page="data-prot" data-i18n="ft-legal-data">Protection des données</button></li>
+          <li><button class="footer-link" onclick="go('complaints')" data-ft-page="complaints" data-i18n="ft-legal-rec">Réclamations</button></li>
         </ul>
       </div>
     </div>
@@ -7425,31 +7414,6 @@ function getActivePage(){
 }
 
 var prevPage='home';
-/* ── Connectivity check before navigation ── */
-var _offlineTimer=null;
-function showOfflineToast(){
-  var t=document.getElementById('offlineToast');
-  if(!t)return;
-  t.classList.add('show');
-  clearTimeout(_offlineTimer);
-  _offlineTimer=setTimeout(function(){t.classList.remove('show');},3500);
-}
-async function pingOK(){
-  try{
-    var ctrl=new AbortController();
-    var tid=setTimeout(function(){ctrl.abort();},3000);
-    await fetch('https://www.gstatic.com/generate_204',{
-      method:'HEAD',mode:'no-cors',cache:'no-store',signal:ctrl.signal
-    });
-    clearTimeout(tid);
-    return true;
-  }catch(e){return false;}
-}
-async function safeNav(id,push){
-  var ok=await pingOK();
-  if(!ok){showOfflineToast();return;}
-  go(id,push);
-}
 function go(id,push){
   if(push===undefined)push=true;
   var cur=getActivePage();
@@ -10353,9 +10317,5 @@ ckInit();
   </div>
 </div>
 
-<div id="offlineToast">
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="1" y1="1" x2="23" y2="23"/><path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"/><path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"/><path d="M10.71 5.05A16 16 0 0 1 22.56 9"/><path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
-  <span>Connexion internet requise</span>
-</div>
 </body>
 </html>
