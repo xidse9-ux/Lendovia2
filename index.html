@@ -595,34 +595,34 @@ footer::after{
   margin-bottom:18px;font-style:italic
 }
 .footer-socials{display:flex;gap:8px;margin-top:0}
-.footer-cert-badges{display:flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
-.footer-badge-iso{
-  display:flex;align-items:center;gap:6px;
-  background:#1c2b3a;border-radius:8px;padding:6px 10px;
-  flex-shrink:0;border:1px solid rgba(255,255,255,.12)
-}
-.footer-badge-iso-text{display:flex;flex-direction:column;line-height:1.2}
-.footer-badge-iso-top{font-size:.5rem;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.footer-badge-iso-num{font-size:.82rem;font-weight:900;color:#fff;letter-spacing:.04em;white-space:nowrap}
-.footer-badge-iso-sub{font-size:.48rem;font-weight:600;color:#4DD9C0;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.footer-cert-badges{display:flex;align-items:stretch;gap:6px;margin-top:18px;flex-wrap:nowrap}
 .footer-badge-orias{
-  display:flex;align-items:center;gap:6px;
-  background:#fff;border-radius:8px;padding:6px 9px;
-  text-decoration:none;cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;gap:5px;
+  background:#fff;border-radius:7px;padding:5px 7px;
+  text-decoration:none;cursor:pointer;flex:1 1 0;min-width:0;
   transition:box-shadow .2s
 }
 .footer-badge-orias:hover{box-shadow:0 4px 14px rgba(0,0,0,.22)}
-.footer-badge-orias-text{display:flex;flex-direction:column;line-height:1.2}
-.footer-badge-orias-label{font-size:.5rem;font-weight:700;letter-spacing:.03em;color:#555;text-transform:uppercase;white-space:nowrap}
-.footer-badge-orias-num{font-size:.76rem;font-weight:800;color:#1a1a2e;letter-spacing:.02em;white-space:nowrap}
+.footer-badge-orias-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.footer-badge-orias-label{font-size:.46rem;font-weight:700;letter-spacing:.02em;color:#555;text-transform:uppercase;white-space:nowrap}
+.footer-badge-orias-num{font-size:.72rem;font-weight:800;color:#1a1a2e;letter-spacing:.01em;white-space:nowrap}
 .footer-badge-rgpd{
-  display:flex;align-items:center;gap:6px;
-  background:#0d1b7a;border-radius:8px;padding:6px 10px;
-  flex-shrink:0;border:1px solid rgba(255,255,255,.12)
+  display:flex;align-items:center;gap:5px;
+  background:#0d1b7a;border-radius:7px;padding:5px 7px;
+  flex:1 1 0;min-width:0;border:1px solid rgba(255,255,255,.12)
 }
-.footer-badge-rgpd-text{display:flex;flex-direction:column;line-height:1.2}
-.footer-badge-rgpd-top{font-size:.55rem;font-weight:600;color:rgba(255,255,255,.85);letter-spacing:.02em;white-space:nowrap}
-.footer-badge-rgpd-bottom{font-size:.78rem;font-weight:900;color:#FFD700;letter-spacing:.06em;white-space:nowrap}
+.footer-badge-rgpd-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.footer-badge-rgpd-top{font-size:.46rem;font-weight:600;color:rgba(255,255,255,.85);letter-spacing:.02em;white-space:nowrap}
+.footer-badge-rgpd-bottom{font-size:.72rem;font-weight:900;color:#FFD700;letter-spacing:.04em;white-space:nowrap}
+.footer-badge-iso{
+  display:flex;align-items:center;gap:5px;
+  background:#1c2b3a;border-radius:7px;padding:5px 7px;
+  flex:1 1 0;min-width:0;border:1px solid rgba(255,255,255,.12)
+}
+.footer-badge-iso-text{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.footer-badge-iso-top{font-size:.46rem;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.footer-badge-iso-num{font-size:.72rem;font-weight:900;color:#fff;letter-spacing:.02em;white-space:nowrap}
+.footer-badge-iso-sub{font-size:.44rem;font-weight:600;color:#4DD9C0;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
 .footer-social-btn{
   width:34px;height:34px;border-radius:9px;
   background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);
@@ -7113,7 +7113,7 @@ input[type=range]::-moz-range-thumb{
       <div class="footer-cert-badges">
         <!-- Orias badge -->
         <a href="https://www.orias.fr/welcome" target="_blank" rel="noopener noreferrer" class="footer-badge-orias" title="Vérifier notre immatriculation Orias">
-          <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
+          <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
             <rect width="5" height="30" x="2"  y="5" rx="2" fill="#E63946"/>
             <rect width="5" height="26" x="9"  y="7" rx="2" fill="#F4A261"/>
             <rect width="5" height="22" x="16" y="9" rx="2" fill="#2A9D8F"/>
@@ -7191,7 +7191,7 @@ input[type=range]::-moz-range-thumb{
       </div>
       <div class="footer-cert-badges">
         <a href="https://www.orias.fr/welcome" target="_blank" rel="noopener noreferrer" class="footer-badge-orias" title="Vérifier notre immatriculation Orias">
-          <svg width="30" height="30" viewBox="0 0 40 40" fill="none">
+          <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
             <rect width="5" height="30" x="2"  y="5" rx="2" fill="#E63946"/>
             <rect width="5" height="26" x="9"  y="7" rx="2" fill="#F4A261"/>
             <rect width="5" height="22" x="16" y="9" rx="2" fill="#2A9D8F"/>
