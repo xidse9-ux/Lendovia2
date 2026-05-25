@@ -10318,6 +10318,29 @@ ckInit();
   document.addEventListener('dragstart', function(e){
     if(e.target && e.target.tagName==='IMG') e.preventDefault();
   });
+
+  // ── BLOCAGE TOTAL DU ZOOM ──
+  // iOS Safari : gesturestart / gesturechange
+  document.addEventListener('gesturestart',  function(e){e.preventDefault();}, {passive:false});
+  document.addEventListener('gesturechange', function(e){e.preventDefault();}, {passive:false});
+  document.addEventListener('gestureend',    function(e){e.preventDefault();}, {passive:false});
+  // Multi-touch (pinch) : touchstart & touchmove à 2 doigts
+  document.addEventListener('touchstart', function(e){
+    if(e.touches.length>1) e.preventDefault();
+  }, {passive:false});
+  document.addEventListener('touchmove', function(e){
+    if(e.touches.length>1) e.preventDefault();
+  }, {passive:false});
+  // Ctrl+scroll (desktop)
+  document.addEventListener('wheel', function(e){
+    if(e.ctrlKey) e.preventDefault();
+  }, {passive:false});
+  // Ctrl +/- clavier (desktop)
+  document.addEventListener('keydown', function(e){
+    if((e.ctrlKey||e.metaKey)&&(e.key==='+'||e.key==='-'||e.key==='='||e.key==='0')){
+      e.preventDefault();
+    }
+  });
 })();
 </script>
 
