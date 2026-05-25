@@ -805,6 +805,19 @@ footer::after{
 .ctm-field-wrap:has(.sim-input--err) .ctm-ibox{
   border-color:#e53935;box-shadow:0 0 0 2px rgba(229,57,53,.1)
 }
+/* Select inside ctm-ibox */
+.ctm-ibox-select{padding-right:0;position:relative}
+.ctm-select{
+  appearance:none;-webkit-appearance:none;
+  background:transparent;border:none;outline:none;
+  padding:13px 14px;font-size:.95rem;color:#1a1a1a;
+  font-family:var(--ff);flex:1;cursor:pointer;
+  width:100%;height:auto;min-width:0
+}
+.ctm-select-arrow-unit{
+  color:#777;pointer-events:none;display:flex;align-items:center;
+  padding-right:14px;padding-left:4px
+}
 
 /* Continue button */
 .ctm-continue{
@@ -2975,18 +2988,43 @@ input[type=range]::-moz-range-thumb{
   <div class="sim-body">
     <div class="sim-panel" id="simPanel">
 
-      <!-- STEP 1 : Cetelem-style – Montant & Durée -->
+      <!-- STEP 1 : 3 cadres – Projet · Montant · Durée -->
       <div id="simStep1">
-        <h2 class="ctm-page-title" data-i18n="ctm-amt-title">De quel montant avez-vous besoin ?</h2>
-        <p class="ctm-page-sub" data-i18n="ctm-amt-sub">Indiquez votre montant à partir de 1 000 €</p>
+        <h2 class="ctm-page-title" data-i18n="sim-page-title">Simulateur de prêt</h2>
+        <p class="ctm-page-sub" data-i18n="sim-page-sub">Estimez vos mensualités en quelques secondes.</p>
         <div class="ctm-field-row">
+          <!-- Cadre 1 : Projet -->
+          <div class="ctm-field-wrap sim-field-group">
+            <label class="ctm-label" for="simType" data-i18n="lbl-votre-projet">Votre projet</label>
+            <div class="ctm-ibox ctm-ibox-select">
+              <select class="sim-input ctm-select" id="simType">
+                <option value="" data-i18n="lbl-select-projet">Sélectionner un projet</option>
+                <option value="proj-famille" data-i18n="proj-famille">Famille &amp; loisirs</option>
+                <option value="proj-mobilite" data-i18n="proj-mobilite">Mobilité</option>
+                <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
+                <option value="proj-immobilier" data-i18n="proj-immobilier">Immobilier</option>
+                <option value="proj-voyage" data-i18n="proj-voyage">Voyage</option>
+                <option value="proj-sante" data-i18n="proj-sante">Santé</option>
+                <option value="proj-etudes" data-i18n="proj-etudes">Études</option>
+                <option value="proj-perso" data-i18n="proj-perso">Projet personnel</option>
+                <option value="proj-pro" data-i18n="proj-pro">Professionnel</option>
+                <option value="proj-eco" data-i18n="proj-eco">Transition écologique</option>
+                <option value="proj-regroupement" data-i18n="proj-regroupement">Regroupement de crédits</option>
+              </select>
+              <span class="ctm-ibox-unit ctm-select-arrow-unit">
+                <svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg>
+              </span>
+            </div>
+          </div>
+          <!-- Cadre 2 : Montant -->
           <div class="ctm-field-wrap sim-field-group">
             <label class="ctm-label" for="simFormAmt" data-i18n="lbl-montant-souhaite">Montant souhaité</label>
             <div class="ctm-ibox">
-              <input class="sim-input" type="number" id="simFormAmt" placeholder="Votre montant en €" min="1000" max="200000" autocomplete="off">
+              <input class="sim-input" type="number" id="simFormAmt" placeholder="Ex : 10 000" min="1000" max="200000" autocomplete="off">
               <span class="ctm-ibox-unit">€</span>
             </div>
           </div>
+          <!-- Cadre 3 : Durée -->
           <div class="ctm-field-wrap sim-field-group">
             <label class="ctm-label" for="simFormDur" data-i18n="lbl-duree-remboursement">Durée de remboursement</label>
             <div class="ctm-ibox">
@@ -2995,56 +3033,11 @@ input[type=range]::-moz-range-thumb{
             </div>
           </div>
         </div>
-        <button class="ctm-continue" onclick="ctmContinue()" data-i18n="ctm-continuer">Poursuivre ma demande de crédit</button>
+        <button class="ctm-continue" onclick="simFormSubmit()" data-i18n="btn-simuler">Simuler →</button>
       </div>
 
-      <!-- STEP 2 : Cetelem-style – Choix du projet -->
-      <div id="simStep2" style="display:none">
-        <button class="ctm-back" onclick="simGoStep(1)">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-          <span data-i18n="ctm-back-montant">&#8592; Étape précédente : Montant</span>
-        </button>
-        <h2 class="ctm-page-title" data-i18n="ctm-proj-title">Quel est votre projet ?</h2>
-        <p class="ctm-page-sub" data-i18n="ctm-proj-sub">Indiquez ce que vous voulez financer</p>
-        <!-- Hidden select kept for JS compatibility (simFormSubmit reads #simType) -->
-        <select id="simType" style="display:none" aria-hidden="true">
-          <option value=""></option>
-          <option value="proj-famille" data-i18n="proj-famille">Famille &amp; loisirs</option>
-          <option value="proj-mobilite" data-i18n="proj-mobilite">Mobilité</option>
-          <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
-          <option value="proj-immobilier" data-i18n="proj-immobilier">Immobilier</option>
-          <option value="proj-voyage" data-i18n="proj-voyage">Voyage</option>
-          <option value="proj-sante" data-i18n="proj-sante">Santé</option>
-          <option value="proj-etudes" data-i18n="proj-etudes">Études</option>
-          <option value="proj-perso" data-i18n="proj-perso">Projet personnel</option>
-          <option value="proj-pro" data-i18n="proj-pro">Professionnel</option>
-          <option value="proj-eco" data-i18n="proj-eco">Transition écologique</option>
-          <option value="proj-regroupement" data-i18n="proj-regroupement">Regroupement de crédits</option>
-        </select>
-        <!-- Project cards -->
-        <div class="ctm-proj-grid">
-          <button class="ctm-proj-btn" onclick="ctmSelectProj('proj-mobilite')">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-            <span data-i18n="ctm-card-mobilite">Véhicule</span>
-          </button>
-          <button class="ctm-proj-btn" onclick="ctmSelectProj('proj-travaux')">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            <span data-i18n="ctm-card-travaux">Travaux &amp; Déco</span>
-          </button>
-          <button class="ctm-proj-btn" onclick="ctmSelectProj('proj-famille')">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            <span data-i18n="ctm-card-famille">Famille &amp; loisirs</span>
-          </button>
-          <button class="ctm-proj-btn" onclick="ctmSelectProj('proj-perso')">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            <span data-i18n="ctm-card-perso">Autres projets</span>
-          </button>
-        </div>
-        <button class="ctm-proj-wide" onclick="ctmSelectProj('proj-regroupement')">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-          <span data-i18n="ctm-card-regroupement">Rachat de crédits</span>
-        </button>
-      </div>
+      <!-- STEP 2 : vide (navigation interne simGoStep) -->
+      <div id="simStep2" style="display:none"></div>
     </div>
     <!-- Nav cards: right column (desktop only) -->
     <div class="sim-nav-cards">
@@ -9490,7 +9483,7 @@ sk:{
 /* Cetelem-style simulator keys */
 (function(){var ctmKeys={
 fr:{
-'ctm-step-1':'Montant','ctm-step-2':'Projet','ctm-step-3':'Coordonnées','ctm-step-4':'Résultats',
+'ctm-step-1':'Simulation','ctm-step-2':'Résultats','ctm-step-3':'Coordonnées','ctm-step-4':'Validation',
 'ctm-amt-title':'De quel montant avez-vous besoin ?',
 'ctm-amt-sub':'Indiquez votre montant à partir de 1 000 €',
 'ctm-continuer':'Poursuivre ma demande de crédit',
@@ -9502,7 +9495,7 @@ fr:{
 'ctm-card-regroupement':'Rachat de crédits'
 },
 en:{
-'ctm-step-1':'Amount','ctm-step-2':'Project','ctm-step-3':'Details','ctm-step-4':'Results',
+'ctm-step-1':'Simulation','ctm-step-2':'Results','ctm-step-3':'Details','ctm-step-4':'Validation',
 'ctm-amt-title':'How much do you need?',
 'ctm-amt-sub':'Indicate your amount from £1,000',
 'ctm-continuer':'Continue my credit application',
