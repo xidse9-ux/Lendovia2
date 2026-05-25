@@ -167,8 +167,7 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
 /* ─── PAGE ROUTER ─── */
 .page{display:none}
 .page.active{display:block}
-.page.active{animation:pgFadeIn .28s ease}
-@keyframes pgFadeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.page.active{animation:none}
 
 /* ─── LEGAL BANNER ─── */
 .legal-banner{
@@ -7421,7 +7420,7 @@ function go(id,push){
   if(cur!==id)prevPage=cur;
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
   var el=document.getElementById(PAGES[id]);
-  if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+  if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'instant'});}
   if(id==='simulator'){doSim();simGoStep(1);}
   if(id==='apply')wFromSimulator=false;
   if(id!=='simulator'){var s=document.getElementById('sim3StickyCta');if(s)s.style.display='none';}
