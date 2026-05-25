@@ -153,7 +153,8 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;overflow-x:clip;width:100%}
-body{font-family:var(--ff);font-size:16px;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:clip;width:100%;line-height:1.6}
+body{font-family:var(--ff);font-size:16px;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:clip;width:100%;line-height:1.6;-webkit-user-select:none;-moz-user-select:none;user-select:none}
+input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-select:text;user-select:text}
 h1,h2,h3,h4,h5,h6{font-family:var(--ffs);font-weight:800;line-height:1.2;letter-spacing:-.01em}
 p{line-height:1.65}
 a{text-decoration:none;color:inherit}
@@ -10034,19 +10035,45 @@ function ckCloseOverlay(e){
 }
 ckInit();
 
-/* ── PROTECTION IMAGES : bloquer clic droit + drag ── */
+/* ── PROTECTION CONTENU : bloquer copier/coller, clic droit, drag ── */
 (function(){
+  // Vérifie si le focus est dans un champ saisissable (laisser copier/coller dans les formulaires)
+  function isInput(el){
+    if(!el) return false;
+    var tag=el.tagName;
+    return tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||el.isContentEditable;
+  }
+
+  // Bloquer copier et couper (sauf dans les champs)
+  document.addEventListener('copy', function(e){
+    if(!isInput(document.activeElement)) e.preventDefault();
+  });
+  document.addEventListener('cut', function(e){
+    if(!isInput(document.activeElement)) e.preventDefault();
+  });
+
+  // Bloquer la sélection de texte par souris (sauf dans les champs)
+  document.addEventListener('selectstart', function(e){
+    if(!isInput(e.target)) e.preventDefault();
+  });
+
+  // Bloquer raccourcis clavier : Ctrl/Cmd + C, X, A, S, U, P
+  document.addEventListener('keydown', function(e){
+    if(e.ctrlKey||e.metaKey){
+      var k=e.key.toLowerCase();
+      if(k==='c'||k==='x'||k==='a'||k==='s'||k==='u'||k==='p'){
+        if(!isInput(document.activeElement)) e.preventDefault();
+      }
+    }
+  });
+
   // Bloquer clic droit sur les images
   document.addEventListener('contextmenu', function(e){
-    if(e.target && e.target.tagName === 'IMG') e.preventDefault();
+    if(e.target && e.target.tagName==='IMG') e.preventDefault();
   });
   // Bloquer le glisser-déposer des images
   document.addEventListener('dragstart', function(e){
-    if(e.target && e.target.tagName === 'IMG') e.preventDefault();
-  });
-  // Bloquer la touche clavier qui ouvrirait l'image seule (certains navigateurs)
-  document.addEventListener('keydown', function(e){
-    if((e.ctrlKey||e.metaKey) && e.key==='s') e.preventDefault();
+    if(e.target && e.target.tagName==='IMG') e.preventDefault();
   });
 })();
 </script>
