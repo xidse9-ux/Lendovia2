@@ -159,7 +159,7 @@ p{line-height:1.65}
 a{text-decoration:none;color:inherit}
 button{font-family:var(--ff);cursor:pointer;border:none;background:none}
 ul{list-style:none}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
 
@@ -10033,6 +10033,22 @@ function ckCloseOverlay(e){
   var overlay=document.getElementById('ckOverlay');if(overlay)overlay.style.display='none';
 }
 ckInit();
+
+/* ── PROTECTION IMAGES : bloquer clic droit + drag ── */
+(function(){
+  // Bloquer clic droit sur les images
+  document.addEventListener('contextmenu', function(e){
+    if(e.target && e.target.tagName === 'IMG') e.preventDefault();
+  });
+  // Bloquer le glisser-déposer des images
+  document.addEventListener('dragstart', function(e){
+    if(e.target && e.target.tagName === 'IMG') e.preventDefault();
+  });
+  // Bloquer la touche clavier qui ouvrirait l'image seule (certains navigateurs)
+  document.addEventListener('keydown', function(e){
+    if((e.ctrlKey||e.metaKey) && e.key==='s') e.preventDefault();
+  });
+})();
 </script>
 
 <!-- ── COOKIE CONSENT ── -->
