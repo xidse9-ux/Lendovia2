@@ -296,42 +296,6 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
 .drawer-link.drw-active{color:var(--teal);font-weight:700}
 .drw-link-arrow{color:rgba(0,0,0,.3);flex-shrink:0;transition:transform .12s}
 .drawer-link:hover .drw-link-arrow,.drawer-link:active .drw-link-arrow{transform:translateX(2px)}
-/* Accent teal link (style "Devenir partenaire") */
-.drawer-link.drw-accent{color:var(--teal);border-bottom:none;padding-bottom:4px}
-.drawer-link.drw-accent:hover{background:rgba(11,90,78,.04)}
-/* Separator */
-.drw-separator{height:1px;background:rgba(0,0,0,.1);margin:10px 20px}
-/* Utility links avec icône ronde */
-.drw-util-link{
-  min-height:54px;padding:0 20px;
-  display:flex;align-items:center;gap:14px;
-  text-decoration:none;color:#2d3a4a;
-  font-size:.9rem;font-weight:600;
-  transition:color .1s,background .1s;
-  -webkit-tap-highlight-color:transparent
-}
-.drw-util-link:hover{color:var(--teal);background:rgba(11,90,78,.03)}
-.drw-util-link:active{background:rgba(11,90,78,.07)}
-.drw-util-link:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
-.drw-util-icon{
-  width:38px;height:38px;border-radius:50%;flex-shrink:0;
-  background:rgba(0,0,0,.06);
-  display:flex;align-items:center;justify-content:center;
-  color:#4a5568;transition:background .1s,color .1s
-}
-.drw-util-link:hover .drw-util-icon{background:rgba(11,90,78,.1);color:var(--teal)}
-/* Footer petits liens */
-.drw-footer-links{
-  padding:8px 20px 6px;display:flex;flex-wrap:wrap;
-  border-top:1px solid rgba(0,0,0,.07);margin-top:4px
-}
-.drw-footer-link{
-  font-size:.69rem;color:#8fa0b2;text-decoration:none;
-  transition:color .12s;padding:6px 12px 6px 0;
-  min-height:36px;display:inline-flex;align-items:center
-}
-.drw-footer-link:hover{color:var(--teal)}
-.drw-footer-link:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
 /* CTA fixe en bas */
 .drawer-cta-wrap{
   padding:10px 16px;background:#fff;flex-shrink:0;
@@ -2951,24 +2915,7 @@ input[type=range]::-moz-range-thumb{
     <a class="drawer-link" href="#fr/avis" data-ft-page="avis" data-i18n="nav-avis">Avis clients<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
     <a class="drawer-link" href="#fr/faq" data-ft-page="faq" data-i18n="nav-faq">FAQ<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
     <a class="drawer-link" href="#fr/contact" data-ft-page="contact" data-i18n="nav-contact2">Contact<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
-    <!-- Lien accent teal sans chevron — style "Devenir partenaire" -->
-    <a class="drawer-link drw-accent" href="#fr/simulateur" data-ft-page="simulator" data-i18n="nav-sim">Simulateur</a>
-    <!-- Séparateur -->
-    <div class="drw-separator"></div>
-    <!-- Liens utilitaires avec icône ronde -->
-    <a class="drw-util-link" href="#fr/a-propos" data-ft-page="about" data-i18n="nav-apropos">
-      <div class="drw-util-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
-      À propos
-    </a>
-    <a class="drw-util-link" href="#fr/mentions-legales" data-ft-page="legal" data-i18n="footer-legal-link">
-      <div class="drw-util-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-      Mentions légales
-    </a>
-    <!-- Petits liens footer -->
-    <div class="drw-footer-links">
-      <a class="drw-footer-link" href="#fr/cgu" data-ft-page="cgu" data-i18n="footer-cgu">CGU</a>
-      <a class="drw-footer-link" href="#fr/confidentialite" data-ft-page="privacy" data-i18n="footer-privacy">Confidentialité</a>
-    </div>
+    <a class="drawer-link" href="#fr/simulateur" data-ft-page="simulator" data-i18n="nav-sim">Simulateur<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
   </div>
   <!-- CTA sticky -->
   <div class="drawer-cta-wrap">
