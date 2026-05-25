@@ -2376,7 +2376,17 @@ input[type=range]::-moz-range-thumb{
 .avis-page-sub{
   font-size:.95rem;color:var(--slate);margin:0;line-height:1.5
 }
+/* ── Layout 2 colonnes desktop ── */
+.avis-body-layout{display:block}
 .avis-score-card{background:#fff;border-bottom:1px solid var(--border);padding:18px 16px}
+@media(min-width:768px){
+  #p-avis{max-width:1140px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+  .avis-page-hero{border-radius:10px 10px 0 0;border-left:1px solid var(--border);border-right:1px solid var(--border);border-top:1px solid var(--border);border-bottom:none;margin-top:24px}
+  .avis-write-wrap{border-left:1px solid var(--border);border-right:1px solid var(--border);padding:0 16px 16px;border-bottom:none}
+  .avis-body-layout{display:flex;align-items:flex-start;gap:20px;border-left:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0 0 10px 10px;padding-bottom:32px}
+  .avis-score-card{position:sticky;top:68px;width:280px;flex-shrink:0;border-bottom:none;border-right:1px solid var(--border);padding:20px 16px;align-self:flex-start;min-width:280px;background:#fafbfc}
+  .avis-list{flex:1;min-width:0;max-width:none;margin:0;padding:0 0 32px}
+}
 .avis-score-row{display:flex;gap:18px;align-items:flex-start}
 .avis-score-left{text-align:center;min-width:76px}
 .avis-score-num{font-size:2.5rem;font-weight:800;color:#191919;line-height:1}
@@ -3781,6 +3791,9 @@ input[type=range]::-moz-range-thumb{
       Écrire un avis
     </button>
   </div>
+
+  <!-- Layout 2 colonnes desktop : score card sticky gauche + liste droite -->
+  <div class="avis-body-layout">
 
   <!-- Score + distribution -->
   <div class="avis-score-card">
@@ -5709,6 +5722,8 @@ input[type=range]::-moz-range-thumb{
     </div>
 
   </div>
+
+  </div><!-- /avis-body-layout -->
 
   <!-- Write review modal -->
   <div id="write-review-modal" onclick="if(event.target===this)closeWriteReview()">
