@@ -595,7 +595,16 @@ footer::after{
   margin-bottom:18px;font-style:italic
 }
 .footer-socials{display:flex;gap:8px;margin-top:0}
-.footer-cert-badges{display:flex;align-items:center;gap:10px;margin-top:18px;flex-wrap:nowrap}
+.footer-cert-badges{display:flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
+.footer-badge-iso{
+  display:flex;align-items:center;gap:6px;
+  background:#1c2b3a;border-radius:8px;padding:6px 10px;
+  flex-shrink:0;border:1px solid rgba(255,255,255,.12)
+}
+.footer-badge-iso-text{display:flex;flex-direction:column;line-height:1.2}
+.footer-badge-iso-top{font-size:.5rem;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.footer-badge-iso-num{font-size:.82rem;font-weight:900;color:#fff;letter-spacing:.04em;white-space:nowrap}
+.footer-badge-iso-sub{font-size:.48rem;font-weight:600;color:#4DD9C0;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .footer-badge-orias{
   display:flex;align-items:center;gap:6px;
   background:#fff;border-radius:8px;padding:6px 9px;
@@ -7146,6 +7155,20 @@ input[type=range]::-moz-range-thumb{
             <span class="footer-badge-rgpd-bottom">RGPD</span>
           </div>
         </div>
+        <!-- ISO 27001 badge -->
+        <div class="footer-badge-iso">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <!-- Shield -->
+            <path d="M13 2L4 6v6c0 5.1 3.8 9.9 9 11 5.2-1.1 9-5.9 9-11V6L13 2z" fill="#243b55" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+            <!-- Checkmark -->
+            <polyline points="8.5,13 11.5,16 17.5,10" stroke="#4DD9C0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="footer-badge-iso-text">
+            <span class="footer-badge-iso-top">ISO</span>
+            <span class="footer-badge-iso-num">27001</span>
+            <span class="footer-badge-iso-sub">Certifié</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -7204,6 +7227,20 @@ input[type=range]::-moz-range-thumb{
           <div class="footer-badge-rgpd-text">
             <span class="footer-badge-rgpd-top">Conforme</span>
             <span class="footer-badge-rgpd-bottom">RGPD</span>
+          </div>
+        </div>
+        <!-- ISO 27001 badge -->
+        <div class="footer-badge-iso">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <!-- Shield -->
+            <path d="M13 2L4 6v6c0 5.1 3.8 9.9 9 11 5.2-1.1 9-5.9 9-11V6L13 2z" fill="#243b55" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+            <!-- Checkmark -->
+            <polyline points="8.5,13 11.5,16 17.5,10" stroke="#4DD9C0" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="footer-badge-iso-text">
+            <span class="footer-badge-iso-top">ISO</span>
+            <span class="footer-badge-iso-num">27001</span>
+            <span class="footer-badge-iso-sub">Certifié</span>
           </div>
         </div>
       </div>
