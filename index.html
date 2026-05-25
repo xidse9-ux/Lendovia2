@@ -7410,11 +7410,8 @@ function getActivePage(){
   return'home';
 }
 
-var prevPage='home';
 function go(id,push){
   if(push===undefined)push=true;
-  var cur=getActivePage();
-  if(cur!==id)prevPage=cur;
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
   var el=document.getElementById(PAGES[id]);
   if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'instant'});}
@@ -7423,7 +7420,14 @@ function go(id,push){
   if(id!=='simulator'){var s=document.getElementById('sim3StickyCta');if(s)s.style.display='none';}
   if(push)history.pushState({page:id,lang:currentLang},'',buildURL(currentLang,id));
 }
-function goBack(){go(prevPage||'home');}
+window.addEventListener('popstate',function(e){
+  var id=(e.state&&e.state.page)?e.state.page:'home';
+  go(id,false);
+});
+function goBack(){
+  if(history.length>1){history.back();}
+  else{go('home');}
+}
 function toggleFooterAcc(btn){
   var panel=btn.nextElementSibling;
   var isOpen=btn.classList.contains('open');
