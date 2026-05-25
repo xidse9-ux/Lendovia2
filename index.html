@@ -255,65 +255,100 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
   input,select,textarea{font-size:16px !important}
 }
 
-/* ── MOBILE DRAWER ── */
+/* ── MOBILE DRAWER – premium fintech ── */
 .mobile-drawer{
-  display:none;position:fixed;inset:0;background:#fff;z-index:800;
+  display:none;position:fixed;inset:0;background:#f4f5f7;z-index:800;
   flex-direction:column;overflow:hidden;
-  transform:translateY(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1)
+  transform:translateY(-100%);transition:transform .36s cubic-bezier(.22,1,.36,1);
+  will-change:transform
 }
 .mobile-drawer.open{transform:translateY(0)}
+/* Header bar */
 .drw-header{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 20px;border-bottom:1px solid rgba(0,0,0,.06);flex-shrink:0;min-height:52px
+  display:flex;align-items:center;
+  padding:0 20px;border-bottom:1px solid rgba(0,0,0,.07);
+  flex-shrink:0;height:44px;background:#fff
 }
-.drw-header-title{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a9ab0}
+.drw-header-title{
+  font-size:.56rem;font-weight:700;letter-spacing:.17em;
+  text-transform:uppercase;color:#a4b5c6;flex:1
+}
+/* keep .drawer-close-btn for nav hamburger compat */
 .drawer-close-btn{
-  width:34px;height:34px;border-radius:8px;background:rgba(0,0,0,.05);
+  width:36px;height:36px;border-radius:10px;background:rgba(0,0,0,.05);
   border:none;display:flex;align-items:center;justify-content:center;
-  color:var(--ink);cursor:pointer;transition:background .15s;flex-shrink:0
+  color:#1a2b3c;cursor:pointer;transition:background .15s;flex-shrink:0
 }
-.drawer-close-btn:hover{background:rgba(0,0,0,.10)}
-.drw-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.drawer-close-btn:hover{background:rgba(0,0,0,.09)}
+.drawer-close-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+/* Scroll area */
+.drw-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 0 0}
+/* Main nav links */
 .drawer-link{
-  padding:13px 20px;font-size:.9rem;font-weight:500;color:var(--ink);
-  border-bottom:1px solid rgba(0,0,0,.05);display:flex;align-items:center;
-  justify-content:space-between;text-decoration:none;transition:background .15s,color .15s;
+  min-height:52px;padding:0 18px 0 20px;
+  font-size:.875rem;font-weight:600;color:#1a2b3c;
+  border-bottom:1px solid rgba(0,0,0,.05);
+  display:flex;align-items:center;justify-content:space-between;
+  text-decoration:none;background:#fff;
+  transition:background .12s,color .12s;
   -webkit-tap-highlight-color:transparent
 }
 .drawer-link:hover{color:var(--teal);background:rgba(11,90,78,.04)}
-.drawer-link.drw-active{color:var(--teal);font-weight:600;background:rgba(11,90,78,.05);border-left:3px solid var(--teal);padding-left:17px}
-.drw-link-arrow{color:rgba(0,0,0,.18);flex-shrink:0}
-/* Solutions section */
-.drw-sol-section{border-bottom:1px solid rgba(0,0,0,.05)}
+.drawer-link:active{background:rgba(11,90,78,.08);color:var(--teal)}
+.drawer-link:focus-visible{outline:2px solid var(--teal);outline-offset:-2px;color:var(--teal)}
+.drawer-link.drw-active{
+  color:var(--teal);font-weight:700;background:rgba(11,90,78,.055);
+  border-left:3px solid var(--teal);padding-left:17px
+}
+.drw-link-arrow{color:rgba(0,0,0,.18);flex-shrink:0;transition:transform .14s}
+.drawer-link:hover .drw-link-arrow,.drawer-link:active .drw-link-arrow{transform:translateX(3px)}
+/* Solutions premium section */
+.drw-sol-section{margin:6px 0 2px}
 .drw-sol-label{
-  padding:12px 20px 6px;display:flex;align-items:center;gap:8px;
-  font-size:.6rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)
+  padding:9px 20px 5px;display:flex;align-items:center;gap:8px;
+  font-size:.56rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)
 }
 .drw-sol-label-line{flex:1;height:1px;background:rgba(11,90,78,.18)}
+.drw-sol-grid{display:flex;flex-direction:column;gap:5px;padding:0 12px 8px}
 .drawer-sol-item{
-  display:flex;align-items:center;gap:12px;padding:10px 20px;
-  text-decoration:none;transition:background .15s;
-  border-top:1px solid rgba(0,0,0,.04);-webkit-tap-highlight-color:transparent;cursor:pointer
+  display:flex;align-items:center;gap:12px;padding:11px 12px;
+  text-decoration:none;border-radius:13px;
+  background:#fff;border:1px solid rgba(0,0,0,.07);min-height:66px;
+  transition:background .12s,border-color .12s,transform .1s;
+  -webkit-tap-highlight-color:transparent;cursor:pointer
 }
-.drawer-sol-item:hover,.drawer-sol-item.drw-active{background:rgba(11,90,78,.04)}
+.drawer-sol-item:hover{background:rgba(11,90,78,.035);border-color:rgba(11,90,78,.22)}
+.drawer-sol-item:active{transform:scale(.979);background:rgba(11,90,78,.07)}
+.drawer-sol-item:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.drawer-sol-item.drw-active{background:rgba(11,90,78,.06);border-color:rgba(11,90,78,.28)}
 .drawer-sol-item.drw-active .drw-sol-title{color:var(--teal)}
 .drw-sol-icon{
-  width:36px;height:36px;border-radius:10px;background:var(--teal-l);
-  display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0
+  width:40px;height:40px;border-radius:11px;flex-shrink:0;
+  background:linear-gradient(145deg,rgba(11,90,78,.14),rgba(11,90,78,.06));
+  display:flex;align-items:center;justify-content:center;color:var(--teal)
 }
 .drw-sol-text{flex:1;min-width:0}
-.drw-sol-title{font-size:.86rem;font-weight:600;color:var(--ink);display:block;line-height:1.3}
-.drw-sol-desc{font-size:.7rem;color:#8a9ab0;display:block;margin-top:2px;line-height:1.3}
-.drw-sol-arrow{color:rgba(0,0,0,.18);flex-shrink:0}
+.drw-sol-title{font-size:.82rem;font-weight:700;color:#1a2b3c;display:block;line-height:1.3}
+.drw-sol-desc{font-size:.65rem;color:#7c8fa2;display:block;margin-top:3px;line-height:1.35}
+.drw-sol-arrow{color:rgba(0,0,0,.2);flex-shrink:0;transition:transform .14s}
+.drawer-sol-item:hover .drw-sol-arrow{transform:translateX(3px)}
 /* Footer utility links */
-.drw-footer-links{padding:16px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;border-top:1px solid rgba(0,0,0,.06)}
-.drw-footer-link{font-size:.72rem;color:#8a9ab0;text-decoration:none;transition:color .15s;padding:3px 0}
+.drw-footer-links{
+  padding:8px 10px;display:flex;flex-wrap:wrap;
+  background:#fff;border-top:1px solid rgba(0,0,0,.06);margin-top:4px
+}
+.drw-footer-link{
+  font-size:.69rem;color:#8fa0b2;text-decoration:none;
+  transition:color .12s;padding:8px 8px;
+  min-height:40px;display:inline-flex;align-items:center
+}
 .drw-footer-link:hover{color:var(--teal)}
+.drw-footer-link:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
 /* CTA sticky */
 .drawer-cta-wrap{
-  padding:14px 20px;border-top:1px solid rgba(0,0,0,.06);background:#fff;flex-shrink:0;
-  box-shadow:0 -4px 20px rgba(15,23,42,.06);
-  padding-bottom:max(14px,env(safe-area-inset-bottom))
+  padding:10px 16px;background:#fff;flex-shrink:0;
+  border-top:1px solid rgba(0,0,0,.07);
+  padding-bottom:max(10px,env(safe-area-inset-bottom))
 }
 
 /* ─── HERO ─── */
@@ -2915,41 +2950,45 @@ input[type=range]::-moz-range-thumb{
 
 <!-- MOBILE DRAWER -->
 <div class="mobile-drawer" id="drawer">
+  <!-- Drawer header — single title only; nav hamburger (×) is the close button -->
   <div class="drw-header" id="drwHeader">
     <span class="drw-header-title" data-i18n="drw-menu-title">Menu</span>
-    <button class="drawer-close-btn" onclick="closeDrawer()" aria-label="Fermer">
-      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
-    </button>
   </div>
   <div class="drw-scroll">
-    <a class="drawer-link" href="#fr" data-ft-page="home" data-i18n="nav-home">Accueil<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
+    <!-- Primary links -->
+    <a class="drawer-link" href="#fr" data-ft-page="home" data-i18n="nav-home">Accueil<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
+    <!-- Solutions cards section -->
     <div class="drw-sol-section">
       <div class="drw-sol-label"><span data-i18n="nav-solutions">Nos solutions</span><span class="drw-sol-label-line"></span></div>
-      <a class="drawer-sol-item" href="#fr/solutions/credit-immobilier" data-ft-page="project-immo">
-        <div class="drw-sol-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
-        <div class="drw-sol-text"><span class="drw-sol-title" data-i18n="proj-immobilier">Immobilier</span><span class="drw-sol-desc" data-i18n="drw-sol-immo-desc">Financer un achat ou projet immobilier</span></div>
-        <svg class="drw-sol-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg>
-      </a>
-      <a class="drawer-sol-item" href="#fr/solutions/credit-mobilite" data-ft-page="project-mobilite">
-        <div class="drw-sol-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
-        <div class="drw-sol-text"><span class="drw-sol-title" data-i18n="proj-mobilite">Mobilité</span><span class="drw-sol-desc" data-i18n="drw-sol-mob-desc">Auto, moto ou déplacement</span></div>
-        <svg class="drw-sol-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg>
-      </a>
-      <a class="drawer-sol-item" href="#fr/solutions/credit-travaux" data-ft-page="project-travaux-premium">
-        <div class="drw-sol-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
-        <div class="drw-sol-text"><span class="drw-sol-title" data-i18n="proj-travaux">Travaux</span><span class="drw-sol-desc" data-i18n="drw-sol-trav-desc">Rénovation et aménagement</span></div>
-        <svg class="drw-sol-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg>
-      </a>
-      <a class="drawer-sol-item" href="#fr/solutions/projets-personnels" data-ft-page="project-vie">
-        <div class="drw-sol-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
-        <div class="drw-sol-text"><span class="drw-sol-title" data-i18n="proj-perso">Projet personnel</span><span class="drw-sol-desc" data-i18n="drw-sol-vie-desc">Besoins personnels ou imprévus</span></div>
-        <svg class="drw-sol-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg>
-      </a>
+      <div class="drw-sol-grid">
+        <a class="drawer-sol-item" href="#fr/solutions/credit-immobilier" data-ft-page="project-immo">
+          <div class="drw-sol-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+          <div class="drw-sol-text"><span class="drw-sol-title" data-i18n="proj-immobilier">Immobilier</span><span class="drw-sol-desc" data-i18n="drw-sol-immo-desc">Financer un achat ou projet immobilier</span></div>
+          <svg class="drw-sol-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg>
+        </a>
+        <a class="drawer-sol-item" href="#fr/solutions/credit-mobilite" data-ft-page="project-mobilite">
+          <div class="drw-sol-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+          <div class="drw-sol-text"><span class="drw-sol-title" data-i18n="proj-mobilite">Mobilité</span><span class="drw-sol-desc" data-i18n="drw-sol-mob-desc">Auto, moto ou déplacement</span></div>
+          <svg class="drw-sol-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg>
+        </a>
+        <a class="drawer-sol-item" href="#fr/solutions/credit-travaux" data-ft-page="project-travaux-premium">
+          <div class="drw-sol-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <div class="drw-sol-text"><span class="drw-sol-title" data-i18n="proj-travaux">Travaux</span><span class="drw-sol-desc" data-i18n="drw-sol-trav-desc">Rénovation et aménagement</span></div>
+          <svg class="drw-sol-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg>
+        </a>
+        <a class="drawer-sol-item" href="#fr/solutions/projets-personnels" data-ft-page="project-vie">
+          <div class="drw-sol-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+          <div class="drw-sol-text"><span class="drw-sol-title" data-i18n="proj-perso">Projet personnel</span><span class="drw-sol-desc" data-i18n="drw-sol-vie-desc">Besoins personnels ou imprévus</span></div>
+          <svg class="drw-sol-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg>
+        </a>
+      </div>
     </div>
-    <a class="drawer-link" href="#fr/simulateur" data-ft-page="simulator" data-i18n="nav-sim">Simulateur<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
-    <a class="drawer-link" href="#fr/avis" data-ft-page="avis" data-i18n="nav-avis">Avis clients<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
-    <a class="drawer-link" href="#fr/faq" data-ft-page="faq" data-i18n="nav-faq">FAQ<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
-    <a class="drawer-link" href="#fr/contact" data-ft-page="contact" data-i18n="nav-contact2">Contact<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
+    <!-- Secondary links -->
+    <a class="drawer-link" href="#fr/simulateur" data-ft-page="simulator" data-i18n="nav-sim">Simulateur<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
+    <a class="drawer-link" href="#fr/avis" data-ft-page="avis" data-i18n="nav-avis">Avis clients<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
+    <a class="drawer-link" href="#fr/faq" data-ft-page="faq" data-i18n="nav-faq">FAQ<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
+    <a class="drawer-link" href="#fr/contact" data-ft-page="contact" data-i18n="nav-contact2">Contact<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
+    <!-- Utility footer links -->
     <div class="drw-footer-links">
       <a class="drw-footer-link" href="#fr/a-propos" data-ft-page="about" data-i18n="nav-apropos">À propos</a>
       <a class="drw-footer-link" href="#fr/cgu" data-ft-page="cgu" data-i18n="footer-cgu">CGU</a>
@@ -2957,8 +2996,9 @@ input[type=range]::-moz-range-thumb{
       <a class="drw-footer-link" href="#fr/mentions-legales" data-ft-page="legal" data-i18n="footer-legal-link">Mentions légales</a>
     </div>
   </div>
+  <!-- Sticky CTA -->
   <div class="drawer-cta-wrap">
-    <button class="btn-coral" style="width:100%;padding:16px;border-radius:14px;font-size:.94rem;font-weight:700;letter-spacing:-.01em" onclick="closeDrawer();go('simulator')" data-i18n="drw-btn">Simuler mon prêt</button>
+    <button class="btn-coral" style="width:100%;padding:13px 20px;border-radius:14px;font-size:.91rem;font-weight:700;letter-spacing:-.01em" onclick="closeDrawer();go('simulator')" data-i18n="drw-btn">Simuler mon prêt</button>
   </div>
 </div>
 
@@ -7611,14 +7651,14 @@ function toggleDrawer(){
     updateDrawerActive();
   }
   setTimeout(function(){d.classList.toggle('open',drawerOpen);},10);
-  if(!drawerOpen){setTimeout(function(){d.style.display='none';},290);}
+  if(!drawerOpen){setTimeout(function(){d.style.display='none';},360);}
   hb.classList.toggle('open',drawerOpen);
 }
 function closeDrawer(){
   drawerOpen=false;
   const d=document.getElementById('drawer');
   d.classList.remove('open');
-  setTimeout(function(){d.style.display='none';},290);
+  setTimeout(function(){d.style.display='none';},360);
   document.getElementById('hb').classList.remove('open');
 }
 function updateDrawerActive(){
