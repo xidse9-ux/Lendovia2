@@ -2378,13 +2378,27 @@ input[type=range]::-moz-range-thumb{
 }
 /* ── Layout 2 colonnes desktop ── */
 .avis-body-layout{display:block}
+.avis-score-sticky-wrap{display:contents} /* mobile: pas de wrapper */
 .avis-score-card{background:#fff;border-bottom:1px solid var(--border);padding:18px 16px}
 @media(min-width:768px){
   #p-avis{max-width:1140px;margin:0 auto;padding:0 24px;box-sizing:border-box}
   .avis-page-hero{border-radius:10px 10px 0 0;border-left:1px solid var(--border);border-right:1px solid var(--border);border-top:1px solid var(--border);border-bottom:none;margin-top:24px}
   .avis-write-wrap{border-left:1px solid var(--border);border-right:1px solid var(--border);padding:0 16px 16px;border-bottom:none}
-  .avis-body-layout{display:flex;align-items:flex-start;gap:20px;border-left:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0 0 10px 10px;padding-bottom:32px}
-  .avis-score-card{position:sticky;top:68px;width:280px;flex-shrink:0;border-bottom:none;border-right:1px solid var(--border);padding:20px 16px;align-self:flex-start;min-width:280px;background:#fafbfc}
+  .avis-body-layout{display:flex;align-items:flex-start;gap:0;border-left:1px solid var(--border);border-right:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0 0 10px 10px;padding-bottom:32px}
+  /* wrapper sticky qui prend toute la hauteur visible → centre la carte */
+  .avis-score-sticky-wrap{
+    display:flex;align-items:center;justify-content:center;
+    position:sticky;top:56px;
+    height:calc(100vh - 56px);
+    width:300px;flex-shrink:0;
+    align-self:flex-start;
+    border-right:1px solid var(--border);
+    background:#fafbfc;
+  }
+  .avis-score-card{
+    width:100%;border-bottom:none;border-right:none;
+    padding:24px 20px;background:transparent;
+  }
   .avis-list{flex:1;min-width:0;max-width:none;margin:0;padding:0 0 32px}
 }
 .avis-score-row{display:flex;gap:18px;align-items:flex-start}
@@ -3795,7 +3809,8 @@ input[type=range]::-moz-range-thumb{
   <!-- Layout 2 colonnes desktop : score card sticky gauche + liste droite -->
   <div class="avis-body-layout">
 
-  <!-- Score + distribution -->
+  <!-- Score + distribution (wrapper sticky centré sur desktop) -->
+  <div class="avis-score-sticky-wrap">
   <div class="avis-score-card">
     <div class="avis-score-row">
       <div class="avis-score-left">
@@ -3815,8 +3830,7 @@ input[type=range]::-moz-range-thumb{
     </div>
     <div class="avis-score-footer" data-i18n="avis-score-footer">Basé sur +5 000 avis vérifiés</div>
   </div>
-
-
+  </div><!-- /avis-score-sticky-wrap -->
 
   <div class="avis-list">
 
