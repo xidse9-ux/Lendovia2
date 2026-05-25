@@ -1657,7 +1657,7 @@ input[type=range]::-moz-range-thumb{
 }
 .legal-toc a:hover{color:var(--teal)}
 .legal-sidebar-cta{text-align:center}
-.legal-sidebar-cta .sidebar-cta-icon{font-size:1.8rem;margin-bottom:8px}
+.legal-sidebar-cta .sidebar-cta-icon{width:48px;height:48px;border-radius:14px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);margin:0 auto 12px}
 .legal-sidebar-cta p{font-size:.82rem;color:var(--slate);margin-bottom:12px}
 .legal-sidebar-cta .btn-dark,.legal-sidebar-cta .btn-outline-teal{
   display:block;width:100%;text-align:center;text-decoration:none;
@@ -1789,19 +1789,52 @@ input[type=range]::-moz-range-thumb{
 .cf-footer{padding:8px 26px 26px;border-top:none;background:transparent}
 
 /* ─── ABOUT ─── */
-.about-header{background:var(--teal);padding:48px 24px 28px}
-.about-header h1{font-family:var(--ffs);font-size:clamp(1.65rem,4vw,2.1rem);font-weight:600;letter-spacing:-.025em;color:var(--white)}
-.about-header p{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:8px}
-.about-stats{
-  display:grid;grid-template-columns:1fr 1fr;gap:1px;
-  background:var(--border);border:1px solid var(--border);
-  border-radius:var(--r-xl);overflow:hidden;margin:24px 20px
+/* ─── ABOUT / ENGAGEMENT / PRO-OFFER PAGES — PREMIUM ─── */
+.about-header{background:linear-gradient(135deg,#061E18 0%,var(--teal-d) 42%,#0a3d34 72%,#073029 100%);padding:60px 20px 52px;position:relative;overflow:hidden}
+.about-header::before{content:'';position:absolute;top:-90px;right:-110px;width:440px;height:440px;background:radial-gradient(circle,rgba(255,255,255,.07) 0%,transparent 64%);pointer-events:none}
+.about-header::after{content:'';position:absolute;bottom:-70px;left:-90px;width:320px;height:320px;background:radial-gradient(circle,rgba(19,145,128,.13) 0%,transparent 64%);pointer-events:none}
+.about-header-inner{max-width:820px;margin:0 auto;position:relative;z-index:1}
+.about-header-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);border-radius:100px;padding:6px 18px;font-size:.71rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.94);margin-bottom:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.about-header h1{font-family:var(--ffs);font-size:clamp(1.85rem,4.5vw,2.85rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:14px}
+.about-header p{font-size:.96rem;color:rgba(255,255,255,.72);line-height:1.68;max-width:580px;margin-top:0}
+.about-header .hlp-trust-strip{margin-top:30px;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;margin:0 16px;margin-top:-28px;position:relative;z-index:2;box-shadow:0 8px 40px rgba(15,23,42,.10)}
+.about-stat{background:var(--white);padding:24px 16px;text-align:center;transition:background .22s}
+.about-stat:hover{background:var(--teal-l)}
+.about-stat-num{font-family:var(--ffs);font-size:1.9rem;font-weight:900;color:var(--teal-d);line-height:1}
+.about-stat-label{font-size:.74rem;color:var(--slate);margin-top:5px}
+.abt-body{max-width:1100px;margin:0 auto;padding:44px 20px 80px}
+.abt-section{margin-bottom:52px}
+.abt-section h2{font-family:var(--ffs);font-size:1.32rem;font-weight:800;color:var(--ink);margin-bottom:14px;position:relative;padding-bottom:14px}
+.abt-section h2::after{content:'';position:absolute;bottom:0;left:0;width:38px;height:3px;background:linear-gradient(to right,var(--teal),var(--teal-m));border-radius:2px}
+.abt-section p{font-size:.9rem;line-height:1.78;color:var(--slate);margin-bottom:14px}
+.abt-values-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:24px}
+.abt-val-card{background:var(--white);border:1px solid rgba(0,0,0,.06);border-radius:16px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 2px 14px rgba(15,23,42,.05);transition:box-shadow .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease)}
+.abt-val-card:hover{box-shadow:0 8px 32px rgba(15,122,106,.1);transform:translateY(-3px);border-color:rgba(15,122,106,.18)}
+.abt-val-icon{width:46px;height:46px;border-radius:13px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0}
+.abt-val-body{flex:1}
+.abt-val-title{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:5px}
+.abt-val-desc{font-size:.84rem;color:var(--slate);line-height:1.62}
+.eng-highlights-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:28px 0 32px}
+.eng-hl-card{background:var(--white);border:1px solid rgba(0,0,0,.06);border-radius:16px;padding:20px 22px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 2px 14px rgba(15,23,42,.05);transition:box-shadow .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease)}
+.eng-hl-card:hover{box-shadow:0 8px 32px rgba(15,122,106,.1);transform:translateY(-2px);border-color:rgba(15,122,106,.18)}
+.eng-hl-icon{width:46px;height:46px;border-radius:13px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0}
+.eng-hl-title{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:4px}
+.eng-hl-desc{font-size:.84rem;color:var(--slate);line-height:1.62}
+@media(min-width:640px){.about-stats{grid-template-columns:repeat(4,1fr);margin:0 24px;margin-top:-28px}}
+@media(min-width:768px){
+  .about-header{padding:76px 44px 68px}
+  .abt-body{padding:44px 52px 110px}
+  .abt-values-grid{grid-template-columns:repeat(3,1fr)}
+  .eng-highlights-grid{grid-template-columns:repeat(2,1fr)}
+  .about-stats{margin:0 32px;margin-top:-28px}
 }
-.about-stat{
-  background:var(--white);padding:20px;text-align:center
+@media(min-width:1024px){
+  .about-header{padding:96px 72px 88px}
+  .about-header h1{font-size:3.1rem}
+  .abt-body{max-width:1200px;padding:44px 88px 140px}
+  .about-stats{margin:0 auto;max-width:1100px;margin-top:-28px}
 }
-.about-stat-num{font-family:var(--ffs);font-size:1.8rem;color:var(--teal)}
-.about-stat-label{font-size:.74rem;color:var(--slate);margin-top:2px}
 
 /* ─── HELP PAGES PREMIUM ─── */
 .hlp-hero{ background:linear-gradient(135deg,var(--teal-d) 0%,#0a3d34 50%,#0d4a3e 100%); padding:48px 20px 40px; position:relative; overflow:hidden }
@@ -1904,15 +1937,17 @@ input[type=range]::-moz-range-thumb{
 }
 
 /* ─── CONTENT PAGES ─── */
-.content-section{padding:28px 20px;max-width:680px;margin:0 auto}
-.content-hero-block{border-radius:var(--r-xl);padding:36px 24px;text-align:center;margin-bottom:24px;color:white;position:relative;overflow:hidden}
-.content-hero-icon{font-size:3.2rem;margin-bottom:14px}
-.content-hero-title{font-family:var(--ffs);font-size:1.4rem;line-height:1.25;margin-bottom:10px}
-.content-hero-sub{font-size:.85rem;opacity:.82;line-height:1.65}
-.content-body{font-size:.9rem;line-height:1.85;color:var(--slate);margin-bottom:16px}
-.content-highlights{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
-.content-highlight{display:flex;align-items:center;gap:12px;padding:14px 16px;background:var(--surface);border-radius:var(--r);font-size:.87rem;font-weight:600;color:var(--ink)}
-.content-highlight-ico{font-size:1.3rem;flex-shrink:0}
+.content-section{padding:28px 20px;max-width:820px;margin:0 auto}
+.content-hero-block{border-radius:20px;padding:42px 32px;text-align:center;margin-bottom:28px;color:white;position:relative;overflow:hidden}
+.content-hero-block::before{content:'';position:absolute;top:-60px;right:-70px;width:280px;height:280px;background:radial-gradient(circle,rgba(255,255,255,.09) 0%,transparent 65%);pointer-events:none}
+.content-hero-icon{width:68px;height:68px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;color:#fff;margin:0 auto 18px}
+.content-hero-title{font-family:var(--ffs);font-size:1.48rem;line-height:1.2;margin-bottom:12px;font-weight:800;position:relative}
+.content-hero-sub{font-size:.89rem;opacity:.82;line-height:1.68;position:relative}
+.content-body{font-size:.9rem;line-height:1.85;color:var(--slate);margin-bottom:18px}
+.content-highlights{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.content-highlight{display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--white);border:1px solid rgba(0,0,0,.06);border-radius:14px;font-size:.88rem;font-weight:600;color:var(--ink);box-shadow:0 2px 8px rgba(15,23,42,.04);transition:box-shadow .22s var(--ease),transform .22s var(--ease),border-color .22s var(--ease)}
+.content-highlight:hover{box-shadow:0 4px 18px rgba(15,122,106,.09);transform:translateY(-1px);border-color:rgba(15,122,106,.15)}
+.content-highlight-ico{width:40px;height:40px;border-radius:11px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0}
 .content-section-bg{background:var(--surface)}
 
 /* ─── FOOTER (mobile override) ─── */
@@ -3446,9 +3481,20 @@ input[type=range]::-moz-range-thumb{
 ═══════════════════════════════ -->
 <div class="page" id="p-about">
   <div class="about-header">
-    <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px" data-i18n="about-label">Qui sommes-nous</div>
-    <h1 style="font-family:var(--ffs);font-size:2rem;color:var(--white)" data-i18n="about-title">À propos de Lendovia</h1>
-    <p style="font-size:.88rem;color:rgba(255,255,255,.7);margin-top:8px" data-i18n="about-sub">Un établissement de financement fondé sur la transparence et la responsabilité.</p>
+    <div class="about-header-inner">
+      <div class="about-header-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span data-i18n="about-label">Qui sommes-nous</span>
+      </div>
+      <h1 data-i18n="about-title">À propos de Lendovia</h1>
+      <p data-i18n="about-sub">Un établissement de financement fondé sur la transparence et la responsabilité.</p>
+      <div class="hlp-trust-strip">
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="lbl-ssl">SSL sécurisé</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="lbl-rgpd">Conforme RGPD</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="hlp-9-langs">9 langues</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-i18n="hlp-guide-verified">Informations vérifiées</span></div>
+      </div>
+    </div>
   </div>
   <div class="about-stats">
     <div class="about-stat"><div class="about-stat-num">15 000+</div><div class="about-stat-label" data-i18n="about-stat1">Clients accompagnés</div></div>
@@ -3456,14 +3502,33 @@ input[type=range]::-moz-range-thumb{
     <div class="about-stat"><div class="about-stat-num">3,5%</div><div class="about-stat-label" data-i18n="about-stat3">Taux annuel fixe</div></div>
     <div class="about-stat"><div class="about-stat-num">48h</div><div class="about-stat-label" data-i18n="about-stat4">Délai de réponse</div></div>
   </div>
-  <div style="padding:0 20px 40px;max-width:680px;margin:0 auto">
-    <h2 style="font-family:var(--ffs);font-size:1.5rem;color:var(--ink);margin-bottom:12px" data-i18n="about-mission-title">Notre mission</h2>
-    <p style="font-size:.88rem;line-height:1.8;color:var(--slate);margin-bottom:14px" data-i18n="about-mission-p1">Lendovia est une plateforme de financement en ligne dont la mission est de rendre l'accès au crédit plus simple, transparent et équitable pour tous les particuliers et professionnels en Europe.</p>
-    <p style="font-size:.88rem;line-height:1.8;color:var(--slate);margin-bottom:24px" data-i18n="about-mission-p2">Notre équipe multiculturelle, disponible en 9 langues, accompagne chaque client de manière personnalisée, de la simulation jusqu'au versement des fonds.</p>
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--surface);border-radius:var(--r-lg)"><div style="width:8px;height:8px;background:var(--teal);border-radius:50%;margin-top:8px;flex-shrink:0"></div><div><div style="font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px" data-i18n="about-val1-title">Transparence</div><div style="font-size:.8rem;color:var(--slate);line-height:1.55" data-i18n="about-val1-desc">Taux affiché dès le départ, conditions lisibles, aucun frais caché.</div></div></div>
-      <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--surface);border-radius:var(--r-lg)"><div style="width:8px;height:8px;background:var(--teal);border-radius:50%;margin-top:8px;flex-shrink:0"></div><div><div style="font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px" data-i18n="about-val2-title">Responsabilité</div><div style="font-size:.8rem;color:var(--slate);line-height:1.55" data-i18n="about-val2-desc">Nous n'accordons que des financements adaptés à votre capacité réelle de remboursement.</div></div></div>
-      <div style="display:flex;gap:12px;align-items:flex-start;padding:16px;background:var(--surface);border-radius:var(--r-lg)"><div style="width:8px;height:8px;background:var(--teal);border-radius:50%;margin-top:8px;flex-shrink:0"></div><div><div style="font-size:.88rem;font-weight:700;color:var(--ink);margin-bottom:3px" data-i18n="about-val3-title">Protection des données</div><div style="font-size:.8rem;color:var(--slate);line-height:1.55" data-i18n="about-val3-desc">Toutes les données sont chiffrées et traitées conformément au RGPD.</div></div></div>
+  <div class="abt-body">
+    <div class="abt-section">
+      <h2 data-i18n="about-mission-title">Notre mission</h2>
+      <p data-i18n="about-mission-p1">Lendovia est une plateforme de financement en ligne dont la mission est de rendre l'accès au crédit plus simple, transparent et équitable pour tous les particuliers et professionnels en Europe.</p>
+      <p data-i18n="about-mission-p2">Notre équipe multiculturelle, disponible en 9 langues, accompagne chaque client de manière personnalisée, de la simulation jusqu'au versement des fonds.</p>
+    </div>
+    <div class="abt-values-grid">
+      <div class="abt-val-card">
+        <div class="abt-val-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <div class="abt-val-body"><div class="abt-val-title" data-i18n="about-val1-title">Transparence</div><div class="abt-val-desc" data-i18n="about-val1-desc">Taux affiché dès le départ, conditions lisibles, aucun frais caché.</div></div>
+      </div>
+      <div class="abt-val-card">
+        <div class="abt-val-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <div class="abt-val-body"><div class="abt-val-title" data-i18n="about-val2-title">Responsabilité</div><div class="abt-val-desc" data-i18n="about-val2-desc">Nous n'accordons que des financements adaptés à votre capacité réelle de remboursement.</div></div>
+      </div>
+      <div class="abt-val-card">
+        <div class="abt-val-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div class="abt-val-body"><div class="abt-val-title" data-i18n="about-val3-title">Protection des données</div><div class="abt-val-desc" data-i18n="about-val3-desc">Toutes les données sont chiffrées et traitées conformément au RGPD.</div></div>
+      </div>
+    </div>
+    <div class="hlp-cta">
+      <div class="hlp-cta-title" data-i18n="hlp-how-cta-title">Prêt à commencer ?</div>
+      <div class="hlp-cta-sub" data-i18n="hlp-how-cta-sub">Simulez votre financement en 5 minutes — gratuit et sans engagement.</div>
+      <div class="hlp-cta-btns">
+        <button class="hlp-cta-btn-primary" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
+        <button class="hlp-cta-btn-secondary" onclick="go('contact')" data-i18n="btn-contacter">Nous contacter</button>
+      </div>
     </div>
   </div>
 </div>
@@ -3473,26 +3538,50 @@ input[type=range]::-moz-range-thumb{
 ═══════════════════════════════ -->
 <div class="page" id="p-engagement">
   <div class="about-header">
-    <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:8px" data-i18n="eng-label">Notre engagement</div>
-    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)" data-i18n="eng-title">Lendovia, partenaire de confiance pour votre crédit</h1>
-    <p style="font-size:.85rem;color:rgba(255,255,255,.7);margin-top:8px" data-i18n="eng-sub">Un établissement reconnu pour la qualité de son service client.</p>
+    <div class="about-header-inner">
+      <div class="about-header-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11"/></svg>
+        <span data-i18n="eng-label">Notre engagement</span>
+      </div>
+      <h1 data-i18n="eng-title">Lendovia, partenaire de confiance pour votre crédit</h1>
+      <p data-i18n="eng-sub">Un établissement reconnu pour la qualité de son service client.</p>
+      <div class="hlp-trust-strip">
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-i18n="hlp-guide-verified">Certifié conforme</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="lbl-ssl">SSL sécurisé</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="lbl-rgpd">RGPD</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="hlp-reponse-48h">Réponse 48h</span></div>
+      </div>
+    </div>
   </div>
-
-  <div class="content-section">
-    <div class="content-hero-block" style="background:linear-gradient(135deg,var(--teal-d) 0%,var(--teal) 60%,var(--teal-m) 100%)">
-      <div class="content-hero-icon">🏆</div>
+  <div class="abt-body">
+    <div class="content-hero-block" style="background:linear-gradient(135deg,#061E18 0%,var(--teal-d) 52%,#0a3d34 100%)">
+      <div class="content-hero-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/></svg></div>
       <div class="content-hero-title" data-i18n="eng-hero-title">Lendovia réinvente l'expérience du crédit</div>
       <div class="content-hero-sub" data-i18n="eng-hero-sub">Un parcours 100 % digital, instantané, intelligent et pédagogique — de la simulation au versement.</div>
     </div>
     <p class="content-body" data-i18n="eng-body1">Avec plus de 15 000 clients accompagnés en Europe, Lendovia s'impose comme une référence du crédit en ligne. Notre technologie propriétaire garantit un traitement sécurisé, transparent et rapide de chaque dossier.</p>
     <p class="content-body" data-i18n-html="eng-body2"><strong>Notre proposition repose sur trois engagements :</strong></p>
-    <div class="content-highlights">
-      <div class="content-highlight"><span class="content-highlight-ico">⚡</span><span data-i18n="eng-hl1">100 % digital — de la simulation au versement en quelques jours</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">🔒</span><span data-i18n="eng-hl2">Données chiffrées SSL, conformes au RGPD européen</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">💬</span><span data-i18n="eng-hl3">Conseillers disponibles dans 9 langues européennes</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">✅</span><span data-i18n="eng-hl4">Réponse de principe sous 48 heures ouvrées</span></div>
+    <div class="eng-highlights-grid">
+      <div class="eng-hl-card">
+        <div class="eng-hl-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+        <div><div class="eng-hl-title" data-i18n="eng-hl1">100 % digital — de la simulation au versement en quelques jours</div></div>
+      </div>
+      <div class="eng-hl-card">
+        <div class="eng-hl-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+        <div><div class="eng-hl-title" data-i18n="eng-hl2">Données chiffrées SSL, conformes au RGPD européen</div></div>
+      </div>
+      <div class="eng-hl-card">
+        <div class="eng-hl-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <div><div class="eng-hl-title" data-i18n="eng-hl3">Conseillers disponibles dans 9 langues européennes</div></div>
+      </div>
+      <div class="eng-hl-card">
+        <div class="eng-hl-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div><div class="eng-hl-title" data-i18n="eng-hl4">Réponse de principe sous 48 heures ouvrées</div></div>
+      </div>
     </div>
-    <button class="btn-dark" onclick="go('simulator')" style="margin-bottom:80px" data-i18n="btn-sim-gratuit">Simuler mon prêt gratuitement</button>
+    <div style="text-align:center;padding-bottom:80px">
+      <button class="btn-dark" onclick="go('simulator')" data-i18n="btn-sim-gratuit">Simuler mon prêt gratuitement</button>
+    </div>
   </div>
 </div>
 
@@ -3500,26 +3589,37 @@ input[type=range]::-moz-range-thumb{
      PAGE : OFFRE PRO
 ═══════════════════════════════ -->
 <div class="page" id="p-pro-offer">
-  <div class="about-header" style="background:linear-gradient(135deg,var(--ink) 0%,#2d4a6b 100%)">
-    <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:8px" data-i18n="pro-label">Offre professionnelle</div>
-    <h1 style="font-family:var(--ffs);font-size:1.9rem;color:var(--white)" data-i18n="pro-title">Vous êtes professionnel ?</h1>
-    <p style="font-size:.85rem;color:rgba(255,255,255,.65);margin-top:8px" data-i18n="pro-sub">Découvrez nos solutions de financement dédiées aux entreprises et indépendants.</p>
+  <div class="about-header" style="background:linear-gradient(135deg,#0E1B2E 0%,#1e3a5f 48%,#162d4e 100%)">
+    <div class="about-header-inner">
+      <div class="about-header-chip">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        <span data-i18n="pro-label">Offre professionnelle</span>
+      </div>
+      <h1 data-i18n="pro-title">Vous êtes professionnel ?</h1>
+      <p data-i18n="pro-sub">Découvrez nos solutions de financement dédiées aux entreprises et indépendants.</p>
+      <div class="hlp-trust-strip">
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="hlp-step1-tag">Sans engagement</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="lbl-ssl">SSL sécurisé</span></div>
+        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="lbl-reponse-rapide">Réponse rapide</span></div>
+      </div>
+    </div>
   </div>
-
-  <div class="content-section">
-    <div class="content-hero-block" style="background:linear-gradient(135deg,var(--ink) 0%,#1e3a5f 100%)">
-      <div class="content-hero-icon">🏗️</div>
+  <div class="abt-body">
+    <div class="content-hero-block" style="background:linear-gradient(135deg,#0E1B2E 0%,#1e3a5f 55%,#162d4e 100%)">
+      <div class="content-hero-icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
       <div class="content-hero-title" data-i18n="pro-hero-title">Financement professionnel sur mesure</div>
       <div class="content-hero-sub" data-i18n="pro-hero-sub">Équipements, véhicules, travaux, trésorerie — nous finançons votre activité rapidement et sans garantie immobilière.</div>
     </div>
     <p class="content-body" data-i18n="pro-body">Pour entreprendre vos projets professionnels, Lendovia propose des financements adaptés à votre activité. Un dossier en ligne, une réponse rapide, des fonds versés en quelques jours.</p>
     <div class="content-highlights">
-      <div class="content-highlight"><span class="content-highlight-ico">🚀</span><span data-i18n="pro-hl1">Dossier 100 % en ligne, sans déplacement</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">💰</span><span data-i18n="pro-hl2">De 5 000 € à 200 000 € selon votre besoin</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">📋</span><span data-i18n="pro-hl3">Taux fixe garanti, sans frais cachés</span></div>
-      <div class="content-highlight"><span class="content-highlight-ico">🤝</span><span data-i18n="pro-hl4">Conseiller dédié tout au long du parcours</span></div>
+      <div class="content-highlight"><div class="content-highlight-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div><span data-i18n="pro-hl1">Dossier 100 % en ligne, sans déplacement</span></div>
+      <div class="content-highlight"><div class="content-highlight-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><span data-i18n="pro-hl2">De 5 000 € à 200 000 € selon votre besoin</span></div>
+      <div class="content-highlight"><div class="content-highlight-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg></div><span data-i18n="pro-hl3">Taux fixe garanti, sans frais cachés</span></div>
+      <div class="content-highlight"><div class="content-highlight-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div><span data-i18n="pro-hl4">Conseiller dédié tout au long du parcours</span></div>
     </div>
-    <button class="btn-dark" onclick="go('contact')" style="margin-bottom:80px" data-i18n="btn-demande-pro">Faire une demande professionnelle</button>
+    <div style="text-align:center;padding-bottom:80px">
+      <button class="btn-dark" onclick="go('contact')" data-i18n="btn-demande-pro">Faire une demande professionnelle</button>
+    </div>
   </div>
 </div>
 
@@ -5813,7 +5913,7 @@ input[type=range]::-moz-range-thumb{
         <nav class="legal-toc" data-i18n-html="pg-legal-toc"></nav>
       </div>
       <div class="legal-sidebar-box legal-sidebar-cta">
-        <div class="sidebar-cta-icon">💬</div>
+        <div class="sidebar-cta-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <p data-i18n="sidebar-help">Besoin d'aide ?</p>
         <a class="btn-dark btn-sm" data-ft-page="contact" href="#fr/contact" data-i18n="btn-support">Contacter le support</a>
         <a class="btn-outline-teal btn-sm" data-ft-page="simulator" href="#fr/simulation" data-i18n="btn-faire-sim">Faire ma simulation</a>
@@ -5845,7 +5945,7 @@ input[type=range]::-moz-range-thumb{
         <nav class="legal-toc" data-i18n-html="pg-privacy-toc"></nav>
       </div>
       <div class="legal-sidebar-box legal-sidebar-cta">
-        <div class="sidebar-cta-icon">💬</div>
+        <div class="sidebar-cta-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <p data-i18n="sidebar-help">Besoin d'aide ?</p>
         <a class="btn-dark btn-sm" data-ft-page="contact" href="#fr/contact" data-i18n="btn-support">Contacter le support</a>
         <a class="btn-outline-teal btn-sm" data-ft-page="simulator" href="#fr/simulation" data-i18n="btn-faire-sim">Faire ma simulation</a>
@@ -5877,7 +5977,7 @@ input[type=range]::-moz-range-thumb{
         <nav class="legal-toc" data-i18n-html="pg-cgu-toc"></nav>
       </div>
       <div class="legal-sidebar-box legal-sidebar-cta">
-        <div class="sidebar-cta-icon">💬</div>
+        <div class="sidebar-cta-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <p data-i18n="sidebar-help">Besoin d'aide ?</p>
         <a class="btn-dark btn-sm" data-ft-page="contact" href="#fr/contact" data-i18n="btn-support">Contacter le support</a>
         <a class="btn-outline-teal btn-sm" data-ft-page="simulator" href="#fr/simulation" data-i18n="btn-faire-sim">Faire ma simulation</a>
@@ -6823,7 +6923,7 @@ input[type=range]::-moz-range-thumb{
         <nav class="legal-toc" data-i18n-html="pg-cookie-pol-toc"></nav>
       </div>
       <div class="legal-sidebar-box legal-sidebar-cta">
-        <div class="sidebar-cta-icon">💬</div>
+        <div class="sidebar-cta-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <p data-i18n="sidebar-help">Besoin d'aide ?</p>
         <a class="btn-dark btn-sm" data-ft-page="contact" href="#fr/contact" data-i18n="btn-support">Contacter le support</a>
         <a class="btn-outline-teal btn-sm" data-ft-page="simulator" href="#fr/simulation" data-i18n="btn-faire-sim">Faire ma simulation</a>
@@ -6858,7 +6958,7 @@ input[type=range]::-moz-range-thumb{
         <nav class="legal-toc" data-i18n-html="pg-data-prot-toc"></nav>
       </div>
       <div class="legal-sidebar-box legal-sidebar-cta">
-        <div class="sidebar-cta-icon">💬</div>
+        <div class="sidebar-cta-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <p data-i18n="sidebar-help">Besoin d'aide ?</p>
         <a class="btn-dark btn-sm" data-ft-page="contact" href="#fr/contact" data-i18n="btn-support">Contacter le support</a>
         <a class="btn-outline-teal btn-sm" data-ft-page="simulator" href="#fr/simulation" data-i18n="btn-faire-sim">Faire ma simulation</a>
@@ -6893,7 +6993,7 @@ input[type=range]::-moz-range-thumb{
         <nav class="legal-toc" data-i18n-html="pg-complaints-toc"></nav>
       </div>
       <div class="legal-sidebar-box legal-sidebar-cta">
-        <div class="sidebar-cta-icon">💬</div>
+        <div class="sidebar-cta-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <p data-i18n="sidebar-help">Besoin d'aide ?</p>
         <a class="btn-dark btn-sm" data-ft-page="contact" href="#fr/contact" data-i18n="btn-support">Contacter le support</a>
         <a class="btn-outline-teal btn-sm" data-ft-page="simulator" href="#fr/simulation" data-i18n="btn-faire-sim">Faire ma simulation</a>
@@ -6974,7 +7074,7 @@ input[type=range]::-moz-range-thumb{
         <nav class="legal-toc" data-i18n-html="pg-cookie-set-toc"></nav>
       </div>
       <div class="legal-sidebar-box legal-sidebar-cta">
-        <div class="sidebar-cta-icon">💬</div>
+        <div class="sidebar-cta-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
         <p data-i18n="sidebar-help">Besoin d'aide ?</p>
         <a class="btn-dark btn-sm" data-ft-page="contact" href="#fr/contact" data-i18n="btn-support">Contacter le support</a>
         <a class="btn-outline-teal btn-sm" data-ft-page="simulator" href="#fr/simulation" data-i18n="btn-faire-sim">Faire ma simulation</a>
