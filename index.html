@@ -2040,6 +2040,8 @@ input[type=range]::-moz-range-thumb{
   font-size:.8rem;color:rgba(255,255,255,.60);
   display:block;padding:5px 0;
   transition:color .18s var(--ease),padding-left .18s var(--ease);
+  background:none;border:none;cursor:pointer;
+  font-family:var(--ff);text-align:left;width:100%;
   -webkit-touch-callout:none;
   -webkit-user-select:none;
   user-select:none;
@@ -7230,10 +7232,10 @@ input[type=range]::-moz-range-thumb{
       </button>
       <div class="footer-acc-panel">
         <ul>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('home')" data-ft-page="home" data-i18n="footer-home">Accueil</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('simulator')" data-ft-page="simulator" data-i18n="nav-sim">Simulateur</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('about')" data-ft-page="about" data-i18n="footer-about">À propos</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('contact')" data-ft-page="contact" data-i18n="footer-contact">Contact</a></li>
+          <li><button class="footer-link" onclick="go('home')" data-ft-page="home" data-i18n="footer-home">Accueil</button></li>
+          <li><button class="footer-link" onclick="go('simulator')" data-ft-page="simulator" data-i18n="nav-sim">Simulateur</button></li>
+          <li><button class="footer-link" onclick="go('about')" data-ft-page="about" data-i18n="footer-about">À propos</button></li>
+          <li><button class="footer-link" onclick="go('contact')" data-ft-page="contact" data-i18n="footer-contact">Contact</button></li>
         </ul>
       </div>
     </div>
@@ -7246,10 +7248,10 @@ input[type=range]::-moz-range-thumb{
       </button>
       <div class="footer-acc-panel">
         <ul>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('project-immo')" data-ft-page="project-immo" data-i18n="ft-sol-immo">Crédit immobilier</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('project-mobilite')" data-ft-page="project-mobilite" data-i18n="ft-sol-mob">Crédit mobilité</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('project-travaux-premium')" data-ft-page="project-travaux-premium" data-i18n="ft-sol-trav">Crédit travaux</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('project-vie')" data-ft-page="project-vie" data-i18n="ft-sol-perso">Projets personnels</a></li>
+          <li><button class="footer-link" onclick="go('project-immo')" data-ft-page="project-immo" data-i18n="ft-sol-immo">Crédit immobilier</button></li>
+          <li><button class="footer-link" onclick="go('project-mobilite')" data-ft-page="project-mobilite" data-i18n="ft-sol-mob">Crédit mobilité</button></li>
+          <li><button class="footer-link" onclick="go('project-travaux-premium')" data-ft-page="project-travaux-premium" data-i18n="ft-sol-trav">Crédit travaux</button></li>
+          <li><button class="footer-link" onclick="go('project-vie')" data-ft-page="project-vie" data-i18n="ft-sol-perso">Projets personnels</button></li>
         </ul>
       </div>
     </div>
@@ -7262,11 +7264,11 @@ input[type=range]::-moz-range-thumb{
       </button>
       <div class="footer-acc-panel">
         <ul>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('faq')" data-ft-page="faq" data-i18n="nav-faq">FAQ</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('how-it-works')" data-ft-page="how-it-works" data-i18n="ft-help-how">Comment ça fonctionne</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('app-tracking')" data-ft-page="app-tracking" data-i18n="ft-help-suivi">Suivi de demande</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('cust-support')" data-ft-page="cust-support" data-i18n="ft-help-assist">Assistance client</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('fin-guide')" data-ft-page="fin-guide" data-i18n="ft-help-guide">Guide du financement</a></li>
+          <li><button class="footer-link" onclick="go('faq')" data-ft-page="faq" data-i18n="nav-faq">FAQ</button></li>
+          <li><button class="footer-link" onclick="go('how-it-works')" data-ft-page="how-it-works" data-i18n="ft-help-how">Comment ça fonctionne</button></li>
+          <li><button class="footer-link" onclick="go('app-tracking')" data-ft-page="app-tracking" data-i18n="ft-help-suivi">Suivi de demande</button></li>
+          <li><button class="footer-link" onclick="go('cust-support')" data-ft-page="cust-support" data-i18n="ft-help-assist">Assistance client</button></li>
+          <li><button class="footer-link" onclick="go('fin-guide')" data-ft-page="fin-guide" data-i18n="ft-help-guide">Guide du financement</button></li>
         </ul>
       </div>
     </div>
@@ -7279,13 +7281,13 @@ input[type=range]::-moz-range-thumb{
       </button>
       <div class="footer-acc-panel" style="max-height:400px">
         <ul style="align-items:center;text-align:center">
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('legal')" data-ft-page="legal" data-i18n="footer-legal-link">Mentions légales</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('privacy')" data-ft-page="privacy" data-i18n="ft-legal-priv">Politique de confidentialité</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('cookie-pol')" data-ft-page="cookie-pol" data-i18n="ft-legal-cookies">Politique cookies</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('cgu')" data-ft-page="cgu" data-i18n="footer-cgu">CGU</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('cookie-set')" data-ft-page="cookie-set" data-i18n="ft-legal-ck">Gestion des cookies</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('data-prot')" data-ft-page="data-prot" data-i18n="ft-legal-data">Protection des données</a></li>
-          <li><a class="footer-link" href="javascript:void(0)" oncontextmenu="return false" onclick="go('complaints')" data-ft-page="complaints" data-i18n="ft-legal-rec">Réclamations</a></li>
+          <li><button class="footer-link" onclick="go('legal')" data-ft-page="legal" data-i18n="footer-legal-link">Mentions légales</button></li>
+          <li><button class="footer-link" onclick="go('privacy')" data-ft-page="privacy" data-i18n="ft-legal-priv">Politique de confidentialité</button></li>
+          <li><button class="footer-link" onclick="go('cookie-pol')" data-ft-page="cookie-pol" data-i18n="ft-legal-cookies">Politique cookies</button></li>
+          <li><button class="footer-link" onclick="go('cgu')" data-ft-page="cgu" data-i18n="footer-cgu">CGU</button></li>
+          <li><button class="footer-link" onclick="go('cookie-set')" data-ft-page="cookie-set" data-i18n="ft-legal-ck">Gestion des cookies</button></li>
+          <li><button class="footer-link" onclick="go('data-prot')" data-ft-page="data-prot" data-i18n="ft-legal-data">Protection des données</button></li>
+          <li><button class="footer-link" onclick="go('complaints')" data-ft-page="complaints" data-i18n="ft-legal-rec">Réclamations</button></li>
         </ul>
       </div>
     </div>
