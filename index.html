@@ -873,8 +873,9 @@ footer::after{
   display:inline-flex;flex-direction:column;align-items:center;gap:5px;
   border:1.5px solid #dce6f0;border-radius:10px;
   padding:10px 20px;background:#fff;
-  pointer-events:none;user-select:none
+  cursor:pointer;transition:box-shadow .15s,border-color .15s
 }
+.ctm-tp-static:hover{border-color:#00b67a;box-shadow:0 2px 8px rgba(0,182,122,.15)}
 .ctm-tp-name{
   font-size:.78rem;font-weight:700;color:#191919;
   letter-spacing:-.01em
