@@ -2969,7 +2969,7 @@ input[type=range]::-moz-range-thumb{
   <!-- Trustpilot badge -->
   <div style="text-align:center;margin-top:32px;padding-top:28px;border-top:1px solid var(--border);padding-left:20px;padding-right:20px;padding-bottom:20px">
       <h2 style="font-family:var(--ffs);font-size:1.9rem;color:var(--ink);margin:0 0 20px;line-height:1.2" data-i18n="avis-title">Avis &amp; témoignages</h2>
-      <div class="tp-badge" style="display:inline-flex;margin-bottom:18px">
+      <div class="tp-badge" style="display:inline-flex;margin-bottom:18px;cursor:pointer" onclick="go('avis')" title="Voir les avis">
         <div class="tp-badge-header">
           <span class="tp-brand-txt">Trustpilot</span>
         </div>
@@ -2983,7 +2983,7 @@ input[type=range]::-moz-range-thumb{
         <div class="tp-badge-label"><strong>Excellent</strong> · 4,6 / 5 · +5 000 avis</div>
       </div>
       <div>
-        <button style="background:none;border:2px solid var(--ink);border-radius:14px;padding:14px 28px;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s,color .15s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='none';this.style.color='var(--ink)'" data-i18n="btn-voir-avis">Voir tous les témoignages</button>
+        <button style="background:none;border:2px solid var(--ink);border-radius:14px;padding:14px 28px;font-size:.95rem;font-weight:600;color:var(--ink);cursor:pointer;transition:background .15s,color .15s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='none';this.style.color='var(--ink)'" onclick="go('avis')" data-i18n="btn-voir-avis">Voir tous les témoignages</button>
       </div>
     </div>
 
