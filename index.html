@@ -199,7 +199,16 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
 }
 .nav-logo{
   display:flex;align-items:center;
-  text-decoration:none
+  text-decoration:none;
+  -webkit-touch-callout:none;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent
+}
+.nav-logo img{
+  -webkit-user-drag:none;
+  user-drag:none;
+  pointer-events:none
 }
 .nav-left{display:flex;align-items:center;gap:8px}
 .nav-icon-btn{
@@ -2799,8 +2808,8 @@ input[type=range]::-moz-range-thumb{
 <!-- NAVBAR -->
 <nav class="nav" id="navbar">
   <div class="nav-top">
-    <a class="nav-logo" href="javascript:void(0)" onclick="go('home')" aria-label="Lendovia">
-      <img src="logo-dark.png?v=3" alt="Lendovia" width="152" height="33" style="display:block">
+    <a class="nav-logo" href="javascript:void(0)" onclick="go('home')" aria-label="Lendovia" oncontextmenu="return false" ondragstart="return false">
+      <img src="logo-dark.png?v=3" alt="Lendovia" width="152" height="33" style="display:block" draggable="false" oncontextmenu="return false">
     </a>
     <!-- Desktop links — centered, hidden on mobile -->
     <div class="nav-desk-links">
