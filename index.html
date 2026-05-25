@@ -1436,6 +1436,9 @@ input[type=range]::-moz-range-thumb{
 .cf-select{cursor:pointer;padding-right:36px}
 .cf-select option[value=""]{color:#b8c5d0}
 .cf-textarea{resize:vertical;min-height:120px;line-height:1.65}
+.cf-field-error{font-size:.74rem;color:#d63b2f;line-height:1.4;display:none;margin-top:-2px}
+.cf-field-error.visible{display:block}
+.cf-input.cf-invalid,.cf-select.cf-invalid,.cf-textarea.cf-invalid{border-color:rgba(214,59,47,.45)!important;background:#fff9f8!important;box-shadow:0 0 0 3px rgba(214,59,47,.08)!important}
 .btn-cf-send{
   position:relative;overflow:hidden;width:100%;padding:15px 24px;
   background:#0B5A4E;
@@ -3922,21 +3925,23 @@ input[type=range]::-moz-range-thumb{
           <div class="cf-head"><div class="cf-head-title" data-i18n="cf-title">Envoyer un message</div></div>
           <div class="cf-body">
             <div class="cf-field">
-              <label class="cf-label cf-req" data-i18n="cf-lbl-nom">Nom complet</label>
-              <input class="cf-input" id="cfNom" type="text" autocomplete="name" data-i18n-ph="ph-cf-nom" placeholder="Jean Dupont" required>
+              <label class="cf-label cf-req" for="cfNom" data-i18n="cf-lbl-nom">Nom complet</label>
+              <input class="cf-input" id="cfNom" type="text" autocomplete="name" data-i18n-ph="ph-cf-nom" placeholder="Jean Dupont" aria-required="true" aria-invalid="false" aria-describedby="err-cfNom" oninput="cfClearErr('cfNom')">
+              <span class="cf-field-error" id="err-cfNom" role="alert" aria-live="polite"></span>
             </div>
             <div class="cf-field">
-              <label class="cf-label cf-req" data-i18n="cf-lbl-email">E-mail</label>
-              <input class="cf-input" id="cfEmail" type="email" autocomplete="email" data-i18n-ph="ph-cf-email" placeholder="jean@example.com" required>
+              <label class="cf-label cf-req" for="cfEmail" data-i18n="cf-lbl-email">E-mail</label>
+              <input class="cf-input" id="cfEmail" type="email" autocomplete="email" data-i18n-ph="ph-cf-email" placeholder="jean@example.com" aria-required="true" aria-invalid="false" aria-describedby="err-cfEmail" oninput="cfClearErr('cfEmail')">
+              <span class="cf-field-error" id="err-cfEmail" role="alert" aria-live="polite"></span>
             </div>
             <div class="cf-field">
-              <label class="cf-label cf-req" data-i18n="cf-lbl-tel">Téléphone</label>
-              <input class="cf-input" id="cfTel" type="tel" autocomplete="tel" data-i18n-ph="ph-cf-tel" placeholder="+33 6 00 00 00 00" required>
+              <label class="cf-label" for="cfTel" data-i18n="cf-lbl-tel">Téléphone</label>
+              <input class="cf-input" id="cfTel" type="tel" autocomplete="tel" data-i18n-ph="ph-cf-tel" placeholder="+33 6 00 00 00 00">
             </div>
             <div class="cf-field">
-              <label class="cf-label cf-req" data-i18n="cf-lbl-objet">Objet</label>
+              <label class="cf-label cf-req" for="cfObjet" data-i18n="cf-lbl-objet">Objet</label>
               <div class="cf-select-wrap">
-                <select class="cf-select" id="cfObjet" required>
+                <select class="cf-select" id="cfObjet" aria-required="true" aria-invalid="false" aria-describedby="err-cfObjet" onchange="cfClearErr('cfObjet')">
                   <option value="" data-i18n="cf-objet-ph">Sélectionnez un sujet</option>
                   <option value="1" data-i18n="cf-opt1">Demande d'information générale</option>
                   <option value="2" data-i18n="cf-opt2">Simulation de prêt</option>
@@ -3950,10 +3955,12 @@ input[type=range]::-moz-range-thumb{
                   <option value="10" data-i18n="cf-opt10">Autre</option>
                 </select>
               </div>
+              <span class="cf-field-error" id="err-cfObjet" role="alert" aria-live="polite"></span>
             </div>
             <div class="cf-field">
-              <label class="cf-label cf-req" data-i18n="cf-lbl-msg">Message</label>
-              <textarea class="cf-textarea" id="cfMsg" rows="5" data-i18n-ph="ph-cf-msg" placeholder="Décrivez votre demande…" required></textarea>
+              <label class="cf-label cf-req" for="cfMsg" data-i18n="cf-lbl-msg">Message</label>
+              <textarea class="cf-textarea" id="cfMsg" rows="5" data-i18n-ph="ph-cf-msg" placeholder="Décrivez votre demande…" aria-required="true" aria-invalid="false" aria-describedby="err-cfMsg" oninput="cfClearErr('cfMsg')"></textarea>
+              <span class="cf-field-error" id="err-cfMsg" role="alert" aria-live="polite"></span>
             </div>
           </div>
           <div class="cf-footer"><button class="btn-cf-send" onclick="cfSubmit()"><span data-i18n="btn-cf-send">Envoyer le message</span></button></div>
@@ -7532,17 +7539,58 @@ function simClearErr(inputId){
   if(errEl)errEl.style.display='none';
 }
 
+/* ── CONTACT FORM — erreur translations ── */
+var CF_ERR={
+  fr:{nom:'Ce champ est obligatoire.',email:'Veuillez saisir un e-mail valide.',emailFmt:'Format d\'e-mail invalide.',objet:'Veuillez sélectionner un sujet.',msg:'Ce champ est obligatoire.'},
+  en:{nom:'This field is required.',email:'Please enter a valid email address.',emailFmt:'Invalid email format.',objet:'Please select a subject.',msg:'This field is required.'},
+  de:{nom:'Dieses Feld ist erforderlich.',email:'Bitte geben Sie eine gültige E-Mail-Adresse ein.',emailFmt:'Ungültiges E-Mail-Format.',objet:'Bitte wählen Sie ein Thema aus.',msg:'Dieses Feld ist erforderlich.'},
+  es:{nom:'Este campo es obligatorio.',email:'Por favor, introduce un correo electrónico válido.',emailFmt:'Formato de correo electrónico no válido.',objet:'Por favor, selecciona un asunto.',msg:'Este campo es obligatorio.'},
+  it:{nom:'Questo campo è obbligatorio.',email:'Inserisci un indirizzo e-mail valido.',emailFmt:'Formato e-mail non valido.',objet:'Seleziona un oggetto.',msg:'Questo campo è obbligatorio.'},
+  pt:{nom:'Este campo é obrigatório.',email:'Introduza um endereço de e-mail válido.',emailFmt:'Formato de e-mail inválido.',objet:'Selecione um assunto.',msg:'Este campo é obrigatório.'},
+  sv:{nom:'Det här fältet är obligatoriskt.',email:'Ange en giltig e-postadress.',emailFmt:'Ogiltigt e-postformat.',objet:'Välj ett ämne.',msg:'Det här fältet är obligatoriskt.'},
+  fi:{nom:'Tämä kenttä on pakollinen.',email:'Anna kelvollinen sähköpostiosoite.',emailFmt:'Virheellinen sähköpostimuoto.',objet:'Valitse aihe.',msg:'Tämä kenttä on pakollinen.'},
+  sk:{nom:'Toto pole je povinné.',email:'Zadajte platnú e-mailovú adresu.',emailFmt:'Neplatný formát e-mailu.',objet:'Vyberte predmet.',msg:'Toto pole je povinné.'}
+};
+function cfSetErr(id,msg){
+  var el=document.getElementById(id);
+  var errEl=document.getElementById('err-'+id);
+  if(el){el.classList.add('cf-invalid');el.setAttribute('aria-invalid','true');}
+  if(errEl){errEl.textContent=msg;errEl.classList.add('visible');}
+}
+function cfClearErr(id){
+  var el=document.getElementById(id);
+  var errEl=document.getElementById('err-'+id);
+  if(el){el.classList.remove('cf-invalid');el.setAttribute('aria-invalid','false');}
+  if(errEl){errEl.textContent='';errEl.classList.remove('visible');}
+}
 function cfSubmit(){
+  var lang=currentLang&&CF_ERR[currentLang]?currentLang:'fr';
+  var e=CF_ERR[lang];
+  var valid=true;
+  ['cfNom','cfEmail','cfObjet','cfMsg'].forEach(function(id){cfClearErr(id);});
   var nom=(document.getElementById('cfNom')||{}).value||'';
+  nom=nom.trim();
+  if(!nom){cfSetErr('cfNom',e.nom);valid=false;}
   var email=(document.getElementById('cfEmail')||{}).value||'';
-  var tel=(document.getElementById('cfTel')||{}).value||'';
+  email=email.trim();
+  if(!email){cfSetErr('cfEmail',e.email);valid=false;}
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){cfSetErr('cfEmail',e.emailFmt);valid=false;}
   var objet=(document.getElementById('cfObjet')||{}).value||'';
+  if(!objet){cfSetErr('cfObjet',e.objet);valid=false;}
   var msg=(document.getElementById('cfMsg')||{}).value||'';
-  nom=nom.trim();email=email.trim();tel=tel.trim();msg=msg.trim();
+  msg=msg.trim();
+  if(!msg){cfSetErr('cfMsg',e.msg);valid=false;}
+  if(!valid){
+    var firstErr=document.querySelector('.cf-field-error.visible');
+    if(firstErr){firstErr.scrollIntoView({behavior:'smooth',block:'center'});}
+    return;
+  }
   var dict=T[currentLang]||T['fr'];
-  if(!nom||!email||!tel||!objet||!msg){showToast(dict['cf-err']||'Veuillez remplir tous les champs obligatoires.');return;}
   showToast(dict['toast-cf-sent']||'Message envoyé. Nous vous répondrons sous 24 h.');
-  ['cfNom','cfEmail','cfTel','cfObjet','cfMsg'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+  ['cfNom','cfEmail','cfTel','cfObjet','cfMsg'].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.value='';
+    cfClearErr(id);
+  });
 }
 
 /* ── SIM-RESULT SOFINCO ── */
