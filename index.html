@@ -1044,6 +1044,92 @@ input[type=range]::-moz-range-thumb{
 .btn-teal-outline:hover{background:var(--teal-l);transform:translateY(-1px)}
 .btn-teal-outline:active{transform:scale(.97);transition:transform .1s}
 
+/* ─── SIMULATOR : STYLE ÉPURÉ (inspiré Cetelem) ─── */
+/* Fond général de la page */
+#p-simulator{background:#f5f3ef}
+/* Header : blanc au lieu du dégradé teal */
+#p-simulator .sim-page-header{
+  background:#fff;
+  padding:28px 20px 22px;
+  border-bottom:1px solid #e8e3dc
+}
+#p-simulator .sim-page-header::before,
+#p-simulator .sim-page-header::after{display:none}
+#p-simulator .sim-page-header .label{
+  color:var(--teal);background:none;border:none;padding:0;
+  font-size:.68rem;margin-bottom:6px
+}
+#p-simulator .sim-page-header h1{
+  color:#1a1a1a;font-size:1.6rem;margin-bottom:4px
+}
+#p-simulator .sim-page-header p{color:#64748b}
+/* Stepper : cercles minimalistes sur fond blanc */
+#p-simulator .sim-step-dot{
+  background:#fff;border:2px solid #d1cfc9;color:#a8a29e;
+  box-shadow:none!important
+}
+#p-simulator .sim-step.sim-step-active .sim-step-dot{
+  background:#fff;border-color:#1a1a1a;color:#1a1a1a;box-shadow:none!important
+}
+#p-simulator .sim-step.sim-step-done .sim-step-dot{
+  background:#1a1a1a;border-color:#1a1a1a;color:#fff
+}
+#p-simulator .sim-step-label{color:#a8a29e}
+#p-simulator .sim-step.sim-step-active .sim-step-label{color:#1a1a1a;font-weight:700}
+#p-simulator .sim-step.sim-step-done .sim-step-label{color:#78716c}
+#p-simulator .sim-step-line{background:#e5e1da}
+#p-simulator .sim-step-line.done{background:#1a1a1a}
+/* Corps : pas de card flottante, panel à plat */
+#p-simulator .sim-body{padding-top:28px;padding-bottom:40px}
+#p-simulator .sim-panel{
+  margin-top:0;border-color:#e8e3dc;border-radius:10px;
+  box-shadow:0 1px 4px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.04)
+}
+#p-simulator .sim-panel-section{padding:26px 28px}
+/* Inputs : plus hauts, fond légèrement off-white */
+#p-simulator .sim-input{
+  height:54px;font-size:.95rem;border-radius:7px;
+  border-color:#d1cfc9;background:#faf9f7;
+  padding:13px 14px
+}
+#p-simulator .sim-select{
+  height:54px;font-size:.95rem;border-radius:7px;
+  border-color:#d1cfc9;background:#faf9f7;padding:13px 36px 13px 14px
+}
+#p-simulator .sim-input:focus,
+#p-simulator .sim-select:focus{
+  border-color:#1a1a1a;
+  box-shadow:0 0 0 3px rgba(26,26,26,.08)
+}
+#p-simulator .sim-input-suffix{color:#78716c}
+/* Bouton : sombre et épuré */
+#p-simulator .sim-btn{
+  background:#1a1a1a;border-radius:7px;
+  padding:16px 32px;font-size:.93rem;letter-spacing:.02em;
+  box-shadow:none;width:100%
+}
+#p-simulator .sim-btn:hover{background:#333;transform:none;box-shadow:none}
+#p-simulator .sim-btn:active{background:#111;transform:none}
+/* Cartes nav (droite) */
+#p-simulator .sim-nav-card{
+  background:#fff;border-color:#e8e3dc;border-radius:10px
+}
+#p-simulator .sim-nav-card-title{color:#1a1a1a}
+#p-simulator .sim-nav-card-sub{color:#78716c}
+/* Bande sécurité (desktop) */
+#p-simulator .sim1-sec-desk{
+  background:#fff;border-color:#e8e3dc;border-radius:10px
+}
+#p-simulator .sim-reas-item{
+  background:#f5f3ef;color:#78716c
+}
+/* Select arrow */
+#p-simulator .sim-select-arrow{color:#78716c}
+/* Field label */
+#p-simulator .sim-field-label{color:#78716c}
+#p-simulator .sim-field-label svg{color:#a8a29e}
+/* Section label */
+#p-simulator .sim-section-label{color:#78716c}
 /* ─── APPLY PAGE (step wizard) ─── */
 .wizard{max-width:640px;margin:0 auto;padding:0 16px 60px}
 .wizard-header{
