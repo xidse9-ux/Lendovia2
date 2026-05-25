@@ -2569,12 +2569,14 @@ input[type=range]::-moz-range-thumb{
   margin:0 0 22px
 }
 .pp-card-btn{
-  background:var(--teal);color:#fff;
-  border:none;border-radius:50px;
-  padding:13px 36px;font-family:var(--ff);font-size:.92rem;font-weight:700;letter-spacing:.01em;
-  cursor:pointer;transition:background .22s,transform .22s cubic-bezier(.34,1.4,.64,1)
+  background:rgba(15,25,35,.62);color:#fff;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:50px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  padding:12px 26px;font-family:var(--ff);font-size:.88rem;font-weight:600;letter-spacing:.01em;
+  cursor:pointer;transition:background .22s,transform .22s cubic-bezier(.34,1.4,.64,1),border-color .22s
 }
-.pp-card-btn:hover{background:var(--teal-d);transform:scale(1.06)}
+.pp-card-btn:hover{background:rgba(15,25,35,.82);border-color:rgba(255,255,255,.32);transform:scale(1.04)}
 .pp-card-body{display:none}
 .pp-card-desc{display:none}
 .pp-card-meta{display:none}
