@@ -709,119 +709,149 @@ footer::after{
 
 }
 
-/* ─── SOFINCO-STYLE SIMULATOR STEP 1 ─── */
+/* ─── CETELEM-STYLE SIMULATOR ─── */
 
-/* Lighter sim panel: remove negative margin overlap */
-#p-simulator .sim-panel{margin-top:0}
+/* White header instead of teal gradient */
+#p-simulator .sim-page-header{
+  background:#fff;
+  border-bottom:1px solid #eaedf0;
+  padding:24px 20px 20px
+}
+#p-simulator .sim-page-header::after,
+#p-simulator .sim-page-header::before{display:none}
+#p-simulator .sim-page-header .label,
+#p-simulator .sim-page-header h1,
+#p-simulator .sim-page-header p{display:none}
+#p-simulator .sim-page-header-inner{max-width:860px}
 
-/* Step1 wrapper: flex column (mobile), row (desktop) */
-.sfn-step1-wrap{display:flex;flex-direction:column}
+/* Stepper on white bg */
+#p-simulator .sim-stepper{margin-top:0;gap:0}
+#p-simulator .sim-step-dot{
+  background:#efefef;color:#999;
+  border:none;box-shadow:none
+}
+#p-simulator .sim-step.sim-step-active .sim-step-dot{
+  background:#1a1a1a;color:#fff;box-shadow:none
+}
+#p-simulator .sim-step.sim-step-done .sim-step-dot{
+  background:#555;color:#fff;box-shadow:none
+}
+#p-simulator .sim-step-label{color:#aaa}
+#p-simulator .sim-step.sim-step-active .sim-step-label{color:#1a1a1a;font-weight:700}
+#p-simulator .sim-step.sim-step-done .sim-step-label{color:#555}
+#p-simulator .sim-step-line{background:#e0e0e0}
+#p-simulator .sim-step-line.done{background:#555}
 
-/* Form column */
-.sfn-form-col{
-  padding:24px 24px 20px;
-  display:flex;flex-direction:column;flex:1
+/* Body: single column, centered, no grid */
+#p-simulator .sim-body{
+  display:block!important;
+  max-width:680px;
+  margin:0 auto;
+  padding:40px 20px 80px!important
 }
-.sfn-form-title{margin-bottom:18px}
-.sfn-form-title h2{
-  font-family:var(--ffs);font-size:1.25rem;font-weight:700;
-  color:var(--ink);margin-bottom:4px;line-height:1.3
-}
-.sfn-form-title p{font-size:.84rem;color:var(--slate);line-height:1.5}
+#p-simulator .sim-nav-cards{display:none!important}
+#p-simulator .sim1-sec-desk{display:none!important}
 
-/* Fields stack */
-.sfn-fields{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;flex:1}
+/* Panel: transparent, no card */
+#p-simulator .sim-panel{
+  background:transparent;border:none;
+  box-shadow:none;border-radius:0;
+  overflow:visible;margin-top:0
+}
 
-/* Floating-label field box */
-.sfn-field{
-  border:1.5px solid #dce4ed;border-radius:10px;
-  background:var(--white);padding:10px 14px 11px;
-  position:relative;transition:border-color .2s,box-shadow .2s
+/* Cetelem page title + sub */
+.ctm-page-title{
+  font-size:1.75rem;font-weight:700;color:#1a1a1a;
+  font-family:var(--ffs);margin-bottom:8px;line-height:1.25
 }
-.sfn-field:focus-within{
-  border-color:var(--teal);
-  box-shadow:0 0 0 3px rgba(15,122,106,.09)
+.ctm-page-sub{font-size:.88rem;color:#666;margin-bottom:28px}
+
+/* Back link */
+.ctm-back{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.82rem;color:#555;background:none;border:none;
+  cursor:pointer;padding:0;margin-bottom:24px;
+  text-decoration:underline;text-underline-offset:2px
 }
-.sfn-field-label{
-  display:block;font-size:.68rem;font-weight:700;
-  letter-spacing:.06em;text-transform:uppercase;
-  color:var(--slate);margin-bottom:5px
+.ctm-back:hover{color:#1a1a1a}
+
+/* Input fields */
+.ctm-field-row{
+  display:flex;flex-direction:column;gap:16px;
+  max-width:480px;margin-bottom:28px
 }
-.sfn-field .sim-select-wrap{position:relative}
-.sfn-field .sim-select{
-  width:100%;border:none;outline:none;background:transparent;
-  font-size:.93rem;font-weight:500;color:var(--ink);
-  padding:0;padding-right:22px;cursor:pointer;height:auto;
-  font-family:var(--ff);appearance:none;-webkit-appearance:none
+.ctm-field-wrap{position:relative}
+.ctm-label{
+  display:block;font-size:.78rem;font-weight:600;
+  color:#555;margin-bottom:6px
 }
-.sfn-field .sim-select:focus{border-color:transparent;box-shadow:none}
-.sfn-field .sim-select-arrow{
-  position:absolute;right:0;top:50%;transform:translateY(-50%);
-  color:var(--slate);pointer-events:none
+.ctm-ibox{
+  display:flex;align-items:center;
+  border:1px solid #bbb;border-radius:4px;
+  background:#fff;transition:border-color .18s,box-shadow .18s;
+  overflow:hidden
 }
-.sfn-input-row{display:flex;align-items:center;gap:8px}
-.sfn-field input.sim-input{
+.ctm-ibox:focus-within{border-color:#1a1a1a;box-shadow:0 0 0 2px rgba(0,0,0,.08)}
+.ctm-ibox input.sim-input{
   flex:1;border:none;outline:none;background:transparent;
-  font-size:.93rem;font-weight:500;color:var(--ink);
-  padding:0;font-family:var(--ff);width:100%;height:auto
+  padding:13px 14px;font-size:.95rem;color:#1a1a1a;
+  font-family:var(--ff);height:auto;min-width:0;width:100%
 }
-.sfn-field input.sim-input:focus{border-color:transparent;box-shadow:none}
-.sfn-field input.sim-input::placeholder{color:#b8c8d4;font-weight:400}
-.sfn-unit{font-size:.86rem;font-weight:600;color:var(--slate);flex-shrink:0}
-
-/* Error state: highlight wrapper border */
-.sfn-field:has(.sim-input--err),
-.sfn-field:has(select.sim-input--err){
-  border-color:#e53935;
-  box-shadow:0 0 0 3px rgba(229,57,53,.09)
+.ctm-ibox input.sim-input::placeholder{color:#aaa;font-weight:400}
+.ctm-ibox-unit{
+  padding:0 14px 0 4px;font-size:.88rem;
+  font-weight:600;color:#777;flex-shrink:0
+}
+.ctm-field-wrap:has(.sim-input--err) .ctm-ibox{
+  border-color:#e53935;box-shadow:0 0 0 2px rgba(229,57,53,.1)
 }
 
-/* Aside panel (social proof) — hidden mobile */
-.sfn-aside{display:none}
-.sfn-rating-block{
-  text-align:center;margin-bottom:20px;padding-bottom:18px;
-  border-bottom:1px solid rgba(15,122,106,.15)
+/* Continue button */
+.ctm-continue{
+  display:block;text-align:center;
+  background:none;border:none;cursor:pointer;
+  font-size:.92rem;font-weight:700;color:#1a1a1a;
+  text-decoration:underline;text-underline-offset:3px;
+  padding:4px 0;margin-top:4px;font-family:var(--ff)
 }
-.sfn-stars{
-  color:#f59e0b;font-size:1.35rem;letter-spacing:.08em;margin-bottom:4px;
-  line-height:1
-}
-.sfn-rating-num{
-  font-family:var(--ffs);font-size:2.1rem;font-weight:800;
-  color:var(--ink);line-height:1;margin-bottom:4px
-}
-.sfn-rating-count{font-size:.77rem;color:var(--slate)}
-.sfn-trust-list{display:flex;flex-direction:column;gap:13px}
-.sfn-trust-item{
-  display:flex;align-items:flex-start;gap:10px;
-  font-size:.82rem;color:var(--ink-soft);line-height:1.45
-}
-.sfn-trust-item svg{flex-shrink:0;color:var(--teal);margin-top:1px}
-.sfn-form-col>.sim-btn{width:100%;margin-top:4px}
+.ctm-continue:hover{color:#444}
 
-/* ── Tablet 768px: 2-col fields grid ── */
+/* Project cards */
+.ctm-proj-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:12px;max-width:480px;margin-bottom:12px
+}
+.ctm-proj-btn{
+  border:1px solid #ccc;border-radius:6px;
+  background:#fff;padding:18px 12px 14px;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  cursor:pointer;transition:border-color .18s,background .18s;
+  font-size:.84rem;font-weight:600;color:#1a1a1a;
+  text-align:center;line-height:1.3;font-family:var(--ff)
+}
+.ctm-proj-btn:hover{border-color:#1a1a1a;background:#f8f8f8}
+.ctm-proj-btn svg{color:#555;flex-shrink:0}
+.ctm-proj-wide{
+  border:1px solid #ccc;border-radius:6px;
+  background:#fff;padding:13px 18px;max-width:480px;
+  display:flex;align-items:center;gap:12px;
+  cursor:pointer;font-size:.84rem;font-weight:600;color:#1a1a1a;
+  text-align:left;line-height:1.3;font-family:var(--ff);width:100%;
+  transition:border-color .18s,background .18s
+}
+.ctm-proj-wide:hover{border-color:#1a1a1a;background:#f8f8f8}
+.ctm-proj-wide svg{color:#555;flex-shrink:0}
+
+/* sim-panel-section inside ctm context */
+#p-simulator .sim-panel-section{border-bottom:none;padding:0}
+
 @media(min-width:768px){
-  .sfn-form-col{padding:28px 32px 24px}
-  .sfn-fields{
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px
-  }
-  .sfn-fields .sfn-field:first-child{grid-column:1/3}
+  .ctm-page-title{font-size:2rem}
+  .ctm-proj-grid{gap:14px}
+  .ctm-proj-btn{padding:22px 16px 18px;font-size:.88rem}
 }
-
-/* ── Desktop 1024px: form + aside two columns ── */
 @media(min-width:1024px){
-  .sfn-step1-wrap{flex-direction:row;align-items:stretch;min-height:380px}
-  .sfn-form-col{
-    padding:32px 36px 28px;
-    border-right:1px solid var(--border);
-  }
-  .sfn-aside{
-    display:flex;flex-direction:column;justify-content:center;
-    padding:32px 28px;width:280px;flex-shrink:0;
-    background:linear-gradient(160deg,#edf6f4 0%,#f5fafc 100%)
-  }
+  #p-simulator .sim-body{padding:48px 20px 80px!important}
 }
 
 /* ─── PAGE RÉSULTATS SIMULATION ─── */
@@ -2922,22 +2952,22 @@ input[type=range]::-moz-range-thumb{
       <div class="sim-stepper">
         <div class="sim-step sim-step-active" id="sstep1">
           <div class="sim-step-dot">1</div>
-          <div class="sim-step-label" data-i18n="step-label-1">Projet</div>
+          <div class="sim-step-label" data-i18n="ctm-step-1">Montant</div>
         </div>
         <div class="sim-step-line" id="sline1"></div>
         <div class="sim-step" id="sstep2">
           <div class="sim-step-dot">2</div>
-          <div class="sim-step-label" data-i18n="step-label-2">Simulation</div>
+          <div class="sim-step-label" data-i18n="ctm-step-2">Projet</div>
         </div>
         <div class="sim-step-line" id="sline2"></div>
         <div class="sim-step" id="sstep3">
           <div class="sim-step-dot">3</div>
-          <div class="sim-step-label" data-i18n="step-label-3">Coordonnées</div>
+          <div class="sim-step-label" data-i18n="ctm-step-3">Coordonnées</div>
         </div>
         <div class="sim-step-line" id="sline3"></div>
         <div class="sim-step" id="sstep4">
           <div class="sim-step-dot">4</div>
-          <div class="sim-step-label" data-i18n="step-label-4">Validation</div>
+          <div class="sim-step-label" data-i18n="ctm-step-4">Résultats</div>
         </div>
       </div>
     </div>
@@ -2945,139 +2975,76 @@ input[type=range]::-moz-range-thumb{
   <div class="sim-body">
     <div class="sim-panel" id="simPanel">
 
-      <!-- STEP 1 : Sofinco-style – Projet + Montant + Durée -->
+      <!-- STEP 1 : Cetelem-style – Montant & Durée -->
       <div id="simStep1">
-        <div class="sfn-step1-wrap">
-          <!-- Left: form -->
-          <div class="sfn-form-col">
-            <div class="sfn-form-title">
-              <h2 data-i18n="sfn-form-title">Votre simulation</h2>
-              <p data-i18n="sfn-form-sub">Calculez vos mensualités en quelques secondes.</p>
-            </div>
-            <div class="sfn-fields">
-              <!-- Projet -->
-              <div class="sfn-field sim-field-group">
-                <label class="sfn-field-label" for="simType" data-i18n="lbl-votre-projet">Votre projet</label>
-                <div class="sim-select-wrap">
-                  <select class="sim-select" id="simType">
-                    <option value="" data-i18n="lbl-select-projet">Sélectionner un projet</option>
-                    <option value="proj-famille" data-i18n="proj-famille">Famille &amp; loisirs</option>
-                    <option value="proj-mobilite" data-i18n="proj-mobilite">Mobilité</option>
-                    <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
-                    <option value="proj-immobilier" data-i18n="proj-immobilier">Immobilier</option>
-                    <option value="proj-voyage" data-i18n="proj-voyage">Voyage</option>
-                    <option value="proj-sante" data-i18n="proj-sante">Santé</option>
-                    <option value="proj-etudes" data-i18n="proj-etudes">Études</option>
-                    <option value="proj-perso" data-i18n="proj-perso">Projet personnel</option>
-                    <option value="proj-pro" data-i18n="proj-pro">Professionnel</option>
-                    <option value="proj-eco" data-i18n="proj-eco">Transition écologique</option>
-                    <option value="proj-regroupement" data-i18n="proj-regroupement">Regroupement de crédits</option>
-                  </select>
-                  <div class="sim-select-arrow"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg></div>
-                </div>
-              </div>
-              <!-- Montant -->
-              <div class="sfn-field sim-field-group">
-                <label class="sfn-field-label" for="simFormAmt" data-i18n="lbl-montant-souhaite">Montant souhaité</label>
-                <div class="sfn-input-row">
-                  <input class="sim-input" type="number" id="simFormAmt" placeholder="Ex : 10 000" min="1000" max="200000" autocomplete="off">
-                  <span class="sfn-unit">€</span>
-                </div>
-              </div>
-              <!-- Durée -->
-              <div class="sfn-field sim-field-group">
-                <label class="sfn-field-label" for="simFormDur" data-i18n="lbl-duree-remboursement">Durée de remboursement</label>
-                <div class="sfn-input-row">
-                  <input class="sim-input" type="number" id="simFormDur" placeholder="Ex : 6" min="6" max="300" autocomplete="off">
-                  <span class="sfn-unit" data-i18n="lbl-mois">mois</span>
-                </div>
-              </div>
-            </div>
-            <!-- CTA -->
-            <button class="sim-btn" onclick="simFormSubmit()" data-i18n="btn-simuler">Simuler →</button>
-            <!-- Security badges: mobile only -->
-            <div class="sim1-security-row sim1-sec-mobile" style="padding:16px 0 0">
-              <div class="sim-reassurance">
-                <div class="sim-reas-item">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                  <span data-i18n="lbl-ssl">SSL sécurisé</span>
-                </div>
-                <div class="sim-reas-item">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                  <span data-i18n="lbl-sans-engagement">Sans engagement</span>
-                </div>
-                <div class="sim-reas-item">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  <span data-i18n="lbl-rgpd">Conforme RGPD</span>
-                </div>
-                <div class="sim-reas-item">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                  <span data-i18n="lbl-reponse-rapide">Réponse rapide</span>
-                </div>
-              </div>
+        <h2 class="ctm-page-title" data-i18n="ctm-amt-title">De quel montant avez-vous besoin ?</h2>
+        <p class="ctm-page-sub" data-i18n="ctm-amt-sub">Indiquez votre montant à partir de 1 000 €</p>
+        <div class="ctm-field-row">
+          <div class="ctm-field-wrap sim-field-group">
+            <label class="ctm-label" for="simFormAmt" data-i18n="lbl-montant-souhaite">Montant souhaité</label>
+            <div class="ctm-ibox">
+              <input class="sim-input" type="number" id="simFormAmt" placeholder="Votre montant en €" min="1000" max="200000" autocomplete="off">
+              <span class="ctm-ibox-unit">€</span>
             </div>
           </div>
-          <!-- Right: Social proof (desktop only) -->
-          <div class="sfn-aside">
-            <div class="sfn-rating-block">
-              <div class="sfn-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <div class="sfn-rating-num">4,8 / 5</div>
-              <div class="sfn-rating-count" data-i18n="sfn-avis-count">+5 000 avis vérifiés</div>
-            </div>
-            <div class="sfn-trust-list">
-              <div class="sfn-trust-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                <span data-i18n="sfn-trust1">Simulation gratuite et sans engagement</span>
-              </div>
-              <div class="sfn-trust-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-                <span data-i18n="sfn-trust2">Données sécurisées SSL &amp; RGPD</span>
-              </div>
-              <div class="sfn-trust-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span data-i18n="sfn-trust3">Réponse de principe sous 24h</span>
-              </div>
-              <div class="sfn-trust-item">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-                <span data-i18n="sfn-trust4">Taux fixe transparent, sans frais cachés</span>
-              </div>
+          <div class="ctm-field-wrap sim-field-group">
+            <label class="ctm-label" for="simFormDur" data-i18n="lbl-duree-remboursement">Durée de remboursement</label>
+            <div class="ctm-ibox">
+              <input class="sim-input" type="number" id="simFormDur" placeholder="Ex : 36" min="6" max="300" autocomplete="off">
+              <span class="ctm-ibox-unit" data-i18n="lbl-mois">mois</span>
             </div>
           </div>
         </div>
+        <button class="ctm-continue" onclick="ctmContinue()" data-i18n="ctm-continuer">Poursuivre ma demande de crédit</button>
       </div>
 
-      <!-- STEP 2 : Montant & Durée -->
+      <!-- STEP 2 : Cetelem-style – Choix du projet -->
       <div id="simStep2" style="display:none">
-        <div class="sim-panel-section" style="padding-top:20px">
-          <button style="display:inline-flex;align-items:center;gap:5px;font-size:.8rem;color:var(--slate);background:none;border:none;cursor:pointer;margin-bottom:20px" onclick="simGoStep(1)" data-i18n="btn-retour"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>Retour</button>
-          <div class="range-field">
-            <div class="range-row">
-              <span class="range-name" data-i18n="lbl-montant-souhaite">Montant souhaité</span>
-            </div>
-            <div class="slider-input-row">
-              <input type="range" min="1000" max="200000" step="500" value="1000" id="sAmt" oninput="doSim()" style="--p:0%;flex:1">
-              <input type="number" class="slider-num" id="sAmtNum" min="1000" max="200000" step="500" value="1000" onchange="syncSAmt(this)">
-              <span class="slider-unit">€</span>
-            </div>
-          </div>
+        <button class="ctm-back" onclick="simGoStep(1)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          <span data-i18n="ctm-back-montant">&#8592; Étape précédente : Montant</span>
+        </button>
+        <h2 class="ctm-page-title" data-i18n="ctm-proj-title">Quel est votre projet ?</h2>
+        <p class="ctm-page-sub" data-i18n="ctm-proj-sub">Indiquez ce que vous voulez financer</p>
+        <!-- Hidden select kept for JS compatibility (simFormSubmit reads #simType) -->
+        <select id="simType" style="display:none" aria-hidden="true">
+          <option value=""></option>
+          <option value="proj-famille" data-i18n="proj-famille">Famille &amp; loisirs</option>
+          <option value="proj-mobilite" data-i18n="proj-mobilite">Mobilité</option>
+          <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
+          <option value="proj-immobilier" data-i18n="proj-immobilier">Immobilier</option>
+          <option value="proj-voyage" data-i18n="proj-voyage">Voyage</option>
+          <option value="proj-sante" data-i18n="proj-sante">Santé</option>
+          <option value="proj-etudes" data-i18n="proj-etudes">Études</option>
+          <option value="proj-perso" data-i18n="proj-perso">Projet personnel</option>
+          <option value="proj-pro" data-i18n="proj-pro">Professionnel</option>
+          <option value="proj-eco" data-i18n="proj-eco">Transition écologique</option>
+          <option value="proj-regroupement" data-i18n="proj-regroupement">Regroupement de crédits</option>
+        </select>
+        <!-- Project cards -->
+        <div class="ctm-proj-grid">
+          <button class="ctm-proj-btn" onclick="ctmSelectProj('proj-mobilite')">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 5v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+            <span data-i18n="ctm-card-mobilite">Véhicule</span>
+          </button>
+          <button class="ctm-proj-btn" onclick="ctmSelectProj('proj-travaux')">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span data-i18n="ctm-card-travaux">Travaux &amp; Déco</span>
+          </button>
+          <button class="ctm-proj-btn" onclick="ctmSelectProj('proj-famille')">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span data-i18n="ctm-card-famille">Famille &amp; loisirs</span>
+          </button>
+          <button class="ctm-proj-btn" onclick="ctmSelectProj('proj-perso')">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span data-i18n="ctm-card-perso">Autres projets</span>
+          </button>
         </div>
-        <div class="sim-panel-section">
-          <div class="range-field">
-            <div class="range-row">
-              <span class="range-name" data-i18n="lbl-duree-remboursement">Durée de remboursement</span>
-            </div>
-            <div class="slider-input-row">
-              <input type="range" min="6" max="300" step="6" value="6" id="sDur" oninput="doSim()" style="--p:0%;flex:1">
-              <input type="number" class="slider-num" id="sDurNum" min="6" max="300" step="6" value="6" onchange="syncSDur(this)">
-              <span class="slider-unit" data-i18n="lbl-mois">mois</span>
-            </div>
-          </div>
-        </div>
-        <div class="sim-panel-section" style="border-bottom:none">
-          <button class="sim-btn" onclick="simGoStep(3)" data-i18n="btn-voir-sim">Voir ma simulation →</button>
-        </div>
+        <button class="ctm-proj-wide" onclick="ctmSelectProj('proj-regroupement')">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          <span data-i18n="ctm-card-regroupement">Rachat de crédits</span>
+        </button>
       </div>
-
     </div>
     <!-- Nav cards: right column (desktop only) -->
     <div class="sim-nav-cards">
@@ -7491,6 +7458,27 @@ function simFormSubmit(){
   simGoStep(3);
 }
 
+/* ── CETELEM SIMULATOR NAVIGATION ── */
+function ctmContinue(){
+  simClearErr('simFormAmt');simClearErr('simFormDur');
+  var amtEl=document.getElementById('simFormAmt');
+  var durEl=document.getElementById('simFormDur');
+  var amtRaw=amtEl?amtEl.value:'';
+  var durRaw=durEl?durEl.value:'';
+  var a=+amtRaw,d=+durRaw;
+  var hasErr=false;
+  if(!amtRaw||!a||a<1000){simErr('simFormAmt','err-amt-min');hasErr=true;}
+  else if(a>200000){simErr('simFormAmt','err-amt-max');hasErr=true;}
+  if(!durRaw||!d||d<6){simErr('simFormDur','err-dur-min');hasErr=true;}
+  else if(d>300){simErr('simFormDur','err-dur-max');hasErr=true;}
+  if(!hasErr)simGoStep(2);
+}
+function ctmSelectProj(val){
+  var t=document.getElementById('simType');
+  if(t)t.value=val;
+  simFormSubmit();
+}
+
 /* ── SIM STEP 3 ── */
 let sim3Durations=[12,24,36],sim3Amt=0,sim3SelIdx=1;
 
@@ -9492,6 +9480,118 @@ sk:{
 'sfn-trust4':'Transparentná pevná sadzba, bez skrytých poplatkov'
 }
 };for(var l in sfnKeys){if(T[l])for(var k in sfnKeys[l])T[l][k]=sfnKeys[l][k];}})();
+
+/* Cetelem-style simulator keys */
+(function(){var ctmKeys={
+fr:{
+'ctm-step-1':'Montant','ctm-step-2':'Projet','ctm-step-3':'Coordonnées','ctm-step-4':'Résultats',
+'ctm-amt-title':'De quel montant avez-vous besoin ?',
+'ctm-amt-sub':'Indiquez votre montant à partir de 1 000 €',
+'ctm-continuer':'Poursuivre ma demande de crédit',
+'ctm-proj-title':'Quel est votre projet ?',
+'ctm-proj-sub':'Indiquez ce que vous voulez financer',
+'ctm-back-montant':'← Étape précédente : Montant',
+'ctm-card-mobilite':'Véhicule','ctm-card-travaux':'Travaux & Déco',
+'ctm-card-famille':'Famille & loisirs','ctm-card-perso':'Autres projets',
+'ctm-card-regroupement':'Rachat de crédits'
+},
+en:{
+'ctm-step-1':'Amount','ctm-step-2':'Project','ctm-step-3':'Details','ctm-step-4':'Results',
+'ctm-amt-title':'How much do you need?',
+'ctm-amt-sub':'Indicate your amount from £1,000',
+'ctm-continuer':'Continue my credit application',
+'ctm-proj-title':'What is your project?',
+'ctm-proj-sub':'Indicate what you want to finance',
+'ctm-back-montant':'← Previous step: Amount',
+'ctm-card-mobilite':'Vehicle','ctm-card-travaux':'Home improvement',
+'ctm-card-famille':'Family & leisure','ctm-card-perso':'Other projects',
+'ctm-card-regroupement':'Credit consolidation'
+},
+de:{
+'ctm-step-1':'Betrag','ctm-step-2':'Projekt','ctm-step-3':'Details','ctm-step-4':'Ergebnisse',
+'ctm-amt-title':'Welchen Betrag benötigen Sie?',
+'ctm-amt-sub':'Geben Sie Ihren Betrag ab 1.000 € an',
+'ctm-continuer':'Meine Kreditanfrage fortsetzen',
+'ctm-proj-title':'Was ist Ihr Vorhaben?',
+'ctm-proj-sub':'Geben Sie an, was Sie finanzieren möchten',
+'ctm-back-montant':'← Vorheriger Schritt: Betrag',
+'ctm-card-mobilite':'Fahrzeug','ctm-card-travaux':'Renovierung & Deko',
+'ctm-card-familie':'Familie & Freizeit','ctm-card-perso':'Sonstige Projekte',
+'ctm-card-regroupement':'Kreditablösung'
+},
+es:{
+'ctm-step-1':'Importe','ctm-step-2':'Proyecto','ctm-step-3':'Datos','ctm-step-4':'Resultados',
+'ctm-amt-title':'¿Qué importe necesita?',
+'ctm-amt-sub':'Indique su importe a partir de 1.000 €',
+'ctm-continuer':'Continuar mi solicitud de crédito',
+'ctm-proj-title':'¿Cuál es su proyecto?',
+'ctm-proj-sub':'Indique lo que desea financiar',
+'ctm-back-montant':'← Etapa anterior: Importe',
+'ctm-card-mobilite':'Vehículo','ctm-card-travaux':'Obras & Déco',
+'ctm-card-famille':'Familia & ocio','ctm-card-perso':'Otros proyectos',
+'ctm-card-regroupement':'Reagrupación de créditos'
+},
+it:{
+'ctm-step-1':'Importo','ctm-step-2':'Progetto','ctm-step-3':'Dati','ctm-step-4':'Risultati',
+'ctm-amt-title':'Di quale importo ha bisogno?',
+'ctm-amt-sub':'Indichi il suo importo a partire da 1.000 €',
+'ctm-continuer':'Proseguire la mia richiesta di credito',
+'ctm-proj-title':'Qual è il suo progetto?',
+'ctm-proj-sub':'Indichi cosa vuole finanziare',
+'ctm-back-montant':'← Fase precedente: Importo',
+'ctm-card-mobilite':'Veicolo','ctm-card-travaux':'Lavori & Deco',
+'ctm-card-famille':'Famiglia & svago','ctm-card-perso':'Altri progetti',
+'ctm-card-regroupement':'Consolidamento crediti'
+},
+pt:{
+'ctm-step-1':'Montante','ctm-step-2':'Projeto','ctm-step-3':'Dados','ctm-step-4':'Resultados',
+'ctm-amt-title':'De que montante necessita?',
+'ctm-amt-sub':'Indique o seu montante a partir de 1.000 €',
+'ctm-continuer':'Continuar o meu pedido de crédito',
+'ctm-proj-title':'Qual é o seu projeto?',
+'ctm-proj-sub':'Indique o que quer financiar',
+'ctm-back-montant':'← Etapa anterior: Montante',
+'ctm-card-mobilite':'Veículo','ctm-card-travaux':'Obras & Deco',
+'ctm-card-famille':'Família & lazer','ctm-card-perso':'Outros projetos',
+'ctm-card-regroupement':'Consolidação de créditos'
+},
+sv:{
+'ctm-step-1':'Belopp','ctm-step-2':'Projekt','ctm-step-3':'Uppgifter','ctm-step-4':'Resultat',
+'ctm-amt-title':'Vilket belopp behöver du?',
+'ctm-amt-sub':'Ange ditt belopp från 1 000 €',
+'ctm-continuer':'Fortsätt min kreditansökan',
+'ctm-proj-title':'Vad är ditt projekt?',
+'ctm-proj-sub':'Ange vad du vill finansiera',
+'ctm-back-montant':'← Föregående steg: Belopp',
+'ctm-card-mobilite':'Fordon','ctm-card-travaux':'Renovering & Deko',
+'ctm-card-famille':'Familj & fritid','ctm-card-perso':'Andra projekt',
+'ctm-card-regroupement':'Skuldsanering'
+},
+fi:{
+'ctm-step-1':'Summa','ctm-step-2':'Projekti','ctm-step-3':'Tiedot','ctm-step-4':'Tulokset',
+'ctm-amt-title':'Kuinka paljon tarvitset?',
+'ctm-amt-sub':'Ilmoita summasi alkaen 1 000 €',
+'ctm-continuer':'Jatka luottohakemustani',
+'ctm-proj-title':'Mikä on projektisi?',
+'ctm-proj-sub':'Ilmoita mitä haluat rahoittaa',
+'ctm-back-montant':'← Edellinen vaihe: Summa',
+'ctm-card-mobilite':'Ajoneuvo','ctm-card-travaux':'Remontti & Sisustus',
+'ctm-card-famille':'Perhe & vapaa-aika','ctm-card-perso':'Muut projektit',
+'ctm-card-regroupement':'Lainojen yhdistäminen'
+},
+sk:{
+'ctm-step-1':'Suma','ctm-step-2':'Projekt','ctm-step-3':'Údaje','ctm-step-4':'Výsledky',
+'ctm-amt-title':'Akú sumu potrebujete?',
+'ctm-amt-sub':'Uveďte sumu od 1 000 €',
+'ctm-continuer':'Pokračovať v mojej žiadosti o úver',
+'ctm-proj-title':'Aký je váš projekt?',
+'ctm-proj-sub':'Uveďte, čo chcete financovať',
+'ctm-back-montant':'← Predchádzajúci krok: Suma',
+'ctm-card-mobilite':'Vozidlo','ctm-card-travaux':'Stavebné práce & Deko',
+'ctm-card-famille':'Rodina & voľný čas','ctm-card-perso':'Iné projekty',
+'ctm-card-regroupement':'Konsolidácia úverov'
+}
+};for(var l in ctmKeys){if(T[l])for(var k in ctmKeys[l])T[l][k]=ctmKeys[l][k];}})();
 
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
