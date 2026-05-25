@@ -7644,8 +7644,7 @@ function toggleDrawer(){
   if(drawerOpen){
     d.style.display='flex';
     var navEl=document.querySelector('.nav');
-    var bannerEl=document.querySelector('.legal-banner');
-    var navH=(navEl?navEl.offsetHeight:52)+(bannerEl?bannerEl.offsetHeight:0);
+    var navH=navEl?navEl.getBoundingClientRect().bottom:52;
     d.style.top=navH+'px';
     d.style.paddingTop='0';
     updateDrawerActive();
