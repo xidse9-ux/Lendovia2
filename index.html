@@ -60,6 +60,10 @@
 <!-- ── ICONS ── -->
 <link rel="icon" type="image/png" href="Favicon.png">
 <link rel="apple-touch-icon" href="Favicon.png">
+<!-- ── PRELOAD critical images ── -->
+<link rel="preload" as="image" href="logo-dark.png?v=3">
+<link rel="preload" as="image" href="IMMOBILIER.JPG">
+<link rel="preload" as="image" href="MOBILIT%C3%89.JPG">
 
 <!-- ── JSON-LD STRUCTURED DATA ── -->
 <script type="application/ld+json">
@@ -2817,7 +2821,7 @@ input[type=range]::-moz-range-thumb{
 <nav class="nav" id="navbar">
   <div class="nav-top">
     <a class="nav-logo" href="javascript:void(0)" onclick="go('home')" aria-label="Lendovia" oncontextmenu="return false" ondragstart="return false">
-      <img src="logo-dark.png?v=3" alt="Lendovia" width="152" height="33" style="display:block" draggable="false" oncontextmenu="return false">
+      <img src="logo-dark.png?v=3" alt="Lendovia" width="152" height="33" style="display:block" draggable="false" oncontextmenu="return false" fetchpriority="high" decoding="sync">
     </a>
     <!-- Desktop links — centered, hidden on mobile -->
     <div class="nav-desk-links">
@@ -3025,7 +3029,7 @@ input[type=range]::-moz-range-thumb{
             <h3 class="pp-card-title" data-i18n="card1-title">Financez votre projet immobilier</h3>
           </div>
           <div class="pp-card-img" style="background:linear-gradient(135deg,#0B5A4E 0%,#139180 100%)">
-            <img src="https://raw.githubusercontent.com/helenastone12-creator/NEWfF2/main/IMMOBILIER.JPG" alt="Immobilier" loading="lazy" onerror="this.style.display='none'">
+            <img src="IMMOBILIER.JPG" alt="Immobilier" loading="lazy" onerror="this.style.display='none'">
             <div class="pp-card-badge">Immobilier</div>
             <div class="pp-card-overlay">
               <button class="pp-card-btn" onclick="event.stopPropagation();go('project-immo')"><span data-i18n="card-btn">En savoir plus</span></button>
@@ -3039,7 +3043,7 @@ input[type=range]::-moz-range-thumb{
             <h3 class="pp-card-title" data-i18n="card2-title">Donnez vie à votre mobilité</h3>
           </div>
           <div class="pp-card-img" style="background:linear-gradient(135deg,#1a2332 0%,#2d3f5a 100%)">
-            <img src="https://raw.githubusercontent.com/helenastone12-creator/NEWfF2/main/MOBILIT%C3%89.JPG" alt="Mobilité" loading="lazy" onerror="this.style.display='none'">
+            <img src="MOBILIT%C3%89.JPG" alt="Mobilité" loading="lazy" onerror="this.style.display='none'">
             <div class="pp-card-badge">Mobilité</div>
             <div class="pp-card-overlay">
               <button class="pp-card-btn" onclick="event.stopPropagation();go('project-mobilite')"><span data-i18n="card-btn">En savoir plus</span></button>
@@ -3053,7 +3057,7 @@ input[type=range]::-moz-range-thumb{
             <h3 class="pp-card-title" data-i18n="card3-title">Réinventez votre intérieur</h3>
           </div>
           <div class="pp-card-img" style="background:linear-gradient(135deg,#3d2b1f 0%,#6b4c35 100%)">
-            <img src="https://raw.githubusercontent.com/helenastone12-creator/NEWfF2/main/travaux.webp" alt="Travaux" loading="lazy" onerror="this.style.display='none'" style="object-position:center top">
+            <img src="travaux.webp" alt="Travaux" loading="lazy" onerror="this.style.display='none'" style="object-position:center top">
             <div class="pp-card-badge">Travaux</div>
             <div class="pp-card-overlay">
               <button class="pp-card-btn" onclick="event.stopPropagation();go('project-travaux-premium')"><span data-i18n="card-btn">En savoir plus</span></button>
@@ -3067,7 +3071,7 @@ input[type=range]::-moz-range-thumb{
             <h3 class="pp-card-title" data-i18n="card4-title">Réalisez vos projets personnels</h3>
           </div>
           <div class="pp-card-img" style="background:linear-gradient(135deg,#1e3a5f 0%,#2e5984 100%)">
-            <img src="https://raw.githubusercontent.com/helenastone12-creator/NEWfF2/main/projets%20de%20vie.jpeg" alt="Projets de vie" loading="lazy" onerror="this.style.display='none'" style="object-position:center top">
+            <img src="projets%20de%20vie.jpeg" alt="Projets de vie" loading="lazy" onerror="this.style.display='none'" style="object-position:center top">
             <div class="pp-card-badge">Projets de vie</div>
             <div class="pp-card-overlay">
               <button class="pp-card-btn" onclick="event.stopPropagation();go('project-vie')"><span data-i18n="card-btn">En savoir plus</span></button>
@@ -6276,7 +6280,7 @@ input[type=range]::-moz-range-thumb{
 <div class="page" id="p-project-immo">
   <div class="pj-hero" style="background:linear-gradient(150deg,var(--teal-d) 0%,var(--teal) 60%,var(--teal-m) 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://raw.githubusercontent.com/helenastone12-creator/NEWfF2/main/IMMOBILIER.JPG" alt="Immobilier" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="IMMOBILIER.JPG" alt="Immobilier" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -6336,7 +6340,7 @@ input[type=range]::-moz-range-thumb{
 <div class="page" id="p-project-mobilite">
   <div class="pj-hero" style="background:linear-gradient(150deg,#1a2332 0%,#2d3f5a 60%,#3d5a7a 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://raw.githubusercontent.com/helenastone12-creator/NEWfF2/main/MOBILIT%C3%89.JPG" alt="Mobilité" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="MOBILIT%C3%89.JPG" alt="Mobilité" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -6396,7 +6400,7 @@ input[type=range]::-moz-range-thumb{
 <div class="page" id="p-project-travaux-premium">
   <div class="pj-hero" style="background:linear-gradient(150deg,#3d2b1f 0%,#6b4c35 60%,#8a6347 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://raw.githubusercontent.com/helenastone12-creator/NEWfF2/main/travaux.webp" alt="Travaux" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'" style="object-position:center top">
+      <img src="travaux.webp" alt="Travaux" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'" style="object-position:center top">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -6456,7 +6460,7 @@ input[type=range]::-moz-range-thumb{
 <div class="page" id="p-project-vie">
   <div class="pj-hero" style="background:linear-gradient(150deg,#1e3a5f 0%,#2e5984 60%,#3a6fa0 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="https://raw.githubusercontent.com/helenastone12-creator/NEWfF2/main/projets%20de%20vie.jpeg" alt="Projets de vie" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'" style="object-position:center top">
+      <img src="projets%20de%20vie.jpeg" alt="Projets de vie" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'" style="object-position:center top">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
