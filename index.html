@@ -547,6 +547,30 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
 #simStep1 .sim-field-group:nth-child(2){animation-delay:.1s}
 #simStep1 .sim-field-group:nth-child(3){animation-delay:.15s}
 
+/* ─── HOME STATS BAR ─── */
+.home-stats-bar{
+  background:var(--white);
+  border-bottom:1px solid var(--border);
+  padding:0 20px
+}
+.home-stats-bar-inner{
+  max-width:1320px;margin:0 auto;
+  display:flex;align-items:stretch;justify-content:center;
+  gap:0;overflow:hidden
+}
+.home-stat-item{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:18px 28px;gap:2px;flex:1;max-width:180px
+}
+.home-stat-num{
+  font-family:var(--ffs);font-size:1.55rem;font-weight:900;line-height:1;
+  background:linear-gradient(135deg,var(--teal-d),var(--teal-m));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text
+}
+.home-stat-lbl{font-size:.72rem;color:var(--slate);font-weight:500;margin-top:2px;text-align:center}
+.home-stat-div{width:1px;background:var(--border);margin:14px 0;flex-shrink:0}
+@media(max-width:639px){.home-stats-bar{display:none}}
+
 /* ─── FOOTER PREMIUM ─── */
 footer{
   background:linear-gradient(158deg,#0e1c27 0%,#131d2c 100%);
@@ -1483,8 +1507,8 @@ input[type=range]::-moz-range-thumb{
 /* ─── SECTIONS: HOME ─── */
 .section{padding:40px 20px}
 .section.gray{background:#f4f7fb}
-.section h2{font-family:var(--ffs);font-size:clamp(1.55rem,3.5vw,2rem);font-weight:700;color:var(--ink);margin-bottom:10px;letter-spacing:-.025em;line-height:1.15}
-.section .sub{font-size:.9rem;color:var(--slate);margin-bottom:28px;line-height:1.65}
+.section h2{font-family:var(--ffs);font-size:clamp(1.55rem,3.5vw,2rem);font-weight:800;color:var(--ink);margin-bottom:10px;letter-spacing:-.03em;line-height:1.12}
+.section .sub{font-size:.92rem;color:var(--slate);margin-bottom:32px;line-height:1.7;max-width:580px}
 /* Process steps */
 .steps{display:flex;flex-direction:column;gap:16px}
 .step-item{
@@ -1797,11 +1821,10 @@ input[type=range]::-moz-range-thumb{
 .about-header-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);border-radius:100px;padding:6px 18px;font-size:.71rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.94);margin-bottom:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .about-header h1{font-family:var(--ffs);font-size:clamp(1.85rem,4.5vw,2.85rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:14px}
 .about-header p{font-size:.96rem;color:rgba(255,255,255,.72);line-height:1.68;max-width:580px;margin-top:0}
-.about-header .hlp-trust-strip{margin-top:30px;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
 .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--r-xl);overflow:hidden;margin:0 16px;margin-top:-28px;position:relative;z-index:2;box-shadow:0 8px 40px rgba(15,23,42,.10)}
 .about-stat{background:var(--white);padding:24px 16px;text-align:center;transition:background .22s}
 .about-stat:hover{background:var(--teal-l)}
-.about-stat-num{font-family:var(--ffs);font-size:1.9rem;font-weight:900;color:var(--teal-d);line-height:1}
+.about-stat-num{font-family:var(--ffs);font-size:1.9rem;font-weight:900;background:linear-gradient(135deg,var(--teal-d),var(--teal-m));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
 .about-stat-label{font-size:.74rem;color:var(--slate);margin-top:5px}
 .abt-body{max-width:1100px;margin:0 auto;padding:44px 20px 80px}
 .abt-section{margin-bottom:52px}
@@ -1837,103 +1860,121 @@ input[type=range]::-moz-range-thumb{
 }
 
 /* ─── HELP PAGES PREMIUM ─── */
-.hlp-hero{ background:linear-gradient(135deg,var(--teal-d) 0%,#0a3d34 50%,#0d4a3e 100%); padding:48px 20px 40px; position:relative; overflow:hidden }
-.hlp-hero::before{ content:''; position:absolute; top:-60px; right:-80px; width:300px; height:300px; background:radial-gradient(circle,rgba(255,255,255,.06) 0%,transparent 70%); pointer-events:none }
-.hlp-hero-inner{ max-width:720px; margin:0 auto; position:relative; z-index:1 }
-.hlp-hero-chip{ display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:100px; padding:5px 14px; font-size:.72rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:rgba(255,255,255,.9); margin-bottom:18px }
-.hlp-hero h1{ font-family:var(--ffs); font-size:clamp(1.7rem,4vw,2.4rem); font-weight:700; color:#fff; line-height:1.15; margin-bottom:12px }
-.hlp-hero-sub{ font-size:.93rem; color:rgba(255,255,255,.7); line-height:1.6; max-width:560px }
-.hlp-trust-strip{ display:flex; flex-wrap:wrap; gap:8px 20px; margin-top:24px }
-.hlp-trust-badge{ display:flex; align-items:center; gap:6px; font-size:.74rem; font-weight:600; color:rgba(255,255,255,.8) }
-.hlp-trust-badge svg{ color:rgba(255,255,255,.6) }
-.hlp-body{ max-width:1100px; margin:0 auto; padding:40px 20px 80px }
-.hlp-section{ margin-bottom:48px }
-.hlp-section-title{ font-family:var(--ffs); font-size:1.25rem; font-weight:700; color:var(--ink); margin-bottom:6px }
-.hlp-section-sub{ font-size:.87rem; color:var(--slate); line-height:1.6; margin-bottom:24px }
-.hlp-steps{ display:flex; flex-direction:column; gap:0 }
-.hlp-step{ display:flex; gap:16px; position:relative; padding-bottom:32px }
-.hlp-step:last-child{ padding-bottom:0 }
-.hlp-step-left{ display:flex; flex-direction:column; align-items:center; flex-shrink:0 }
-.hlp-step-num{ width:40px; height:40px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.85rem; font-weight:800; flex-shrink:0; position:relative; z-index:1 }
-.hlp-step-line{ width:2px; flex:1; background:linear-gradient(to bottom,var(--teal),var(--border)); margin-top:4px; min-height:24px }
-.hlp-step:last-child .hlp-step-line{ display:none }
-.hlp-step-body{ flex:1; background:var(--white); border:1px solid var(--border); border-radius:var(--r-xl); padding:20px 22px; box-shadow:0 2px 12px rgba(15,23,42,.06); transition:box-shadow .2s var(--ease),transform .2s var(--ease) }
-.hlp-step-body:hover{ box-shadow:0 6px 24px rgba(15,23,42,.1); transform:translateY(-1px) }
-.hlp-step-icon{ width:36px; height:36px; border-radius:10px; background:var(--teal-l); display:flex; align-items:center; justify-content:center; color:var(--teal); margin-bottom:12px }
-.hlp-step-title{ font-size:.97rem; font-weight:700; color:var(--ink); margin-bottom:4px }
-.hlp-step-desc{ font-size:.84rem; color:var(--slate); line-height:1.6 }
-.hlp-step-meta{ display:flex; gap:12px; margin-top:10px; flex-wrap:wrap }
-.hlp-step-tag{ display:inline-flex; align-items:center; gap:5px; background:var(--teal-l); color:var(--teal); border-radius:100px; padding:3px 10px; font-size:.72rem; font-weight:700 }
-.hlp-grid{ display:grid; grid-template-columns:1fr; gap:14px }
-.hlp-card{ background:var(--white); border:1px solid var(--border); border-radius:var(--r-xl); padding:20px 22px; display:flex; gap:16px; align-items:flex-start; box-shadow:0 2px 10px rgba(15,23,42,.05); transition:box-shadow .2s var(--ease),transform .2s var(--ease) }
-.hlp-card:hover{ box-shadow:0 6px 24px rgba(15,23,42,.1); transform:translateY(-2px) }
-.hlp-card-icon{ width:42px; height:42px; border-radius:12px; background:var(--teal-l); display:flex; align-items:center; justify-content:center; color:var(--teal); flex-shrink:0 }
-.hlp-card-body{ flex:1 }
-.hlp-card-title{ font-size:.93rem; font-weight:700; color:var(--ink); margin-bottom:4px }
-.hlp-card-desc{ font-size:.83rem; color:var(--slate); line-height:1.55 }
-.hlp-card-tag{ display:inline-block; margin-top:8px; background:var(--teal-l); color:var(--teal); font-size:.7rem; font-weight:700; padding:2px 10px; border-radius:100px }
-.hlp-tracker{ display:flex; flex-direction:column; gap:0 }
-.hlp-tracker-step{ display:flex; gap:14px; padding-bottom:24px; position:relative }
-.hlp-tracker-step:last-child{ padding-bottom:0 }
-.hlp-tracker-dot-col{ display:flex; flex-direction:column; align-items:center; flex-shrink:0 }
-.hlp-tracker-dot{ width:14px; height:14px; border-radius:50%; background:var(--teal); flex-shrink:0; position:relative; z-index:1; margin-top:3px }
-.hlp-tracker-dot.inactive{ background:var(--border) }
-.hlp-tracker-line{ width:2px; flex:1; background:var(--border); margin-top:4px; min-height:16px }
-.hlp-tracker-step:last-child .hlp-tracker-line{ display:none }
-.hlp-tracker-label{ font-size:.88rem; font-weight:600; color:var(--ink) }
-.hlp-tracker-time{ font-size:.76rem; color:var(--slate); margin-top:2px }
-.hlp-security{ background:linear-gradient(135deg,rgba(11,90,78,.05) 0%,rgba(11,90,78,.02) 100%); border:1px solid rgba(11,90,78,.15); border-radius:var(--r-xl); padding:22px 24px; display:flex; gap:16px; align-items:flex-start }
-.hlp-security-icon{ width:44px; height:44px; border-radius:12px; background:rgba(11,90,78,.1); display:flex; align-items:center; justify-content:center; color:var(--teal); flex-shrink:0 }
-.hlp-security-title{ font-size:.93rem; font-weight:700; color:var(--teal-d); margin-bottom:4px }
-.hlp-security-desc{ font-size:.82rem; color:var(--ink-soft); line-height:1.55 }
-.hlp-faq{ display:flex; flex-direction:column; gap:8px }
-.hlp-faq-item{ background:var(--white); border:1px solid var(--border); border-radius:var(--r); overflow:hidden }
-.hlp-faq-q{ width:100%; display:flex; align-items:center; justify-content:space-between; padding:16px 18px; font-size:.88rem; font-weight:600; color:var(--ink); text-align:left; background:none; border:none; cursor:pointer; gap:10px }
-.hlp-faq-q svg{ flex-shrink:0; color:var(--teal); transition:transform .2s }
-.hlp-faq-item.open .hlp-faq-q svg{ transform:rotate(180deg) }
-.hlp-faq-a{ display:none; padding:0 18px 16px; font-size:.83rem; color:var(--slate); line-height:1.6 }
-.hlp-faq-item.open .hlp-faq-a{ display:block }
-.hlp-contact-grid{ display:grid; grid-template-columns:1fr; gap:14px }
-.hlp-contact-card{ background:var(--white); border:1px solid var(--border); border-radius:var(--r-xl); padding:22px; box-shadow:0 2px 10px rgba(15,23,42,.05); transition:box-shadow .2s,transform .2s; text-align:center }
-.hlp-contact-card:hover{ box-shadow:0 6px 24px rgba(15,23,42,.1); transform:translateY(-2px) }
-.hlp-contact-card-icon{ width:52px; height:52px; border-radius:16px; background:var(--teal-l); display:flex; align-items:center; justify-content:center; color:var(--teal); margin:0 auto 14px }
-.hlp-contact-card-title{ font-size:.97rem; font-weight:700; color:var(--ink); margin-bottom:6px }
-.hlp-contact-card-val{ font-size:.9rem; color:var(--teal); font-weight:600; margin-bottom:4px }
-.hlp-contact-card-sub{ font-size:.8rem; color:var(--slate) }
-.hlp-lang-grid{ display:flex; flex-wrap:wrap; gap:8px }
-.hlp-lang-pill{ display:inline-flex; align-items:center; gap:6px; background:var(--surface); border:1px solid var(--border); border-radius:100px; padding:5px 14px; font-size:.8rem; font-weight:600; color:var(--ink-soft) }
-.hlp-guide-card{ background:var(--white); border:1px solid var(--border); border-radius:var(--r-xl); padding:22px; box-shadow:0 2px 10px rgba(15,23,42,.05); transition:box-shadow .2s,transform .2s }
-.hlp-guide-card:hover{ box-shadow:0 6px 24px rgba(15,23,42,.1); transform:translateY(-2px) }
-.hlp-guide-card-num{ width:30px; height:30px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-size:.78rem; font-weight:800; margin-bottom:14px }
-.hlp-guide-card-title{ font-size:.95rem; font-weight:700; color:var(--ink); margin-bottom:8px }
-.hlp-guide-card-body{ font-size:.83rem; color:var(--slate); line-height:1.6 }
-.hlp-guide-card-example{ margin-top:12px; padding:10px 14px; background:var(--teal-l); border-radius:10px; font-size:.8rem; color:var(--teal-d); line-height:1.5 }
-.hlp-cta{ background:linear-gradient(135deg,var(--teal-d) 0%,#0f7a6a 100%); border-radius:var(--r-xl); padding:32px 24px; text-align:center; margin-top:48px }
-.hlp-cta-title{ font-family:var(--ffs); font-size:1.3rem; font-weight:700; color:#fff; margin-bottom:8px }
-.hlp-cta-sub{ font-size:.87rem; color:rgba(255,255,255,.7); margin-bottom:20px }
-.hlp-cta-btns{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap }
-.hlp-cta-btn-primary{ background:#fff; color:var(--teal-d); border:none; border-radius:var(--r); padding:13px 24px; font-size:.9rem; font-weight:700; cursor:pointer; transition:all .2s; font-family:var(--ff) }
-.hlp-cta-btn-primary:hover{ transform:translateY(-1px); box-shadow:0 6px 20px rgba(0,0,0,.15) }
-.hlp-cta-btn-secondary{ background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.3); border-radius:var(--r); padding:13px 24px; font-size:.9rem; font-weight:700; cursor:pointer; transition:all .2s; font-family:var(--ff) }
-.hlp-cta-btn-secondary:hover{ background:rgba(255,255,255,.2) }
-.hlp-highlight-strip{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:32px }
-.hlp-highlight-item{ background:var(--white); border:1px solid var(--border); border-radius:var(--r); padding:14px 16px; display:flex; gap:10px; align-items:center }
-.hlp-highlight-item-icon{ color:var(--teal); flex-shrink:0 }
-.hlp-highlight-item-val{ font-size:.97rem; font-weight:800; color:var(--ink) }
-.hlp-highlight-item-lbl{ font-size:.73rem; color:var(--slate) }
-.hlp-guide-grid{ display:flex; flex-direction:column; gap:16px }
+/* ── Help pages – premium redesign ── */
+.hlp-hero{background:linear-gradient(135deg,#061E18 0%,var(--teal-d) 42%,#0a3d34 72%,#073029 100%);padding:60px 20px 52px;position:relative;overflow:hidden}
+.hlp-hero::before{content:'';position:absolute;top:-90px;right:-110px;width:440px;height:440px;background:radial-gradient(circle,rgba(255,255,255,.07) 0%,transparent 64%);pointer-events:none}
+.hlp-hero::after{content:'';position:absolute;bottom:-70px;left:-90px;width:320px;height:320px;background:radial-gradient(circle,rgba(19,145,128,.13) 0%,transparent 64%);pointer-events:none}
+.hlp-hero-inner{max-width:820px;margin:0 auto;position:relative;z-index:1}
+.hlp-hero-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.24);border-radius:100px;padding:6px 18px;font-size:.71rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.94);margin-bottom:22px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.hlp-hero h1{font-family:var(--ffs);font-size:clamp(1.85rem,4.5vw,2.85rem);font-weight:800;color:#fff;line-height:1.1;margin-bottom:14px}
+.hlp-hero-sub{font-size:.96rem;color:rgba(255,255,255,.72);line-height:1.68;max-width:580px}
+.hlp-trust-strip{display:flex;flex-wrap:wrap;gap:10px 0;margin-top:30px;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+.hlp-trust-badge{display:flex;align-items:center;gap:7px;font-size:.77rem;font-weight:600;color:rgba(255,255,255,.82);padding:0 22px 0 0;border-right:1px solid rgba(255,255,255,.14)}
+.hlp-trust-badge:last-child{border-right:none}
+.hlp-trust-badge svg{color:rgba(255,255,255,.52)}
+.hlp-body{max-width:1100px;margin:0 auto;padding:48px 20px 84px}
+.hlp-section{margin-bottom:56px}
+.hlp-section-title{font-family:var(--ffs);font-size:1.32rem;font-weight:800;color:var(--ink);margin-bottom:8px;position:relative;padding-bottom:14px}
+.hlp-section-title::after{content:'';position:absolute;bottom:0;left:0;width:38px;height:3px;background:linear-gradient(to right,var(--teal),var(--teal-m));border-radius:2px}
+.hlp-section-sub{font-size:.88rem;color:var(--slate);line-height:1.68;margin-bottom:26px}
+.hlp-steps{display:flex;flex-direction:column;gap:0}
+.hlp-step{display:flex;gap:18px;position:relative;padding-bottom:28px}
+.hlp-step:last-child{padding-bottom:0}
+.hlp-step-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.hlp-step-num{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--teal-m),var(--teal-d));color:#fff;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:900;flex-shrink:0;position:relative;z-index:1;box-shadow:0 4px 14px rgba(15,122,106,.3)}
+.hlp-step-line{width:2px;flex:1;background:linear-gradient(to bottom,var(--teal-m),rgba(0,0,0,.07));margin-top:5px;min-height:24px}
+.hlp-step:last-child .hlp-step-line{display:none}
+.hlp-step-body{flex:1;background:var(--white);border:1px solid rgba(0,0,0,.06);border-radius:16px;padding:22px 24px;box-shadow:0 2px 14px rgba(15,23,42,.05);transition:box-shadow .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease)}
+.hlp-step-body:hover{box-shadow:0 8px 30px rgba(15,122,106,.1);transform:translateY(-2px);border-color:rgba(15,122,106,.18)}
+.hlp-step-icon{width:38px;height:38px;border-radius:10px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);margin-bottom:12px}
+.hlp-step-title{font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:5px}
+.hlp-step-desc{font-size:.85rem;color:var(--slate);line-height:1.68}
+.hlp-step-meta{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.hlp-step-tag{display:inline-flex;align-items:center;gap:5px;background:var(--teal-l);color:var(--teal);border-radius:100px;padding:4px 12px;font-size:.72rem;font-weight:700}
+.hlp-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.hlp-card{background:var(--white);border:1px solid rgba(0,0,0,.06);border-radius:16px;padding:22px 24px;display:flex;gap:16px;align-items:flex-start;box-shadow:0 2px 14px rgba(15,23,42,.05);transition:box-shadow .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease)}
+.hlp-card:hover{box-shadow:0 8px 32px rgba(15,122,106,.1);transform:translateY(-3px);border-color:rgba(15,122,106,.18)}
+.hlp-card-icon{width:46px;height:46px;border-radius:13px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0}
+.hlp-card-body{flex:1}
+.hlp-card-title{font-size:.95rem;font-weight:700;color:var(--ink);margin-bottom:5px}
+.hlp-card-desc{font-size:.84rem;color:var(--slate);line-height:1.62}
+.hlp-card-tag{display:inline-block;margin-top:9px;background:var(--teal-l);color:var(--teal);font-size:.7rem;font-weight:700;padding:3px 11px;border-radius:100px}
+.hlp-tracker{display:flex;flex-direction:column;gap:0;position:relative}
+.hlp-tracker-step{display:flex;gap:20px;padding-bottom:30px;position:relative;align-items:flex-start}
+.hlp-tracker-step:last-child{padding-bottom:0}
+.hlp-tracker-dot-col{display:flex;flex-direction:column;align-items:center;flex-shrink:0;padding-top:2px}
+.hlp-tracker-dot{width:22px;height:22px;border-radius:50%;background:var(--teal);flex-shrink:0;position:relative;z-index:1;border:3px solid #fff;box-shadow:0 0 0 2.5px var(--teal),0 3px 10px rgba(15,122,106,.28)}
+.hlp-tracker-dot.inactive{background:#fff;box-shadow:0 0 0 2.5px var(--border);border-color:var(--surface)}
+.hlp-tracker-line{width:2px;flex:1;background:linear-gradient(to bottom,var(--teal),var(--border));margin-top:5px;min-height:20px}
+.hlp-tracker-step:last-child .hlp-tracker-line{display:none}
+.hlp-tracker-content{flex:1;background:var(--white);border:1px solid rgba(0,0,0,.06);border-radius:14px;padding:16px 18px;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.hlp-tracker-label{font-size:.93rem;font-weight:700;color:var(--ink)}
+.hlp-tracker-time{font-size:.8rem;color:var(--slate);margin-top:3px;line-height:1.45}
+.hlp-security{background:linear-gradient(135deg,rgba(11,90,78,.06) 0%,rgba(11,90,78,.02) 100%);border:1px solid rgba(11,90,78,.18);border-radius:16px;padding:24px 26px;display:flex;gap:18px;align-items:flex-start}
+.hlp-security-icon{width:48px;height:48px;border-radius:13px;background:rgba(11,90,78,.1);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0}
+.hlp-security-title{font-size:.95rem;font-weight:700;color:var(--teal-d);margin-bottom:5px}
+.hlp-security-desc{font-size:.83rem;color:var(--ink-soft);line-height:1.6}
+.hlp-faq{display:flex;flex-direction:column;gap:10px}
+.hlp-faq-item{background:var(--white);border:1px solid rgba(0,0,0,.07);border-radius:14px;overflow:hidden;transition:border-color .22s,box-shadow .22s}
+.hlp-faq-item:hover{border-color:rgba(15,122,106,.2);box-shadow:0 2px 14px rgba(15,23,42,.06)}
+.hlp-faq-item.open{border-color:rgba(15,122,106,.25);box-shadow:0 4px 20px rgba(15,122,106,.08)}
+.hlp-faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;padding:18px 20px;font-size:.9rem;font-weight:600;color:var(--ink);text-align:left;background:none;border:none;cursor:pointer;gap:12px}
+.hlp-faq-q svg{flex-shrink:0;color:var(--teal);transition:transform .25s}
+.hlp-faq-item.open .hlp-faq-q svg{transform:rotate(180deg)}
+.hlp-faq-a{display:none;padding:0 20px 18px;font-size:.84rem;color:var(--slate);line-height:1.68}
+.hlp-faq-item.open .hlp-faq-a{display:block}
+.hlp-contact-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.hlp-contact-card{background:var(--white);border:1px solid rgba(0,0,0,.06);border-radius:16px;padding:30px 24px;box-shadow:0 2px 14px rgba(15,23,42,.05);transition:box-shadow .25s,transform .25s,border-color .25s;text-align:center}
+.hlp-contact-card:hover{box-shadow:0 8px 32px rgba(15,122,106,.1);transform:translateY(-3px);border-color:rgba(15,122,106,.18)}
+.hlp-contact-card-icon{width:64px;height:64px;border-radius:20px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);margin:0 auto 18px}
+.hlp-contact-card-title{font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:8px}
+.hlp-contact-card-val{font-size:.94rem;color:var(--teal);font-weight:700;margin-bottom:5px}
+.hlp-contact-card-sub{font-size:.81rem;color:var(--slate)}
+.hlp-lang-grid{display:flex;flex-wrap:wrap;gap:10px}
+.hlp-lang-pill{display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:100px;padding:7px 18px;font-size:.82rem;font-weight:600;color:var(--ink-soft);transition:background .2s,border-color .2s,color .2s}
+.hlp-lang-pill:hover{background:var(--teal-l);border-color:rgba(15,122,106,.3);color:var(--teal-d)}
+.hlp-guide-card{background:var(--white);border:1px solid rgba(0,0,0,.06);border-radius:16px;padding:26px;box-shadow:0 2px 14px rgba(15,23,42,.05);transition:box-shadow .25s,transform .25s,border-color .25s}
+.hlp-guide-card:hover{box-shadow:0 8px 32px rgba(15,122,106,.1);transform:translateY(-3px);border-color:rgba(15,122,106,.18)}
+.hlp-guide-card-num{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--teal-m),var(--teal-d));color:#fff;display:flex;align-items:center;justify-content:center;font-size:.84rem;font-weight:900;margin-bottom:16px;box-shadow:0 4px 12px rgba(15,122,106,.28)}
+.hlp-guide-card-title{font-size:.97rem;font-weight:700;color:var(--ink);margin-bottom:9px}
+.hlp-guide-card-body{font-size:.84rem;color:var(--slate);line-height:1.68}
+.hlp-guide-card-example{margin-top:14px;padding:12px 16px;background:var(--teal-l);border-radius:10px;font-size:.8rem;color:var(--teal-d);line-height:1.58;border-left:3px solid var(--teal)}
+.hlp-cta{background:linear-gradient(135deg,#061E18 0%,var(--teal-d) 52%,#0a3d34 100%);border-radius:20px;padding:48px 36px;text-align:center;margin-top:60px;position:relative;overflow:hidden}
+.hlp-cta::before{content:'';position:absolute;top:-70px;right:-90px;width:320px;height:320px;background:radial-gradient(circle,rgba(255,255,255,.07) 0%,transparent 68%);pointer-events:none}
+.hlp-cta::after{content:'';position:absolute;bottom:-50px;left:-70px;width:240px;height:240px;background:radial-gradient(circle,rgba(19,145,128,.12) 0%,transparent 68%);pointer-events:none}
+.hlp-cta-title{font-family:var(--ffs);font-size:1.5rem;font-weight:800;color:#fff;margin-bottom:10px;position:relative}
+.hlp-cta-sub{font-size:.89rem;color:rgba(255,255,255,.72);margin-bottom:24px;position:relative}
+.hlp-cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative}
+.hlp-cta-btn-primary{background:#fff;color:var(--teal-d);border:none;border-radius:var(--r);padding:14px 28px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .22s;font-family:var(--ff)}
+.hlp-cta-btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.hlp-cta-btn-secondary{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:var(--r);padding:14px 28px;font-size:.9rem;font-weight:700;cursor:pointer;transition:all .22s;font-family:var(--ff)}
+.hlp-cta-btn-secondary:hover{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.42)}
+.hlp-highlight-strip{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:44px}
+.hlp-highlight-item{background:var(--white);border:1px solid rgba(0,0,0,.06);border-radius:14px;padding:18px 16px;display:flex;gap:14px;align-items:center;transition:box-shadow .2s,transform .2s}
+.hlp-highlight-item:hover{box-shadow:0 4px 20px rgba(15,23,42,.08);transform:translateY(-1px)}
+.hlp-highlight-item-icon{color:var(--teal);flex-shrink:0;width:40px;height:40px;background:var(--teal-l);border-radius:11px;display:flex;align-items:center;justify-content:center}
+.hlp-highlight-item-val{font-size:1.1rem;font-weight:900;color:var(--teal-d)}
+.hlp-highlight-item-lbl{font-size:.73rem;color:var(--slate)}
+.hlp-guide-grid{display:flex;flex-direction:column;gap:16px}
+@media(min-width:640px){
+  .hlp-highlight-strip{grid-template-columns:repeat(4,1fr)}
+}
 @media(min-width:768px){
-  .hlp-hero{ padding:60px 32px 52px }
-  .hlp-body{ padding:56px 40px 100px }
-  .hlp-grid{ grid-template-columns:1fr 1fr }
-  .hlp-contact-grid{ grid-template-columns:repeat(3,1fr) }
-  .hlp-steps{ gap:0 }
-  .hlp-guide-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px }
+  .hlp-hero{padding:76px 44px 68px}
+  .hlp-body{padding:64px 52px 110px}
+  .hlp-grid{grid-template-columns:1fr 1fr}
+  .hlp-contact-grid{grid-template-columns:repeat(3,1fr)}
+  .hlp-steps{gap:0}
+  .hlp-guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+  .hlp-highlight-strip{margin-bottom:52px}
 }
 @media(min-width:1024px){
-  .hlp-hero{ padding:72px 48px 60px }
-  .hlp-hero h1{ font-size:2.6rem }
-  .hlp-body{ max-width:1200px; padding:64px 64px 120px }
+  .hlp-hero{padding:96px 72px 88px}
+  .hlp-hero h1{font-size:3.1rem}
+  .hlp-body{max-width:1200px;padding:76px 88px 144px}
+  .hlp-section-title{font-size:1.42rem}
+  .hlp-cta{padding:56px 48px}
+  .hlp-cta-title{font-size:1.65rem}
 }
 
 /* ─── CONTENT PAGES ─── */
@@ -1949,6 +1990,14 @@ input[type=range]::-moz-range-thumb{
 .content-highlight:hover{box-shadow:0 4px 18px rgba(15,122,106,.09);transform:translateY(-1px);border-color:rgba(15,122,106,.15)}
 .content-highlight-ico{width:40px;height:40px;border-radius:11px;background:var(--teal-l);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0}
 .content-section-bg{background:var(--surface)}
+/* Content pages desktop */
+@media(min-width:768px){
+  .content-highlights{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+}
+@media(min-width:1024px){
+  .abt-body .content-hero-block{max-width:740px;margin-left:auto;margin-right:auto}
+  .abt-section p{font-size:.94rem;max-width:760px}
+}
 
 /* ─── FOOTER (mobile override) ─── */
 @media(min-width:768px){.footer-sim-item{display:none}}
@@ -2021,6 +2070,9 @@ input[type=range]::-moz-range-thumb{
 @media(min-width:1280px){
   footer{padding:72px 80px 36px}
   .footer-main{gap:0 56px}
+}
+@media(min-width:1440px){
+  footer{padding:80px calc((100% - 1400px)/2 + 80px) 40px}
 }
 
 /* ─── TOAST ─── */
@@ -2122,8 +2174,15 @@ input[type=range]::-moz-range-thumb{
 }
 
 /* ─── FADE-UP SCROLL ANIMATION ─── */
-.fade-up{opacity:0;transform:translateY(24px);transition:opacity .4s ease,transform .4s ease}
+.fade-up{opacity:0;transform:translateY(28px);transition:opacity .52s cubic-bezier(.4,0,.2,1),transform .52s cubic-bezier(.4,0,.2,1)}
 .fade-up.visible{opacity:1;transform:none}
+/* Staggered delays for grid children */
+.fade-up:nth-child(1){transition-delay:.05s}
+.fade-up:nth-child(2){transition-delay:.13s}
+.fade-up:nth-child(3){transition-delay:.21s}
+.fade-up:nth-child(4){transition-delay:.29s}
+.fade-up:nth-child(5){transition-delay:.37s}
+.fade-up:nth-child(6){transition-delay:.45s}
 
 /* ─── MICRO-ANIMATIONS ─── */
 @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
@@ -2148,7 +2207,7 @@ input[type=range]::-moz-range-thumb{
   .hamburger{display:none}
   .nav-top{height:64px;padding:0 40px}
   .nav-desk-links{display:flex}
-  .nav-cta-btn{display:none}
+  .nav-cta-btn{display:flex}
   /* Hero: true 2-column fintech layout */
   .hero{
     display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:0;
@@ -2794,11 +2853,8 @@ input[type=range]::-moz-range-thumb{
                   <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
                   <option value="proj-immobilier" data-i18n="proj-immobilier">Immobilier</option>
                   <option value="proj-voyage" data-i18n="proj-voyage">Voyage</option>
-                  <option value="proj-sante" data-i18n="proj-sante">Santé</option>
                   <option value="proj-etudes" data-i18n="proj-etudes">Études</option>
                   <option value="proj-perso" data-i18n="proj-perso">Projet personnel</option>
-                  <option value="proj-pro" data-i18n="proj-pro">Professionnel</option>
-                  <option value="proj-eco" data-i18n="proj-eco">Transition écologique</option>
                   <option value="proj-regroupement" data-i18n="proj-regroupement">Regroupement de crédits</option>
                 </select>
                 <div class="sim-select-arrow">
@@ -2844,11 +2900,8 @@ input[type=range]::-moz-range-thumb{
                 <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
                 <option value="proj-immobilier" data-i18n="proj-immobilier">Immobilier</option>
                 <option value="proj-voyage" data-i18n="proj-voyage">Voyage</option>
-                <option value="proj-sante" data-i18n="proj-sante">Santé</option>
                 <option value="proj-etudes" data-i18n="proj-etudes">Études</option>
                 <option value="proj-perso" data-i18n="proj-perso">Projet personnel</option>
-                <option value="proj-pro" data-i18n="proj-pro">Professionnel</option>
-                <option value="proj-eco" data-i18n="proj-eco">Transition écologique</option>
                 <option value="proj-regroupement" data-i18n="proj-regroupement">Regroupement de crédits</option>
               </select>
               <div class="sim-select-arrow"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg></div>
@@ -2892,6 +2945,26 @@ input[type=range]::-moz-range-thumb{
       </div>
     </div>
   </div><!-- /hero -->
+
+  <!-- Stats bar -->
+  <div class="home-stats-bar">
+    <div class="home-stats-bar-inner">
+      <div class="home-stat-item">
+        <div class="home-stat-num" data-i18n="stat-taeg">3,5 %</div>
+        <div class="home-stat-lbl" data-i18n="stat-taeg-lbl">TAEG fixe</div>
+      </div>
+      <div class="home-stat-div"></div>
+      <div class="home-stat-item">
+        <div class="home-stat-num" data-i18n="stat-delay">48 h</div>
+        <div class="home-stat-lbl" data-i18n="stat-delay-lbl">Réponse garantie</div>
+      </div>
+      <div class="home-stat-div"></div>
+      <div class="home-stat-item">
+        <div class="home-stat-num" data-i18n="stat-projects">12 000+</div>
+        <div class="home-stat-lbl" data-i18n="stat-projects-lbl">Projets financés</div>
+      </div>
+    </div>
+  </div>
 
   <!-- Section 4 projets premium -->
   <section class="projects-premium" id="projects-premium">
@@ -3107,11 +3180,8 @@ input[type=range]::-moz-range-thumb{
                 <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
                 <option value="proj-immobilier" data-i18n="proj-immobilier">Immobilier</option>
                 <option value="proj-voyage" data-i18n="proj-voyage">Voyage</option>
-                <option value="proj-sante" data-i18n="proj-sante">Santé</option>
                 <option value="proj-etudes" data-i18n="proj-etudes">Études</option>
                 <option value="proj-perso" data-i18n="proj-perso">Projet personnel</option>
-                <option value="proj-pro" data-i18n="proj-pro">Professionnel</option>
-                <option value="proj-eco" data-i18n="proj-eco">Transition écologique</option>
                 <option value="proj-regroupement" data-i18n="proj-regroupement">Regroupement de crédits</option>
               </select>
               <span class="ctm-ibox-unit ctm-select-arrow-unit">
@@ -3488,12 +3558,6 @@ input[type=range]::-moz-range-thumb{
       </div>
       <h1 data-i18n="about-title">À propos de Lendovia</h1>
       <p data-i18n="about-sub">Un établissement de financement fondé sur la transparence et la responsabilité.</p>
-      <div class="hlp-trust-strip">
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="lbl-ssl">SSL sécurisé</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="lbl-rgpd">Conforme RGPD</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="hlp-9-langs">9 langues</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-i18n="hlp-guide-verified">Informations vérifiées</span></div>
-      </div>
     </div>
   </div>
   <div class="about-stats">
@@ -3545,12 +3609,6 @@ input[type=range]::-moz-range-thumb{
       </div>
       <h1 data-i18n="eng-title">Lendovia, partenaire de confiance pour votre crédit</h1>
       <p data-i18n="eng-sub">Un établissement reconnu pour la qualité de son service client.</p>
-      <div class="hlp-trust-strip">
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-i18n="hlp-guide-verified">Certifié conforme</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="lbl-ssl">SSL sécurisé</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="lbl-rgpd">RGPD</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="hlp-reponse-48h">Réponse 48h</span></div>
-      </div>
     </div>
   </div>
   <div class="abt-body">
@@ -3597,11 +3655,6 @@ input[type=range]::-moz-range-thumb{
       </div>
       <h1 data-i18n="pro-title">Vous êtes professionnel ?</h1>
       <p data-i18n="pro-sub">Découvrez nos solutions de financement dédiées aux entreprises et indépendants.</p>
-      <div class="hlp-trust-strip">
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="hlp-step1-tag">Sans engagement</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="lbl-ssl">SSL sécurisé</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="lbl-reponse-rapide">Réponse rapide</span></div>
-      </div>
     </div>
   </div>
   <div class="abt-body">
@@ -3753,11 +3806,8 @@ input[type=range]::-moz-range-thumb{
           <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
           <option value="proj-immobilier" data-i18n="proj-immobilier">Immobilier</option>
           <option value="proj-voyage" data-i18n="proj-voyage">Voyage</option>
-          <option value="proj-sante" data-i18n="proj-sante">Santé</option>
           <option value="proj-etudes" data-i18n="proj-etudes">Études</option>
           <option value="proj-perso" data-i18n="proj-perso">Projet personnel</option>
-          <option value="proj-pro" data-i18n="proj-pro">Professionnel</option>
-          <option value="proj-eco" data-i18n="proj-eco">Transition écologique</option>
           <option value="proj-regroupement" data-i18n="proj-regroupement">Regroupement de crédits</option>
         </select>
       </div>
@@ -6451,12 +6501,6 @@ input[type=range]::-moz-range-thumb{
       <button class="sim-nav-card" onclick="go('project-vie')" style="flex-direction:column;align-items:flex-start;gap:6px">
         <div style="font-weight:700;color:var(--ink);font-size:.95rem" data-i18n="ft-sol-perso">Projets personnels</div>
       </button>
-      <button class="sim-nav-card" onclick="go('sol-invest')" style="flex-direction:column;align-items:flex-start;gap:6px">
-        <div style="font-weight:700;color:var(--ink);font-size:.95rem" data-i18n="ft-sol-invest">Investissement</div>
-      </button>
-      <button class="sim-nav-card" onclick="go('contact')" style="flex-direction:column;align-items:flex-start;gap:6px">
-        <div style="font-weight:700;color:var(--ink);font-size:.95rem" data-i18n="ft-sol-pro">Professionnel</div>
-      </button>
     </div>
     <button class="btn-dark" onclick="go('simulator')" data-i18n="btn-faire-sim">Faire ma simulation</button>
   </div>
@@ -6508,12 +6552,6 @@ input[type=range]::-moz-range-thumb{
       </div>
       <h1 data-i18n="pg-how-h1">Comment ça fonctionne ?</h1>
       <p class="hlp-hero-sub" data-i18n="pg-how-sub">Un processus simple, transparent et entièrement en ligne.</p>
-      <div class="hlp-trust-strip">
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="lbl-ssl">SSL sécurisé</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="lbl-rgpd">Conforme RGPD</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="lbl-reponse-rapide">Réponse rapide</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="hlp-9-langs">9 langues</span></div>
-      </div>
     </div>
   </div>
 
@@ -6634,11 +6672,6 @@ input[type=range]::-moz-range-thumb{
       <div class="hlp-hero-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span data-i18n="pg-track-chip">SUIVI</span></div>
       <h1 data-i18n="pg-track-h1">Suivi de demande</h1>
       <p class="hlp-hero-sub" data-i18n="pg-track-sub">Consultez l'avancement de votre dossier en temps réel.</p>
-      <div class="hlp-trust-strip">
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="hlp-notif-email">Notifications email</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="hlp-conseiller-dedie">Conseiller dédié</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="hlp-reponse-48h">Réponse 48h</span></div>
-      </div>
     </div>
   </div>
   <div class="hlp-body">
@@ -6653,11 +6686,11 @@ input[type=range]::-moz-range-thumb{
       <h2 class="hlp-section-title" data-i18n="hlp-track-status-title">Étapes de votre dossier</h2>
       <p class="hlp-section-sub" data-i18n="hlp-track-status-sub">Voici les différentes étapes par lesquelles votre demande de financement passe.</p>
       <div class="hlp-tracker">
-        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot"></div><div class="hlp-tracker-line"></div></div><div style="flex:1"><div class="hlp-tracker-label" data-i18n="hlp-track-s1">Simulation réalisée</div><div class="hlp-tracker-time" data-i18n="hlp-track-s1-t">Immédiat</div></div></div>
-        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot"></div><div class="hlp-tracker-line"></div></div><div style="flex:1"><div class="hlp-tracker-label" data-i18n="hlp-track-s2">Demande soumise</div><div class="hlp-tracker-time" data-i18n="hlp-track-s2-t">Après envoi du formulaire</div></div></div>
-        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot inactive"></div><div class="hlp-tracker-line"></div></div><div style="flex:1"><div class="hlp-tracker-label" data-i18n="hlp-track-s3">Analyse en cours</div><div class="hlp-tracker-time" data-i18n="hlp-track-s3-t">24 à 48 h ouvrées</div></div></div>
-        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot inactive"></div><div class="hlp-tracker-line"></div></div><div style="flex:1"><div class="hlp-tracker-label" data-i18n="hlp-track-s4">Offre envoyée</div><div class="hlp-tracker-time" data-i18n="hlp-track-s4-t">Par email — délai de rétractation 14 jours</div></div></div>
-        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot inactive"></div></div><div style="flex:1"><div class="hlp-tracker-label" data-i18n="hlp-track-s5">Fonds versés</div><div class="hlp-tracker-time" data-i18n="hlp-track-s5-t">24 à 48 h après signature</div></div></div>
+        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot"></div><div class="hlp-tracker-line"></div></div><div class="hlp-tracker-content"><div class="hlp-tracker-label" data-i18n="hlp-track-s1">Simulation réalisée</div><div class="hlp-tracker-time" data-i18n="hlp-track-s1-t">Immédiat — résultat instantané</div></div></div>
+        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot"></div><div class="hlp-tracker-line"></div></div><div class="hlp-tracker-content"><div class="hlp-tracker-label" data-i18n="hlp-track-s2">Demande soumise</div><div class="hlp-tracker-time" data-i18n="hlp-track-s2-t">Après envoi du formulaire (~ 10 min)</div></div></div>
+        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot inactive"></div><div class="hlp-tracker-line"></div></div><div class="hlp-tracker-content"><div class="hlp-tracker-label" data-i18n="hlp-track-s3">Analyse en cours</div><div class="hlp-tracker-time" data-i18n="hlp-track-s3-t">24 à 48 h ouvrées</div></div></div>
+        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot inactive"></div><div class="hlp-tracker-line"></div></div><div class="hlp-tracker-content"><div class="hlp-tracker-label" data-i18n="hlp-track-s4">Offre envoyée</div><div class="hlp-tracker-time" data-i18n="hlp-track-s4-t">Par email — délai légal de rétractation 14 jours</div></div></div>
+        <div class="hlp-tracker-step"><div class="hlp-tracker-dot-col"><div class="hlp-tracker-dot inactive"></div></div><div class="hlp-tracker-content"><div class="hlp-tracker-label" data-i18n="hlp-track-s5">Fonds versés</div><div class="hlp-tracker-time" data-i18n="hlp-track-s5-t">24 à 48 h ouvrées après signature électronique</div></div></div>
       </div>
     </div>
 
@@ -6703,11 +6736,6 @@ input[type=range]::-moz-range-thumb{
       <div class="hlp-hero-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span data-i18n="pg-support-chip">ASSISTANCE</span></div>
       <h1 data-i18n="pg-support-h1">Assistance client</h1>
       <p class="hlp-hero-sub" data-i18n="pg-support-sub">Notre équipe multilingue est à votre disposition.</p>
-      <div class="hlp-trust-strip">
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-i18n="hlp-9-langs">9 langues</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="lbl-reponse-rapide">Réponse rapide</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="lbl-ssl">SSL sécurisé</span></div>
-      </div>
     </div>
   </div>
   <div class="hlp-body">
@@ -6720,19 +6748,21 @@ input[type=range]::-moz-range-thumb{
       <h2 class="hlp-section-title" data-i18n="hlp-support-contact-title">Nous contacter</h2>
       <div class="hlp-contact-grid">
         <div class="hlp-contact-card">
-          <div class="hlp-contact-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="hlp-contact-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
           <div class="hlp-contact-card-title" data-i18n="hlp-support-email-title">Email</div>
           <div class="hlp-contact-card-val">support@lendovia.eu</div>
           <div class="hlp-contact-card-sub" data-i18n="hlp-support-email-sub">Réponse sous 24 h ouvrées</div>
+          <button onclick="go('contact')" style="margin-top:18px;background:var(--teal);color:#fff;border:none;border-radius:50px;padding:9px 22px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:var(--ff);transition:background .2s,transform .2s" onmouseover="this.style.background='var(--teal-d)';this.style.transform='translateY(-1px)'" onmouseout="this.style.background='var(--teal)';this.style.transform=''" data-i18n="btn-contacter">Nous contacter</button>
         </div>
         <div class="hlp-contact-card">
-          <div class="hlp-contact-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div class="hlp-contact-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
           <div class="hlp-contact-card-title" data-i18n="hlp-support-hours-title">Horaires</div>
           <div class="hlp-contact-card-val" data-i18n="hlp-support-hours-val">Lun – Ven</div>
           <div class="hlp-contact-card-sub" data-i18n="hlp-support-hours-sub">9 h – 18 h (CET)</div>
+          <div style="margin-top:16px;display:inline-flex;align-items:center;gap:6px;background:var(--teal-l);color:var(--teal-d);border-radius:100px;padding:6px 14px;font-size:.78rem;font-weight:700"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="hlp-support-open">Ouvert en semaine</span></div>
         </div>
         <div class="hlp-contact-card">
-          <div class="hlp-contact-card-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <div class="hlp-contact-card-icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
           <div class="hlp-contact-card-title" data-i18n="hlp-support-langs-title">Langues</div>
           <div class="hlp-contact-card-val" data-i18n="hlp-support-langs-val">9 langues</div>
           <div class="hlp-contact-card-sub" data-i18n="hlp-support-langs-sub">FR · EN · DE · ES · IT · PT · SV · FI · SK</div>
@@ -6804,11 +6834,6 @@ input[type=range]::-moz-range-thumb{
       <div class="hlp-hero-chip"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg><span data-i18n="pg-guide-chip">GUIDE</span></div>
       <h1 data-i18n="pg-guide-h1">Guide du financement</h1>
       <p class="hlp-hero-sub" data-i18n="pg-guide-sub">Tout ce que vous devez savoir avant de contracter un crédit.</p>
-      <div class="hlp-trust-strip">
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg><span data-i18n="hlp-guide-verified">Informations vérifiées</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i18n="lbl-rgpd">Conforme RGPD</span></div>
-        <div class="hlp-trust-badge"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span data-i18n="hlp-guide-free">Gratuit</span></div>
-      </div>
     </div>
   </div>
   <div class="hlp-body">
@@ -7154,8 +7179,6 @@ input[type=range]::-moz-range-thumb{
           <li><a class="footer-link" href="/fr/solutions/credit-mobilite" data-ft-page="project-mobilite" data-i18n="ft-sol-mob">Crédit mobilité</a></li>
           <li><a class="footer-link" href="/fr/solutions/credit-travaux" data-ft-page="project-travaux-premium" data-i18n="ft-sol-trav">Crédit travaux</a></li>
           <li><a class="footer-link" href="/fr/solutions/projets-personnels" data-ft-page="project-vie" data-i18n="ft-sol-perso">Projets personnels</a></li>
-          <li><a class="footer-link" href="/fr/solutions/investissement" data-ft-page="sol-invest" data-i18n="ft-sol-invest">Investissement</a></li>
-          <li><a class="footer-link" href="/fr/solutions/professionnel" data-ft-page="pro-offer" data-i18n="ft-sol-pro">Professionnel</a></li>
         </ul>
       </div>
     </div>
@@ -7194,26 +7217,6 @@ input[type=range]::-moz-range-thumb{
           <li><a class="footer-link" href="/fr/reclamations" data-ft-page="complaints" data-i18n="ft-legal-rec">Réclamations</a></li>
         </ul>
       </div>
-    </div>
-  </div>
-
-  <!-- Trust badges -->
-  <div class="footer-trust">
-    <div class="footer-trust-badge">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <span data-i18n="ft-trust-ssl">Sécurité SSL</span>
-    </div>
-    <div class="footer-trust-badge">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 12l2 2 4-4"/><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-      <span data-i18n="ft-trust-rgpd">Conformité RGPD</span>
-    </div>
-    <div class="footer-trust-badge">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
-      <span data-i18n="ft-trust-rate">Taux transparent</span>
-    </div>
-    <div class="footer-trust-badge">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-      <span data-i18n="ft-trust-lang">Service multilingue</span>
     </div>
   </div>
 
@@ -10079,10 +10082,20 @@ document.addEventListener('click',function(e){
   if(!window.IntersectionObserver)return;
   var obs=new IntersectionObserver(function(entries){
     entries.forEach(function(e){
-      if(e.isIntersecting){e.target.classList.add('visible');}
+      if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}
     });
-  },{threshold:0.15});
-  document.querySelectorAll('.step-item,.trust-item,.ch-card').forEach(function(el){
+  },{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+  var selectors=[
+    '.step-item','.trust-item','.ch-card',
+    '.abt-val-card','.eng-hl-card',
+    '.hlp-step-body','.hlp-card','.hlp-contact-card','.hlp-guide-card','.hlp-highlight-item','.hlp-tracker-step',
+    '.content-highlight',
+    '.about-stat',
+    '.pp-card','.project-card',
+    '.sim-nav-card',
+    '.pj-feature'
+  ];
+  document.querySelectorAll(selectors.join(',')).forEach(function(el){
     el.classList.add('fade-up');
     obs.observe(el);
   });
