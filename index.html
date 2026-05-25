@@ -858,13 +858,14 @@ footer::after{
 /* sim-panel-section inside ctm context */
 #p-simulator .sim-panel-section{border-bottom:none;padding:0}
 
-/* CTA button full width */
-.ctm-sim-cta{width:100%;margin-bottom:20px}
+/* CTA button – aligné avec les champs */
+.ctm-sim-cta{width:100%;max-width:480px;margin-bottom:20px;display:block}
 
-/* Trust strip */
+/* Trust strip – même largeur que les champs */
 .ctm-trust-strip{
   padding-top:18px;border-top:1px solid #e8edf0;
-  display:flex;flex-direction:column;align-items:center;gap:16px
+  display:flex;flex-direction:column;align-items:center;gap:14px;
+  max-width:480px;width:100%
 }
 .ctm-tp-inline{cursor:default;border-color:#e0e7ed;padding:8px 16px;gap:5px}
 /* Badge Trustpilot statique – identique au screenshot */
@@ -900,7 +901,7 @@ footer::after{
   .ctm-page-title{font-size:2rem}
   .ctm-proj-grid{gap:14px}
   .ctm-proj-btn{padding:22px 16px 18px;font-size:.88rem}
-  .ctm-reassurance-row{grid-template-columns:repeat(4,1fr)}
+  .ctm-reassurance-row{grid-template-columns:repeat(4,1fr);max-width:480px}
 }
 @media(min-width:1024px){
   #p-simulator .sim-body{padding:48px 20px 80px!important}
