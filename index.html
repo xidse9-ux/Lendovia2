@@ -709,6 +709,121 @@ footer::after{
 
 }
 
+/* ─── SOFINCO-STYLE SIMULATOR STEP 1 ─── */
+
+/* Lighter sim panel: remove negative margin overlap */
+#p-simulator .sim-panel{margin-top:0}
+
+/* Step1 wrapper: flex column (mobile), row (desktop) */
+.sfn-step1-wrap{display:flex;flex-direction:column}
+
+/* Form column */
+.sfn-form-col{
+  padding:24px 24px 20px;
+  display:flex;flex-direction:column;flex:1
+}
+.sfn-form-title{margin-bottom:18px}
+.sfn-form-title h2{
+  font-family:var(--ffs);font-size:1.25rem;font-weight:700;
+  color:var(--ink);margin-bottom:4px;line-height:1.3
+}
+.sfn-form-title p{font-size:.84rem;color:var(--slate);line-height:1.5}
+
+/* Fields stack */
+.sfn-fields{display:flex;flex-direction:column;gap:12px;margin-bottom:18px;flex:1}
+
+/* Floating-label field box */
+.sfn-field{
+  border:1.5px solid #dce4ed;border-radius:10px;
+  background:var(--white);padding:10px 14px 11px;
+  position:relative;transition:border-color .2s,box-shadow .2s
+}
+.sfn-field:focus-within{
+  border-color:var(--teal);
+  box-shadow:0 0 0 3px rgba(15,122,106,.09)
+}
+.sfn-field-label{
+  display:block;font-size:.68rem;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;
+  color:var(--slate);margin-bottom:5px
+}
+.sfn-field .sim-select-wrap{position:relative}
+.sfn-field .sim-select{
+  width:100%;border:none;outline:none;background:transparent;
+  font-size:.93rem;font-weight:500;color:var(--ink);
+  padding:0;padding-right:22px;cursor:pointer;height:auto;
+  font-family:var(--ff);appearance:none;-webkit-appearance:none
+}
+.sfn-field .sim-select:focus{border-color:transparent;box-shadow:none}
+.sfn-field .sim-select-arrow{
+  position:absolute;right:0;top:50%;transform:translateY(-50%);
+  color:var(--slate);pointer-events:none
+}
+.sfn-input-row{display:flex;align-items:center;gap:8px}
+.sfn-field input.sim-input{
+  flex:1;border:none;outline:none;background:transparent;
+  font-size:.93rem;font-weight:500;color:var(--ink);
+  padding:0;font-family:var(--ff);width:100%;height:auto
+}
+.sfn-field input.sim-input:focus{border-color:transparent;box-shadow:none}
+.sfn-field input.sim-input::placeholder{color:#b8c8d4;font-weight:400}
+.sfn-unit{font-size:.86rem;font-weight:600;color:var(--slate);flex-shrink:0}
+
+/* Error state: highlight wrapper border */
+.sfn-field:has(.sim-input--err),
+.sfn-field:has(select.sim-input--err){
+  border-color:#e53935;
+  box-shadow:0 0 0 3px rgba(229,57,53,.09)
+}
+
+/* Aside panel (social proof) — hidden mobile */
+.sfn-aside{display:none}
+.sfn-rating-block{
+  text-align:center;margin-bottom:20px;padding-bottom:18px;
+  border-bottom:1px solid rgba(15,122,106,.15)
+}
+.sfn-stars{
+  color:#f59e0b;font-size:1.35rem;letter-spacing:.08em;margin-bottom:4px;
+  line-height:1
+}
+.sfn-rating-num{
+  font-family:var(--ffs);font-size:2.1rem;font-weight:800;
+  color:var(--ink);line-height:1;margin-bottom:4px
+}
+.sfn-rating-count{font-size:.77rem;color:var(--slate)}
+.sfn-trust-list{display:flex;flex-direction:column;gap:13px}
+.sfn-trust-item{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:.82rem;color:var(--ink-soft);line-height:1.45
+}
+.sfn-trust-item svg{flex-shrink:0;color:var(--teal);margin-top:1px}
+.sfn-form-col>.sim-btn{width:100%;margin-top:4px}
+
+/* ── Tablet 768px: 2-col fields grid ── */
+@media(min-width:768px){
+  .sfn-form-col{padding:28px 32px 24px}
+  .sfn-fields{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px
+  }
+  .sfn-fields .sfn-field:first-child{grid-column:1/3}
+}
+
+/* ── Desktop 1024px: form + aside two columns ── */
+@media(min-width:1024px){
+  .sfn-step1-wrap{flex-direction:row;align-items:stretch;min-height:380px}
+  .sfn-form-col{
+    padding:32px 36px 28px;
+    border-right:1px solid var(--border);
+  }
+  .sfn-aside{
+    display:flex;flex-direction:column;justify-content:center;
+    padding:32px 28px;width:280px;flex-shrink:0;
+    background:linear-gradient(160deg,#edf6f4 0%,#f5fafc 100%)
+  }
+}
+
 /* ─── PAGE RÉSULTATS SIMULATION ─── */
 .sr-header{
   background:var(--white);
@@ -2830,74 +2945,102 @@ input[type=range]::-moz-range-thumb{
   <div class="sim-body">
     <div class="sim-panel" id="simPanel">
 
-      <!-- STEP 1 : Sliders visuels + aperçu mensualité en direct -->
-      <!-- STEP 1 : Formulaire compact -->
+      <!-- STEP 1 : Sofinco-style – Projet + Montant + Durée -->
       <div id="simStep1">
-        <div class="sim-panel-section sim1-fields-sec">
-          <div class="sim-desk-fields">
-          <div class="sim-field-group">
-            <div class="sim-field-label">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-              <span data-i18n="lbl-votre-projet">Votre projet</span>
+        <div class="sfn-step1-wrap">
+          <!-- Left: form -->
+          <div class="sfn-form-col">
+            <div class="sfn-form-title">
+              <h2 data-i18n="sfn-form-title">Votre simulation</h2>
+              <p data-i18n="sfn-form-sub">Calculez vos mensualités en quelques secondes.</p>
             </div>
-            <div class="sim-select-wrap">
-              <select class="sim-select" id="simType">
-                <option value="" data-i18n="lbl-select-projet">Sélectionner un projet</option>
-                <option value="proj-famille" data-i18n="proj-famille">Famille &amp; loisirs</option>
-                <option value="proj-mobilite" data-i18n="proj-mobilite">Mobilité</option>
-                <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
-                <option value="proj-immobilier" data-i18n="proj-immobilier">Immobilier</option>
-                <option value="proj-voyage" data-i18n="proj-voyage">Voyage</option>
-                <option value="proj-sante" data-i18n="proj-sante">Santé</option>
-                <option value="proj-etudes" data-i18n="proj-etudes">Études</option>
-                <option value="proj-perso" data-i18n="proj-perso">Projet personnel</option>
-                <option value="proj-pro" data-i18n="proj-pro">Professionnel</option>
-                <option value="proj-eco" data-i18n="proj-eco">Transition écologique</option>
-                <option value="proj-regroupement" data-i18n="proj-regroupement">Regroupement de crédits</option>
-              </select>
-              <div class="sim-select-arrow"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg></div>
+            <div class="sfn-fields">
+              <!-- Projet -->
+              <div class="sfn-field sim-field-group">
+                <label class="sfn-field-label" for="simType" data-i18n="lbl-votre-projet">Votre projet</label>
+                <div class="sim-select-wrap">
+                  <select class="sim-select" id="simType">
+                    <option value="" data-i18n="lbl-select-projet">Sélectionner un projet</option>
+                    <option value="proj-famille" data-i18n="proj-famille">Famille &amp; loisirs</option>
+                    <option value="proj-mobilite" data-i18n="proj-mobilite">Mobilité</option>
+                    <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
+                    <option value="proj-immobilier" data-i18n="proj-immobilier">Immobilier</option>
+                    <option value="proj-voyage" data-i18n="proj-voyage">Voyage</option>
+                    <option value="proj-sante" data-i18n="proj-sante">Santé</option>
+                    <option value="proj-etudes" data-i18n="proj-etudes">Études</option>
+                    <option value="proj-perso" data-i18n="proj-perso">Projet personnel</option>
+                    <option value="proj-pro" data-i18n="proj-pro">Professionnel</option>
+                    <option value="proj-eco" data-i18n="proj-eco">Transition écologique</option>
+                    <option value="proj-regroupement" data-i18n="proj-regroupement">Regroupement de crédits</option>
+                  </select>
+                  <div class="sim-select-arrow"><svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg></div>
+                </div>
+              </div>
+              <!-- Montant -->
+              <div class="sfn-field sim-field-group">
+                <label class="sfn-field-label" for="simFormAmt" data-i18n="lbl-montant-souhaite">Montant souhaité</label>
+                <div class="sfn-input-row">
+                  <input class="sim-input" type="number" id="simFormAmt" placeholder="Ex : 10 000" min="1000" max="200000" autocomplete="off">
+                  <span class="sfn-unit">€</span>
+                </div>
+              </div>
+              <!-- Durée -->
+              <div class="sfn-field sim-field-group">
+                <label class="sfn-field-label" for="simFormDur" data-i18n="lbl-duree-remboursement">Durée de remboursement</label>
+                <div class="sfn-input-row">
+                  <input class="sim-input" type="number" id="simFormDur" placeholder="Ex : 6" min="6" max="300" autocomplete="off">
+                  <span class="sfn-unit" data-i18n="lbl-mois">mois</span>
+                </div>
+              </div>
+            </div>
+            <!-- CTA -->
+            <button class="sim-btn" onclick="simFormSubmit()" data-i18n="btn-simuler">Simuler →</button>
+            <!-- Security badges: mobile only -->
+            <div class="sim1-security-row sim1-sec-mobile" style="padding:16px 0 0">
+              <div class="sim-reassurance">
+                <div class="sim-reas-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span data-i18n="lbl-ssl">SSL sécurisé</span>
+                </div>
+                <div class="sim-reas-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  <span data-i18n="lbl-sans-engagement">Sans engagement</span>
+                </div>
+                <div class="sim-reas-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <span data-i18n="lbl-rgpd">Conforme RGPD</span>
+                </div>
+                <div class="sim-reas-item">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                  <span data-i18n="lbl-reponse-rapide">Réponse rapide</span>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="sim-field-group">
-            <div class="sim-field-label">
-              <span style="font-size:.85rem;font-weight:700;color:var(--teal)">€</span>
-              <span data-i18n="lbl-montant-souhaite">Montant souhaité</span>
+          <!-- Right: Social proof (desktop only) -->
+          <div class="sfn-aside">
+            <div class="sfn-rating-block">
+              <div class="sfn-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="sfn-rating-num">4,8 / 5</div>
+              <div class="sfn-rating-count" data-i18n="sfn-avis-count">+5 000 avis vérifiés</div>
             </div>
-            <input class="sim-input" type="number" id="simFormAmt" placeholder="Ex : 1000" min="1000" max="200000" autocomplete="off">
-          </div>
-          <div class="sim-field-group" style="margin-bottom:20px">
-            <div class="sim-field-label">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-              <span data-i18n="lbl-duree-remboursement">Durée de remboursement</span>
-            </div>
-            <div class="sim-input-wrap">
-              <input class="sim-input" type="number" id="simFormDur" placeholder="Ex : 6" min="6" max="300" autocomplete="off">
-              <span class="sim-input-suffix" data-i18n="lbl-mois">mois</span>
-            </div>
-          </div>
-          </div>
-        </div>
-        <div class="sim-panel-section sim1-btn-sec" style="border-bottom:none">
-          <button class="sim-btn" onclick="simFormSubmit()" data-i18n="btn-simuler">Simuler votre crédit</button>
-        </div>
-        <!-- Security badges: mobile only (inside panel) -->
-        <div class="sim1-security-row sim1-sec-mobile">
-          <div class="sim-reassurance">
-            <div class="sim-reas-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              <span data-i18n="lbl-ssl">SSL sécurisé</span>
-            </div>
-            <div class="sim-reas-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              <span data-i18n="lbl-sans-engagement">Sans engagement</span>
-            </div>
-            <div class="sim-reas-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span data-i18n="lbl-rgpd">Conforme RGPD</span>
-            </div>
-            <div class="sim-reas-item">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              <span data-i18n="lbl-reponse-rapide">Réponse rapide</span>
+            <div class="sfn-trust-list">
+              <div class="sfn-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                <span data-i18n="sfn-trust1">Simulation gratuite et sans engagement</span>
+              </div>
+              <div class="sfn-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span data-i18n="sfn-trust2">Données sécurisées SSL &amp; RGPD</span>
+              </div>
+              <div class="sfn-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span data-i18n="sfn-trust3">Réponse de principe sous 24h</span>
+              </div>
+              <div class="sfn-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span data-i18n="sfn-trust4">Taux fixe transparent, sans frais cachés</span>
+              </div>
             </div>
           </div>
         </div>
@@ -9264,6 +9407,91 @@ sk:{
 'hlp-guide-cta-sub':'Použite náš simulátor pre okamžitý odhad — zadarmo a bez záväzku.'
 }
 };for(var l in hlpKeys){if(T[l])for(var k in hlpKeys[l])T[l][k]=hlpKeys[l][k];}})();
+
+/* Sofinco-style simulator step 1 keys */
+(function(){var sfnKeys={
+fr:{
+'sfn-form-title':'Votre simulation',
+'sfn-form-sub':'Calculez vos mensualités en quelques secondes.',
+'sfn-avis-count':'+5 000 avis vérifiés',
+'sfn-trust1':'Simulation gratuite et sans engagement',
+'sfn-trust2':'Données sécurisées SSL & RGPD',
+'sfn-trust3':'Réponse de principe sous 24h',
+'sfn-trust4':'Taux fixe transparent, sans frais cachés'
+},
+en:{
+'sfn-form-title':'Your simulation',
+'sfn-form-sub':'Calculate your monthly payments in a few seconds.',
+'sfn-avis-count':'+5,000 verified reviews',
+'sfn-trust1':'Free simulation, no commitment',
+'sfn-trust2':'SSL & GDPR secured data',
+'sfn-trust3':'Principle response within 24h',
+'sfn-trust4':'Transparent fixed rate, no hidden fees'
+},
+de:{
+'sfn-form-title':'Ihre Simulation',
+'sfn-form-sub':'Berechnen Sie Ihre Monatsraten in wenigen Sekunden.',
+'sfn-avis-count':'+5.000 verifizierte Bewertungen',
+'sfn-trust1':'Kostenlose Simulation, unverbindlich',
+'sfn-trust2':'Durch SSL & DSGVO gesicherte Daten',
+'sfn-trust3':'Grundsatzentscheidung innerhalb von 24h',
+'sfn-trust4':'Transparenter Festzins, keine versteckten Gebühren'
+},
+es:{
+'sfn-form-title':'Su simulación',
+'sfn-form-sub':'Calcule sus cuotas mensuales en pocos segundos.',
+'sfn-avis-count':'+5.000 reseñas verificadas',
+'sfn-trust1':'Simulación gratuita y sin compromiso',
+'sfn-trust2':'Datos protegidos SSL & RGPD',
+'sfn-trust3':'Respuesta de principio en 24h',
+'sfn-trust4':'Tipo fijo transparente, sin cargos ocultos'
+},
+it:{
+'sfn-form-title':'La tua simulazione',
+'sfn-form-sub':'Calcola le tue rate mensili in pochi secondi.',
+'sfn-avis-count':'+5.000 recensioni verificate',
+'sfn-trust1':'Simulazione gratuita e senza impegno',
+'sfn-trust2':'Dati protetti SSL & GDPR',
+'sfn-trust3':'Risposta di principio entro 24h',
+'sfn-trust4':'Tasso fisso trasparente, senza costi nascosti'
+},
+pt:{
+'sfn-form-title':'A sua simulação',
+'sfn-form-sub':'Calcule as suas prestações mensais em poucos segundos.',
+'sfn-avis-count':'+5.000 avaliações verificadas',
+'sfn-trust1':'Simulação gratuita e sem compromisso',
+'sfn-trust2':'Dados protegidos SSL & RGPD',
+'sfn-trust3':'Resposta de princípio em 24h',
+'sfn-trust4':'Taxa fixa transparente, sem custos ocultos'
+},
+sv:{
+'sfn-form-title':'Din simulering',
+'sfn-form-sub':'Beräkna dina månadskostnader på några sekunder.',
+'sfn-avis-count':'+5 000 verifierade recensioner',
+'sfn-trust1':'Gratis simulering, utan åtagande',
+'sfn-trust2':'Data skyddad med SSL & GDPR',
+'sfn-trust3':'Principiellt svar inom 24h',
+'sfn-trust4':'Transparent fast ränta, inga dolda avgifter'
+},
+fi:{
+'sfn-form-title':'Sinun simulaatiosi',
+'sfn-form-sub':'Laske kuukausierät muutamassa sekunnissa.',
+'sfn-avis-count':'+5 000 vahvistettua arvostelua',
+'sfn-trust1':'Ilmainen simulaatio, ei sitoumuksia',
+'sfn-trust2':'SSL- ja GDPR-suojatut tiedot',
+'sfn-trust3':'Periaatepäätös 24 tunnin kuluessa',
+'sfn-trust4':'Läpinäkyvä kiinteä korko, ei piilomaksuja'
+},
+sk:{
+'sfn-form-title':'Vaša simulácia',
+'sfn-form-sub':'Vypočítajte si mesačné splátky za pár sekúnd.',
+'sfn-avis-count':'+5 000 overených recenzií',
+'sfn-trust1':'Bezplatná simulácia, bez záväzkov',
+'sfn-trust2':'Dáta chránené SSL & GDPR',
+'sfn-trust3':'Princip odpovede do 24h',
+'sfn-trust4':'Transparentná pevná sadzba, bez skrytých poplatkov'
+}
+};for(var l in sfnKeys){if(T[l])for(var k in sfnKeys[l])T[l][k]=sfnKeys[l][k];}})();
 
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
