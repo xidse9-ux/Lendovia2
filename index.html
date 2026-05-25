@@ -3473,12 +3473,12 @@ input[type=range]::-moz-range-thumb{
       <div class="w-card">
         <div class="wizard-section-title" data-i18n="wizard-section3">Vos coordonnées</div>
         <div class="field-row">
-          <div class="field-group"><label class="field-label" data-i18n-html="lbl-nom">Nom <span>*</span></label><input class="field-input" id="fLn" placeholder="Dupont" autocomplete="off"></div>
-          <div class="field-group"><label class="field-label" data-i18n-html="lbl-prenom">Prénom <span>*</span></label><input class="field-input" id="fFn" placeholder="Jean" autocomplete="off"></div>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-nom">Nom <span>*</span></label><input class="field-input" id="fLn" placeholder="Dupont" autocomplete="off" required></div>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-prenom">Prénom <span>*</span></label><input class="field-input" id="fFn" placeholder="Jean" autocomplete="off" required></div>
         </div>
         <div class="field-row">
-          <div class="field-group"><label class="field-label" data-i18n-html="lbl-email">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com" autocomplete="off"></div>
-          <div class="field-group"><label class="field-label" data-i18n-html="lbl-telephone">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00" autocomplete="off"></div>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-email">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com" autocomplete="off" required></div>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-telephone">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00" autocomplete="off" required></div>
         </div>
       </div>
       <div class="wizard-nav">
@@ -3923,20 +3923,20 @@ input[type=range]::-moz-range-thumb{
           <div class="cf-body">
             <div class="cf-field">
               <label class="cf-label cf-req" data-i18n="cf-lbl-nom">Nom complet</label>
-              <input class="cf-input" id="cfNom" type="text" autocomplete="name" data-i18n-ph="ph-cf-nom" placeholder="Jean Dupont">
+              <input class="cf-input" id="cfNom" type="text" autocomplete="name" data-i18n-ph="ph-cf-nom" placeholder="Jean Dupont" required>
             </div>
             <div class="cf-field">
               <label class="cf-label cf-req" data-i18n="cf-lbl-email">E-mail</label>
-              <input class="cf-input" id="cfEmail" type="email" autocomplete="email" data-i18n-ph="ph-cf-email" placeholder="jean@example.com">
+              <input class="cf-input" id="cfEmail" type="email" autocomplete="email" data-i18n-ph="ph-cf-email" placeholder="jean@example.com" required>
             </div>
             <div class="cf-field">
-              <label class="cf-label" data-i18n="cf-lbl-tel">Téléphone</label>
-              <input class="cf-input" id="cfTel" type="tel" autocomplete="tel" data-i18n-ph="ph-cf-tel" placeholder="+33 6 00 00 00 00">
+              <label class="cf-label cf-req" data-i18n="cf-lbl-tel">Téléphone</label>
+              <input class="cf-input" id="cfTel" type="tel" autocomplete="tel" data-i18n-ph="ph-cf-tel" placeholder="+33 6 00 00 00 00" required>
             </div>
             <div class="cf-field">
-              <label class="cf-label" data-i18n="cf-lbl-objet">Objet</label>
+              <label class="cf-label cf-req" data-i18n="cf-lbl-objet">Objet</label>
               <div class="cf-select-wrap">
-                <select class="cf-select" id="cfObjet">
+                <select class="cf-select" id="cfObjet" required>
                   <option value="" data-i18n="cf-objet-ph">Sélectionnez un sujet</option>
                   <option value="1" data-i18n="cf-opt1">Demande d'information générale</option>
                   <option value="2" data-i18n="cf-opt2">Simulation de prêt</option>
@@ -3953,7 +3953,7 @@ input[type=range]::-moz-range-thumb{
             </div>
             <div class="cf-field">
               <label class="cf-label cf-req" data-i18n="cf-lbl-msg">Message</label>
-              <textarea class="cf-textarea" id="cfMsg" rows="5" data-i18n-ph="ph-cf-msg" placeholder="Décrivez votre demande…"></textarea>
+              <textarea class="cf-textarea" id="cfMsg" rows="5" data-i18n-ph="ph-cf-msg" placeholder="Décrivez votre demande…" required></textarea>
             </div>
           </div>
           <div class="cf-footer"><button class="btn-cf-send" onclick="cfSubmit()"><span data-i18n="btn-cf-send">Envoyer le message</span></button></div>
@@ -7535,10 +7535,12 @@ function simClearErr(inputId){
 function cfSubmit(){
   var nom=(document.getElementById('cfNom')||{}).value||'';
   var email=(document.getElementById('cfEmail')||{}).value||'';
+  var tel=(document.getElementById('cfTel')||{}).value||'';
+  var objet=(document.getElementById('cfObjet')||{}).value||'';
   var msg=(document.getElementById('cfMsg')||{}).value||'';
-  nom=nom.trim();email=email.trim();msg=msg.trim();
+  nom=nom.trim();email=email.trim();tel=tel.trim();msg=msg.trim();
   var dict=T[currentLang]||T['fr'];
-  if(!nom||!email||!msg){showToast(dict['cf-err']||'Veuillez remplir les champs obligatoires.');return;}
+  if(!nom||!email||!tel||!objet||!msg){showToast(dict['cf-err']||'Veuillez remplir tous les champs obligatoires.');return;}
   showToast(dict['toast-cf-sent']||'Message envoyé. Nous vous répondrons sous 24 h.');
   ['cfNom','cfEmail','cfTel','cfObjet','cfMsg'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
 }
@@ -8018,7 +8020,7 @@ function wNext(step){
 var wFromSimulator=false;
 function wBack(step){if(wFromSimulator){goBack();}else{wNext(step);}}
 function wSubmit(){
-  const req=['fLn','fFn','fEm','fPh','fCo'];
+  const req=['fLn','fFn','fEm','fPh'];
   if(req.some(function(id){var e=document.getElementById(id);return !e||!e.value.trim();})){showToast('Veuillez remplir tous les champs obligatoires.');return;}
   wNext(4);
 }
