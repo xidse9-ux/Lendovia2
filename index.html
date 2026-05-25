@@ -255,31 +255,65 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
   input,select,textarea{font-size:16px !important}
 }
 
-/* ─── MOBILE DRAWER ─── */
+/* ── MOBILE DRAWER ── */
 .mobile-drawer{
-  display:none;position:fixed;inset:0;background:var(--white);z-index:800;
-  overflow-y:auto;padding:72px 0 0;flex-direction:column;gap:0;
-  transform:translateY(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+  display:none;position:fixed;inset:0;background:#fff;z-index:800;
+  flex-direction:column;overflow:hidden;
+  transform:translateY(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1)
 }
 .mobile-drawer.open{transform:translateY(0)}
-.drawer-link{
-  padding:18px 24px;font-size:.95rem;font-weight:500;
-  color:var(--ink-soft);border-bottom:1px solid var(--border);display:block
+.drw-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;border-bottom:1px solid rgba(0,0,0,.06);flex-shrink:0;min-height:52px
 }
-.drawer-link:hover{color:var(--teal);background:var(--teal-l)}
+.drw-header-title{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8a9ab0}
 .drawer-close-btn{
-  position:absolute;top:14px;right:16px;
-  width:36px;height:36px;border-radius:50%;
-  background:var(--surface);border:1px solid var(--border);
-  display:flex;align-items:center;justify-content:center;
-  font-size:1.3rem;color:var(--ink-soft);cursor:pointer;
-  transition:background .15s
+  width:34px;height:34px;border-radius:8px;background:rgba(0,0,0,.05);
+  border:none;display:flex;align-items:center;justify-content:center;
+  color:var(--ink);cursor:pointer;transition:background .15s;flex-shrink:0
 }
-.drawer-close-btn:hover{background:var(--border)}
+.drawer-close-btn:hover{background:rgba(0,0,0,.10)}
+.drw-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.drawer-link{
+  padding:13px 20px;font-size:.9rem;font-weight:500;color:var(--ink);
+  border-bottom:1px solid rgba(0,0,0,.05);display:flex;align-items:center;
+  justify-content:space-between;text-decoration:none;transition:background .15s,color .15s;
+  -webkit-tap-highlight-color:transparent
+}
+.drawer-link:hover{color:var(--teal);background:rgba(11,90,78,.04)}
+.drawer-link.drw-active{color:var(--teal);font-weight:600;background:rgba(11,90,78,.05);border-left:3px solid var(--teal);padding-left:17px}
+.drw-link-arrow{color:rgba(0,0,0,.18);flex-shrink:0}
+/* Solutions section */
+.drw-sol-section{border-bottom:1px solid rgba(0,0,0,.05)}
+.drw-sol-label{
+  padding:12px 20px 6px;display:flex;align-items:center;gap:8px;
+  font-size:.6rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--teal)
+}
+.drw-sol-label-line{flex:1;height:1px;background:rgba(11,90,78,.18)}
+.drawer-sol-item{
+  display:flex;align-items:center;gap:12px;padding:10px 20px;
+  text-decoration:none;transition:background .15s;
+  border-top:1px solid rgba(0,0,0,.04);-webkit-tap-highlight-color:transparent;cursor:pointer
+}
+.drawer-sol-item:hover,.drawer-sol-item.drw-active{background:rgba(11,90,78,.04)}
+.drawer-sol-item.drw-active .drw-sol-title{color:var(--teal)}
+.drw-sol-icon{
+  width:36px;height:36px;border-radius:10px;background:var(--teal-l);
+  display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0
+}
+.drw-sol-text{flex:1;min-width:0}
+.drw-sol-title{font-size:.86rem;font-weight:600;color:var(--ink);display:block;line-height:1.3}
+.drw-sol-desc{font-size:.7rem;color:#8a9ab0;display:block;margin-top:2px;line-height:1.3}
+.drw-sol-arrow{color:rgba(0,0,0,.18);flex-shrink:0}
+/* Footer utility links */
+.drw-footer-links{padding:16px 20px;display:flex;flex-wrap:wrap;gap:4px 20px;border-top:1px solid rgba(0,0,0,.06)}
+.drw-footer-link{font-size:.72rem;color:#8a9ab0;text-decoration:none;transition:color .15s;padding:3px 0}
+.drw-footer-link:hover{color:var(--teal)}
+/* CTA sticky */
 .drawer-cta-wrap{
-  padding:20px 24px;border-top:1px solid var(--border);
-  margin-top:auto;background:var(--white);
-  padding-bottom:max(20px,env(safe-area-inset-bottom))
+  padding:14px 20px;border-top:1px solid rgba(0,0,0,.06);background:#fff;flex-shrink:0;
+  box-shadow:0 -4px 20px rgba(15,23,42,.06);
+  padding-bottom:max(14px,env(safe-area-inset-bottom))
 }
 
 /* ─── HERO ─── */
@@ -2266,10 +2300,7 @@ input[type=range]::-moz-range-thumb{
 }
 .nav-dd-item:hover{background:var(--teal-l);color:var(--teal)}
 .nav-dd-icon{font-size:1.05rem;width:28px;text-align:center;flex-shrink:0}
-/* ── DRAWER SUB-LINKS (solutions) ── */
-.drawer-sol-header{padding:12px 24px 6px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);background:var(--teal-l)}
-.drawer-sub-link{padding:13px 24px 13px 36px;font-size:.88rem;font-weight:500;color:var(--ink-soft);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;text-decoration:none}
-.drawer-sub-link:hover{color:var(--teal);background:var(--teal-l)}
+/* ── DRAWER SUB-LINKS (solutions) – superseded by new drawer CSS above ── */
 .nav-cta-btn{display:none;align-items:center;font-size:.82rem;font-weight:700;color:#fff;padding:10px 24px;border-radius:50px;background:#0B5A4E;border:none;cursor:pointer;transition:all .22s var(--ease);letter-spacing:-.01em;white-space:nowrap;flex-shrink:0;box-shadow:0 2px 12px rgba(11,90,78,.24)}
 .nav-cta-btn:hover{background:#0F7A6A;transform:translateY(-1px);box-shadow:0 6px 22px rgba(11,90,78,.36)}
 /* ── HERO DESKTOP EXTRAS ── */
@@ -2884,19 +2915,50 @@ input[type=range]::-moz-range-thumb{
 
 <!-- MOBILE DRAWER -->
 <div class="mobile-drawer" id="drawer">
-  <button class="drawer-close-btn" onclick="closeDrawer()" aria-label="Fermer">×</button>
-  <a class="drawer-link" href="#fr" data-ft-page="home" data-i18n="nav-home">Accueil</a>
-  <div class="drawer-sol-header" data-i18n="nav-solutions">Nos solutions</div>
-  <a class="drawer-sub-link" href="#fr/solutions/credit-immobilier" data-ft-page="project-immo"><span class="nav-dd-icon">🏡</span><span data-i18n="proj-immobilier">Immobilier</span></a>
-  <a class="drawer-sub-link" href="#fr/solutions/credit-mobilite" data-ft-page="project-mobilite"><span class="nav-dd-icon">🚗</span><span data-i18n="proj-mobilite">Mobilité</span></a>
-  <a class="drawer-sub-link" href="#fr/solutions/credit-travaux" data-ft-page="project-travaux-premium"><span class="nav-dd-icon">🏠</span><span data-i18n="proj-travaux">Travaux</span></a>
-  <a class="drawer-sub-link" href="#fr/solutions/projets-personnels" data-ft-page="project-vie"><span class="nav-dd-icon">⭐</span><span data-i18n="proj-perso">Projet personnel</span></a>
-  <a class="drawer-link" href="#fr/simulateur" data-ft-page="simulator" data-i18n="nav-sim">Simulateur</a>
-  <a class="drawer-link" href="#fr/avis" data-ft-page="avis" data-i18n="nav-avis">Avis clients</a>
-  <a class="drawer-link" href="#fr/faq" data-ft-page="faq" data-i18n="nav-faq">FAQ</a>
-  <a class="drawer-link" href="#fr/contact" data-ft-page="contact" data-i18n="nav-contact2">Contact</a>
+  <div class="drw-header" id="drwHeader">
+    <span class="drw-header-title" data-i18n="drw-menu-title">Menu</span>
+    <button class="drawer-close-btn" onclick="closeDrawer()" aria-label="Fermer">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg>
+    </button>
+  </div>
+  <div class="drw-scroll">
+    <a class="drawer-link" href="#fr" data-ft-page="home" data-i18n="nav-home">Accueil<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
+    <div class="drw-sol-section">
+      <div class="drw-sol-label"><span data-i18n="nav-solutions">Nos solutions</span><span class="drw-sol-label-line"></span></div>
+      <a class="drawer-sol-item" href="#fr/solutions/credit-immobilier" data-ft-page="project-immo">
+        <div class="drw-sol-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg></div>
+        <div class="drw-sol-text"><span class="drw-sol-title" data-i18n="proj-immobilier">Immobilier</span><span class="drw-sol-desc" data-i18n="drw-sol-immo-desc">Financer un achat ou projet immobilier</span></div>
+        <svg class="drw-sol-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg>
+      </a>
+      <a class="drawer-sol-item" href="#fr/solutions/credit-mobilite" data-ft-page="project-mobilite">
+        <div class="drw-sol-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16,8 20,8 23,11 23,16 16,16 16,8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <div class="drw-sol-text"><span class="drw-sol-title" data-i18n="proj-mobilite">Mobilité</span><span class="drw-sol-desc" data-i18n="drw-sol-mob-desc">Auto, moto ou déplacement</span></div>
+        <svg class="drw-sol-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg>
+      </a>
+      <a class="drawer-sol-item" href="#fr/solutions/credit-travaux" data-ft-page="project-travaux-premium">
+        <div class="drw-sol-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <div class="drw-sol-text"><span class="drw-sol-title" data-i18n="proj-travaux">Travaux</span><span class="drw-sol-desc" data-i18n="drw-sol-trav-desc">Rénovation et aménagement</span></div>
+        <svg class="drw-sol-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg>
+      </a>
+      <a class="drawer-sol-item" href="#fr/solutions/projets-personnels" data-ft-page="project-vie">
+        <div class="drw-sol-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+        <div class="drw-sol-text"><span class="drw-sol-title" data-i18n="proj-perso">Projet personnel</span><span class="drw-sol-desc" data-i18n="drw-sol-vie-desc">Besoins personnels ou imprévus</span></div>
+        <svg class="drw-sol-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg>
+      </a>
+    </div>
+    <a class="drawer-link" href="#fr/simulateur" data-ft-page="simulator" data-i18n="nav-sim">Simulateur<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
+    <a class="drawer-link" href="#fr/avis" data-ft-page="avis" data-i18n="nav-avis">Avis clients<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
+    <a class="drawer-link" href="#fr/faq" data-ft-page="faq" data-i18n="nav-faq">FAQ<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
+    <a class="drawer-link" href="#fr/contact" data-ft-page="contact" data-i18n="nav-contact2">Contact<svg class="drw-link-arrow" width="6" height="10" viewBox="0 0 6 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 5,5 1,9"/></svg></a>
+    <div class="drw-footer-links">
+      <a class="drw-footer-link" href="#fr/a-propos" data-ft-page="about" data-i18n="nav-apropos">À propos</a>
+      <a class="drw-footer-link" href="#fr/cgu" data-ft-page="cgu" data-i18n="footer-cgu">CGU</a>
+      <a class="drw-footer-link" href="#fr/confidentialite" data-ft-page="privacy" data-i18n="footer-privacy">Confidentialité</a>
+      <a class="drw-footer-link" href="#fr/mentions-legales" data-ft-page="legal" data-i18n="footer-legal-link">Mentions légales</a>
+    </div>
+  </div>
   <div class="drawer-cta-wrap">
-    <button class="btn-coral" style="padding:14px;border-radius:var(--r)" onclick="closeDrawer();go('simulator')" data-i18n="drw-btn">Simuler mon prêt</button>
+    <button class="btn-coral" style="width:100%;padding:16px;border-radius:14px;font-size:.94rem;font-weight:700;letter-spacing:-.01em" onclick="closeDrawer();go('simulator')" data-i18n="drw-btn">Simuler mon prêt</button>
   </div>
 </div>
 
@@ -7544,7 +7606,9 @@ function toggleDrawer(){
     var navEl=document.querySelector('.nav');
     var bannerEl=document.querySelector('.legal-banner');
     var navH=(navEl?navEl.offsetHeight:52)+(bannerEl?bannerEl.offsetHeight:0);
-    d.style.paddingTop=(navH+8)+'px';
+    d.style.top=navH+'px';
+    d.style.paddingTop='0';
+    updateDrawerActive();
   }
   setTimeout(function(){d.classList.toggle('open',drawerOpen);},10);
   if(!drawerOpen){setTimeout(function(){d.style.display='none';},290);}
@@ -7556,6 +7620,12 @@ function closeDrawer(){
   d.classList.remove('open');
   setTimeout(function(){d.style.display='none';},290);
   document.getElementById('hb').classList.remove('open');
+}
+function updateDrawerActive(){
+  var cur=getActivePage();
+  document.querySelectorAll('#drawer [data-ft-page]').forEach(function(el){
+    el.classList.toggle('drw-active',el.getAttribute('data-ft-page')===cur);
+  });
 }
 
 /* ── TOAST ── */
@@ -9099,6 +9169,17 @@ sv:{'nav-avis':'Omdömen'},
 fi:{'nav-avis':'Arvostelut'},
 sk:{'nav-avis':'Hodnotenia'}
 };for(var l in extNav){if(T[l])for(var k in extNav[l])T[l][k]=extNav[l][k];}})();
+(function(){var extDrw={
+fr:{'drw-menu-title':'Menu','drw-sol-immo-desc':'Financer un achat ou projet immobilier','drw-sol-mob-desc':'Auto, moto ou déplacement','drw-sol-trav-desc':'Rénovation et aménagement','drw-sol-vie-desc':'Besoins personnels ou imprévus'},
+en:{'drw-menu-title':'Menu','drw-sol-immo-desc':'Finance a real estate purchase or project','drw-sol-mob-desc':'Car, motorcycle or mobility','drw-sol-trav-desc':'Renovation and home improvement','drw-sol-vie-desc':'Personal needs or unexpected expenses'},
+de:{'drw-menu-title':'Menü','drw-sol-immo-desc':'Immobilienkauf oder -projekt finanzieren','drw-sol-mob-desc':'Auto, Motorrad oder Mobilität','drw-sol-trav-desc':'Renovierung und Umbau','drw-sol-vie-desc':'Persönliche Bedürfnisse oder Unvorhergesehenes'},
+es:{'drw-menu-title':'Menú','drw-sol-immo-desc':'Financiar una compra o proyecto inmobiliario','drw-sol-mob-desc':'Coche, moto o movilidad','drw-sol-trav-desc':'Renovación y obras','drw-sol-vie-desc':'Necesidades personales o imprevistos'},
+it:{'drw-menu-title':'Menu','drw-sol-immo-desc':'Finanziare un acquisto o progetto immobiliare','drw-sol-mob-desc':'Auto, moto o mobilità','drw-sol-trav-desc':'Ristrutturazione e lavori','drw-sol-vie-desc':'Esigenze personali o imprevisti'},
+pt:{'drw-menu-title':'Menu','drw-sol-immo-desc':'Financiar uma compra ou projeto imobiliário','drw-sol-mob-desc':'Carro, moto ou mobilidade','drw-sol-trav-desc':'Renovação e obras','drw-sol-vie-desc':'Necessidades pessoais ou despesas imprevistas'},
+sv:{'drw-menu-title':'Meny','drw-sol-immo-desc':'Finansiera ett fastighetsköp eller projekt','drw-sol-mob-desc':'Bil, motorcykel eller mobilitet','drw-sol-trav-desc':'Renovering och hemförbättring','drw-sol-vie-desc':'Personliga behov eller oväntade utgifter'},
+fi:{'drw-menu-title':'Valikko','drw-sol-immo-desc':'Rahoita kiinteistöhankinta tai -projekti','drw-sol-mob-desc':'Auto, moottoripyörä tai liikkuminen','drw-sol-trav-desc':'Remontti ja kunnostus','drw-sol-vie-desc':'Henkilökohtaiset tarpeet tai odottamattomat menot'},
+sk:{'drw-menu-title':'Menu','drw-sol-immo-desc':'Financovanie kúpy alebo realitného projektu','drw-sol-mob-desc':'Auto, motorka alebo mobilita','drw-sol-trav-desc':'Rekonštrukcia a úpravy','drw-sol-vie-desc':'Osobné potreby alebo nepredvídané výdavky'}
+};for(var l in extDrw){if(T[l])for(var k in extDrw[l])T[l][k]=extDrw[l][k];}})();
 (function(){var extFT={
 fr:{'ft-sig':'Votre sérénité financière, notre engagement.','ft-nav':'Navigation','ft-solutions':'Solutions de financement','ft-help':'Aide & accompagnement','ft-legal':'Légal & sécurité','ft-sol-immo':'Crédit immobilier','ft-sol-mob':'Crédit mobilité','ft-sol-trav':'Crédit travaux','ft-sol-perso':'Projets personnels','ft-sol-invest':'Investissement','ft-sol-pro':'Professionnel','ft-help-how':'Comment ça fonctionne','ft-help-suivi':'Suivi de demande','ft-help-assist':'Assistance client','ft-help-guide':'Guide du financement','ft-legal-priv':'Politique de confidentialité','ft-legal-cookies':'Politique cookies','ft-legal-ck':'Gestion des cookies','ft-legal-data':'Protection des données','ft-legal-rec':'Réclamations','ft-trust-ssl':'Sécurité SSL','ft-trust-rgpd':'Conformité RGPD','ft-trust-rate':'Taux transparent','ft-trust-lang':'Service multilingue'},
 en:{'ft-sig':'Your financial peace of mind, our commitment.','ft-nav':'Navigation','ft-solutions':'Financing solutions','ft-help':'Help & support','ft-legal':'Legal & security','ft-sol-immo':'Home loan','ft-sol-mob':'Mobility credit','ft-sol-trav':'Home improvement loan','ft-sol-perso':'Personal projects','ft-sol-invest':'Investment','ft-sol-pro':'Professional','ft-help-how':'How it works','ft-help-suivi':'Application tracking','ft-help-assist':'Customer support','ft-help-guide':'Financing guide','ft-legal-priv':'Privacy policy','ft-legal-cookies':'Cookie policy','ft-legal-ck':'Cookie settings','ft-legal-data':'Data protection','ft-legal-rec':'Complaints','ft-trust-ssl':'SSL security','ft-trust-rgpd':'GDPR compliance','ft-trust-rate':'Transparent rate','ft-trust-lang':'Multilingual service'},
