@@ -3935,8 +3935,9 @@ input[type=range]::-moz-range-thumb{
               <span class="cf-field-error" id="err-cfEmail" role="alert" aria-live="polite"></span>
             </div>
             <div class="cf-field">
-              <label class="cf-label" for="cfTel" data-i18n="cf-lbl-tel">Téléphone</label>
-              <input class="cf-input" id="cfTel" type="tel" autocomplete="tel" data-i18n-ph="ph-cf-tel" placeholder="+33 6 00 00 00 00">
+              <label class="cf-label cf-req" for="cfTel" data-i18n="cf-lbl-tel">Téléphone</label>
+              <input class="cf-input" id="cfTel" type="tel" autocomplete="tel" data-i18n-ph="ph-cf-tel" placeholder="+33 6 00 00 00 00" aria-required="true" aria-invalid="false" aria-describedby="err-cfTel" oninput="cfClearErr('cfTel')">
+              <span class="cf-field-error" id="err-cfTel" role="alert" aria-live="polite"></span>
             </div>
             <div class="cf-field">
               <label class="cf-label cf-req" for="cfObjet" data-i18n="cf-lbl-objet">Objet</label>
@@ -7541,15 +7542,15 @@ function simClearErr(inputId){
 
 /* ── CONTACT FORM — erreur translations ── */
 var CF_ERR={
-  fr:{nom:'Ce champ est obligatoire.',email:'Veuillez saisir un e-mail valide.',emailFmt:'Format d\'e-mail invalide.',objet:'Veuillez sélectionner un sujet.',msg:'Ce champ est obligatoire.'},
-  en:{nom:'This field is required.',email:'Please enter a valid email address.',emailFmt:'Invalid email format.',objet:'Please select a subject.',msg:'This field is required.'},
-  de:{nom:'Dieses Feld ist erforderlich.',email:'Bitte geben Sie eine gültige E-Mail-Adresse ein.',emailFmt:'Ungültiges E-Mail-Format.',objet:'Bitte wählen Sie ein Thema aus.',msg:'Dieses Feld ist erforderlich.'},
-  es:{nom:'Este campo es obligatorio.',email:'Por favor, introduce un correo electrónico válido.',emailFmt:'Formato de correo electrónico no válido.',objet:'Por favor, selecciona un asunto.',msg:'Este campo es obligatorio.'},
-  it:{nom:'Questo campo è obbligatorio.',email:'Inserisci un indirizzo e-mail valido.',emailFmt:'Formato e-mail non valido.',objet:'Seleziona un oggetto.',msg:'Questo campo è obbligatorio.'},
-  pt:{nom:'Este campo é obrigatório.',email:'Introduza um endereço de e-mail válido.',emailFmt:'Formato de e-mail inválido.',objet:'Selecione um assunto.',msg:'Este campo é obrigatório.'},
-  sv:{nom:'Det här fältet är obligatoriskt.',email:'Ange en giltig e-postadress.',emailFmt:'Ogiltigt e-postformat.',objet:'Välj ett ämne.',msg:'Det här fältet är obligatoriskt.'},
-  fi:{nom:'Tämä kenttä on pakollinen.',email:'Anna kelvollinen sähköpostiosoite.',emailFmt:'Virheellinen sähköpostimuoto.',objet:'Valitse aihe.',msg:'Tämä kenttä on pakollinen.'},
-  sk:{nom:'Toto pole je povinné.',email:'Zadajte platnú e-mailovú adresu.',emailFmt:'Neplatný formát e-mailu.',objet:'Vyberte predmet.',msg:'Toto pole je povinné.'}
+  fr:{nom:'Ce champ est obligatoire.',email:'Veuillez saisir un e-mail valide.',emailFmt:'Format d\'e-mail invalide.',tel:'Ce champ est obligatoire.',objet:'Veuillez sélectionner un sujet.',msg:'Ce champ est obligatoire.'},
+  en:{nom:'This field is required.',email:'Please enter a valid email address.',emailFmt:'Invalid email format.',tel:'This field is required.',objet:'Please select a subject.',msg:'This field is required.'},
+  de:{nom:'Dieses Feld ist erforderlich.',email:'Bitte geben Sie eine gültige E-Mail-Adresse ein.',emailFmt:'Ungültiges E-Mail-Format.',tel:'Dieses Feld ist erforderlich.',objet:'Bitte wählen Sie ein Thema aus.',msg:'Dieses Feld ist erforderlich.'},
+  es:{nom:'Este campo es obligatorio.',email:'Por favor, introduce un correo electrónico válido.',emailFmt:'Formato de correo electrónico no válido.',tel:'Este campo es obligatorio.',objet:'Por favor, selecciona un asunto.',msg:'Este campo es obligatorio.'},
+  it:{nom:'Questo campo è obbligatorio.',email:'Inserisci un indirizzo e-mail valido.',emailFmt:'Formato e-mail non valido.',tel:'Questo campo è obbligatorio.',objet:'Seleziona un oggetto.',msg:'Questo campo è obbligatorio.'},
+  pt:{nom:'Este campo é obrigatório.',email:'Introduza um endereço de e-mail válido.',emailFmt:'Formato de e-mail inválido.',tel:'Este campo é obrigatório.',objet:'Selecione um assunto.',msg:'Este campo é obrigatório.'},
+  sv:{nom:'Det här fältet är obligatoriskt.',email:'Ange en giltig e-postadress.',emailFmt:'Ogiltigt e-postformat.',tel:'Det här fältet är obligatoriskt.',objet:'Välj ett ämne.',msg:'Det här fältet är obligatoriskt.'},
+  fi:{nom:'Tämä kenttä on pakollinen.',email:'Anna kelvollinen sähköpostiosoite.',emailFmt:'Virheellinen sähköpostimuoto.',tel:'Tämä kenttä on pakollinen.',objet:'Valitse aihe.',msg:'Tämä kenttä on pakollinen.'},
+  sk:{nom:'Toto pole je povinné.',email:'Zadajte platnú e-mailovú adresu.',emailFmt:'Neplatný formát e-mailu.',tel:'Toto pole je povinné.',objet:'Vyberte predmet.',msg:'Toto pole je povinné.'}
 };
 function cfSetErr(id,msg){
   var el=document.getElementById(id);
@@ -7567,7 +7568,7 @@ function cfSubmit(){
   var lang=currentLang&&CF_ERR[currentLang]?currentLang:'fr';
   var e=CF_ERR[lang];
   var valid=true;
-  ['cfNom','cfEmail','cfObjet','cfMsg'].forEach(function(id){cfClearErr(id);});
+  ['cfNom','cfEmail','cfTel','cfObjet','cfMsg'].forEach(function(id){cfClearErr(id);});
   var nom=(document.getElementById('cfNom')||{}).value||'';
   nom=nom.trim();
   if(!nom){cfSetErr('cfNom',e.nom);valid=false;}
@@ -7575,6 +7576,9 @@ function cfSubmit(){
   email=email.trim();
   if(!email){cfSetErr('cfEmail',e.email);valid=false;}
   else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){cfSetErr('cfEmail',e.emailFmt);valid=false;}
+  var tel=(document.getElementById('cfTel')||{}).value||'';
+  tel=tel.trim();
+  if(!tel){cfSetErr('cfTel',e.tel);valid=false;}
   var objet=(document.getElementById('cfObjet')||{}).value||'';
   if(!objet){cfSetErr('cfObjet',e.objet);valid=false;}
   var msg=(document.getElementById('cfMsg')||{}).value||'';
@@ -7649,8 +7653,9 @@ function homeSimulate(){
   var _md=document.getElementById('mobileDur'),_hd=document.getElementById('homeDur');
   const durRaw=(_md&&_md.value)||(_hd&&_hd.value)||'';
   const amt=+amtRaw;const dur=+durRaw;
-  ['mobileAmt','homeAmt','mobileDur','homeDur'].forEach(simClearErr);
+  ['mobileType','homeType','mobileAmt','homeAmt','mobileDur','homeDur'].forEach(simClearErr);
   var hasErr=false;
+  if(!type){simErr('mobileType','err-proj');simErr('homeType','err-proj');hasErr=true;}
   if(!amtRaw||!amt||amt<1000){simErr('mobileAmt','err-amt-min');simErr('homeAmt','err-amt-min');hasErr=true;}
   else if(amt>200000){simErr('mobileAmt','err-amt-max');simErr('homeAmt','err-amt-max');hasErr=true;}
   if(!durRaw||!dur||dur<6){simErr('mobileDur','err-dur-min');simErr('homeDur','err-dur-min');hasErr=true;}
