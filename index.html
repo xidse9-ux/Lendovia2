@@ -2371,10 +2371,7 @@ input[type=range]::-moz-range-thumb{
 .avis-overview{background:#fff;border-bottom:1px solid var(--border);padding:20px 16px 16px}
 .avis-ov-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:14px}
 .avis-ov-logo{
-  width:56px;height:56px;border-radius:10px;flex-shrink:0;
-  background:linear-gradient(140deg,var(--teal-d),var(--teal-m));
-  display:flex;align-items:center;justify-content:center;
-  font-family:var(--ffs);font-size:.95rem;font-weight:700;color:white;letter-spacing:-.02em
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;padding:4px 0
 }
 .avis-ov-info{flex:1;min-width:0}
 .avis-ov-name{font-size:1.1rem;font-weight:700;color:#191919;line-height:1.2}
@@ -2413,6 +2410,25 @@ input[type=range]::-moz-range-thumb{
   transition:background .15s
 }
 .avis-write-btn:hover{background:#0f2a3e}
+/* ── Write review modal ── */
+#write-review-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.5);z-index:9000;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
+.wr-card{background:#fff;border-radius:12px;padding:28px;max-width:460px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,.2);max-height:90vh;overflow-y:auto}
+.wr-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.wr-title{font-size:1.1rem;font-weight:700;color:#1a1a1a}
+.wr-close{width:28px;height:28px;border-radius:50%;background:#f0f0f0;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#444}
+.wr-close:hover{background:#e0e0e0}
+.wr-stars-row{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.wr-star-btn{width:38px;height:38px;border-radius:6px;background:#e0e0e0;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .1s,transform .1s;color:#fff}
+.wr-star-btn:hover,.wr-star-btn.active{background:#00b67a}
+.wr-star-btn:hover{transform:scale(1.1)}
+.wr-field{margin-bottom:14px}
+.wr-label{font-size:.8rem;font-weight:600;color:#555;margin-bottom:5px;display:block}
+.wr-input{width:100%;border:1px solid #ccc;border-radius:6px;padding:10px 12px;font-size:.88rem;outline:none;font-family:inherit;box-sizing:border-box;color:#1a1a1a}
+.wr-input:focus{border-color:#1a1a1a;box-shadow:0 0 0 2px rgba(0,0,0,.06)}
+.wr-textarea{resize:vertical;min-height:80px}
+.wr-submit{width:100%;padding:13px;background:#2e7d32;color:#fff;border:none;border-radius:7px;font-size:.92rem;font-weight:700;cursor:pointer;margin-top:4px;transition:background .15s;font-family:inherit}
+.wr-submit:hover{background:#1b5e20}
+.wr-err{font-size:.75rem;color:#c62828;margin-top:4px;display:none}
 .avis-ts-link{
   display:block;padding:10px 16px;font-size:.75rem;color:#1c3d5a;
   text-decoration:underline;cursor:pointer;text-align:center;
@@ -3773,14 +3789,14 @@ input[type=range]::-moz-range-thumb{
   <!-- Company overview -->
   <div class="avis-overview">
     <div class="avis-ov-top">
-      <div class="avis-ov-logo">Lendovia</div>
+      <div class="avis-ov-logo"><img src="logo-dark.png?v=3" alt="Lendovia" style="max-width:114px;height:auto;display:block"></div>
       <div class="avis-ov-info">
         <div class="avis-ov-name">Lendovia</div>
         <div class="avis-ov-claimed" data-i18n="avis-claimed">✓ Profil revendiqué</div>
         <div style="font-size:.75rem;color:#666;margin-top:6px" data-i18n="avis-info">Financement · <strong style="color:#191919">4,6</strong> sur 5 · +5 000 avis</div>
       </div>
     </div>
-    <button class="avis-ov-site" onclick="showToast('Redirection vers lendovia.eu')" data-i18n="btn-visiter-site">
+    <button class="avis-ov-site" onclick="window.open('https://lendovia.eu','_blank')" data-i18n="btn-visiter-site">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
       Visiter le site web
     </button>
@@ -3809,7 +3825,7 @@ input[type=range]::-moz-range-thumb{
 
   <!-- Write review button -->
   <div class="avis-write-wrap">
-    <button class="avis-write-btn" onclick="showToast('Fonctionnalité bientôt disponible')" data-i18n="btn-ecrire-avis">
+    <button class="avis-write-btn" onclick="openWriteReview()" data-i18n="btn-ecrire-avis">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
       Écrire un avis
     </button>
@@ -5721,6 +5737,54 @@ input[type=range]::-moz-range-thumb{
     </div>
 
   </div>
+
+  <!-- Write review modal -->
+  <div id="write-review-modal" onclick="if(event.target===this)closeWriteReview()">
+    <div class="wr-card">
+      <div class="wr-header">
+        <div class="wr-title" data-i18n="wr-title">Écrire un avis</div>
+        <button class="wr-close" onclick="closeWriteReview()" aria-label="Fermer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="wr-field" style="text-align:center;margin-bottom:20px">
+        <div class="wr-label" style="text-align:center" data-i18n="wr-note">Votre note</div>
+        <div class="wr-stars-row">
+          <button class="wr-star-btn active" id="wr-star-1" onclick="wrSetStars(1)" aria-label="1 étoile">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+          <button class="wr-star-btn active" id="wr-star-2" onclick="wrSetStars(2)" aria-label="2 étoiles">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+          <button class="wr-star-btn active" id="wr-star-3" onclick="wrSetStars(3)" aria-label="3 étoiles">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+          <button class="wr-star-btn active" id="wr-star-4" onclick="wrSetStars(4)" aria-label="4 étoiles">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+          <button class="wr-star-btn active" id="wr-star-5" onclick="wrSetStars(5)" aria-label="5 étoiles">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="wr-field">
+        <label class="wr-label" for="wr-name" data-i18n="wr-lbl-name">Votre prénom et nom</label>
+        <input class="wr-input" type="text" id="wr-name" autocomplete="name">
+        <div class="wr-err" id="wr-name-err" data-i18n="wr-err-name">Veuillez indiquer votre nom.</div>
+      </div>
+      <div class="wr-field">
+        <label class="wr-label" for="wr-title-in" data-i18n="wr-lbl-title">Titre de votre avis</label>
+        <input class="wr-input" type="text" id="wr-title-in" autocomplete="off">
+        <div class="wr-err" id="wr-title-err" data-i18n="wr-err-title">Veuillez ajouter un titre.</div>
+      </div>
+      <div class="wr-field">
+        <label class="wr-label" for="wr-text" data-i18n="wr-lbl-text">Votre expérience</label>
+        <textarea class="wr-input wr-textarea" id="wr-text" rows="4" autocomplete="off"></textarea>
+        <div class="wr-err" id="wr-text-err" data-i18n="wr-err-text">Veuillez décrire votre expérience.</div>
+      </div>
+      <button class="wr-submit" onclick="submitReview()" data-i18n="wr-btn-submit">Publier mon avis</button>
+    </div>
+  </div>
 </div>
 
 <!-- ═══════════════════════════════
@@ -7551,6 +7615,70 @@ function ctmSelectProj(val){
   var t=document.getElementById('simType');
   if(t)t.value=val;
   simFormSubmit();
+}
+
+/* ── WRITE REVIEW ── */
+var _wrStars=5;
+function openWriteReview(){
+  var m=document.getElementById('write-review-modal');
+  if(!m)return;
+  var n=document.getElementById('wr-name');var ti=document.getElementById('wr-title-in');var tx=document.getElementById('wr-text');
+  if(n)n.value='';if(ti)ti.value='';if(tx)tx.value='';
+  ['wr-name-err','wr-title-err','wr-text-err'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});
+  _wrStars=5;wrSetStars(5);
+  m.style.display='flex';
+}
+function closeWriteReview(){
+  var m=document.getElementById('write-review-modal');
+  if(m)m.style.display='none';
+}
+function wrSetStars(n){
+  _wrStars=n;
+  for(var i=1;i<=5;i++){
+    var s=document.getElementById('wr-star-'+i);
+    if(s)s.className='wr-star-btn'+(i<=n?' active':'');
+  }
+}
+function submitReview(){
+  var name=((document.getElementById('wr-name')||{}).value||'').trim();
+  var title=((document.getElementById('wr-title-in')||{}).value||'').trim();
+  var text=((document.getElementById('wr-text')||{}).value||'').trim();
+  var ne=document.getElementById('wr-name-err');var te=document.getElementById('wr-title-err');var xe=document.getElementById('wr-text-err');
+  if(ne)ne.style.display='none';if(te)te.style.display='none';if(xe)xe.style.display='none';
+  var hasErr=false;
+  if(!name){if(ne)ne.style.display='block';hasErr=true;}
+  if(!title){if(te)te.style.display='block';hasErr=true;}
+  if(!text){if(xe)xe.style.display='block';hasErr=true;}
+  if(hasErr)return;
+  var words=name.split(' ').filter(function(w){return w.length>0;});
+  var initials=words.map(function(w){return w[0].toUpperCase();}).join('').slice(0,2);
+  if(!initials)initials=name.slice(0,2).toUpperCase();
+  var cols=['#1a4a7a','#8a3a6a','#c07840','#5a3a8a','#2a72c0','#3a8a5a','#0F7A6A','#c0404a'];
+  var col=cols[Math.floor(Math.random()*cols.length)];
+  var starsHtml='';for(var i=0;i<_wrStars;i++)starsHtml+='<div class="tp-star-sm">★</div>';
+  var now=new Date();
+  var dateStr=now.getDate()+' '+['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'][now.getMonth()]+' '+now.getFullYear();
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  var card='<div class="review-card" style="border:2px solid #00b67a">'+
+    '<div class="review-card-top">'+
+    '<div class="review-user-row">'+
+    '<div class="review-av" style="background:'+col+'">'+esc(initials)+'</div>'+
+    '<div class="review-user-info">'+
+    '<div class="review-name">'+esc(name)+'</div>'+
+    '<div class="review-country">FR • 1 avis</div>'+
+    '</div></div>'+
+    '<div class="review-date-right">À l\'instant</div>'+
+    '</div>'+
+    '<div class="review-stars-row"><div class="review-stars">'+starsHtml+'</div>'+
+    '<div class="review-verified">✓ Vérifié</div></div>'+
+    '<div class="review-title">'+esc(title)+'</div>'+
+    '<p class="review-text">'+esc(text)+'</p>'+
+    '<div class="review-footer"><div class="review-date-pill">'+dateStr+'</div></div>'+
+    '</div>';
+  var list=document.querySelector('#p-avis .avis-list');
+  if(list)list.insertAdjacentHTML('afterbegin',card);
+  closeWriteReview();
+  showToast('Votre avis a été publié. Merci !');
 }
 
 /* ── SIM STEP 3 ── */
