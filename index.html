@@ -7599,7 +7599,12 @@ input[type=range]::-moz-range-thumb{
 
 <script>
 /* Reset all form fields on page load to prevent browser autofill restore */
+/* Disable browser scroll restoration on refresh/back */
+if('scrollRestoration' in history){history.scrollRestoration='manual';}
 window.addEventListener('load',function(){
+  document.documentElement.scrollTop=0;
+  document.body.scrollTop=0;
+  window.scrollTo(0,0);
   // Clear all text/number/email/tel inputs
   document.querySelectorAll('input[type=text],input[type=number],input[type=email],input[type=tel]').forEach(function(el){
     el.value='';
@@ -7695,6 +7700,11 @@ function go(id,push){
     document.documentElement.scrollTop=0;
     document.body.scrollTop=0;
     window.scrollTo(0,0);
+    setTimeout(function(){
+      document.documentElement.scrollTop=0;
+      document.body.scrollTop=0;
+      window.scrollTo(0,0);
+    },0);
   }
   if(id==='simulator'){doSim();simGoStep(1);}
   if(id==='blog')setTimeout(function(){if(typeof renderBlog==='function')renderBlog();},10);
