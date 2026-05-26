@@ -8306,7 +8306,7 @@ function simGoStep(n){
   var panel=document.getElementById('simPanel');
   if(panel)panel.style.display=n===3?'none':'block';
   var simBodyEl=document.querySelector('#p-simulator .sim-body');
-  if(simBodyEl)simBodyEl.style.display=n===3?'none':'';
+  if(simBodyEl){if(n===3)simBodyEl.style.setProperty('display','none','important');else simBodyEl.style.removeProperty('display');}
   var simHdr=document.querySelector('#p-simulator .sim-page-header');
   if(simHdr)simHdr.style.display=n===3?'none':'';
   var sticky=document.getElementById('sim3StickyCta');
