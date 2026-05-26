@@ -7602,9 +7602,12 @@ input[type=range]::-moz-range-thumb{
 /* Disable browser scroll restoration on refresh/back */
 if('scrollRestoration' in history){history.scrollRestoration='manual';}
 window.addEventListener('load',function(){
+  /* Instant jump to top on load/refresh */
+  document.documentElement.style.scrollBehavior='auto';
   document.documentElement.scrollTop=0;
   document.body.scrollTop=0;
   window.scrollTo(0,0);
+  document.documentElement.style.scrollBehavior='';
   // Clear all text/number/email/tel inputs
   document.querySelectorAll('input[type=text],input[type=number],input[type=email],input[type=tel]').forEach(function(el){
     el.value='';
@@ -7691,20 +7694,25 @@ function getActivePage(){
   return'home';
 }
 
+function scrollToTop(){
+  /* Temporarily override smooth-scroll so jump is instant */
+  var htmlEl=document.documentElement;
+  var prev=htmlEl.style.scrollBehavior;
+  htmlEl.style.scrollBehavior='auto';
+  htmlEl.scrollTop=0;
+  document.body.scrollTop=0;
+  window.scrollTo(0,0);
+  htmlEl.style.scrollBehavior=prev;
+}
 function go(id,push){
   if(push===undefined)push=true;
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
   var el=document.getElementById(PAGES[id]);
   if(el){
     el.classList.add('active');
-    document.documentElement.scrollTop=0;
-    document.body.scrollTop=0;
-    window.scrollTo(0,0);
-    setTimeout(function(){
-      document.documentElement.scrollTop=0;
-      document.body.scrollTop=0;
-      window.scrollTo(0,0);
-    },0);
+    scrollToTop();
+    /* Fire again after any iOS position:fixed scroll-restoration settles */
+    setTimeout(scrollToTop,50);
   }
   if(id==='simulator'){doSim();simGoStep(1);}
   if(id==='blog')setTimeout(function(){if(typeof renderBlog==='function')renderBlog();},10);
@@ -10744,9 +10752,12 @@ document.addEventListener('click',function(e){
   if(a){
     e.preventDefault();
     var pg=a.getAttribute('data-ft-page');
-    if(pg)go(pg);
-    /* Close mobile drawer if open */
-    closeDrawer();
+    if(pg){
+      /* Clear saved scroll so closeDrawer() doesn't restore the old bottom position */
+      document.body._drawerScrollY=0;
+      closeDrawer();
+      go(pg);
+    }
   }
 });
 
