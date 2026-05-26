@@ -352,7 +352,7 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
 .avis-score-label{font-size:.8rem;color:#6b7a8d;margin-top:4px}
 .avis-score-total{font-size:.78rem;color:#8a9ab0}
 /* ── COOKIE BANNER ── */
-.cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:1100;background:#1a2b3c;color:#fff;padding:16px 20px;box-shadow:0 -4px 24px rgba(0,0,0,.18);animation:slideUp .3s ease}
+.cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:1200;background:#1a2b3c;color:#fff;padding:16px 20px;box-shadow:0 -4px 24px rgba(0,0,0,.18);animation:slideUp .3s ease}
 @keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
 @keyframes slideDown{from{transform:translateY(0)}to{transform:translateY(100%)}}
 .cookie-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
@@ -3111,48 +3111,6 @@ input[type=range]::-moz-range-thumb{
             <h2 data-i18n="hero-sim-h2">Simulation de financement</h2>
             <p data-i18n="hero-sim-sub">Réponse rapide et sans engagement.</p>
           </div>
-          <!-- Inline sim form (desktop) -->
-          <div class="sim-inline" id="homeFormDesktop">
-            <div class="sim-desk-grid">
-              <div class="sim-select-wrap">
-                <select class="sim-select" id="homeType">
-                  <option value="" data-i18n="lbl-votre-projet">Votre projet</option>
-                  <option value="proj-famille" data-i18n="proj-famille">Famille &amp; loisirs</option>
-                  <option value="proj-mobilite" data-i18n="proj-mobilite">Mobilité</option>
-                  <option value="proj-travaux" data-i18n="proj-travaux">Travaux</option>
-                  <option value="proj-immobilier" data-i18n="proj-immobilier">Immobilier</option>
-                  <option value="proj-voyage" data-i18n="proj-voyage">Voyage</option>
-                  <option value="proj-etudes" data-i18n="proj-etudes">Études</option>
-                  <option value="proj-perso" data-i18n="proj-perso">Projet personnel</option>
-                  <option value="proj-regroupement" data-i18n="proj-regroupement">Regroupement de crédits</option>
-                </select>
-                <div class="sim-select-arrow">
-                  <svg width="10" height="6" viewBox="0 0 10 6"><path d="M0 0l5 6 5-6z" fill="currentColor"/></svg>
-                </div>
-              </div>
-              <input class="sim-input" type="number" id="homeAmt" min="1000" max="200000" placeholder="Ex : 1 000" autocomplete="off" data-i18n-ph="lbl-montant-souhaite">
-              <div class="sim-input-wrap">
-                <input class="sim-input" type="number" id="homeDur" min="6" max="300" placeholder="Durée" autocomplete="off">
-                <span class="sim-input-suffix" data-i18n="lbl-mois">mois</span>
-              </div>
-              <button class="sim-btn sim-desk-btn" onclick="homeSimulate()" data-i18n="btn-simuler">Simuler →</button>
-            </div>
-          </div>
-          <!-- Résultats desktop inline -->
-          <div class="sim-inline" id="homeResultDesktop" style="display:none">
-            <div class="home-desk-result">
-              <div class="home-desk-result-items">
-                <div class="home-desk-item"><span class="home-desk-lbl" data-i18n="lbl-mensualite">Mensualité</span><span class="home-desk-big" id="hDeskMonthly">—</span></div>
-                <div class="home-desk-item"><span class="home-desk-lbl" data-i18n="lbl-montant">Montant</span><span class="home-desk-val" id="hDeskAmt">—</span></div>
-                <div class="home-desk-item"><span class="home-desk-lbl" data-i18n="lbl-duree">Durée</span><span class="home-desk-val" id="hDeskDur">—</span></div>
-                <div class="home-desk-item"><span class="home-desk-lbl" data-i18n="lbl-cout">Coût</span><span class="home-desk-val" id="hDeskCost">—</span></div>
-              </div>
-              <div style="display:flex;gap:8px;align-items:center;margin-top:10px">
-                <button class="sim-btn" onclick="go('contact')" data-i18n="btn-demande">Faire ma demande</button>
-                <button onclick="homeResetDesktop()" style="padding:10px 14px;border-radius:var(--r);font-size:.82rem;font-weight:600;color:var(--teal);border:1.5px solid var(--teal);background:transparent;cursor:pointer;white-space:nowrap;transition:background .15s" onmouseover="this.style.background='var(--teal-l)'" onmouseout="this.style.background='transparent'" data-i18n="btn-modifier">Modifier</button>
-              </div>
-            </div>
-          </div>
         </div>
         <!-- Mobile: full sim form -->
         <div class="sim-card-body" id="homeForm">
@@ -3602,6 +3560,10 @@ input[type=range]::-moz-range-thumb{
 
   <!-- STEP 3 : Résultats style Sofinco -->
   <div id="simStep3" style="display:none;padding-bottom:90px;max-width:500px;margin:0 auto;background:var(--teal-l)">
+    <div class="sr-header" style="position:relative;background:#fff;border-radius:0">
+      <button class="sr-back" onclick="simGoStep(1)">← Retour</button>
+      <div class="sr-header-label" data-i18n="sr-header-label">Votre simulation</div>
+    </div>
     <div class="sim3-header">
       <div class="sim3-header-sub" id="sim3HeaderSub">—</div>
       <h2 class="sim3-header-title" data-i18n="sim3-title">Choisissez l'offre la plus adaptée</h2>
@@ -7986,20 +7948,20 @@ function sr3UpdateResult(){
 
 /* ── HOME QUICK SIMULATOR ── */
 function homeSimulate(){
-  var _mt=document.getElementById('mobileType'),_ht=document.getElementById('homeType');
-  const type=(_mt&&_mt.value)||(_ht&&_ht.value)||'';
-  var _ma=document.getElementById('mobileAmt'),_ha=document.getElementById('homeAmt');
-  const amtRaw=(_ma&&_ma.value)||(_ha&&_ha.value)||'';
-  var _md=document.getElementById('mobileDur'),_hd=document.getElementById('homeDur');
-  const durRaw=(_md&&_md.value)||(_hd&&_hd.value)||'';
+  var _mt=document.getElementById('mobileType');
+  const type=(_mt&&_mt.value)||'';
+  var _ma=document.getElementById('mobileAmt');
+  const amtRaw=(_ma&&_ma.value)||'';
+  var _md=document.getElementById('mobileDur');
+  const durRaw=(_md&&_md.value)||'';
   const amt=+amtRaw;const dur=+durRaw;
-  ['mobileType','homeType','mobileAmt','homeAmt','mobileDur','homeDur'].forEach(simClearErr);
+  ['mobileType','mobileAmt','mobileDur'].forEach(simClearErr);
   var hasErr=false;
-  if(!type){simErr('mobileType','err-proj');simErr('homeType','err-proj');hasErr=true;}
-  if(!amtRaw||!amt||amt<1000){simErr('mobileAmt','err-amt-min');simErr('homeAmt','err-amt-min');hasErr=true;}
-  else if(amt>200000){simErr('mobileAmt','err-amt-max');simErr('homeAmt','err-amt-max');hasErr=true;}
-  if(!durRaw||!dur||dur<6){simErr('mobileDur','err-dur-min');simErr('homeDur','err-dur-min');hasErr=true;}
-  else if(dur>300){simErr('mobileDur','err-dur-max');simErr('homeDur','err-dur-max');hasErr=true;}
+  if(!type){simErr('mobileType','err-proj');hasErr=true;}
+  if(!amtRaw||!amt||amt<1000){simErr('mobileAmt','err-amt-min');hasErr=true;}
+  else if(amt>200000){simErr('mobileAmt','err-amt-max');hasErr=true;}
+  if(!durRaw||!dur||dur<6){simErr('mobileDur','err-dur-min');hasErr=true;}
+  else if(dur>300){simErr('mobileDur','err-dur-max');hasErr=true;}
   if(hasErr)return;
   document.getElementById('srEditType').value=type;
   document.getElementById('srEditAmt').value=amt;
@@ -8014,12 +7976,6 @@ function homeReset(){
   const hr=document.getElementById('homeResult');
   if(hf){hf.style.display='';}
   if(hr){hr.style.display='none';}
-}
-function homeResetDesktop(){
-  const hfd=document.getElementById('homeFormDesktop');
-  const hrd=document.getElementById('homeResultDesktop');
-  if(hfd){hfd.style.display='';}
-  if(hrd){hrd.style.display='none';}
 }
 function srModify(){
   const type=document.getElementById('srEditType').value;
@@ -8077,21 +8033,6 @@ function goApplyFromSim(){
   wNext(3);
 }
 
-/* ── PROJECT CARDS (home) ── */
-function selectProject(el,name){
-  document.querySelectorAll('.project-card').forEach(c=>c.classList.remove('active'));
-  el.classList.add('active');
-  const projMap={
-    'Famille & loisirs':'project-famille',
-    'Auto':'project-auto',
-    'Travaux':'project-travaux',
-    'Voyage':'project-voyage',
-    'Professionnel':'project-pro',
-    'Regroupement de crédits':'project-regroupement'
-  };
-  const dest=projMap[name]||'apply';
-  setTimeout(()=>go(dest),200);
-}
 function goToApply(projName){
   go('apply');
   setTimeout(function(){
@@ -8311,8 +8252,6 @@ function simGoStep(n){
   if(simHdr)simHdr.style.display=n===3?'none':'';
   var sticky=document.getElementById('sim3StickyCta');
   if(sticky)sticky.style.display=n===3?'block':'none';
-  var faq=document.getElementById('simFaq');
-  if(faq)faq.style.display=n===3?'none':'';
   /* Stepper 4 étapes */
   var steps=['sstep1','sstep2','sstep3','sstep4'];
   var stepLines=['sline1','sline2','sline3'];
