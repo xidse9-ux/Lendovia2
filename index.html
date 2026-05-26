@@ -303,6 +303,99 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
   padding-bottom:max(10px,env(safe-area-inset-bottom))
 }
 
+/* ── COMMENT CA FONCTIONNE ── */
+.how-section{background:#f8f9fb;padding:64px 20px}
+.how-inner{max-width:960px;margin:0 auto;text-align:center}
+.how-title{font-size:1.6rem;font-weight:800;color:#0f1f2e;margin-bottom:8px}
+.how-sub{font-size:.95rem;color:#6b7a8d;margin-bottom:48px}
+.how-steps{display:flex;align-items:flex-start;justify-content:center;gap:0;flex-wrap:wrap}
+.how-step{flex:1;min-width:140px;max-width:180px;padding:0 12px;text-align:center}
+.how-step-icon{width:56px;height:56px;border-radius:16px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center}
+.how-icon-1{background:rgba(11,90,78,.1);color:#0B5A4E}
+.how-icon-2{background:rgba(59,130,246,.1);color:#3b82f6}
+.how-icon-3{background:rgba(16,185,129,.1);color:#10b981}
+.how-icon-4{background:rgba(245,158,11,.1);color:#f59e0b}
+.how-step-num{font-size:.62rem;font-weight:700;letter-spacing:.1em;color:#a0b0c0;margin-bottom:8px}
+.how-step-title{font-size:.95rem;font-weight:700;color:#0f1f2e;margin-bottom:6px}
+.how-step-desc{font-size:.78rem;color:#6b7a8d;line-height:1.5}
+.how-step-arrow{display:flex;align-items:center;padding-top:28px;color:rgba(0,0,0,.2);flex-shrink:0}
+@media(max-width:600px){.how-step-arrow{display:none}.how-step{min-width:45%;margin-bottom:32px}}
+/* ── TRUST BAR ── */
+.trust-bar{background:#fff;border-top:1px solid rgba(0,0,0,.07);border-bottom:1px solid rgba(0,0,0,.07);padding:18px 20px}
+.trust-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 0}
+.trust-item{display:flex;align-items:center;gap:8px;padding:4px 20px;font-size:.78rem;font-weight:600;color:#4a5568}
+.trust-icon{color:#0B5A4E;flex-shrink:0}
+.trust-sep{width:1px;height:20px;background:rgba(0,0,0,.12);flex-shrink:0}
+@media(max-width:600px){.trust-sep{display:none}.trust-item{padding:6px 12px}}
+/* ── 404 ── */
+.err404-wrap{min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 24px}
+.err404-code{font-size:7rem;font-weight:900;color:rgba(11,90,78,.12);line-height:1;margin-bottom:16px}
+.err404-title{font-size:1.6rem;font-weight:800;color:#0f1f2e;margin-bottom:12px}
+.err404-desc{font-size:.95rem;color:#6b7a8d;margin-bottom:32px;max-width:360px}
+/* ── FAQ SEARCH ── */
+.faq-search-wrap{padding:24px 20px 8px;max-width:640px;margin:0 auto}
+.faq-search-box{display:flex;align-items:center;gap:10px;background:#f5f6f8;border-radius:12px;padding:12px 16px;border:1.5px solid transparent;transition:border-color .15s}
+.faq-search-box:focus-within{border-color:var(--teal);background:#fff}
+.faq-search-box svg{color:#8a9ab0;flex-shrink:0}
+.faq-search-input{flex:1;border:none;background:transparent;font-size:.9rem;color:#0f1f2e;outline:none}
+.faq-search-input::placeholder{color:#a0b0c0}
+.faq-no-result{text-align:center;color:#8a9ab0;font-size:.88rem;padding:24px 0}
+/* ── STARS ── */
+.star-row{display:flex;gap:2px;margin-bottom:6px}
+.star{color:#f59e0b;font-size:1rem}
+.star.empty{color:rgba(0,0,0,.15)}
+.avis-score-big{display:flex;align-items:center;gap:16px;padding:24px 20px;background:#f8f9fb;border-radius:16px;margin-bottom:24px;max-width:400px}
+.avis-score-num{font-size:3rem;font-weight:900;color:#0f1f2e;line-height:1}
+.avis-score-label{font-size:.8rem;color:#6b7a8d;margin-top:4px}
+.avis-score-total{font-size:.78rem;color:#8a9ab0}
+/* ── COOKIE BANNER ── */
+.cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:1100;background:#1a2b3c;color:#fff;padding:16px 20px;box-shadow:0 -4px 24px rgba(0,0,0,.18);animation:slideUp .3s ease}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes slideDown{from{transform:translateY(0)}to{transform:translateY(100%)}}
+.cookie-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.cookie-text{font-size:.82rem;line-height:1.5;flex:1;min-width:200px;color:rgba(255,255,255,.85)}
+.cookie-text strong{color:#fff;display:block;margin-bottom:2px}
+.cookie-actions{display:flex;gap:8px;flex-shrink:0}
+.cookie-btn{padding:9px 20px;border-radius:10px;font-size:.82rem;font-weight:700;cursor:pointer;border:none;transition:all .15s}
+.cookie-refuse{background:rgba(255,255,255,.12);color:#fff}
+.cookie-refuse:hover{background:rgba(255,255,255,.2)}
+.cookie-accept{background:var(--teal);color:#fff}
+.cookie-accept:hover{background:#0F7A6A}
+/* ── BLOG ── */
+.blog-hero{background:linear-gradient(135deg,#0B5A4E,#0f7a68);padding:48px 24px 40px;text-align:center;color:#fff}
+.blog-hero-title{font-size:1.8rem;font-weight:800;margin-bottom:8px}
+.blog-hero-sub{font-size:.95rem;opacity:.8}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px;padding:32px 20px;max-width:960px;margin:0 auto}
+.blog-card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid rgba(0,0,0,.07);transition:transform .2s,box-shadow .2s;cursor:pointer}
+.blog-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.blog-card-cat{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.blog-card-img{height:140px;background:linear-gradient(135deg,rgba(11,90,78,.15),rgba(11,90,78,.05));display:flex;align-items:center;justify-content:center;color:var(--teal)}
+.blog-card-body{padding:16px}
+.blog-card-title{font-size:.9rem;font-weight:700;color:#0f1f2e;margin-bottom:6px;line-height:1.4}
+.blog-card-desc{font-size:.76rem;color:#6b7a8d;line-height:1.5;margin-bottom:12px}
+.blog-card-meta{font-size:.68rem;color:#a0b0c0;display:flex;gap:8px}
+/* ── CHAT WIDGET ── */
+.chat-widget{position:fixed;bottom:24px;right:20px;z-index:950;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.chat-fab{width:52px;height:52px;border-radius:50%;background:var(--teal);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(11,90,78,.35);transition:transform .2s,box-shadow .2s}
+.chat-fab:hover{transform:scale(1.08);box-shadow:0 6px 24px rgba(11,90,78,.45)}
+.chat-fab:active{transform:scale(.95)}
+.chat-panel{width:300px;background:#fff;border-radius:18px;box-shadow:0 8px 40px rgba(0,0,0,.18);overflow:hidden;animation:chatIn .25s ease}
+@keyframes chatIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.chat-panel-head{background:var(--teal);padding:16px;display:flex;align-items:center;justify-content:space-between}
+.chat-head-info{display:flex;align-items:center;gap:10px}
+.chat-avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.chat-head-name{font-size:.88rem;font-weight:700;color:#fff}
+.chat-head-status{font-size:.68rem;color:rgba(255,255,255,.75);margin-top:1px}
+.chat-close-btn{background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}
+.chat-body{padding:16px;display:flex;flex-direction:column;gap:10px}
+.chat-bubble{background:#f5f6f8;border-radius:0 12px 12px 12px;padding:12px 14px;font-size:.82rem;color:#0f1f2e;line-height:1.5}
+.chat-quick-btns{display:flex;flex-direction:column;gap:6px}
+.chat-quick{background:#fff;border:1.5px solid rgba(11,90,78,.2);color:var(--teal);padding:9px 14px;border-radius:10px;font-size:.78rem;font-weight:600;cursor:pointer;text-align:left;transition:background .12s,border-color .12s}
+.chat-quick:hover{background:rgba(11,90,78,.05);border-color:var(--teal)}
+/* ── TRUST FOOTER ── */
+.trust-footer-row{display:flex;flex-wrap:wrap;gap:8px 20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);margin-top:12px}
+.trust-footer-badge{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;color:rgba(255,255,255,.5)}
+.trust-footer-badge svg{color:rgba(255,255,255,.4)}
 /* ─── HERO ─── */
 .hero{
   position:relative;min-height:560px;overflow:hidden;
@@ -2889,6 +2982,7 @@ input[type=range]::-moz-range-thumb{
       <a class="nav-desk-link" href="#fr/simulateur" data-ft-page="simulator" data-i18n="nav-sim">Simulateur</a>
       <a class="nav-desk-link" href="#fr/avis" data-ft-page="avis" data-i18n="nav-avis">Avis clients</a>
       <a class="nav-desk-link" href="#fr/faq" data-ft-page="faq" data-i18n="nav-faq">FAQ</a>
+      <a class="nav-desk-link" href="#fr/blog" data-ft-page="blog" data-i18n="nav-blog">Conseils</a>
       <a class="nav-desk-link" href="#fr/contact" data-ft-page="contact" data-i18n="nav-contact2">Contact</a>
     </div>
     <div class="nav-right">
@@ -2915,6 +3009,7 @@ input[type=range]::-moz-range-thumb{
     <a class="drawer-link" href="#fr/avis" data-ft-page="avis" data-i18n="nav-avis">Avis clients<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
     <a class="drawer-link" href="#fr/faq" data-ft-page="faq" data-i18n="nav-faq">FAQ<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
     <a class="drawer-link" href="#fr/contact" data-ft-page="contact" data-i18n="nav-contact2">Contact<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
+    <a class="drawer-link" href="#fr/blog" data-ft-page="blog" data-i18n="nav-blog">Conseils<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
     <a class="drawer-link" href="#fr/simulateur" data-ft-page="simulator" data-i18n="nav-sim">Simulateur<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
   </div>
   <!-- CTA sticky -->
@@ -3064,6 +3159,76 @@ input[type=range]::-moz-range-thumb{
       </div>
     </div>
   </div><!-- /hero -->
+
+  <!-- COMMENT CA FONCTIONNE -->
+  <section class="how-section">
+    <div class="how-inner">
+      <h2 class="how-title" data-i18n="how-title">Comment ça fonctionne ?</h2>
+      <p class="how-sub" data-i18n="how-sub">Simple, rapide et sans engagement.</p>
+      <div class="how-steps">
+        <div class="how-step">
+          <div class="how-step-icon how-icon-1">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="how-step-num">01</div>
+          <h3 class="how-step-title" data-i18n="how-s1-title">Simulez</h3>
+          <p class="how-step-desc" data-i18n="how-s1-desc">Renseignez votre projet et montant en quelques secondes.</p>
+        </div>
+        <div class="how-step-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg></div>
+        <div class="how-step">
+          <div class="how-step-icon how-icon-2">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div class="how-step-num">02</div>
+          <h3 class="how-step-title" data-i18n="how-s2-title">Déposez</h3>
+          <p class="how-step-desc" data-i18n="how-s2-desc">Envoyez votre dossier en ligne, sans paperasse.</p>
+        </div>
+        <div class="how-step-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg></div>
+        <div class="how-step">
+          <div class="how-step-icon how-icon-3">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22,4 12,14.01 9,11.01"/></svg>
+          </div>
+          <div class="how-step-num">03</div>
+          <h3 class="how-step-title" data-i18n="how-s3-title">Obtenez</h3>
+          <p class="how-step-desc" data-i18n="how-s3-desc">Réponse rapide, offre personnalisée selon votre profil.</p>
+        </div>
+        <div class="how-step-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg></div>
+        <div class="how-step">
+          <div class="how-step-icon how-icon-4">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div class="how-step-num">04</div>
+          <h3 class="how-step-title" data-i18n="how-s4-title">Financez</h3>
+          <p class="how-step-desc" data-i18n="how-s4-desc">Fonds versés rapidement pour concrétiser votre projet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BADGES -->
+  <div class="trust-bar">
+    <div class="trust-inner">
+      <div class="trust-item">
+        <svg class="trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-i18n="trust-orias">Enregistré ORIAS</span>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <svg class="trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span data-i18n="trust-ssl">Sécurité SSL 256-bit</span>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <svg class="trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9,12 11,14 15,10"/></svg>
+        <span data-i18n="trust-rgpd">Conforme RGPD</span>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <svg class="trust-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+        <span data-i18n="trust-resp">Réponse sous 24h</span>
+      </div>
+    </div>
+  </div>
 
   <!-- Stats bar -->
   <div class="home-stats-bar">
@@ -3791,6 +3956,13 @@ input[type=range]::-moz-range-thumb{
       <p data-i18n="faq-sub">Retrouvez les réponses aux questions les plus courantes sur nos services.</p>
     </div>
   </div>
+  <div class="faq-search-wrap">
+    <div class="faq-search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" class="faq-search-input" id="faqSearch" data-i18n-ph="faq-search-ph" placeholder="Rechercher une question..." oninput="faqFilter(this.value)" autocomplete="off">
+    </div>
+    <p class="faq-no-result" id="faqNoResult" style="display:none" data-i18n="faq-no-result">Aucun résultat trouvé.</p>
+  </div>
   <div class="faq-desk-wrap">
     <aside class="faq-sidebar">
       <div class="faq-sidebar-cta">
@@ -4055,6 +4227,18 @@ input[type=range]::-moz-range-thumb{
   <div class="avis-page-hero">
     <h1 class="avis-page-title" data-i18n="avis-title">Avis clients</h1>
     <p class="avis-page-sub" data-i18n="avis-page-sub">Découvrez ce que nos clients pensent de Lendovia.</p>
+  </div>
+
+  <!-- Score summary -->
+  <div style="padding:24px 20px 0;max-width:960px;margin:0 auto">
+    <div class="avis-score-big">
+      <div class="avis-score-num">4.8</div>
+      <div>
+        <div class="star-row"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <div class="avis-score-label" data-i18n="avis-score-label">Note moyenne</div>
+        <div class="avis-score-total" data-i18n="avis-score-total">Basé sur 247 avis vérifiés</div>
+      </div>
+    </div>
   </div>
 
   <!-- Bouton Écrire un avis — pleine largeur -->
@@ -7185,6 +7369,27 @@ input[type=range]::-moz-range-thumb{
   </div>
 </div>
 
+<!-- PAGE 404 -->
+<div class="page" id="p-404">
+  <div class="err404-wrap">
+    <div class="err404-code">404</div>
+    <h1 class="err404-title" data-i18n="err404-title">Page introuvable</h1>
+    <p class="err404-desc" data-i18n="err404-desc">La page que vous cherchez n'existe pas ou a été déplacée.</p>
+    <button class="btn-coral" onclick="go('home')" data-i18n="err404-btn">Retour à l'accueil</button>
+  </div>
+</div>
+
+<!-- PAGE BLOG -->
+<div class="page" id="p-blog">
+  <div class="blog-hero">
+    <h1 class="blog-hero-title" data-i18n="blog-title">Conseils & actualités</h1>
+    <p class="blog-hero-sub" data-i18n="blog-sub">Nos experts vous guident dans vos projets financiers.</p>
+  </div>
+  <div class="blog-grid" id="blogGrid">
+    <!-- Articles generated by JS -->
+  </div>
+</div>
+
 <!-- ═══════════════════════════════
      FOOTER
 ═══════════════════════════════ -->
@@ -7400,6 +7605,11 @@ input[type=range]::-moz-range-thumb{
       </div>
     </div>
   </div>
+  <div class="trust-footer-row">
+    <span class="trust-footer-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> <span data-i18n="trust-orias">Enregistré ORIAS</span></span>
+    <span class="trust-footer-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span data-i18n="trust-ssl">SSL 256-bit</span></span>
+    <span class="trust-footer-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9,12 11,14 15,10"/></svg> <span data-i18n="trust-rgpd">RGPD</span></span>
+  </div>
 </footer>
 
 <!-- TOAST -->
@@ -7427,7 +7637,7 @@ window.addEventListener('load',function(){
 
 <script>
 /* ── ROUTING ── */
-const PAGES={home:'p-home',loans:'p-loans',simulator:'p-simulator',apply:'p-apply',about:'p-about',faq:'p-faq',contact:'p-contact',legal:'p-legal',privacy:'p-privacy',cgu:'p-cgu','sim-result':'p-sim-result',avis:'p-avis','project-famille':'p-project-famille','project-auto':'p-project-auto','project-travaux':'p-project-travaux','project-voyage':'p-project-voyage','project-pro':'p-project-pro','project-regroupement':'p-project-regroupement','engagement':'p-engagement','pro-offer':'p-pro-offer','project-immo':'p-project-immo','project-mobilite':'p-project-mobilite','project-travaux-premium':'p-project-travaux-premium','project-vie':'p-project-vie',solutions:'p-solutions','how-it-works':'p-how-it-works','app-tracking':'p-app-tracking','cust-support':'p-cust-support','fin-guide':'p-fin-guide','cookie-pol':'p-cookie-pol','data-prot':'p-data-prot',complaints:'p-complaints','cookie-set':'p-cookie-set','sol-invest':'p-sol-invest'};
+const PAGES={home:'p-home',loans:'p-loans',simulator:'p-simulator',apply:'p-apply',about:'p-about',faq:'p-faq',contact:'p-contact',legal:'p-legal',privacy:'p-privacy',cgu:'p-cgu','sim-result':'p-sim-result',avis:'p-avis','project-famille':'p-project-famille','project-auto':'p-project-auto','project-travaux':'p-project-travaux','project-voyage':'p-project-voyage','project-pro':'p-project-pro','project-regroupement':'p-project-regroupement','engagement':'p-engagement','pro-offer':'p-pro-offer','project-immo':'p-project-immo','project-mobilite':'p-project-mobilite','project-travaux-premium':'p-project-travaux-premium','project-vie':'p-project-vie',solutions:'p-solutions','how-it-works':'p-how-it-works','app-tracking':'p-app-tracking','cust-support':'p-cust-support','fin-guide':'p-fin-guide','cookie-pol':'p-cookie-pol','data-prot':'p-data-prot',complaints:'p-complaints','cookie-set':'p-cookie-set','sol-invest':'p-sol-invest','404':'p-404',blog:'p-blog'};
 
 /* ── URL ROUTING (path-based) ── */
 var _SLUGS={
@@ -7500,6 +7710,7 @@ function go(id,push){
   var el=document.getElementById(PAGES[id]);
   if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'instant'});}
   if(id==='simulator'){doSim();simGoStep(1);}
+  if(id==='blog')setTimeout(function(){if(typeof renderBlog==='function')renderBlog();},10);
   if(id==='apply')wFromSimulator=false;
   if(id!=='simulator'){var s=document.getElementById('sim3StickyCta');if(s)s.style.display='none';}
   if(push)history.pushState({page:id,lang:currentLang},'',buildURL(currentLang,id));
@@ -7550,7 +7761,7 @@ function saveCookiePrefs(mode){
 window.addEventListener('popstate',function(e){
   var id=(e.state&&e.state.page)||'home';
   var lang=(e.state&&e.state.lang)||currentLang;
-  var dest=PAGES[id]?id:'home';
+  var dest=PAGES[id]?id:(id&&id!=='home'?'404':'home');
   if(lang!==currentLang){currentLang=lang;applyLang(lang);updateLangPickers(lang);}
   if(dest==='home'){homeReset&&homeReset();}
   go(dest,false);
@@ -8173,6 +8384,66 @@ function scrollToSim(){
 
 /* ── FAQ ── */
 function toggleFaq(btn){btn.parentElement.classList.toggle('open');}
+
+/* ── FAQ SEARCH ── */
+function faqFilter(q){
+  var val=q.toLowerCase().trim();
+  var items=document.querySelectorAll('#p-faq .faq-item, #p-faq .faq-q, #p-faq details');
+  var count=0;
+  items.forEach(function(el){
+    var txt=(el.textContent||'').toLowerCase();
+    var match=!val||txt.indexOf(val)>-1;
+    el.style.display=match?'':'none';
+    if(match)count++;
+  });
+  var nr=document.getElementById('faqNoResult');
+  if(nr)nr.style.display=(count===0&&val)?'block':'none';
+}
+
+/* ── BLOG ── */
+var BLOG_ARTICLES=[
+  {cat:'blog-cat-immo',title:'blog-a1-title',desc:'blog-a1-desc',date:'blog-a1-date',icon:'🏡'},
+  {cat:'blog-cat-fin',title:'blog-a2-title',desc:'blog-a2-desc',date:'blog-a2-date',icon:'💡'},
+  {cat:'blog-cat-trav',title:'blog-a3-title',desc:'blog-a3-desc',date:'blog-a3-date',icon:'🔧'},
+  {cat:'blog-cat-mob',title:'blog-a4-title',desc:'blog-a4-desc',date:'blog-a4-date',icon:'🚗'},
+  {cat:'blog-cat-fin',title:'blog-a5-title',desc:'blog-a5-desc',date:'blog-a5-date',icon:'📊'},
+  {cat:'blog-cat-immo',title:'blog-a6-title',desc:'blog-a6-desc',date:'blog-a6-date',icon:'🏠'}
+];
+function renderBlog(){
+  var grid=document.getElementById('blogGrid');
+  if(!grid)return;
+  var lang=currentLang||'fr';
+  var d=T[lang]||T['fr'];
+  grid.innerHTML=BLOG_ARTICLES.map(function(a){
+    return '<div class="blog-card"><div class="blog-card-img" style="font-size:2.5rem">'+a.icon+'</div><div class="blog-card-body"><div class="blog-card-cat">'+(d[a.cat]||a.cat)+'</div><div class="blog-card-title">'+(d[a.title]||a.title)+'</div><div class="blog-card-desc">'+(d[a.desc]||a.desc)+'</div><div class="blog-card-meta"><span>'+(d[a.date]||a.date)+'</span></div></div></div>';
+  }).join('');
+}
+
+/* ── COOKIE CONSENT ── */
+function cookieChoice(accepted){
+  localStorage.setItem('ck_consent', accepted?'1':'0');
+  var b=document.getElementById('cookieBanner');
+  if(b){b.style.opacity='0';b.style.transition='opacity .3s';setTimeout(function(){b.style.display='none';},300);}
+}
+(function(){
+  if(!localStorage.getItem('ck_consent')){
+    var b=document.getElementById('cookieBanner');
+    if(b)setTimeout(function(){b.style.display='block';},1500);
+  }
+})();
+
+/* ── CHAT ── */
+var chatOpen=false;
+function toggleChat(){
+  chatOpen=!chatOpen;
+  var panel=document.getElementById('chatPanel');
+  var iconOpen=document.querySelector('.chat-icon-open');
+  var iconClose=document.querySelector('.chat-icon-close');
+  if(panel){panel.style.display=chatOpen?'block':'none';}
+  if(iconOpen)iconOpen.style.display=chatOpen?'none':'block';
+  if(iconClose)iconClose.style.display=chatOpen?'block':'none';
+}
+function closeChat(){chatOpen=false;var p=document.getElementById('chatPanel');if(p)p.style.display='none';var io=document.querySelector('.chat-icon-open');var ic=document.querySelector('.chat-icon-close');if(io)io.style.display='block';if(ic)ic.style.display='none';}
 
 /* ── LANG (stub) ── */
 var T={fr:{'nav-sim':'Simulateur','nav-about':'Nous découvrir','nav-contact':'Aide & Contact','nav-contact2':'Contact','nav-faq':'FAQ','nav-home':'Accueil','nav-apropos':'À propos','drw-btn':'Simuler mon prêt','hero-title':'Financez vos projets,<br><em>en toute sérénité.</em>','hero-sim-h2':'Simulation de financement','hero-sim-sub':'Réponse rapide et sans engagement.','hero-sim-btn':'Simuler votre crédit','pp-eyebrow':'Nos solutions','pp-title':'Un financement pour chaque projet','pp-sub':'Des solutions sur mesure, pensées pour vos ambitions.','card1-title':'Financez votre projet immobilier','card1-desc':"Concrétisez l'achat de votre bien avec des solutions flexibles et des taux compétitifs.",'card2-title':'Donnez vie à votre mobilité','card2-desc':"Financez votre véhicule neuf ou d'occasion, moto, ou transition vers l'électrique.",'card3-title':'Réinventez votre intérieur','card3-desc':'Rénovation, extension, cuisine, salle de bain — transformez votre espace de vie.','card4-title':'Réalisez vos projets personnels','card4-desc':'Voyage, études, mariage, santé — nous finançons tous vos projets de vie importants.','card-btn':'En savoir plus','how-title':'Comment ça fonctionne ?','how-sub':'Un processus clair et transparent, de la simulation au versement des fonds.','step1-title':'Simulez','step1-desc':'Estimez vos mensualités en quelques secondes. Sans engagement, sans impact sur votre dossier.','step2-title':'Soumettez votre demande','step2-desc':'Remplissez notre formulaire sécurisé en moins de 5 minutes avec vos coordonnées.','step3-title':'Analyse du dossier','step3-desc':'Nos conseillers étudient votre demande et vous adressent une réponse sous 48 h ouvrées.','step4-title':'Versement des fonds','step4-desc':'Après acceptation et délai légal de réflexion, les fonds sont versés directement sur votre compte.','ct-title':'Nous contacter','ct-sub':'Notre équipe multilingue est disponible pour répondre à toutes vos questions.','ch-email':'Email','ch-email-hours':'Réponse sous 24 h','ch-tel':'Téléphone','ch-tel-hours':'Lun–Ven 9h–18h','cf-title':'Envoyer un message','lbl-nom':'Nom','lbl-email':'Email','lbl-msg':'Message','ph-nom':'Votre nom','ph-email':'votre@email.com','ph-msg':'Votre message…','btn-send':'Envoyer','faq-title':'Questions fréquentes','faq-sub':'Retrouvez les réponses aux questions les plus courantes sur nos services.'},
@@ -10131,6 +10402,18 @@ sk:{
 }
 };for(var l in ctmKeys){if(T[l])for(var k in ctmKeys[l])T[l][k]=ctmKeys[l][k];}})();
 
+/* ── NEW FEATURES i18n (9 languages) ── */
+(function(){var extNF={
+fr:{'how-s1-title':'Simulez','how-s1-desc':'Renseignez votre projet et montant en quelques secondes.','how-s2-title':'Déposez','how-s2-desc':'Envoyez votre dossier en ligne, sans paperasse.','how-s3-title':'Obtenez','how-s3-desc':'Réponse rapide, offre personnalisée selon votre profil.','how-s4-title':'Financez','how-s4-desc':'Fonds versés rapidement pour concrétiser votre projet.','trust-orias':'Enregistré ORIAS','trust-ssl':'Sécurité SSL 256-bit','trust-rgpd':'Conforme RGPD','trust-resp':'Réponse sous 24h','err404-title':'Page introuvable','err404-desc':"La page que vous cherchez n'existe pas ou a été déplacée.",'err404-btn':"Retour à l'accueil",'faq-search-ph':'Rechercher une question...','faq-no-result':'Aucun résultat trouvé.','avis-score-label':'Note moyenne','avis-score-total':'Basé sur 247 avis vérifiés','cookie-title':'🍪 Cookies','cookie-desc':" Nous utilisons des cookies pour améliorer votre expérience. Aucune donnée n'est vendue à des tiers.",'cookie-refuse':'Refuser','cookie-accept':'Accepter','blog-title':'Conseils & actualités','blog-sub':'Nos experts vous guident dans vos projets financiers.','blog-cat-immo':'Immobilier','blog-cat-fin':'Budget','blog-cat-trav':'Travaux','blog-cat-mob':'Mobilité','blog-a1-title':'Comment bien choisir la durée de son prêt ?','blog-a1-desc':'Durée courte ou longue ? Découvrez les avantages et inconvénients selon votre profil.','blog-a1-date':'15 mai 2026','blog-a2-title':'Crédit immobilier : les 5 erreurs à éviter','blog-a2-desc':'Avant de signer, vérifiez ces points essentiels pour optimiser votre financement.','blog-a2-date':'8 mai 2026','blog-a3-title':'Rénovation énergétique : quelles aides en 2026 ?','blog-a3-desc':'MaPrimeRénov, CEE, éco-PTZ… toutes les aides cumulables avec un prêt Lendovia.','blog-a3-date':'1 mai 2026','blog-a4-title':'Financer sa voiture : prêt personnel vs LOA','blog-a4-desc':'Comparatif complet pour choisir la meilleure option selon vos besoins.','blog-a4-date':'22 avr. 2026','blog-a5-title':'Budget : comment calculer sa capacité d\'emprunt ?','blog-a5-desc':'Revenus, charges, taux d\'endettement — tous les calculs expliqués simplement.','blog-a5-date':'14 avr. 2026','blog-a6-title':'Préparer son dossier de prêt : le guide complet','blog-a6-desc':"Documents, justificatifs, délais… tout ce qu'il faut réunir pour un dossier solide.",'blog-a6-date':'5 avr. 2026','chat-status':'● En ligne','chat-greeting':"👋 Bonjour ! Comment puis-je vous aider aujourd'hui ?",'chat-q1':'Simuler un prêt','chat-q2':'Contacter un conseiller','chat-q3':'Voir la FAQ','nav-blog':'Blog & Conseils','drw-blog':'Blog & Conseils'},
+en:{'how-s1-title':'Simulate','how-s1-desc':'Enter your project and amount in seconds.','how-s2-title':'Apply','how-s2-desc':'Submit your file online, no paperwork.','how-s3-title':'Get approved','how-s3-desc':'Fast response, personalised offer for your profile.','how-s4-title':'Get funded','how-s4-desc':'Funds paid quickly to realise your project.','trust-orias':'ORIAS registered','trust-ssl':'256-bit SSL security','trust-rgpd':'GDPR compliant','trust-resp':'Response within 24h','err404-title':'Page not found','err404-desc':'The page you are looking for does not exist or has been moved.','err404-btn':'Back to home','faq-search-ph':'Search a question...','faq-no-result':'No results found.','avis-score-label':'Average rating','avis-score-total':'Based on 247 verified reviews','cookie-title':'🍪 Cookies','cookie-desc':' We use cookies to improve your experience. No data is sold to third parties.','cookie-refuse':'Decline','cookie-accept':'Accept','blog-title':'Tips & News','blog-sub':'Our experts guide you through your financial projects.','blog-cat-immo':'Real estate','blog-cat-fin':'Budget','blog-cat-trav':'Home improvement','blog-cat-mob':'Mobility','blog-a1-title':'How to choose the right loan term?','blog-a1-desc':'Short or long term? Discover the pros and cons for your profile.','blog-a1-date':'15 May 2026','blog-a2-title':'Home loan: 5 mistakes to avoid','blog-a2-desc':'Before signing, check these key points to optimise your financing.','blog-a2-date':'8 May 2026','blog-a3-title':'Energy renovation: what grants in 2026?','blog-a3-desc':'All grants that can be combined with a Lendovia loan.','blog-a3-date':'1 May 2026','blog-a4-title':'Financing a car: personal loan vs PCP','blog-a4-desc':'Full comparison to choose the best option for your needs.','blog-a4-date':'22 Apr 2026','blog-a5-title':'Budget: how to calculate your borrowing capacity?','blog-a5-desc':'Income, outgoings, debt ratio — all calculations explained simply.','blog-a5-date':'14 Apr 2026','blog-a6-title':'Preparing your loan file: the complete guide','blog-a6-desc':'Documents, proofs, timelines… everything you need for a solid application.','blog-a6-date':'5 Apr 2026','chat-status':'● Online','chat-greeting':'👋 Hello! How can I help you today?','chat-q1':'Simulate a loan','chat-q2':'Contact an advisor','chat-q3':'View the FAQ','nav-blog':'Blog & Tips','drw-blog':'Blog & Tips'},
+de:{'how-s1-title':'Simulieren','how-s1-desc':'Geben Sie Ihr Projekt und den Betrag in Sekunden ein.','how-s2-title':'Einreichen','how-s2-desc':'Laden Sie Ihre Unterlagen online hoch, ohne Papierkram.','how-s3-title':'Genehmigung','how-s3-desc':'Schnelle Antwort, personalisiertes Angebot für Ihr Profil.','how-s4-title':'Finanzierung','how-s4-desc':'Schnelle Auszahlung zur Umsetzung Ihres Projekts.','trust-orias':'ORIAS-registriert','trust-ssl':'256-Bit-SSL-Sicherheit','trust-rgpd':'DSGVO-konform','trust-resp':'Antwort innerhalb von 24h','err404-title':'Seite nicht gefunden','err404-desc':'Die gesuchte Seite existiert nicht oder wurde verschoben.','err404-btn':'Zurück zur Startseite','faq-search-ph':'Frage suchen...','faq-no-result':'Keine Ergebnisse gefunden.','avis-score-label':'Durchschnittliche Bewertung','avis-score-total':'Basierend auf 247 verifizierten Bewertungen','cookie-title':'🍪 Cookies','cookie-desc':' Wir verwenden Cookies, um Ihre Erfahrung zu verbessern. Keine Daten werden an Dritte verkauft.','cookie-refuse':'Ablehnen','cookie-accept':'Akzeptieren','blog-title':'Tipps & Aktuelles','blog-sub':'Unsere Experten begleiten Sie bei Ihren Finanzprojekten.','blog-cat-immo':'Immobilien','blog-cat-fin':'Budget','blog-cat-trav':'Renovierung','blog-cat-mob':'Mobilität','blog-a1-title':'Wie wählt man die richtige Kreditlaufzeit?','blog-a1-desc':'Kurze oder lange Laufzeit? Entdecken Sie die Vor- und Nachteile für Ihr Profil.','blog-a1-date':'15. Mai 2026','blog-a2-title':'Immobilienkredit: 5 Fehler, die man vermeiden sollte','blog-a2-desc':'Vor der Unterzeichnung diese wesentlichen Punkte prüfen.','blog-a2-date':'8. Mai 2026','blog-a3-title':'Energetische Sanierung: Welche Förderungen 2026?','blog-a3-desc':'Alle Förderungen, die mit einem Lendovia-Kredit kombiniert werden können.','blog-a3-date':'1. Mai 2026','blog-a4-title':'Autofinanzierung: Ratenkredit vs. Leasing','blog-a4-desc':'Vollständiger Vergleich für die beste Option Ihren Bedürfnissen.','blog-a4-date':'22. Apr. 2026','blog-a5-title':'Budget: Wie berechnet man seine Kreditkapazität?','blog-a5-desc':'Einkommen, Ausgaben, Schuldenquote — alle Berechnungen einfach erklärt.','blog-a5-date':'14. Apr. 2026','blog-a6-title':'Kreditakte vorbereiten: Der vollständige Leitfaden','blog-a6-desc':'Dokumente, Nachweise, Fristen… alles was Sie für einen soliden Antrag brauchen.','blog-a6-date':'5. Apr. 2026','chat-status':'● Online','chat-greeting':'👋 Hallo! Wie kann ich Ihnen heute helfen?','chat-q1':'Kredit simulieren','chat-q2':'Berater kontaktieren','chat-q3':'FAQ anzeigen','nav-blog':'Blog & Tipps','drw-blog':'Blog & Tipps'},
+es:{'how-s1-title':'Simula','how-s1-desc':'Introduce tu proyecto e importe en segundos.','how-s2-title':'Solicita','how-s2-desc':'Envía tu expediente en línea, sin papeleo.','how-s3-title':'Obtén','how-s3-desc':'Respuesta rápida, oferta personalizada según tu perfil.','how-s4-title':'Financia','how-s4-desc':'Fondos transferidos rápidamente para tu proyecto.','trust-orias':'Registrado ORIAS','trust-ssl':'Seguridad SSL 256 bits','trust-rgpd':'Conforme al RGPD','trust-resp':'Respuesta en 24h','err404-title':'Página no encontrada','err404-desc':'La página que busca no existe o ha sido movida.','err404-btn':'Volver al inicio','faq-search-ph':'Buscar una pregunta...','faq-no-result':'No se encontraron resultados.','avis-score-label':'Valoración media','avis-score-total':'Basado en 247 opiniones verificadas','cookie-title':'🍪 Cookies','cookie-desc':' Usamos cookies para mejorar tu experiencia. Ningún dato se vende a terceros.','cookie-refuse':'Rechazar','cookie-accept':'Aceptar','blog-title':'Consejos & Noticias','blog-sub':'Nuestros expertos te guían en tus proyectos financieros.','blog-cat-immo':'Inmobiliario','blog-cat-fin':'Presupuesto','blog-cat-trav':'Reformas','blog-cat-mob':'Movilidad','blog-a1-title':'¿Cómo elegir el plazo de tu préstamo?','blog-a1-desc':'¿Corto o largo plazo? Descubre las ventajas e inconvenientes según tu perfil.','blog-a1-date':'15 mayo 2026','blog-a2-title':'Hipoteca: 5 errores que debes evitar','blog-a2-desc':'Antes de firmar, verifica estos puntos esenciales para optimizar tu financiación.','blog-a2-date':'8 mayo 2026','blog-a3-title':'Reforma energética: ¿qué ayudas en 2026?','blog-a3-desc':'Todas las ayudas que se pueden combinar con un préstamo Lendovia.','blog-a3-date':'1 mayo 2026','blog-a4-title':'Financiar tu coche: préstamo personal vs renting','blog-a4-desc':'Comparativa completa para elegir la mejor opción según tus necesidades.','blog-a4-date':'22 abr. 2026','blog-a5-title':'Presupuesto: ¿cómo calcular tu capacidad de endeudamiento?','blog-a5-desc':'Ingresos, gastos, ratio de endeudamiento — todos los cálculos explicados.','blog-a5-date':'14 abr. 2026','blog-a6-title':'Preparar tu expediente de préstamo: la guía completa','blog-a6-desc':'Documentos, justificantes, plazos… todo lo necesario para una solicitud sólida.','blog-a6-date':'5 abr. 2026','chat-status':'● En línea','chat-greeting':'👋 ¡Hola! ¿En qué puedo ayudarte hoy?','chat-q1':'Simular un préstamo','chat-q2':'Contactar un asesor','chat-q3':'Ver la FAQ','nav-blog':'Blog & Consejos','drw-blog':'Blog & Consejos'},
+it:{'how-s1-title':'Simula','how-s1-desc':"Inserisci il tuo progetto e l'importo in pochi secondi.",'how-s2-title':'Invia','how-s2-desc':'Carica il tuo fascicolo online, senza carta.','how-s3-title':'Ottieni','how-s3-desc':'Risposta rapida, offerta personalizzata per il tuo profilo.','how-s4-title':'Finanzia','how-s4-desc':'Fondi erogati rapidamente per realizzare il tuo progetto.','trust-orias':'Registrato ORIAS','trust-ssl':'Sicurezza SSL 256-bit','trust-rgpd':'Conforme al GDPR','trust-resp':'Risposta entro 24h','err404-title':'Pagina non trovata','err404-desc':'La pagina che cerchi non esiste o è stata spostata.','err404-btn':'Torna alla home','faq-search-ph':'Cerca una domanda...','faq-no-result':'Nessun risultato trovato.','avis-score-label':'Valutazione media','avis-score-total':'Basato su 247 recensioni verificate','cookie-title':'🍪 Cookie','cookie-desc':' Utilizziamo i cookie per migliorare la tua esperienza. Nessun dato viene venduto a terzi.','cookie-refuse':'Rifiuta','cookie-accept':'Accetta','blog-title':'Consigli & Notizie','blog-sub':'I nostri esperti ti guidano nei tuoi progetti finanziari.','blog-cat-immo':'Immobiliare','blog-cat-fin':'Bilancio','blog-cat-trav':'Lavori','blog-cat-mob':'Mobilità','blog-a1-title':'Come scegliere la durata del proprio prestito?','blog-a1-desc':'Breve o lunga durata? Scopri i vantaggi e gli svantaggi per il tuo profilo.','blog-a1-date':'15 mag. 2026','blog-a2-title':'Mutuo: i 5 errori da evitare','blog-a2-desc':'Prima di firmare, verifica questi punti essenziali per ottimizzare il tuo finanziamento.','blog-a2-date':'8 mag. 2026','blog-a3-title':'Ristrutturazione energetica: quali aiuti nel 2026?','blog-a3-desc':'Tutti i contributi cumulabili con un prestito Lendovia.','blog-a3-date':'1 mag. 2026','blog-a4-title':'Finanziare la tua auto: prestito personale vs leasing','blog-a4-desc':'Confronto completo per scegliere la migliore opzione in base alle tue esigenze.','blog-a4-date':'22 apr. 2026','blog-a5-title':'Budget: come calcolare la propria capacità di indebitamento?','blog-a5-desc':'Entrate, spese, rapporto debito — tutti i calcoli spiegati semplicemente.','blog-a5-date':'14 apr. 2026','blog-a6-title':'Preparare il proprio fascicolo di prestito: la guida completa','blog-a6-desc':"Documenti, giustificativi, scadenze… tutto ciò che serve per una pratica solida.",'blog-a6-date':'5 apr. 2026','chat-status':'● Online','chat-greeting':'👋 Ciao! Come posso aiutarti oggi?','chat-q1':'Simulare un prestito','chat-q2':'Contattare un consulente','chat-q3':'Vedere le FAQ','nav-blog':'Blog & Consigli','drw-blog':'Blog & Consigli'},
+pt:{'how-s1-title':'Simule','how-s1-desc':'Insira o seu projeto e montante em segundos.','how-s2-title':'Envie','how-s2-desc':'Submeta o seu processo online, sem papelada.','how-s3-title':'Obtenha','how-s3-desc':'Resposta rápida, oferta personalizada para o seu perfil.','how-s4-title':'Financie','how-s4-desc':'Fundos transferidos rapidamente para o seu projeto.','trust-orias':'Registado ORIAS','trust-ssl':'Segurança SSL 256-bit','trust-rgpd':'Conforme ao RGPD','trust-resp':'Resposta em 24h','err404-title':'Página não encontrada','err404-desc':'A página que procura não existe ou foi movida.','err404-btn':'Voltar ao início','faq-search-ph':'Pesquisar uma pergunta...','faq-no-result':'Nenhum resultado encontrado.','avis-score-label':'Classificação média','avis-score-total':'Baseado em 247 avaliações verificadas','cookie-title':'🍪 Cookies','cookie-desc':' Utilizamos cookies para melhorar a sua experiência. Nenhum dado é vendido a terceiros.','cookie-refuse':'Recusar','cookie-accept':'Aceitar','blog-title':'Dicas & Notícias','blog-sub':'Os nossos especialistas guiam-no nos seus projetos financeiros.','blog-cat-immo':'Imobiliário','blog-cat-fin':'Orçamento','blog-cat-trav':'Obras','blog-cat-mob':'Mobilidade','blog-a1-title':'Como escolher bem a duração do seu empréstimo?','blog-a1-desc':'Curto ou longo prazo? Descubra as vantagens e desvantagens para o seu perfil.','blog-a1-date':'15 mai. 2026','blog-a2-title':'Crédito imobiliário: os 5 erros a evitar','blog-a2-desc':'Antes de assinar, verifique estes pontos essenciais para otimizar o seu financiamento.','blog-a2-date':'8 mai. 2026','blog-a3-title':'Renovação energética: que apoios em 2026?','blog-a3-desc':'Todos os apoios que podem ser acumulados com um empréstimo Lendovia.','blog-a3-date':'1 mai. 2026','blog-a4-title':'Financiar o seu carro: crédito pessoal vs ALD','blog-a4-desc':'Comparativo completo para escolher a melhor opção consoante as suas necessidades.','blog-a4-date':'22 abr. 2026','blog-a5-title':'Orçamento: como calcular a sua capacidade de endividamento?','blog-a5-desc':'Rendimentos, encargos, taxa de esforço — todos os cálculos explicados simplesmente.','blog-a5-date':'14 abr. 2026','blog-a6-title':'Preparar o seu processo de empréstimo: o guia completo','blog-a6-desc':'Documentos, comprovativos, prazos… tudo o que precisa para um processo sólido.','blog-a6-date':'5 abr. 2026','chat-status':'● Online','chat-greeting':'👋 Olá! Como posso ajudá-lo hoje?','chat-q1':'Simular um empréstimo','chat-q2':'Contactar um consultor','chat-q3':'Ver as FAQ','nav-blog':'Blog & Dicas','drw-blog':'Blog & Dicas'},
+sv:{'how-s1-title':'Simulera','how-s1-desc':'Ange ditt projekt och belopp på några sekunder.','how-s2-title':'Ansök','how-s2-desc':'Skicka in din ansökan online, utan pappersarbete.','how-s3-title':'Godkänn','how-s3-desc':'Snabbt svar, personligt erbjudande för din profil.','how-s4-title':'Finansiera','how-s4-desc':'Medel utbetalda snabbt för att förverkliga ditt projekt.','trust-orias':'ORIAS-registrerad','trust-ssl':'256-bit SSL-säkerhet','trust-rgpd':'GDPR-kompatibel','trust-resp':'Svar inom 24h','err404-title':'Sidan hittades inte','err404-desc':'Sidan du letar efter finns inte eller har flyttats.','err404-btn':'Tillbaka till startsidan','faq-search-ph':'Sök en fråga...','faq-no-result':'Inga resultat hittades.','avis-score-label':'Genomsnittligt betyg','avis-score-total':'Baserat på 247 verifierade recensioner','cookie-title':'🍪 Cookies','cookie-desc':' Vi använder cookies för att förbättra din upplevelse. Ingen data säljs till tredje part.','cookie-refuse':'Avvisa','cookie-accept':'Acceptera','blog-title':'Tips & Nyheter','blog-sub':'Våra experter vägleder dig i dina finansiella projekt.','blog-cat-immo':'Fastighet','blog-cat-fin':'Budget','blog-cat-trav':'Renovering','blog-cat-mob':'Mobilitet','blog-a1-title':'Hur väljer man rätt lånetid?','blog-a1-desc':'Kort eller lång löptid? Upptäck för- och nackdelarna för din profil.','blog-a1-date':'15 maj 2026','blog-a2-title':'Bostadslån: 5 misstag att undvika','blog-a2-desc':'Kontrollera dessa viktiga punkter innan du skriver under.','blog-a2-date':'8 maj 2026','blog-a3-title':'Energirenovering: vilka bidrag finns 2026?','blog-a3-desc':'Alla bidrag som kan kombineras med ett Lendovia-lån.','blog-a3-date':'1 maj 2026','blog-a4-title':'Finansiera din bil: personlån vs leasing','blog-a4-desc':'Fullständig jämförelse för att välja bästa alternativet för dina behov.','blog-a4-date':'22 apr. 2026','blog-a5-title':'Budget: hur beräknar man sin lånepotential?','blog-a5-desc':'Inkomster, utgifter, skuldkvot — alla beräkningar förklarade enkelt.','blog-a5-date':'14 apr. 2026','blog-a6-title':'Förbereda sin låneansökan: den kompletta guiden','blog-a6-desc':'Dokument, intyg, tidsgränser… allt du behöver för en solid ansökan.','blog-a6-date':'5 apr. 2026','chat-status':'● Online','chat-greeting':'👋 Hej! Hur kan jag hjälpa dig idag?','chat-q1':'Simulera ett lån','chat-q2':'Kontakta en rådgivare','chat-q3':'Se vanliga frågor','nav-blog':'Blogg & Tips','drw-blog':'Blogg & Tips'},
+fi:{'how-s1-title':'Simuloi','how-s1-desc':'Syötä projektisi ja summa muutamassa sekunnissa.','how-s2-title':'Hae','how-s2-desc':'Lähetä hakemuksesi verkossa, ilman paperityötä.','how-s3-title':'Saa hyväksyntä','how-s3-desc':'Nopea vastaus, henkilökohtainen tarjous profiilillesi.','how-s4-title':'Rahoita','how-s4-desc':'Varat maksetaan nopeasti projektiasi varten.','trust-orias':'ORIAS-rekisteröity','trust-ssl':'256-bittinen SSL-suojaus','trust-rgpd':'GDPR-yhteensopiva','trust-resp':'Vastaus 24 tunnissa','err404-title':'Sivua ei löydy','err404-desc':'Etsimääsi sivua ei ole olemassa tai se on siirretty.','err404-btn':'Takaisin etusivulle','faq-search-ph':'Hae kysymystä...','faq-no-result':'Tuloksia ei löytynyt.','avis-score-label':'Keskimääräinen arvosana','avis-score-total':'Perustuu 247 vahvistettuun arvosteluun','cookie-title':'🍪 Evästeet','cookie-desc':' Käytämme evästeitä kokemuksesi parantamiseen. Tietoja ei myydä kolmansille osapuolille.','cookie-refuse':'Hylkää','cookie-accept':'Hyväksy','blog-title':'Vinkit & Uutiset','blog-sub':'Asiantuntijamme ohjaavat sinua rahoitusprojekteissasi.','blog-cat-immo':'Kiinteistö','blog-cat-fin':'Budjetti','blog-cat-trav':'Remontti','blog-cat-mob':'Liikkuvuus','blog-a1-title':'Miten valita lainan oikea kesto?','blog-a1-desc':'Lyhyt vai pitkä laina-aika? Tutustu hyötyihin ja haittoihin profiilisi mukaan.','blog-a1-date':'15. toukokuuta 2026','blog-a2-title':'Asuntolaina: 5 virhettä, jotka kannattaa välttää','blog-a2-desc':'Tarkista nämä olennaiset kohdat ennen allekirjoittamista.','blog-a2-date':'8. toukokuuta 2026','blog-a3-title':'Energiaremontti: mitä tukia vuonna 2026?','blog-a3-desc':'Kaikki tuet, jotka voidaan yhdistää Lendovia-lainaan.','blog-a3-date':'1. toukokuuta 2026','blog-a4-title':'Auton rahoitus: henkilökohtainen laina vs leasing','blog-a4-desc':'Täydellinen vertailu parhaan vaihtoehdon valitsemiseksi tarpeidesi mukaan.','blog-a4-date':'22. huhtikuuta 2026','blog-a5-title':'Budjetti: miten laskea lainansaantikapasiteetti?','blog-a5-desc':'Tulot, menot, velkasuhde — kaikki laskelmat selitetty yksinkertaisesti.','blog-a5-date':'14. huhtikuuta 2026','blog-a6-title':'Lainahakemuksen valmistelu: täydellinen opas','blog-a6-desc':'Asiakirjat, todisteet, määräajat… kaikki mitä tarvitaan vahvaan hakemukseen.','blog-a6-date':'5. huhtikuuta 2026','chat-status':'● Verkossa','chat-greeting':'👋 Hei! Kuinka voin auttaa sinua tänään?','chat-q1':'Simuloi laina','chat-q2':'Ota yhteyttä neuvonantajaan','chat-q3':'Katso UKK','nav-blog':'Blogi & Vinkit','drw-blog':'Blogi & Vinkit'},
+sk:{'how-s1-title':'Simulujte','how-s1-desc':'Zadajte svoj projekt a sumu v priebehu sekúnd.','how-s2-title':'Podajte','how-s2-desc':'Odošlite žiadosť online, bez papierov.','how-s3-title':'Získajte','how-s3-desc':'Rýchla odpoveď, personalizovaná ponuka pre váš profil.','how-s4-title':'Financujte','how-s4-desc':'Prostriedky vyplatené rýchlo pre váš projekt.','trust-orias':'Registrovaný ORIAS','trust-ssl':'SSL 256-bit zabezpečenie','trust-rgpd':'Súladný s GDPR','trust-resp':'Odpoveď do 24h','err404-title':'Stránka sa nenašla','err404-desc':'Stránka, ktorú hľadáte, neexistuje alebo bola presunutá.','err404-btn':'Späť na úvodnú stránku','faq-search-ph':'Vyhľadať otázku...','faq-no-result':'Žiadne výsledky sa nenašli.','avis-score-label':'Priemerné hodnotenie','avis-score-total':'Na základe 247 overených hodnotení','cookie-title':'🍪 Cookies','cookie-desc':' Používame cookies na zlepšenie vášho zážitku. Žiadne údaje sa nepredávajú tretím stranám.','cookie-refuse':'Odmietnuť','cookie-accept':'Prijať','blog-title':'Rady & Správy','blog-sub':'Naši odborníci vás vedú pri vašich finančných projektoch.','blog-cat-immo':'Nehnuteľnosti','blog-cat-fin':'Rozpočet','blog-cat-trav':'Rekonštrukcia','blog-cat-mob':'Mobilita','blog-a1-title':'Ako správne zvoliť dobu splácania úveru?','blog-a1-desc':'Krátka alebo dlhá doba? Zistite výhody a nevýhody pre váš profil.','blog-a1-date':'15. mája 2026','blog-a2-title':'Hypotéka: 5 chýb, ktorým sa vyhnúť','blog-a2-desc':'Pred podpisom skontrolujte tieto kľúčové body pre optimalizáciu financovania.','blog-a2-date':'8. mája 2026','blog-a3-title':'Energetická renovácia: aké dotácie v roku 2026?','blog-a3-desc':'Všetky dotácie, ktoré možno kombinovať s úverom Lendovia.','blog-a3-date':'1. mája 2026','blog-a4-title':'Financovanie auta: osobný úver vs lízing','blog-a4-desc':'Úplné porovnanie pre výber najlepšej možnosti podľa vašich potrieb.','blog-a4-date':'22. apr. 2026','blog-a5-title':'Rozpočet: ako vypočítať svoju úverovú kapacitu?','blog-a5-desc':'Príjmy, výdavky, miera zadlženia — všetky výpočty jednoducho vysvetlené.','blog-a5-date':'14. apr. 2026','blog-a6-title':'Príprava žiadosti o úver: kompletný sprievodca','blog-a6-desc':'Dokumenty, doklady, lehoty… všetko čo potrebujete pre pevnú žiadosť.','blog-a6-date':'5. apr. 2026','chat-status':'● Online','chat-greeting':'👋 Dobrý deň! Ako vám môžem dnes pomôcť?','chat-q1':'Simulovať úver','chat-q2':'Kontaktovať poradcu','chat-q3':'Pozrieť FAQ','nav-blog':'Blog & Rady','drw-blog':'Blog & Rady'}
+};for(var l in extNF){if(T[l])for(var k in extNF[l])T[l][k]=extNF[l][k];}})();
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
 function applyLang(lang){
@@ -10501,5 +10784,45 @@ ckInit();
   </div>
 </div>
 
+<!-- CHAT WIDGET -->
+<div class="chat-widget" id="chatWidget">
+  <div class="chat-panel" id="chatPanel" style="display:none">
+    <div class="chat-panel-head">
+      <div class="chat-head-info">
+        <div class="chat-avatar">L</div>
+        <div>
+          <div class="chat-head-name">Lendovia</div>
+          <div class="chat-head-status" data-i18n="chat-status">● En ligne</div>
+        </div>
+      </div>
+      <button class="chat-close-btn" onclick="toggleChat()" aria-label="Fermer">×</button>
+    </div>
+    <div class="chat-body">
+      <div class="chat-bubble" data-i18n="chat-greeting">👋 Bonjour ! Comment puis-je vous aider ?</div>
+      <div class="chat-quick-btns">
+        <button class="chat-quick" onclick="closeChat();go('simulator')" data-i18n="chat-q1">Simuler un prêt</button>
+        <button class="chat-quick" onclick="closeChat();go('contact')" data-i18n="chat-q2">Contacter un conseiller</button>
+        <button class="chat-quick" onclick="closeChat();go('faq')" data-i18n="chat-q3">Voir la FAQ</button>
+      </div>
+    </div>
+  </div>
+  <button class="chat-fab" onclick="toggleChat()" aria-label="Chat">
+    <svg class="chat-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <svg class="chat-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+</div>
+<!-- COOKIE CONSENT BANNER -->
+<div class="cookie-banner" id="cookieBanner" style="display:none">
+  <div class="cookie-inner">
+    <div class="cookie-text">
+      <strong data-i18n="cookie-title">🍪 Cookies</strong>
+      <span data-i18n="cookie-desc"> Nous utilisons des cookies pour améliorer votre expérience. Aucune donnée n'est vendue à des tiers.</span>
+    </div>
+    <div class="cookie-actions">
+      <button class="cookie-btn cookie-refuse" onclick="cookieChoice(false)" data-i18n="cookie-refuse">Refuser</button>
+      <button class="cookie-btn cookie-accept" onclick="cookieChoice(true)" data-i18n="cookie-accept">Accepter</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
