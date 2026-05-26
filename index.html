@@ -7772,7 +7772,10 @@ function toggleDrawer(){
     var navEl=document.querySelector('.nav');
     var navH=navEl?Math.round(navEl.getBoundingClientRect().bottom):56;
     d.style.paddingTop=navH+'px';
+    document.body.style.overflow='hidden';
     updateDrawerActive();
+  } else {
+    document.body.style.overflow='';
   }
   setTimeout(function(){d.classList.toggle('open',drawerOpen);},10);
   if(!drawerOpen){setTimeout(function(){d.style.display='none';},360);}
@@ -7782,6 +7785,7 @@ function closeDrawer(){
   drawerOpen=false;
   const d=document.getElementById('drawer');
   d.classList.remove('open');
+  document.body.style.overflow='';
   setTimeout(function(){d.style.display='none';},360);
   document.getElementById('hb').classList.remove('open');
 }
