@@ -7770,7 +7770,7 @@ function toggleDrawer(){
     d.style.display='flex';
     d.style.top='0';
     var navEl=document.querySelector('.nav');
-    var navH=navEl?Math.round(navEl.getBoundingClientRect().bottom):56;
+    var navH=navEl?navEl.offsetHeight:56;
     d.style.paddingTop=navH+'px';
     updateDrawerActive();
   }
