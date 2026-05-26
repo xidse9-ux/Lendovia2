@@ -8272,6 +8272,8 @@ function simGoStep(n){
     el.classList.remove('done');
     if(n===3&&idx===0)el.classList.add('done');
   });
+  var simPage=document.getElementById('p-simulator');
+  if(simPage)simPage.style.background=n===3?'var(--teal-l)':'';
   if(n===3){
     var a=+document.getElementById('sAmt').value||1000;
     var d=+document.getElementById('sDur').value||12;
