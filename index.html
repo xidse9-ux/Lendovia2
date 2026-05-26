@@ -7690,7 +7690,12 @@ function go(id,push){
   if(push===undefined)push=true;
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
   var el=document.getElementById(PAGES[id]);
-  if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'instant'});}
+  if(el){
+    el.classList.add('active');
+    document.documentElement.scrollTop=0;
+    document.body.scrollTop=0;
+    window.scrollTo(0,0);
+  }
   if(id==='simulator'){doSim();simGoStep(1);}
   if(id==='blog')setTimeout(function(){if(typeof renderBlog==='function')renderBlog();},10);
   if(id==='apply')wFromSimulator=false;
