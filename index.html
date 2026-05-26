@@ -3558,12 +3558,17 @@ input[type=range]::-moz-range-thumb{
   <input type="number" id="sAmtNum" style="display:none" aria-hidden="true">
   <input type="number" id="sDurNum" style="display:none" aria-hidden="true">
 
+  <!-- Header sticky step 3 (pleine largeur, identique à p-sim-result) -->
+  <div class="sr-header" id="sim3BackHeader" style="display:none">
+    <button class="sr-back" onclick="simGoStep(1)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      <span data-i18n="sr-back">Retour</span>
+    </button>
+    <div class="sr-header-label" data-i18n="sr-header-label">Votre simulation</div>
+  </div>
+
   <!-- STEP 3 : Résultats style Sofinco -->
   <div id="simStep3" style="display:none;padding-bottom:90px;max-width:500px;margin:0 auto;background:var(--teal-l)">
-    <div class="sr-header" style="position:relative;background:#fff;border-radius:0">
-      <button class="sr-back" onclick="simGoStep(1)">← Retour</button>
-      <div class="sr-header-label" data-i18n="sr-header-label">Votre simulation</div>
-    </div>
     <div class="sim3-header">
       <div class="sim3-header-sub" id="sim3HeaderSub">—</div>
       <h2 class="sim3-header-title" data-i18n="sim3-title">Choisissez l'offre la plus adaptée</h2>
@@ -8252,6 +8257,8 @@ function simGoStep(n){
   if(simHdr)simHdr.style.display=n===3?'none':'';
   var sticky=document.getElementById('sim3StickyCta');
   if(sticky)sticky.style.display=n===3?'block':'none';
+  var backHdr=document.getElementById('sim3BackHeader');
+  if(backHdr)backHdr.style.display=n===3?'block':'none';
   /* Stepper 4 étapes */
   var steps=['sstep1','sstep2','sstep3','sstep4'];
   var stepLines=['sline1','sline2','sline3'];
