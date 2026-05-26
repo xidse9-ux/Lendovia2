@@ -8257,6 +8257,10 @@ function simGoStep(n){
   document.getElementById('simStep3').style.display=n===3?'block':'none';
   var panel=document.getElementById('simPanel');
   if(panel)panel.style.display=n===3?'none':'block';
+  var simBodyEl=document.querySelector('#p-simulator .sim-body');
+  if(simBodyEl)simBodyEl.style.display=n===3?'none':'';
+  var simHdr=document.querySelector('#p-simulator .sim-page-header');
+  if(simHdr)simHdr.style.display=n===3?'none':'';
   var sticky=document.getElementById('sim3StickyCta');
   if(sticky)sticky.style.display=n===3?'block':'none';
   var faq=document.getElementById('simFaq');
