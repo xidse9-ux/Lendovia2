@@ -725,7 +725,9 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
 footer{
   background:linear-gradient(158deg,#0e1c27 0%,#131d2c 100%);
   color:rgba(255,255,255,.60);padding:52px 20px 28px;
-  position:relative;overflow:hidden
+  position:relative;overflow:hidden;
+  /* Ensure last footer content is never hidden behind the chat widget FAB */
+  padding-bottom:88px
 }
 footer::before{
   content:'';position:absolute;top:0;left:0;right:0;height:1px;
@@ -7795,7 +7797,7 @@ function toggleDrawer(){
     document.body.style.position='';
     document.body.style.top='';
     document.body.style.width='';
-    window.scrollTo(0,sy);
+    requestAnimationFrame(function(){window.scrollTo(0,sy);});
   }
   setTimeout(function(){d.classList.toggle('open',drawerOpen);},10);
   if(!drawerOpen){setTimeout(function(){d.style.display='none';},360);}
@@ -7809,7 +7811,8 @@ function closeDrawer(){
   document.body.style.position='';
   document.body.style.top='';
   document.body.style.width='';
-  window.scrollTo(0,sy);
+  /* Use rAF so scroll fires after iOS finishes its own position:fixed scroll-restoration */
+  requestAnimationFrame(function(){window.scrollTo(0,sy);});
   setTimeout(function(){d.style.display='none';},360);
   document.getElementById('hb').classList.remove('open');
 }
@@ -8444,18 +8447,17 @@ function renderBlog(){
   }).join('');
 }
 
-/* ── COOKIE CONSENT ── */
+/* ── COOKIE CONSENT (legacy banner – disabled, replaced by ckBanner) ── */
 function cookieChoice(accepted){
+  /* Also mark the new system so ckBanner never shows for this user */
+  var val=JSON.stringify({stats:accepted,marketing:accepted,prefs:true,ts:Date.now()});
   localStorage.setItem('ck_consent', accepted?'1':'0');
+  localStorage.setItem('lendovia_ck_v1', val);
   var b=document.getElementById('cookieBanner');
   if(b){b.style.opacity='0';b.style.transition='opacity .3s';setTimeout(function(){b.style.display='none';},300);}
 }
-(function(){
-  if(!localStorage.getItem('ck_consent')){
-    var b=document.getElementById('cookieBanner');
-    if(b)setTimeout(function(){b.style.display='block';},1500);
-  }
-})();
+/* Old cookieBanner is permanently disabled – ckBanner system handles consent */
+/* (function(){if(!localStorage.getItem('ck_consent')){...}})(); */
 
 /* ── CHAT ── */
 var chatOpen=false;
@@ -10845,19 +10847,37 @@ document.addEventListener('click',function(e){
 
 /* ── COOKIE CONSENT ── */
 var _ckKey='lendovia_ck_v1';
+function _ckBodyPad(on){
+  /* Add/remove body padding so footer is never hidden behind the fixed banner */
+  if(on){
+    var b=document.getElementById('ckBanner');
+    var h=b?b.getBoundingClientRect().height:160;
+    document.body.style.paddingBottom=Math.ceil(h)+'px';
+  }else{
+    document.body.style.paddingBottom='';
+  }
+}
 function ckInit(){
-  if(localStorage.getItem(_ckKey))return;
+  /* Respect both the new key AND the legacy ck_consent key */
+  if(localStorage.getItem(_ckKey)||localStorage.getItem('ck_consent'))return;
   setTimeout(function(){
     var b=document.getElementById('ckBanner');
-    if(b){b.style.display='block';applyLang(currentLang);}
+    if(b){
+      b.style.display='block';
+      applyLang(currentLang);
+      /* Wait for banner to paint, then add matching body padding */
+      requestAnimationFrame(function(){_ckBodyPad(true);});
+    }
   },1400);
 }
 function ckAccept(){
   localStorage.setItem(_ckKey,JSON.stringify({stats:true,marketing:true,prefs:true,ts:Date.now()}));
+  localStorage.setItem('ck_consent','1');
   ckHideBanner();ckCloseOverlay();
 }
 function ckRefuse(){
   localStorage.setItem(_ckKey,JSON.stringify({stats:false,marketing:false,prefs:true,ts:Date.now()}));
+  localStorage.setItem('ck_consent','0');
   ckHideBanner();ckCloseOverlay();
 }
 function ckCustomize(){
@@ -10874,9 +10894,14 @@ function ckSave(){
   var marketing=!!(document.getElementById('ckMarketing')||{}).checked;
   var prefs=(document.getElementById('ckPrefs')||{}).checked!==false;
   localStorage.setItem(_ckKey,JSON.stringify({stats:stats,marketing:marketing,prefs:prefs,ts:Date.now()}));
+  localStorage.setItem('ck_consent',stats?'1':'0');
   ckHideBanner();ckCloseOverlay();
 }
-function ckHideBanner(){var b=document.getElementById('ckBanner');if(b)b.style.display='none';}
+function ckHideBanner(){
+  var b=document.getElementById('ckBanner');
+  if(b)b.style.display='none';
+  _ckBodyPad(false);
+}
 function ckCloseOverlay(e){
   if(e&&e.target!==document.getElementById('ckOverlay'))return;
   var overlay=document.getElementById('ckOverlay');if(overlay)overlay.style.display='none';
