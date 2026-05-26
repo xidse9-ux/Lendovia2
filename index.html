@@ -264,7 +264,7 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
   will-change:transform,opacity;opacity:0
 }
 .mobile-drawer.open{transform:translateY(0);opacity:1}
-.drw-scroll{background:#fff;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.drw-scroll{background:#fff;flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .drw-header{
   display:flex;align-items:center;
   padding:0 20px;border-bottom:1px solid rgba(0,0,0,.08);
@@ -7772,10 +7772,18 @@ function toggleDrawer(){
     var navEl=document.querySelector('.nav');
     var navH=navEl?Math.round(navEl.getBoundingClientRect().bottom):56;
     d.style.paddingTop=navH+'px';
-    document.body.style.overflow='hidden';
+    var sy=window.scrollY||window.pageYOffset||0;
+    document.body._drawerScrollY=sy;
+    document.body.style.position='fixed';
+    document.body.style.top='-'+sy+'px';
+    document.body.style.width='100%';
     updateDrawerActive();
   } else {
-    document.body.style.overflow='';
+    var sy=document.body._drawerScrollY||0;
+    document.body.style.position='';
+    document.body.style.top='';
+    document.body.style.width='';
+    window.scrollTo(0,sy);
   }
   setTimeout(function(){d.classList.toggle('open',drawerOpen);},10);
   if(!drawerOpen){setTimeout(function(){d.style.display='none';},360);}
@@ -7785,7 +7793,11 @@ function closeDrawer(){
   drawerOpen=false;
   const d=document.getElementById('drawer');
   d.classList.remove('open');
-  document.body.style.overflow='';
+  var sy=document.body._drawerScrollY||0;
+  document.body.style.position='';
+  document.body.style.top='';
+  document.body.style.width='';
+  window.scrollTo(0,sy);
   setTimeout(function(){d.style.display='none';},360);
   document.getElementById('hb').classList.remove('open');
 }
