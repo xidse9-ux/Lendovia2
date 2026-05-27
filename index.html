@@ -3565,7 +3565,7 @@ input[type=range]::-moz-range-thumb{
 
   <!-- Header sticky step 3 (pleine largeur, identique à p-sim-result) -->
   <div class="sr-header" id="sim3BackHeader" style="display:none">
-    <button class="sr-back" onclick="sim3BackNav()">
+    <button class="sr-back" onclick="history.back()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       <span data-i18n="sr-back">Retour</span>
     </button>
@@ -3645,7 +3645,7 @@ input[type=range]::-moz-range-thumb{
       </div>
     </div>
     <div class="wizard-nav">
-      <button class="btn-back" onclick="simGoStep(3)" data-i18n="btn-retour">Retour</button>
+      <button class="btn-back" onclick="history.back()" data-i18n="btn-retour">Retour</button>
       <button class="btn-next" onclick="wSubmit()" data-i18n="btn-envoyer-demande">Envoyer ma demande</button>
     </div>
     <p style="font-size:.7rem;color:var(--mist);text-align:center;margin-top:12px;line-height:1.5;padding:0 8px">En soumettant ce formulaire, vous acceptez notre <a href="#fr/politique-confidentialite" onclick="go('privacy');return false" style="color:var(--teal)">Politique de confidentialité</a>. Vos données ne sont jamais cédées à des tiers.</p>
@@ -7636,11 +7636,14 @@ function saveCookiePrefs(mode){
 
 window.addEventListener('popstate',function(e){
   var id=(e.state&&e.state.page)||'home';
+  var simStep=(e.state&&e.state.simStep)||null;
   var lang=(e.state&&e.state.lang)||currentLang;
   var dest=PAGES[id]?id:(id&&id!=='home'?'404':'home');
   if(lang!==currentLang){currentLang=lang;applyLang(lang);updateLangPickers(lang);}
   if(dest==='home'){homeReset&&homeReset();}
   go(dest,false);
+  /* Restore specific simulator step (steps 3/4 have their own history entries) */
+  if(dest==='simulator'&&simStep){simGoStep(simStep,false);}
 });
 
 /* ── DRAWER ── */
@@ -8099,7 +8102,13 @@ function sim3UpdateResult(){
   if(total)total.textContent=eur(r.total);
 }
 
-function simGoStep(n){
+function simGoStep(n,push){
+  if(push===undefined)push=true;
+  /* Push history for significant steps so the phone back button works correctly:
+     step 3 (results) and step 4 (contact form) each get their own history entry */
+  if(push&&(n===3||n===4)){
+    history.pushState({page:'simulator',simStep:n,lang:currentLang},'',buildURL(currentLang,'simulator'));
+  }
   [1,2,3,4,5].forEach(function(i){
     var el=document.getElementById('simStep'+i);
     if(el)el.style.display=i===n?'block':'none';
@@ -8169,8 +8178,7 @@ function simGoStep(n){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function sim3BackNav(){
-  var s4=document.getElementById('simStep4');
-  if(s4&&s4.style.display==='block'){simGoStep(3);}else{simGoStep(1);}
+  history.back();
 }
 
 function toggleSimFaq(btn){
