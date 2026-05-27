@@ -378,23 +378,6 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
 .blog-card-desc{font-size:.76rem;color:#6b7a8d;line-height:1.5;margin-bottom:12px}
 .blog-card-meta{font-size:.68rem;color:#a0b0c0;display:flex;gap:8px}
 /* ── CHAT WIDGET ── */
-.chat-widget{position:fixed;bottom:24px;right:20px;z-index:950;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
-.chat-fab{width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(11,90,78,.30);transition:transform .2s,box-shadow .2s}
-.chat-fab:hover{transform:scale(1.06);box-shadow:0 6px 20px rgba(11,90,78,.40)}
-.chat-fab:active{transform:scale(.95)}
-.chat-panel{width:300px;background:#fff;border-radius:18px;box-shadow:0 8px 40px rgba(0,0,0,.18);overflow:hidden;animation:chatIn .25s ease}
-@keyframes chatIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
-.chat-panel-head{background:var(--teal);padding:16px;display:flex;align-items:center;justify-content:space-between}
-.chat-head-info{display:flex;align-items:center;gap:10px}
-.chat-avatar{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-weight:700;font-size:.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.chat-head-name{font-size:.88rem;font-weight:700;color:#fff}
-.chat-head-status{font-size:.68rem;color:rgba(255,255,255,.75);margin-top:1px}
-.chat-close-btn{background:rgba(255,255,255,.15);border:none;color:#fff;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}
-.chat-body{padding:16px;display:flex;flex-direction:column;gap:10px}
-.chat-bubble{background:#f5f6f8;border-radius:0 12px 12px 12px;padding:12px 14px;font-size:.82rem;color:#0f1f2e;line-height:1.5}
-.chat-quick-btns{display:flex;flex-direction:column;gap:6px}
-.chat-quick{background:#fff;border:1.5px solid rgba(11,90,78,.2);color:var(--teal);padding:9px 14px;border-radius:10px;font-size:.78rem;font-weight:600;cursor:pointer;text-align:left;transition:background .12s,border-color .12s}
-.chat-quick:hover{background:rgba(11,90,78,.05);border-color:var(--teal)}
 /* ── TRUST FOOTER ── */
 .trust-footer-row{display:flex;flex-wrap:wrap;gap:8px 20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);margin-top:12px}
 .trust-footer-badge{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;color:rgba(255,255,255,.5)}
@@ -726,8 +709,7 @@ footer{
   background:linear-gradient(158deg,#0e1c27 0%,#131d2c 100%);
   color:rgba(255,255,255,.60);padding:52px 20px 28px;
   position:relative;overflow:hidden;
-  /* Ensure last footer content is never hidden behind the chat widget FAB */
-  padding-bottom:88px
+  padding-bottom:48px
 }
 footer::before{
   content:'';position:absolute;top:0;left:0;right:0;height:1px;
@@ -8339,19 +8321,6 @@ function cookieChoice(accepted){
 /* Old cookieBanner is permanently disabled – ckBanner system handles consent */
 /* (function(){if(!localStorage.getItem('ck_consent')){...}})(); */
 
-/* ── CHAT ── */
-var chatOpen=false;
-function toggleChat(){
-  chatOpen=!chatOpen;
-  var panel=document.getElementById('chatPanel');
-  var iconOpen=document.querySelector('.chat-icon-open');
-  var iconClose=document.querySelector('.chat-icon-close');
-  if(panel){panel.style.display=chatOpen?'block':'none';}
-  if(iconOpen)iconOpen.style.display=chatOpen?'none':'block';
-  if(iconClose)iconClose.style.display=chatOpen?'block':'none';
-}
-function closeChat(){chatOpen=false;var p=document.getElementById('chatPanel');if(p)p.style.display='none';var io=document.querySelector('.chat-icon-open');var ic=document.querySelector('.chat-icon-close');if(io)io.style.display='block';if(ic)ic.style.display='none';}
-
 /* ── LANG (stub) ── */
 var T={fr:{'nav-sim':'Simulateur','nav-about':'Nous découvrir','nav-contact':'Aide & Contact','nav-contact2':'Contact','nav-faq':'FAQ','nav-home':'Accueil','nav-apropos':'À propos','drw-btn':'Simuler mon prêt','hero-title':'Financez vos projets,<br><em>en toute sérénité.</em>','hero-sim-h2':'Simulation de financement','hero-sim-sub':'Réponse rapide et sans engagement.','hero-sim-btn':'Simuler votre crédit','pp-eyebrow':'Nos solutions','pp-title':'Un financement pour chaque projet','pp-sub':'Des solutions sur mesure, pensées pour vos ambitions.','card1-title':'Financez votre projet immobilier','card1-desc':"Concrétisez l'achat de votre bien avec des solutions flexibles et des taux compétitifs.",'card2-title':'Donnez vie à votre mobilité','card2-desc':"Financez votre véhicule neuf ou d'occasion, moto, ou transition vers l'électrique.",'card3-title':'Réinventez votre intérieur','card3-desc':'Rénovation, extension, cuisine, salle de bain — transformez votre espace de vie.','card4-title':'Réalisez vos projets personnels','card4-desc':'Voyage, études, mariage, santé — nous finançons tous vos projets de vie importants.','card-btn':'En savoir plus','how-title':'Comment ça fonctionne ?','how-sub':'Un processus clair et transparent, de la simulation au versement des fonds.','step1-title':'Simulez','step1-desc':'Estimez vos mensualités en quelques secondes. Sans engagement, sans impact sur votre dossier.','step2-title':'Soumettez votre demande','step2-desc':'Remplissez notre formulaire sécurisé en moins de 5 minutes avec vos coordonnées.','step3-title':'Analyse du dossier','step3-desc':'Nos conseillers étudient votre demande et vous adressent une réponse sous 24 h.','step4-title':'Versement des fonds','step4-desc':'Après acceptation et délai légal de réflexion, les fonds sont versés directement sur votre compte.','ct-title':'Nous contacter','ct-sub':'Notre équipe multilingue est disponible pour répondre à toutes vos questions.','ch-email':'Email','ch-email-hours':'Réponse sous 24 h','ch-tel':'Téléphone','ch-tel-hours':'Lun–Ven 9h–18h','cf-title':'Envoyer un message','lbl-nom':'Nom','lbl-email':'Email','lbl-msg':'Message','ph-nom':'Votre nom','ph-email':'votre@email.com','ph-msg':'Votre message…','btn-send':'Envoyer','faq-title':'Questions fréquentes','home-faq-title':'Vos questions sur le crédit','btn-voir-faq':'Consulter la FAQ','faq-sub':'Retrouvez les réponses aux questions les plus courantes sur nos services.','btn-ecrire-avis':'Écrire un avis','wr-title':'Écrire un avis','wr-note':'Votre note','wr-lbl-name':'Votre prénom et nom','wr-lbl-title':'Titre de votre avis','wr-lbl-text':'Votre expérience','wr-btn-submit':'Publier mon avis','wr-err-name':'Veuillez indiquer votre nom.','wr-err-title':'Veuillez ajouter un titre.','wr-err-text':'Veuillez décrire votre expérience.'},
 en:{'nav-sim':'Simulator','nav-about':'About Us','nav-contact':'Help & Contact','nav-contact2':'Contact','nav-faq':'FAQ','nav-home':'Home','nav-apropos':'About','drw-btn':'Simulate my loan','hero-title':'Finance your projects,<br><em>with peace of mind.</em>','hero-sim-h2':'Financing simulation','hero-sim-sub':'Fast response, no commitment.','hero-sim-btn':'Simulate your credit','pp-eyebrow':'Our solutions','pp-title':'Financing for every project','pp-sub':'Tailored solutions designed for your ambitions.','card1-title':'Finance your real estate project','card1-desc':'Make your property purchase a reality with flexible solutions and competitive rates.','card2-title':'Bring your mobility to life','card2-desc':'Finance your new or used vehicle, motorcycle, or transition to electric.','card3-title':'Reinvent your interior','card3-desc':'Renovation, extension, kitchen, bathroom — transform your living space.','card4-title':'Achieve your personal goals','card4-desc':'Travel, studies, wedding, health — we finance all your important life projects.','card-btn':'Learn more','how-title':'How it works','how-sub':'A clear and transparent process, from simulation to fund disbursement.','step1-title':'Simulate','step1-desc':'Estimate your monthly payments in seconds. No commitment, no impact on your file.','step2-title':'Submit your application','step2-desc':'Fill in our secure form in under 5 minutes with your details.','step3-title':'File review','step3-desc':'Our advisors study your application and send you a response within 48 business hours.','step4-title':'Fund disbursement','step4-desc':'After acceptance and the legal reflection period, funds are transferred directly to your account.','ct-title':'Contact Us','ct-sub':'Our multilingual team is available to answer all your questions.','ch-email':'Email','ch-email-hours':'Response within 24h','ch-tel':'Phone','ch-tel-hours':'Mon–Fri 9am–6pm','cf-title':'Send a message','lbl-nom':'Name','lbl-email':'Email','lbl-msg':'Message','ph-nom':'Your name','ph-email':'your@email.com','ph-msg':'Your message…','btn-send':'Send','faq-title':'Frequently asked questions','home-faq-title':'Your questions about credit','btn-voir-faq':'See the FAQ','faq-sub':'Find answers to the most common questions about our services.','btn-ecrire-avis':'Write a review','wr-title':'Write a review','wr-note':'Your rating','wr-lbl-name':'Your first and last name','wr-lbl-title':'Title of your review','wr-lbl-text':'Your experience','wr-btn-submit':'Publish my review','wr-err-name':'Please enter your name.','wr-err-title':'Please add a title.','wr-err-text':'Please describe your experience.'},
@@ -10997,34 +10966,7 @@ ckInit();
   </div>
 </div>
 
-<!-- CHAT WIDGET -->
-<div class="chat-widget" id="chatWidget">
-  <div class="chat-panel" id="chatPanel" style="display:none">
-    <div class="chat-panel-head">
-      <div class="chat-head-info">
-        <div class="chat-avatar">L</div>
-        <div>
-          <div class="chat-head-name">Lendovia</div>
-          <div class="chat-head-status" data-i18n="chat-status">● En ligne</div>
-        </div>
-      </div>
-      <button class="chat-close-btn" onclick="toggleChat()" aria-label="Fermer">×</button>
-    </div>
-    <div class="chat-body">
-      <div class="chat-bubble" data-i18n="chat-greeting">👋 Bonjour ! Comment puis-je vous aider ?</div>
-      <div class="chat-quick-btns">
-        <button class="chat-quick" onclick="closeChat();go('simulator')" data-i18n="chat-q1">Simuler un prêt</button>
-        <button class="chat-quick" onclick="closeChat();go('contact')" data-i18n="chat-q2">Contacter un conseiller</button>
-        <button class="chat-quick" onclick="closeChat();go('faq')" data-i18n="chat-q3">Voir la FAQ</button>
-      </div>
-    </div>
-  </div>
-  <button class="chat-fab" onclick="toggleChat()" aria-label="Chat">
-    <svg class="chat-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    <svg class="chat-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-  </button>
-</div>
-<!-- COOKIE CONSENT BANNER -->
+<!-- CHAT WIDGET --><!-- COOKIE CONSENT BANNER -->
 <div class="cookie-banner" id="cookieBanner" style="display:none">
   <div class="cookie-inner">
     <div class="cookie-text">
