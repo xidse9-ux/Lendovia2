@@ -128,14 +128,35 @@
 <!-- Async font loading: does not block first paint -->
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
-<!-- Deep-link guard: runs in <head> before any painting.
-     On deep-link URLs (e.g. #fr/simulateur), hides body until SPA routing completes. -->
+<!-- Init guard: runs in <head> before any painting.
+     Hides body if: (1) deep-link page (prevents home flash) OR
+                    (2) non-French language (HTML source is French — prevents language flash).
+     The init IIFE removes the class after applyLang() + go() complete. -->
 <script>
 (function(){
+  var langs=['fr','en','de','es','it','pt','sv','fi','sk'];
   var h=location.hash.replace(/^#/,'').replace(/\/+$/,'');
   var p=h?h.split('/'):[];
-  var langs=['fr','en','de','es','it','pt','sv','fi','sk'];
-  if(p.length>=2&&p[1]&&(!p[0]||langs.indexOf(p[0])!==-1)){
+
+  /* Detect language (same logic as init IIFE) */
+  var hashLang=(langs.indexOf(p[0])!==-1)?p[0]:null;
+  var saved;try{saved=localStorage.getItem('lendovia_lang');}catch(e){}
+  var lang='fr';
+  if(hashLang){lang=hashLang;}
+  else if(saved&&langs.indexOf(saved)!==-1){lang=saved;}
+  else{
+    var nl=(navigator.languages&&navigator.languages.length)?
+      Array.prototype.slice.call(navigator.languages):[navigator.language||'fr'];
+    for(var i=0;i<nl.length;i++){
+      var nc=nl[i].toLowerCase().split('-')[0];
+      if(langs.indexOf(nc)!==-1){lang=nc;break;}
+    }
+  }
+
+  /* Hide body if deep-link (non-home page) OR non-French language */
+  var isDeepLink=p.length>=2&&p[1]&&(!p[0]||langs.indexOf(p[0])!==-1);
+  var isNonFrench=lang!=='fr';
+  if(isDeepLink||isNonFrench){
     document.documentElement.classList.add('lv-deep-link');
   }
 })();
