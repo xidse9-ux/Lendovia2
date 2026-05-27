@@ -2211,14 +2211,15 @@ input[type=range]::-moz-range-thumb{
 @media(min-width:768px){.footer-sim-item{display:none}}
 .footer-link{
   font-size:.8rem;color:rgba(255,255,255,.60);
-  display:block;padding:5px 0;
+  display:block;padding:8px 0;
   transition:color .18s var(--ease);
   background:none;border:none;cursor:pointer;
   font-family:var(--ff);text-align:left;width:100%;
   -webkit-touch-callout:none;
   -webkit-user-select:none;
   user-select:none;
-  -webkit-tap-highlight-color:transparent
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation
 }
 .footer-link:hover{color:rgba(255,255,255,.95)}
 .footer-warn{
@@ -3016,7 +3017,7 @@ input[type=range]::-moz-range-thumb{
 <!-- NAVBAR -->
 <nav class="nav" id="navbar">
   <div class="nav-top">
-    <a class="nav-logo" href="javascript:void(0)" onclick="go('home')" aria-label="Lendovia" oncontextmenu="return false" ondragstart="return false">
+    <a class="nav-logo" href="javascript:void(0)" onclick="closeDrawer();go('home')" aria-label="Lendovia" oncontextmenu="return false" ondragstart="return false">
       <img src="logo-dark.png?v=3" alt="Lendovia" width="152" height="33" style="display:block" draggable="false" oncontextmenu="return false" fetchpriority="high" decoding="sync">
     </a>
     <!-- Desktop links — centered, hidden on mobile -->
@@ -3052,16 +3053,25 @@ input[type=range]::-moz-range-thumb{
 
 <!-- MOBILE DRAWER -->
 <div class="mobile-drawer" id="drawer">
+  <!-- Drawer header with logo -->
+  <div class="drw-header">
+    <a href="javascript:void(0)" onclick="closeDrawer();go('home')" style="display:flex;align-items:center;flex:1;text-decoration:none" aria-label="Lendovia – Accueil">
+      <img src="logo-dark.png?v=3" alt="Lendovia" width="120" height="26" style="display:block" draggable="false">
+    </a>
+    <button class="drawer-close-btn" onclick="closeDrawer()" aria-label="Fermer le menu">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
   <div class="drw-scroll">
     <!-- Liens principaux -->
-    <a class="drawer-link" href="#fr" data-ft-page="home" data-i18n="nav-home">Accueil<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
+    <a class="drawer-link" href="#fr" data-ft-page="home" onclick="closeDrawer();go('home');return false" data-i18n="nav-home">Accueil<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
     <a class="drawer-link" href="#fr/solutions/credit-immobilier" data-ft-page="project-immo" onclick="closeDrawer();go('project-immo');return false" data-i18n="proj-immobilier">Immobilier<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
     <a class="drawer-link" href="#fr/solutions/credit-mobilite" data-ft-page="project-mobilite" onclick="closeDrawer();go('project-mobilite');return false" data-i18n="proj-mobilite">Mobilité<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
     <a class="drawer-link" href="#fr/solutions/credit-travaux" data-ft-page="project-travaux-premium" onclick="closeDrawer();go('project-travaux-premium');return false" data-i18n="proj-travaux">Travaux<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
     <a class="drawer-link" href="#fr/solutions/projets-personnels" data-ft-page="project-vie" onclick="closeDrawer();go('project-vie');return false" data-i18n="proj-perso">Projet personnel<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
-    <a class="drawer-link" href="#fr/avis" data-ft-page="avis" data-i18n="nav-avis">Avis clients<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
-    <a class="drawer-link" href="#fr/faq" data-ft-page="faq" data-i18n="nav-faq">FAQ<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
-    <a class="drawer-link" href="#fr/contact" data-ft-page="contact" data-i18n="nav-contact2">Contact<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
+    <a class="drawer-link" href="#fr/avis" data-ft-page="avis" onclick="closeDrawer();go('avis');return false" data-i18n="nav-avis">Avis clients<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
+    <a class="drawer-link" href="#fr/faq" data-ft-page="faq" onclick="closeDrawer();go('faq');return false" data-i18n="nav-faq">FAQ<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
+    <a class="drawer-link" href="#fr/contact" data-ft-page="contact" onclick="closeDrawer();go('contact');return false" data-i18n="nav-contact2">Contact<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
 
   </div>
   <!-- CTA sticky -->
