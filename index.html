@@ -7777,6 +7777,7 @@ function cfSubmit(){
   /* ── EMAILJS : envoyer le contact ── */
   var langLabels={fr:'Français',en:'English',de:'Deutsch',es:'Español',it:'Italiano',pt:'Português',sv:'Svenska',fi:'Suomi',sk:'Slovenčina'};
   emailjs.send('service_f3earov','template_7z08izm',{
+    type: 'contact',
     source:'Contact',
     langue: langLabels[currentLang]||currentLang,
     prenom: '',
@@ -8319,6 +8320,7 @@ function wSubmit(){
   var proj4=simProjKey?(dict4[simProjKey]||T['fr'][simProjKey]||simProjLabel):(simProjLabel||(dict4['lbl-non-precise']||T['fr']['lbl-non-precise']||'Non précisé'));
   var langLabels={fr:'Français',en:'English',de:'Deutsch',es:'Español',it:'Italiano',pt:'Português',sv:'Svenska',fi:'Suomi',sk:'Slovenčina'};
   emailjs.send('service_f3earov','template_7z08izm',{
+    type: 'simulation',
     source: dict4['nav-sim']||T['fr']['nav-sim']||'Simulateur',
     langue: langLabels[currentLang]||currentLang,
     prenom: fn,
