@@ -36,9 +36,9 @@
 <meta property="og:site_name"         content="Lendovia">
 <meta property="og:title"             content="Lendovia – Crédit Personnel en Europe | Simulation Gratuite" id="og-title">
 <meta property="og:description"       content="Plateforme européenne de crédit personnel à taux fixe 3,5 %. Simulation gratuite, réponse en 24h. 9 langues disponibles." id="og-desc">
-<meta property="og:image"             content="https://lendovia.eu/og-image.png">
-<meta property="og:image:width"       content="1200">
-<meta property="og:image:height"      content="630">
+<meta property="og:image"             content="https://lendovia.eu/logo-dark.png">
+<meta property="og:image:width"       content="152">
+<meta property="og:image:height"      content="33">
 <meta property="og:image:alt"         content="Lendovia – Crédit personnel européen">
 <meta property="og:locale"            content="fr_FR" id="og-locale">
 <meta property="og:locale:alternate"  content="en_GB">
@@ -55,7 +55,7 @@
 <meta name="twitter:site"        content="@lendovia">
 <meta name="twitter:title"       content="Lendovia – Crédit Personnel en Europe" id="tw-title">
 <meta name="twitter:description" content="Simulation gratuite en 2 min. Taux fixe 3,5 %. Réponse en 24h. 9 langues." id="tw-desc">
-<meta name="twitter:image"       content="https://lendovia.eu/og-image.png">
+<meta name="twitter:image"       content="https://lendovia.eu/logo-dark.png">
 
 <!-- ── ICONS ── -->
 <link rel="icon" type="image/png" href="Favicon.png">
@@ -64,6 +64,8 @@
 <link rel="preload" as="image" href="logo-dark.png?v=3">
 <link rel="preload" as="image" href="IMMOBILIER.JPG">
 <link rel="preload" as="image" href="MOBILIT%C3%89.JPG">
+<link rel="preload" as="image" href="travaux.webp">
+<link rel="preload" as="image" href="projets%20de%20vie.jpeg">
 
 <!-- ── JSON-LD STRUCTURED DATA ── -->
 <script type="application/ld+json">
@@ -167,6 +169,9 @@ ul{list-style:none}
 img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-select:none;-webkit-user-select:none;pointer-events:none}
 ::-webkit-scrollbar{width:4px}
 ::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* ─── ACCESSIBILITÉ : classe pour masquer visuellement mais garder pour lecteurs d'écran ─── */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
 
 /* ─── PAGE ROUTER ─── */
 .page{display:none}
@@ -352,19 +357,7 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
 .avis-score-num{font-size:3rem;font-weight:900;color:#0f1f2e;line-height:1}
 .avis-score-label{font-size:.8rem;color:#6b7a8d;margin-top:4px}
 .avis-score-total{font-size:.78rem;color:#8a9ab0}
-/* ── COOKIE BANNER ── */
-.cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:1200;background:#1a2b3c;color:#fff;padding:16px 20px;box-shadow:0 -4px 24px rgba(0,0,0,.18);animation:slideUp .3s ease}
-@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
-@keyframes slideDown{from{transform:translateY(0)}to{transform:translateY(100%)}}
-.cookie-inner{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.cookie-text{font-size:.82rem;line-height:1.5;flex:1;min-width:200px;color:rgba(255,255,255,.85)}
-.cookie-text strong{color:#fff;display:block;margin-bottom:2px}
-.cookie-actions{display:flex;gap:8px;flex-shrink:0}
-.cookie-btn{padding:9px 20px;border-radius:10px;font-size:.82rem;font-weight:700;cursor:pointer;border:none;transition:all .15s}
-.cookie-refuse{background:rgba(255,255,255,.12);color:#fff}
-.cookie-refuse:hover{background:rgba(255,255,255,.2)}
-.cookie-accept{background:var(--teal);color:#fff}
-.cookie-accept:hover{background:#0F7A6A}
+/* ── COOKIE BANNER (ancien style supprimé — remplacé par .ck-banner) ── */
 /* ── BLOG ── */
 .blog-hero{background:linear-gradient(135deg,#0B5A4E,#0f7a68);padding:48px 24px 40px;text-align:center;color:#fff}
 .blog-hero-title{font-size:1.8rem;font-weight:800;margin-bottom:8px}
@@ -1420,6 +1413,7 @@ input[type=range]::-moz-range-thumb{
 }
 .btn-coral:hover{background:#0F7A6A;transform:translateY(-1px);box-shadow:0 6px 20px rgba(11,90,78,.30)}
 .btn-coral:active{transform:scale(.97);transition:transform .1s}
+.btn-coral:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 .btn-teal-outline{
   background:transparent;color:var(--teal);
   border:2px solid var(--teal);
@@ -1601,6 +1595,9 @@ input[type=range]::-moz-range-thumb{
 .ck-btn{padding:10px 16px;border-radius:9px;font-family:var(--ff);font-size:.8rem;font-weight:700;cursor:pointer;transition:all .2s ease;border:none;white-space:nowrap}
 .ck-btn-accept{background:var(--teal);color:#fff;box-shadow:0 2px 10px rgba(11,90,78,.22)}
 .ck-btn-accept:hover{background:var(--teal-d);transform:translateY(-1px)}
+.ck-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ck-btn-save:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.ck-btn-refuse-modal:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
 .ck-btn-refuse{background:transparent;color:var(--slate);border:1.5px solid var(--border)}
 .ck-btn-refuse:hover{background:#f5f8fb}
 .ck-btn-customize{background:transparent;color:var(--teal);border:1.5px solid var(--teal)}
@@ -1653,6 +1650,8 @@ input[type=range]::-moz-range-thumb{
 .btn-next:hover{background:var(--teal-d);transform:translateY(-1px);box-shadow:0 4px 18px rgba(15,122,106,.3)}
 .btn-next:active{transform:scale(.97);box-shadow:0 1px 6px rgba(15,122,106,.2);transition:transform .1s}
 .btn-next:disabled{background:var(--mist);cursor:not-allowed;box-shadow:none;transform:none}
+.btn-next:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.btn-back:focus-visible{outline:2px solid var(--slate);outline-offset:2px}
 .step-indicator{
   display:flex;align-items:center;gap:4px;font-size:.75rem;color:var(--slate)
 }
@@ -2205,6 +2204,7 @@ input[type=range]::-moz-range-thumb{
   touch-action:manipulation
 }
 .footer-link:hover{color:rgba(255,255,255,.95)}
+.footer-link:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
 .footer-warn{
   background:rgba(255,255,255,.03);
   border:1px solid rgba(255,255,255,.07);
@@ -2303,6 +2303,8 @@ input[type=range]::-moz-range-thumb{
   box-shadow:0 0 0 3px rgba(11,90,78,.06),0 2px 12px rgba(11,90,78,.10),inset 0 1px 0 rgba(255,255,255,.9);
 }
 .lang-picker-btn:active{transform:scale(.96)}
+.lang-picker-btn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.lang-picker-opt:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
 .lp-flag-img{
   width:18px;height:13px;object-fit:cover;border-radius:2.5px;
   flex-shrink:0;display:block;
@@ -3005,7 +3007,7 @@ input[type=range]::-moz-range-thumb{
 <!-- NAVBAR -->
 <nav class="nav" id="navbar">
   <div class="nav-top">
-    <a class="nav-logo" href="javascript:void(0)" onclick="closeDrawer(true);go('home')" aria-label="Lendovia" oncontextmenu="return false" ondragstart="return false">
+    <a class="nav-logo" href="#fr" onclick="closeDrawer(true);go('home');return false" aria-label="Lendovia – Accueil" oncontextmenu="return false" ondragstart="return false">
       <img src="logo-dark.png?v=3" alt="Lendovia" width="152" height="33" style="display:block" draggable="false" oncontextmenu="return false" fetchpriority="high" decoding="sync">
     </a>
     <!-- Desktop links — centered, hidden on mobile -->
@@ -3106,6 +3108,7 @@ input[type=range]::-moz-range-thumb{
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
               <span data-i18n="lbl-votre-projet">Votre projet</span>
             </div>
+            <label for="mobileType" class="sr-only" data-i18n="lbl-votre-projet">Votre projet</label>
             <div class="sim-select-wrap">
               <select class="sim-select" id="mobileType">
                 <option value="" data-i18n="lbl-select-projet">Sélectionner un projet</option>
@@ -3126,6 +3129,7 @@ input[type=range]::-moz-range-thumb{
               <span style="font-size:.85rem;font-weight:700;color:var(--teal)">€</span>
               <span data-i18n="lbl-montant-souhaite">Montant souhaité</span>
             </div>
+            <label for="mobileAmt" class="sr-only" data-i18n="lbl-montant-souhaite">Montant souhaité</label>
             <input class="sim-input" type="number" id="mobileAmt" placeholder="Ex : 1 000" min="1000" max="200000" autocomplete="off">
           </div>
           <div class="sim-field-group" style="margin-bottom:20px">
@@ -3133,6 +3137,7 @@ input[type=range]::-moz-range-thumb{
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               <span data-i18n="lbl-duree-remboursement">Durée de remboursement</span>
             </div>
+            <label for="mobileDur" class="sr-only" data-i18n="lbl-duree-remboursement">Durée de remboursement</label>
             <div class="sim-input-wrap">
               <input class="sim-input" type="number" id="mobileDur" placeholder="Ex : 6" min="6" max="300" autocomplete="off">
               <span class="sim-input-suffix" data-i18n="lbl-mois">mois</span>
@@ -3196,7 +3201,7 @@ input[type=range]::-moz-range-thumb{
             <h3 class="pp-card-title" data-i18n="card1-title">Financez votre projet immobilier</h3>
           </div>
           <div class="pp-card-img" style="background:linear-gradient(135deg,#0B5A4E 0%,#139180 100%)">
-            <img src="IMMOBILIER.JPG" alt="Immobilier" loading="lazy" onerror="this.style.display='none'">
+            <img src="IMMOBILIER.JPG" alt="Photo d'une maison pour le crédit immobilier" loading="lazy" onerror="this.onerror=null;this.style.display='none'">
             <div class="pp-card-badge">Immobilier</div>
             <div class="pp-card-overlay">
               <button class="pp-card-btn" onclick="event.stopPropagation();go('project-immo')"><span data-i18n="card-btn">En savoir plus</span></button>
@@ -3210,7 +3215,7 @@ input[type=range]::-moz-range-thumb{
             <h3 class="pp-card-title" data-i18n="card2-title">Donnez vie à votre mobilité</h3>
           </div>
           <div class="pp-card-img" style="background:linear-gradient(135deg,#1a2332 0%,#2d3f5a 100%)">
-            <img src="MOBILIT%C3%89.JPG" alt="Mobilité" loading="lazy" onerror="this.style.display='none'">
+            <img src="MOBILIT%C3%89.JPG" alt="Photo d'une voiture pour le crédit mobilité" loading="lazy" onerror="this.onerror=null;this.style.display='none'">
             <div class="pp-card-badge">Mobilité</div>
             <div class="pp-card-overlay">
               <button class="pp-card-btn" onclick="event.stopPropagation();go('project-mobilite')"><span data-i18n="card-btn">En savoir plus</span></button>
@@ -3224,7 +3229,7 @@ input[type=range]::-moz-range-thumb{
             <h3 class="pp-card-title" data-i18n="card3-title">Réinventez votre intérieur</h3>
           </div>
           <div class="pp-card-img" style="background:linear-gradient(135deg,#3d2b1f 0%,#6b4c35 100%)">
-            <img src="travaux.webp" alt="Travaux" loading="lazy" onerror="this.style.display='none'" style="object-position:center top">
+            <img src="travaux.webp" alt="Photo de travaux de rénovation intérieure" loading="lazy" onerror="this.onerror=null;this.style.display='none'" style="object-position:center top">
             <div class="pp-card-badge">Travaux</div>
             <div class="pp-card-overlay">
               <button class="pp-card-btn" onclick="event.stopPropagation();go('project-travaux-premium')"><span data-i18n="card-btn">En savoir plus</span></button>
@@ -3238,7 +3243,7 @@ input[type=range]::-moz-range-thumb{
             <h3 class="pp-card-title" data-i18n="card4-title">Réalisez vos projets personnels</h3>
           </div>
           <div class="pp-card-img" style="background:linear-gradient(135deg,#1e3a5f 0%,#2e5984 100%)">
-            <img src="projets%20de%20vie.jpeg" alt="Projets de vie" loading="lazy" onerror="this.style.display='none'" style="object-position:center top">
+            <img src="projets%20de%20vie.jpeg" alt="Photo illustrant des projets de vie personnels" loading="lazy" onerror="this.onerror=null;this.style.display='none'" style="object-position:center top">
             <div class="pp-card-badge">Projets de vie</div>
             <div class="pp-card-overlay">
               <button class="pp-card-btn" onclick="event.stopPropagation();go('project-vie')"><span data-i18n="card-btn">En savoir plus</span></button>
@@ -3618,19 +3623,19 @@ input[type=range]::-moz-range-thumb{
     <div class="w-card">
       <div class="wizard-section-title" data-i18n="wizard-section3">Vos coordonnées</div>
       <div class="field-row">
-        <div class="field-group"><label class="field-label" data-i18n-html="lbl-nom">Nom <span>*</span></label><input class="field-input" id="fLn" placeholder="Dupont" autocomplete="off" required oninput="wClearErr('fLn')"><span class="w-field-error" id="err-fLn"></span></div>
-        <div class="field-group"><label class="field-label" data-i18n-html="lbl-prenom">Prénom <span>*</span></label><input class="field-input" id="fFn" placeholder="Jean" autocomplete="off" required oninput="wClearErr('fFn')"><span class="w-field-error" id="err-fFn"></span></div>
+        <div class="field-group"><label class="field-label" for="fLn" data-i18n-html="lbl-nom">Nom <span>*</span></label><input class="field-input" id="fLn" placeholder="Dupont" autocomplete="family-name" required oninput="wClearErr('fLn')"><span class="w-field-error" id="err-fLn"></span></div>
+        <div class="field-group"><label class="field-label" for="fFn" data-i18n-html="lbl-prenom">Prénom <span>*</span></label><input class="field-input" id="fFn" placeholder="Jean" autocomplete="given-name" required oninput="wClearErr('fFn')"><span class="w-field-error" id="err-fFn"></span></div>
       </div>
       <div class="field-row">
-        <div class="field-group"><label class="field-label" data-i18n-html="lbl-email">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com" autocomplete="off" required oninput="wClearErr('fEm')"><span class="w-field-error" id="err-fEm"></span></div>
-        <div class="field-group"><label class="field-label" data-i18n-html="lbl-telephone">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00" data-i18n-ph="ph-w-tel" autocomplete="off" required oninput="wClearErr('fPh')"><span class="w-field-error" id="err-fPh"></span></div>
+        <div class="field-group"><label class="field-label" for="fEm" data-i18n-html="lbl-email">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com" autocomplete="email" required oninput="wClearErr('fEm')"><span class="w-field-error" id="err-fEm"></span></div>
+        <div class="field-group"><label class="field-label" for="fPh" data-i18n-html="lbl-telephone">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00" data-i18n-ph="ph-w-tel" autocomplete="tel" required oninput="wClearErr('fPh')"><span class="w-field-error" id="err-fPh"></span></div>
       </div>
     </div>
     <div class="wizard-nav">
       <button class="btn-back" onclick="simGoStep(3)" data-i18n="btn-retour">Retour</button>
       <button class="btn-next" onclick="wSubmit()" data-i18n="btn-envoyer-demande">Envoyer ma demande</button>
     </div>
-    <p style="font-size:.7rem;color:var(--mist);text-align:center;margin-top:12px;line-height:1.5;padding:0 8px">En soumettant ce formulaire, vous acceptez notre <a href="javascript:void(0)" style="color:var(--teal)">Politique de confidentialité</a>. Vos données ne sont jamais cédées à des tiers.</p>
+    <p style="font-size:.7rem;color:var(--mist);text-align:center;margin-top:12px;line-height:1.5;padding:0 8px">En soumettant ce formulaire, vous acceptez notre <a href="#fr/politique-confidentialite" onclick="go('privacy');return false" style="color:var(--teal)">Politique de confidentialité</a>. Vos données ne sont jamais cédées à des tiers.</p>
   </div>
 
   <!-- STEP 5 : Success -->
@@ -3860,7 +3865,8 @@ input[type=range]::-moz-range-thumb{
   <div class="faq-search-wrap">
     <div class="faq-search-box">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-      <input type="text" class="faq-search-input" id="faqSearch" data-i18n-ph="faq-search-ph" placeholder="Rechercher une question..." oninput="faqFilter(this.value)" autocomplete="off">
+      <label for="faqSearch" class="sr-only" data-i18n="faq-search-ph">Rechercher une question</label>
+      <input type="text" class="faq-search-input" id="faqSearch" data-i18n-ph="faq-search-ph" placeholder="Rechercher une question..." oninput="faqFilter(this.value)" autocomplete="off" aria-label="Rechercher une question">
     </div>
     <p class="faq-no-result" id="faqNoResult" style="display:none" data-i18n="faq-no-result">Aucun résultat trouvé.</p>
   </div>
@@ -3976,7 +3982,7 @@ input[type=range]::-moz-range-thumb{
     <div class="sr-modify-card">
       <div class="sr-recap-title" data-i18n="sr-modify-title">Ajuster votre simulation</div>
       <div class="field-group" style="margin-bottom:14px">
-        <label class="field-label" data-i18n="lbl-projet">Projet</label>
+        <label class="field-label" for="srEditType" data-i18n="lbl-projet">Projet</label>
         <select class="field-select" id="srEditType">
           <option value="" data-i18n="lbl-non-precise">Non précisé</option>
           <option value="proj-famille" data-i18n="proj-famille">Famille &amp; loisirs</option>
@@ -3990,11 +3996,11 @@ input[type=range]::-moz-range-thumb{
         </select>
       </div>
       <div class="field-group" style="margin-bottom:14px">
-        <label class="field-label" data-i18n="lbl-montant-eur">Montant souhaité (€)</label>
+        <label class="field-label" for="srEditAmt" data-i18n="lbl-montant-eur">Montant souhaité (€)</label>
         <input class="field-input" type="number" id="srEditAmt" min="1000" max="200000" placeholder="Ex: 25000">
       </div>
       <div class="field-group" style="margin-bottom:20px">
-        <label class="field-label" data-i18n="lbl-duree-mois">Durée de remboursement (mois)</label>
+        <label class="field-label" for="srEditDur" data-i18n="lbl-duree-mois">Durée de remboursement (mois)</label>
         <input class="field-input" type="number" id="srEditDur" min="6" max="300" placeholder="Ex: 60">
       </div>
       <button class="btn-dark" onclick="srModify()" data-i18n="btn-recalculer">Recalculer</button>
@@ -6408,7 +6414,7 @@ input[type=range]::-moz-range-thumb{
 <div class="page" id="p-project-immo">
   <div class="pj-hero" style="background:linear-gradient(150deg,var(--teal-d) 0%,var(--teal) 60%,var(--teal-m) 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="IMMOBILIER.JPG" alt="Immobilier" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="IMMOBILIER.JPG" alt="Photo d'une maison pour le crédit immobilier" loading="lazy" class="pj-hero-img" onerror="this.onerror=null;this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -6468,7 +6474,7 @@ input[type=range]::-moz-range-thumb{
 <div class="page" id="p-project-mobilite">
   <div class="pj-hero" style="background:linear-gradient(150deg,#1a2332 0%,#2d3f5a 60%,#3d5a7a 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="MOBILIT%C3%89.JPG" alt="Mobilité" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'">
+      <img src="MOBILIT%C3%89.JPG" alt="Photo d'une voiture pour le crédit mobilité" loading="lazy" class="pj-hero-img" onerror="this.onerror=null;this.style.display='none'">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -6528,7 +6534,7 @@ input[type=range]::-moz-range-thumb{
 <div class="page" id="p-project-travaux-premium">
   <div class="pj-hero" style="background:linear-gradient(150deg,#3d2b1f 0%,#6b4c35 60%,#8a6347 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="travaux.webp" alt="Travaux" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'" style="object-position:center top">
+      <img src="travaux.webp" alt="Photo de travaux de rénovation intérieure" loading="lazy" class="pj-hero-img" onerror="this.onerror=null;this.style.display='none'" style="object-position:center top">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -6588,7 +6594,7 @@ input[type=range]::-moz-range-thumb{
 <div class="page" id="p-project-vie">
   <div class="pj-hero" style="background:linear-gradient(150deg,#1e3a5f 0%,#2e5984 60%,#3a6fa0 100%)">
     <div class="pj-hero-img-wrap">
-      <img src="projets%20de%20vie.jpeg" alt="Projets de vie" loading="lazy" class="pj-hero-img" onerror="this.style.display='none'" style="object-position:center top">
+      <img src="projets%20de%20vie.jpeg" alt="Photo illustrant des projets de vie personnels" loading="lazy" class="pj-hero-img" onerror="this.onerror=null;this.style.display='none'" style="object-position:center top">
       <div class="pj-hero-overlay"></div>
     </div>
     <div class="pj-hero-content">
@@ -7430,21 +7436,21 @@ input[type=range]::-moz-range-thumb{
     <span>© 2026 Lendovia. <span data-i18n="footer-rights">Tous droits réservés.</span></span>
     <div class="lp-footer-wrap">
       <div class="lang-picker" id="lpFooter">
-        <button class="lang-picker-btn" onclick="toggleLangPicker('lpFooter',event)" aria-label="Language">
-          <img class="lp-flag-img lp-btn-flag-img" src="https://flagcdn.com/20x15/fr.png" width="18" height="13" alt="">
+        <button class="lang-picker-btn" onclick="toggleLangPicker('lpFooter',event)" aria-label="Choisir la langue">
+          <img class="lp-flag-img lp-btn-flag-img" src="https://flagcdn.com/20x15/fr.png" width="18" height="13" alt="Drapeau France" aria-hidden="true">
           <span class="lp-btn-code lp-btn-code-val">FR</span>
-          <svg class="lp-chevron" width="10" height="6" viewBox="0 0 10 6"><path d="M0 6L5 0l5 6z" fill="currentColor"/></svg>
+          <svg class="lp-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 6L5 0l5 6z" fill="currentColor"/></svg>
         </button>
         <div class="lang-picker-drop">
-          <button class="lang-picker-opt active" onclick="pickLang('fr')"><img class="lp-flag-img" src="https://flagcdn.com/20x15/fr.png" width="18" height="13" alt=""><span class="lp-name">Français</span><svg class="lp-check" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('en')"><img class="lp-flag-img" src="https://flagcdn.com/20x15/gb.png" width="18" height="13" alt=""><span class="lp-name">English</span><svg class="lp-check" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('de')"><img class="lp-flag-img" src="https://flagcdn.com/20x15/de.png" width="18" height="13" alt=""><span class="lp-name">Deutsch</span><svg class="lp-check" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('es')"><img class="lp-flag-img" src="https://flagcdn.com/20x15/es.png" width="18" height="13" alt=""><span class="lp-name">Español</span><svg class="lp-check" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('it')"><img class="lp-flag-img" src="https://flagcdn.com/20x15/it.png" width="18" height="13" alt=""><span class="lp-name">Italiano</span><svg class="lp-check" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('pt')"><img class="lp-flag-img" src="https://flagcdn.com/20x15/pt.png" width="18" height="13" alt=""><span class="lp-name">Português</span><svg class="lp-check" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('sv')"><img class="lp-flag-img" src="https://flagcdn.com/20x15/se.png" width="18" height="13" alt=""><span class="lp-name">Svenska</span><svg class="lp-check" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('fi')"><img class="lp-flag-img" src="https://flagcdn.com/20x15/fi.png" width="18" height="13" alt=""><span class="lp-name">Suomi</span><svg class="lp-check" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('sk')"><img class="lp-flag-img" src="https://flagcdn.com/20x15/sk.png" width="18" height="13" alt=""><span class="lp-name">Slovenčina</span><svg class="lp-check" viewBox="0 0 16 16" fill="none"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt active" onclick="pickLang('fr')" aria-label="Français"><img class="lp-flag-img" src="https://flagcdn.com/20x15/fr.png" width="18" height="13" alt="Drapeau France" aria-hidden="true"><span class="lp-name">Français</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('en')" aria-label="English"><img class="lp-flag-img" src="https://flagcdn.com/20x15/gb.png" width="18" height="13" alt="Drapeau Royaume-Uni" aria-hidden="true"><span class="lp-name">English</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('de')" aria-label="Deutsch"><img class="lp-flag-img" src="https://flagcdn.com/20x15/de.png" width="18" height="13" alt="Drapeau Allemagne" aria-hidden="true"><span class="lp-name">Deutsch</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('es')" aria-label="Español"><img class="lp-flag-img" src="https://flagcdn.com/20x15/es.png" width="18" height="13" alt="Drapeau Espagne" aria-hidden="true"><span class="lp-name">Español</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('it')" aria-label="Italiano"><img class="lp-flag-img" src="https://flagcdn.com/20x15/it.png" width="18" height="13" alt="Drapeau Italie" aria-hidden="true"><span class="lp-name">Italiano</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('pt')" aria-label="Português"><img class="lp-flag-img" src="https://flagcdn.com/20x15/pt.png" width="18" height="13" alt="Drapeau Portugal" aria-hidden="true"><span class="lp-name">Português</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('sv')" aria-label="Svenska"><img class="lp-flag-img" src="https://flagcdn.com/20x15/se.png" width="18" height="13" alt="Drapeau Suède" aria-hidden="true"><span class="lp-name">Svenska</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('fi')" aria-label="Suomi"><img class="lp-flag-img" src="https://flagcdn.com/20x15/fi.png" width="18" height="13" alt="Drapeau Finlande" aria-hidden="true"><span class="lp-name">Suomi</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('sk')" aria-label="Slovenčina"><img class="lp-flag-img" src="https://flagcdn.com/20x15/sk.png" width="18" height="13" alt="Drapeau Slovaquie" aria-hidden="true"><span class="lp-name">Slovenčina</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         </div>
       </div>
     </div>
@@ -7599,9 +7605,8 @@ function toggleFooterAcc(btn){
   }
 }
 function openCookieSettings(){
-  /* placeholder — can be wired to a cookie consent manager */
-  var el=document.querySelector('.cookie-banner');
-  if(el){el.style.display='flex';}
+  /* Ouvre le panneau de gestion des cookies (ckBanner) */
+  ckCustomize();
 }
 function saveCookiePrefs(mode){
   var prefEl=document.getElementById('cookie-pref-toggle');
@@ -8318,17 +8323,11 @@ function renderBlog(){
   }).join('');
 }
 
-/* ── COOKIE CONSENT (legacy banner – disabled, replaced by ckBanner) ── */
+/* ── COOKIE CONSENT (ancienne fonction conservée pour compatibilité) ── */
 function cookieChoice(accepted){
-  /* Also mark the new system so ckBanner never shows for this user */
-  var val=JSON.stringify({stats:accepted,marketing:accepted,prefs:true,ts:Date.now()});
-  localStorage.setItem('ck_consent', accepted?'1':'0');
-  localStorage.setItem('lendovia_ck_v1', val);
-  var b=document.getElementById('cookieBanner');
-  if(b){b.style.opacity='0';b.style.transition='opacity .3s';setTimeout(function(){b.style.display='none';},300);}
+  /* Délègue au nouveau système ckBanner */
+  if(accepted){ckAccept();}else{ckRefuse();}
 }
-/* Old cookieBanner is permanently disabled – ckBanner system handles consent */
-/* (function(){if(!localStorage.getItem('ck_consent')){...}})(); */
 
 /* ── LANG (stub) ── */
 var T={fr:{'nav-sim':'Simulateur','nav-about':'Nous découvrir','nav-contact':'Aide & Contact','nav-contact2':'Contact','nav-faq':'FAQ','nav-home':'Accueil','nav-apropos':'À propos','drw-btn':'Simuler mon prêt','hero-title':'Financez vos projets,<br><em>en toute sérénité.</em>','hero-sim-h2':'Simulation de financement','hero-sim-sub':'Réponse rapide et sans engagement.','hero-sim-btn':'Simuler votre crédit','pp-eyebrow':'Nos solutions','pp-title':'Un financement pour chaque projet','pp-sub':'Des solutions sur mesure, pensées pour vos ambitions.','card1-title':'Financez votre projet immobilier','card1-desc':"Concrétisez l'achat de votre bien avec des solutions flexibles et des taux compétitifs.",'card2-title':'Donnez vie à votre mobilité','card2-desc':"Financez votre véhicule neuf ou d'occasion, moto, ou transition vers l'électrique.",'card3-title':'Réinventez votre intérieur','card3-desc':'Rénovation, extension, cuisine, salle de bain — transformez votre espace de vie.','card4-title':'Réalisez vos projets personnels','card4-desc':'Voyage, études, mariage, santé — nous finançons tous vos projets de vie importants.','card-btn':'En savoir plus','how-title':'Comment ça fonctionne ?','how-sub':'Un processus clair et transparent, de la simulation au versement des fonds.','step1-title':'Simulez','step1-desc':'Estimez vos mensualités en quelques secondes. Sans engagement, sans impact sur votre dossier.','step2-title':'Soumettez votre demande','step2-desc':'Remplissez notre formulaire sécurisé en moins de 5 minutes avec vos coordonnées.','step3-title':'Analyse du dossier','step3-desc':'Nos conseillers étudient votre demande et vous adressent une réponse sous 24 h.','step4-title':'Versement des fonds','step4-desc':'Après acceptation et délai légal de réflexion, les fonds sont versés directement sur votre compte.','ct-title':'Nous contacter','ct-sub':'Notre équipe multilingue est disponible pour répondre à toutes vos questions.','ch-email':'Email','ch-email-hours':'Réponse sous 24 h','ch-tel':'Téléphone','ch-tel-hours':'Lun–Ven 9h–18h','cf-title':'Envoyer un message','lbl-nom':'Nom','lbl-email':'Email','lbl-msg':'Message','ph-nom':'Votre nom','ph-email':'votre@email.com','ph-msg':'Votre message…','btn-send':'Envoyer','faq-title':'Questions fréquentes','home-faq-title':'Vos questions sur le crédit','btn-voir-faq':'Consulter la FAQ','faq-sub':'Retrouvez les réponses aux questions les plus courantes sur nos services.','btn-ecrire-avis':'Écrire un avis','wr-title':'Écrire un avis','wr-note':'Votre note','wr-lbl-name':'Votre prénom et nom','wr-lbl-title':'Titre de votre avis','wr-lbl-text':'Votre expérience','wr-btn-submit':'Publier mon avis','wr-err-name':'Veuillez indiquer votre nom.','wr-err-title':'Veuillez ajouter un titre.','wr-err-text':'Veuillez décrire votre expérience.'},
@@ -10975,18 +10974,6 @@ ckInit();
   </div>
 </div>
 
-<!-- CHAT WIDGET --><!-- COOKIE CONSENT BANNER -->
-<div class="cookie-banner" id="cookieBanner" style="display:none">
-  <div class="cookie-inner">
-    <div class="cookie-text">
-      <strong data-i18n="cookie-title">🍪 Cookies</strong>
-      <span data-i18n="cookie-desc"> Nous utilisons des cookies pour améliorer votre expérience. Aucune donnée n'est vendue à des tiers.</span>
-    </div>
-    <div class="cookie-actions">
-      <button class="cookie-btn cookie-refuse" onclick="cookieChoice(false)" data-i18n="cookie-refuse">Refuser</button>
-      <button class="cookie-btn cookie-accept" onclick="cookieChoice(true)" data-i18n="cookie-accept">Accepter</button>
-    </div>
-  </div>
-</div>
+<!-- Ancien cookieBanner supprimé — remplacé par ckBanner (voir ci-dessus) -->
 </body>
 </html>

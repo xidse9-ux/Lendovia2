@@ -1,3 +1,5 @@
+# SPA (Single Page Application) — toutes les URLs servent index.html
+# Netlify sert les fichiers statiques existants en priorité avant d'appliquer ce redirect
 [[redirects]]
   from = "/*"
   to = "/index.html"
