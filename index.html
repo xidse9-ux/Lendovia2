@@ -7495,7 +7495,7 @@ window.addEventListener('load',function(){
 
 <script>
 /* ── ROUTING ── */
-const PAGES={home:'p-home',loans:'p-loans',simulator:'p-simulator',apply:'p-apply',about:'p-about',faq:'p-faq',contact:'p-contact',legal:'p-legal',privacy:'p-privacy',cgu:'p-cgu','sim-result':'p-sim-result',avis:'p-avis','project-famille':'p-project-famille','project-auto':'p-project-auto','project-travaux':'p-project-travaux','project-voyage':'p-project-voyage','project-pro':'p-project-pro','project-regroupement':'p-project-regroupement','engagement':'p-engagement','pro-offer':'p-pro-offer','project-immo':'p-project-immo','project-mobilite':'p-project-mobilite','project-travaux-premium':'p-project-travaux-premium','project-vie':'p-project-vie',solutions:'p-solutions','how-it-works':'p-how-it-works','app-tracking':'p-app-tracking','cust-support':'p-cust-support','fin-guide':'p-fin-guide','cookie-pol':'p-cookie-pol','data-prot':'p-data-prot',complaints:'p-complaints','cookie-set':'p-cookie-set','sol-invest':'p-sol-invest','404':'p-404',blog:'p-blog'};
+const PAGES={home:'p-home',loans:'p-loans',simulator:'p-simulator',about:'p-about',faq:'p-faq',contact:'p-contact',legal:'p-legal',privacy:'p-privacy',cgu:'p-cgu','sim-result':'p-sim-result',avis:'p-avis','project-famille':'p-project-famille','project-auto':'p-project-auto','project-travaux':'p-project-travaux','project-voyage':'p-project-voyage','project-pro':'p-project-pro','project-regroupement':'p-project-regroupement','engagement':'p-engagement','pro-offer':'p-pro-offer','project-immo':'p-project-immo','project-mobilite':'p-project-mobilite','project-travaux-premium':'p-project-travaux-premium','project-vie':'p-project-vie',solutions:'p-solutions','how-it-works':'p-how-it-works','app-tracking':'p-app-tracking','cust-support':'p-cust-support','fin-guide':'p-fin-guide','cookie-pol':'p-cookie-pol','data-prot':'p-data-prot',complaints:'p-complaints','cookie-set':'p-cookie-set','sol-invest':'p-sol-invest','404':'p-404',blog:'p-blog'};
 
 /* ── URL ROUTING (path-based) ── */
 var _SLUGS={
@@ -7584,8 +7584,7 @@ function go(id,push){
   }
   if(id==='simulator'){doSim();simGoStep(1);}
   if(id==='blog')setTimeout(function(){if(typeof renderBlog==='function')renderBlog();},10);
-  if(id==='apply')wFromSimulator=false;
-  if(id!=='simulator'){var s=document.getElementById('sim3StickyCta');if(s)s.style.display='none';}
+if(id!=='simulator'){var s=document.getElementById('sim3StickyCta');if(s)s.style.display='none';}
   if(push)history.pushState({page:id,lang:currentLang},'',buildURL(currentLang,id));
 }
 window.addEventListener('popstate',function(e){
@@ -8167,34 +8166,6 @@ function toggleSimFaq(btn){
   if(!wasOpen)item.classList.add('open');
 }
 
-/* ── WIZARD ── */
-let wProjSelected='';
-function wSelectProj(el,name){
-  document.querySelectorAll('.w-proj-card').forEach(c=>c.classList.remove('sel'));
-  el.classList.add('sel');
-  wProjSelected=name;
-  document.getElementById('btnNext1').disabled=false;
-}
-function wCalc(){
-  const aEl=document.getElementById('wAmt'),dEl=document.getElementById('wDur');
-  const a=+aEl.value,d=+dEl.value;
-  pct(aEl);pct(dEl);
-  const wAmtNum=document.getElementById('wAmtNum');
-  const wDurNum=document.getElementById('wDurNum');
-  if(wAmtNum)wAmtNum.value=a;
-  if(wDurNum)wDurNum.value=d;
-  const r=calcLoan(a,d);
-  document.getElementById('wMonthly').textContent=Math.round(r.mo)+' €/mois';
-}
-wCalc();
-function syncWAmt(el){
-  const v=Math.min(Math.max(Math.round(+el.value/500)*500,1000),200000);
-  document.getElementById('wAmt').value=v;el.value=v;wCalc();
-}
-function syncWDur(el){
-  const v=Math.min(Math.max(Math.round(+el.value/6)*6,6),300);
-  document.getElementById('wDur').value=v;el.value=v;wCalc();
-}
 function syncSAmt(el){
   const v=Math.min(Math.max(Math.round(+el.value/500)*500,1000),200000);
   document.getElementById('sAmt').value=v;el.value=v;doSim();
@@ -8203,38 +8174,6 @@ function syncSDur(el){
   const v=Math.min(Math.max(Math.round(+el.value/6)*6,6),300);
   document.getElementById('sDur').value=v;el.value=v;doSim();
 }
-function getStepTitle(s){var d=T[currentLang]||T['fr'];return d['wizard-step'+s+'-title']||T['fr']['wizard-step'+s+'-title']||'';}
-function getStepSub(s){var d=T[currentLang]||T['fr'];return d['wizard-step'+s+'-sub']||T['fr']['wizard-step'+s+'-sub']||'';}
-function wNext(step){
-  for(let i=1;i<=4;i++)document.getElementById('step'+i).style.display='none';
-  document.getElementById('step'+step).style.display='block';
-  const pcts={1:10,2:40,3:80,4:100};
-  const p=pcts[step];
-  document.getElementById('progBar').style.width=p+'%';
-  document.getElementById('progLbl').innerHTML=(T[currentLang]['lbl-progression']||T['fr']['lbl-progression']||'Progression')+' : <strong>'+p+'%</strong>';
-  const h=document.querySelector('#p-apply .wizard-header h1');
-  const sub=document.querySelector('#p-apply .wizard-header p');
-  if(h)h.textContent=getStepTitle(step);
-  if(sub)sub.textContent=getStepSub(step);
-  if(step===3){
-    const aEl=document.getElementById('wAmt'),dEl=document.getElementById('wDur');
-    if(aEl&&dEl){
-      const a=+aEl.value||25000,d=+dEl.value||60;
-      const r=calcLoan(a,d);
-      const recap=document.getElementById('wSimRecap');
-      if(recap){
-        recap.style.display='block';
-        document.getElementById('wRecapType').textContent=wProjSelected?(T[currentLang][wProjSelected]||T['fr'][wProjSelected]||wProjSelected):(T[currentLang]['lbl-non-precise']||T['fr']['lbl-non-precise']||'Non précisé');
-        document.getElementById('wRecapAmt').textContent=eur(a);
-        document.getElementById('wRecapDur').textContent=d+' '+(T[currentLang]['lbl-mois']||T['fr']['lbl-mois']||'mois');
-        document.getElementById('wRecapMonthly').textContent=eur(r.mo)+'/mois';
-      }
-    }
-  }
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-var wFromSimulator=false;
-function wBack(step){if(wFromSimulator){goBack();}else{wNext(step);}}
 /* ── INLINE FIELD VALIDATION (wizard step 3) ── */
 function wSetErr(id,msg){
   var inp=document.getElementById(id);
@@ -8333,11 +8272,11 @@ function wSubmit(){
   else if(!isValidPhone(ph,currentLang)){wSetErr('fPh',wGetErr('err-w-phone-fmt'));ok=false;}
   if(!ok){
     // scroll to first error
-    var firstErr=document.querySelector('#p-wizard .w-err');
+    var firstErr=document.querySelector('#p-simulator .w-err');
     if(firstErr)firstErr.scrollIntoView({behavior:'smooth',block:'center'});
     return;
   }
-  wNext(4);
+  simGoStep(5);
 }
 
 /* ── SCROLL TO SIM ── */
