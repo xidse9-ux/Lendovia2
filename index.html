@@ -757,7 +757,7 @@ footer::after{
   margin-bottom:18px;font-style:italic
 }
 .footer-socials{display:flex;gap:8px;margin-top:0}
-.footer-cert-badges{display:flex;align-items:stretch;gap:8px;margin-top:20px;flex-wrap:wrap}
+.footer-cert-badges{display:grid;grid-template-columns:repeat(3,1fr);align-items:stretch;gap:8px;margin-top:20px}
 .footer-badge-orias{
   display:flex;align-items:center;gap:8px;
   background:#fff;border-radius:8px;padding:8px 12px;
@@ -2949,8 +2949,8 @@ input[type=range]::-moz-range-thumb{
 .bp-head{max-width:1180px;margin:0 auto 36px;padding:0 20px;text-align:center}
 .bp-eyebrow{display:block;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#8a9ab0;margin-bottom:8px}
 .bp-subtitle{font-family:var(--ffs);font-size:1.55rem;color:var(--ink);margin:0;letter-spacing:-.015em}
-.bp-grid{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;max-width:900px;margin:0 auto;padding:0 20px}
-.bp-logo{display:flex;align-items:center;gap:14px;padding:18px 24px;background:#fff;border-radius:16px;border:1px solid rgba(0,0,0,.07);box-shadow:0 2px 12px rgba(14,27,46,.06);transition:box-shadow .25s,transform .25s;min-width:200px;flex:1}
+.bp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:640px;margin:0 auto;padding:0 20px}
+.bp-logo{display:flex;align-items:center;gap:14px;padding:18px 20px;background:#fff;border-radius:16px;border:1px solid rgba(0,0,0,.07);box-shadow:0 2px 12px rgba(14,27,46,.06);transition:box-shadow .25s,transform .25s;min-width:0}
 .bp-logo:hover{box-shadow:0 6px 24px rgba(14,27,46,.12);transform:translateY(-3px)}
 .bp-logo-img{width:44px;height:44px;object-fit:contain;border-radius:8px;flex-shrink:0;display:block}
 .bp-logo-name{font-size:.88rem;font-weight:700;color:var(--ink);letter-spacing:-.01em}
@@ -7433,7 +7433,6 @@ input[type=range]::-moz-range-thumb{
 
   <!-- Bottom bar -->
   <div class="footer-bottom">
-    <span>© 2026 Lendovia. <span data-i18n="footer-rights">Tous droits réservés.</span></span>
     <div class="lp-footer-wrap">
       <div class="lang-picker" id="lpFooter">
         <button class="lang-picker-btn" onclick="toggleLangPicker('lpFooter',event)" aria-label="Choisir la langue">
