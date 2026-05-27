@@ -3005,7 +3005,7 @@ input[type=range]::-moz-range-thumb{
 <!-- NAVBAR -->
 <nav class="nav" id="navbar">
   <div class="nav-top">
-    <a class="nav-logo" href="javascript:void(0)" onclick="closeDrawer();go('home')" aria-label="Lendovia" oncontextmenu="return false" ondragstart="return false">
+    <a class="nav-logo" href="javascript:void(0)" onclick="closeDrawer(true);go('home')" aria-label="Lendovia" oncontextmenu="return false" ondragstart="return false">
       <img src="logo-dark.png?v=3" alt="Lendovia" width="152" height="33" style="display:block" draggable="false" oncontextmenu="return false" fetchpriority="high" decoding="sync">
     </a>
     <!-- Desktop links — centered, hidden on mobile -->
@@ -3043,19 +3043,19 @@ input[type=range]::-moz-range-thumb{
 <div class="mobile-drawer" id="drawer">
   <div class="drw-scroll">
     <!-- Liens principaux -->
-    <a class="drawer-link" href="#fr" data-ft-page="home" onclick="closeDrawer();go('home');return false" data-i18n="nav-home">Accueil<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
-    <a class="drawer-link" href="#fr/solutions/credit-immobilier" data-ft-page="project-immo" onclick="closeDrawer();go('project-immo');return false" data-i18n="proj-immobilier">Immobilier<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
-    <a class="drawer-link" href="#fr/solutions/credit-mobilite" data-ft-page="project-mobilite" onclick="closeDrawer();go('project-mobilite');return false" data-i18n="proj-mobilite">Mobilité<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
-    <a class="drawer-link" href="#fr/solutions/credit-travaux" data-ft-page="project-travaux-premium" onclick="closeDrawer();go('project-travaux-premium');return false" data-i18n="proj-travaux">Travaux<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
-    <a class="drawer-link" href="#fr/solutions/projets-personnels" data-ft-page="project-vie" onclick="closeDrawer();go('project-vie');return false" data-i18n="proj-perso">Projet personnel<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
-    <a class="drawer-link" href="#fr/avis" data-ft-page="avis" onclick="closeDrawer();go('avis');return false" data-i18n="nav-avis">Avis clients<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
-    <a class="drawer-link" href="#fr/faq" data-ft-page="faq" onclick="closeDrawer();go('faq');return false" data-i18n="nav-faq">FAQ<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
-    <a class="drawer-link" href="#fr/contact" data-ft-page="contact" onclick="closeDrawer();go('contact');return false" data-i18n="nav-contact2">Contact<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
+    <a class="drawer-link" href="#fr" data-ft-page="home" onclick="closeDrawer(true);go('home');return false" data-i18n="nav-home">Accueil<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
+    <a class="drawer-link" href="#fr/solutions/credit-immobilier" data-ft-page="project-immo" onclick="closeDrawer(true);go('project-immo');return false" data-i18n="proj-immobilier">Immobilier<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
+    <a class="drawer-link" href="#fr/solutions/credit-mobilite" data-ft-page="project-mobilite" onclick="closeDrawer(true);go('project-mobilite');return false" data-i18n="proj-mobilite">Mobilité<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
+    <a class="drawer-link" href="#fr/solutions/credit-travaux" data-ft-page="project-travaux-premium" onclick="closeDrawer(true);go('project-travaux-premium');return false" data-i18n="proj-travaux">Travaux<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
+    <a class="drawer-link" href="#fr/solutions/projets-personnels" data-ft-page="project-vie" onclick="closeDrawer(true);go('project-vie');return false" data-i18n="proj-perso">Projet personnel<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
+    <a class="drawer-link" href="#fr/avis" data-ft-page="avis" onclick="closeDrawer(true);go('avis');return false" data-i18n="nav-avis">Avis clients<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
+    <a class="drawer-link" href="#fr/faq" data-ft-page="faq" onclick="closeDrawer(true);go('faq');return false" data-i18n="nav-faq">FAQ<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
+    <a class="drawer-link" href="#fr/contact" data-ft-page="contact" onclick="closeDrawer(true);go('contact');return false" data-i18n="nav-contact2">Contact<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
 
   </div>
   <!-- CTA sticky -->
   <div class="drawer-cta-wrap">
-    <button class="btn-coral" style="width:100%;padding:14px 20px;border-radius:14px;font-size:.94rem;font-weight:700;letter-spacing:-.01em" onclick="closeDrawer();go('simulator')" data-i18n="drw-btn">Simuler mon prêt</button>
+    <button class="btn-coral" style="width:100%;padding:14px 20px;border-radius:14px;font-size:.94rem;font-weight:700;letter-spacing:-.01em" onclick="closeDrawer(true);go('simulator')" data-i18n="drw-btn">Simuler mon prêt</button>
   </div>
 </div>
 
@@ -7657,7 +7657,7 @@ function toggleDrawer(){
   if(!drawerOpen){setTimeout(function(){d.style.display='none';},360);}
   hb.classList.toggle('open',drawerOpen);
 }
-function closeDrawer(){
+function closeDrawer(navigate){
   drawerOpen=false;
   const d=document.getElementById('drawer');
   d.classList.remove('open');
@@ -7665,8 +7665,11 @@ function closeDrawer(){
   document.body.style.position='';
   document.body.style.top='';
   document.body.style.width='';
-  /* Use rAF so scroll fires after iOS finishes its own position:fixed scroll-restoration */
-  requestAnimationFrame(function(){window.scrollTo(0,sy);});
+  /* Only restore scroll when closing without navigation (X button / overlay).
+     When navigating, go() will scroll to 0 — no conflict. */
+  if(!navigate){
+    requestAnimationFrame(function(){window.scrollTo(0,sy);});
+  }
   setTimeout(function(){d.style.display='none';},360);
   document.getElementById('hb').classList.remove('open');
 }
@@ -10697,9 +10700,8 @@ document.addEventListener('click',function(e){
     e.preventDefault();
     var pg=a.getAttribute('data-ft-page');
     if(pg){
-      /* Clear saved scroll so closeDrawer() doesn't restore the old bottom position */
-      document.body._drawerScrollY=0;
-      closeDrawer();
+      /* Navigate — closeDrawer(true) skips scroll restoration, go() handles scrollTo(0,0) */
+      closeDrawer(true);
       go(pg);
     }
   }
