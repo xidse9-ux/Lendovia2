@@ -3013,11 +3013,6 @@ input[type=range]::-moz-range-thumb{
 </noscript>
 <body>
 
-<!-- LEGAL BANNER -->
-<div class="legal-banner" data-i18n="legal-banner">
-  Un crédit vous engage et doit être remboursé. Vérifiez vos capacités de remboursement avant de vous engager.
-</div>
-
 <!-- NAVBAR -->
 <nav class="nav" id="navbar">
   <div class="nav-top">
@@ -3563,7 +3558,7 @@ input[type=range]::-moz-range-thumb{
 
   <!-- Header sticky step 3 (pleine largeur, identique à p-sim-result) -->
   <div class="sr-header" id="sim3BackHeader" style="display:none">
-    <button class="sr-back" onclick="simGoStep(1)">
+    <button class="sr-back" onclick="sim3BackNav()">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
       <span data-i18n="sr-back">Retour</span>
     </button>
@@ -3617,118 +3612,48 @@ input[type=range]::-moz-range-thumb{
   </div>
   <!-- Sticky CTA step 3 (shown/hidden via JS) -->
   <div class="sim3-sticky" id="sim3StickyCta">
-    <button class="sim3-sticky-btn" onclick="goApplyFromSimulator()" data-i18n="btn-demande">Faire ma demande</button>
+    <button class="sim3-sticky-btn" onclick="simGoStep(4)" data-i18n="btn-demande">Faire ma demande</button>
   </div>
 
-</div>
-
-<!-- ═══════════════════════════════
-     PAGE : APPLY (wizard)
-═══════════════════════════════ -->
-<div class="page" id="p-apply">
-  <div class="wizard-header">
-    <h1 data-i18n="wizard-title">Quel est votre projet ?</h1>
-    <p data-i18n="wizard-sub">Tous les champs sont obligatoires</p>
-    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progBar" style="width:10%"></div></div>
-    <div class="progress-label" id="progLbl">Progression : <strong>10%</strong></div>
+  <!-- STEP 4 : Vos coordonnées -->
+  <div id="simStep4" style="display:none;padding:16px;max-width:560px;margin:0 auto">
+    <div id="wSimRecap" style="display:none;background:var(--teal-l);border:1px solid rgba(11,90,78,.2);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:16px">
+      <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin-bottom:8px" data-i18n="wizard-recap-title">Votre simulation</div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px">
+        <div><div style="font-size:.68rem;color:var(--slate)" data-i18n="lbl-projet">Projet</div><div style="font-size:.88rem;font-weight:700;color:var(--ink)" id="wRecapType">—</div></div>
+        <div><div style="font-size:.68rem;color:var(--slate)" data-i18n="lbl-montant">Montant</div><div style="font-size:.88rem;font-weight:700;color:var(--ink)" id="wRecapAmt">—</div></div>
+        <div><div style="font-size:.68rem;color:var(--slate)" data-i18n="lbl-duree">Durée</div><div style="font-size:.88rem;font-weight:700;color:var(--ink)" id="wRecapDur">—</div></div>
+        <div><div style="font-size:.68rem;color:var(--slate)" data-i18n="lbl-mensualite">Mensualité</div><div style="font-size:.88rem;font-weight:700;color:var(--teal)" id="wRecapMonthly">—</div></div>
+      </div>
+    </div>
+    <div class="w-card">
+      <div class="wizard-section-title" data-i18n="wizard-section3">Vos coordonnées</div>
+      <div class="field-row">
+        <div class="field-group"><label class="field-label" data-i18n-html="lbl-nom">Nom <span>*</span></label><input class="field-input" id="fLn" placeholder="Dupont" autocomplete="off" required oninput="wClearErr('fLn')"><span class="w-field-error" id="err-fLn"></span></div>
+        <div class="field-group"><label class="field-label" data-i18n-html="lbl-prenom">Prénom <span>*</span></label><input class="field-input" id="fFn" placeholder="Jean" autocomplete="off" required oninput="wClearErr('fFn')"><span class="w-field-error" id="err-fFn"></span></div>
+      </div>
+      <div class="field-row">
+        <div class="field-group"><label class="field-label" data-i18n-html="lbl-email">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com" autocomplete="off" required oninput="wClearErr('fEm')"><span class="w-field-error" id="err-fEm"></span></div>
+        <div class="field-group"><label class="field-label" data-i18n-html="lbl-telephone">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00" autocomplete="off" required oninput="wClearErr('fPh')"><span class="w-field-error" id="err-fPh"></span></div>
+      </div>
+    </div>
+    <div class="wizard-nav">
+      <button class="btn-back" onclick="simGoStep(3)" data-i18n="btn-retour">Retour</button>
+      <button class="btn-next" onclick="wSubmit()" data-i18n="btn-envoyer-demande">Envoyer ma demande</button>
+    </div>
+    <p style="font-size:.7rem;color:var(--mist);text-align:center;margin-top:12px;line-height:1.5;padding:0 8px">En soumettant ce formulaire, vous acceptez notre <a href="javascript:void(0)" style="color:var(--teal)">Politique de confidentialité</a>. Vos données ne sont jamais cédées à des tiers.</p>
   </div>
 
-  <div class="wizard">
-    <!-- STEP 1: project type -->
-    <div id="step1" class="wizard-body">
-      <div class="w-card">
-        <div class="wizard-section-title" data-i18n="wizard-section1">Sélectionnez votre projet</div>
-        <div class="w-proj-grid">
-          <div class="w-proj-card" onclick="wSelectProj(this,'proj-famille')"><div class="ico">👨‍👩‍👦</div><div class="lbl" data-i18n="proj-famille">Famille &amp; loisirs</div></div>
-          <div class="w-proj-card" onclick="wSelectProj(this,'proj-mobilite')"><div class="ico">🚗</div><div class="lbl" data-i18n="proj-mobilite">Mobilité</div></div>
-          <div class="w-proj-card" onclick="wSelectProj(this,'proj-travaux')"><div class="ico">🏠</div><div class="lbl" data-i18n="proj-travaux">Travaux</div></div>
-          <div class="w-proj-card" onclick="wSelectProj(this,'proj-immobilier')"><div class="ico">🏡</div><div class="lbl" data-i18n="proj-immobilier">Immobilier</div></div>
-          <div class="w-proj-card" onclick="wSelectProj(this,'proj-voyage')"><div class="ico">✈️</div><div class="lbl" data-i18n="proj-voyage">Voyage</div></div>
-          <div class="w-proj-card" onclick="wSelectProj(this,'proj-etudes')"><div class="ico">🎓</div><div class="lbl" data-i18n="proj-etudes">Études</div></div>
-          <div class="w-proj-card" onclick="wSelectProj(this,'proj-perso')"><div class="ico">⭐</div><div class="lbl" data-i18n="proj-perso">Projet personnel</div></div>
-          <div class="w-proj-card full-width" onclick="wSelectProj(this,'proj-regroupement')"><div class="ico">🔄</div><div class="lbl" data-i18n="proj-regroupement">Regroupement de crédits</div></div>
-        </div>
-      </div>
-      <div class="wizard-nav">
-        <button class="btn-back" onclick="goBack()" data-i18n="btn-retour">Retour</button>
-        <button class="btn-next" id="btnNext1" onclick="wNext(2)" disabled data-i18n="btn-suivant">Suivant</button>
-      </div>
-    </div>
-
-    <!-- STEP 2: amount + duration -->
-    <div id="step2" class="wizard-body" style="display:none">
-      <div class="w-card">
-        <div class="wizard-section-title" data-i18n="wizard-section2">Montant et durée</div>
-        <div class="range-field" style="margin-bottom:24px">
-          <div class="range-row"><span class="range-name" data-i18n="lbl-montant-souhaite">Montant souhaité</span></div>
-          <div class="slider-input-row">
-            <input type="range" min="1000" max="200000" step="500" placeholder="25 000" id="wAmt" oninput="wCalc()" style="--p:12%;flex:1">
-            <input type="number" class="slider-num" id="wAmtNum" min="1000" max="200000" step="500" placeholder="25 000" oninput="syncWAmt(this)">
-            <span class="slider-unit">€</span>
-          </div>
-          <div class="range-meta"><span>1 000 €</span><span>200 000 €</span></div>
-        </div>
-        <div class="range-field" style="margin-bottom:20px">
-          <div class="range-row"><span class="range-name" data-i18n="lbl-duree-souhaitee">Durée souhaitée</span></div>
-          <div class="slider-input-row">
-            <input type="range" min="6" max="300" step="6" placeholder="60" id="wDur" oninput="wCalc()" style="--p:18%;flex:1">
-            <input type="number" class="slider-num" id="wDurNum" min="6" max="300" step="6" placeholder="60" oninput="syncWDur(this)">
-            <span class="slider-unit" data-i18n="lbl-mois">mois</span>
-          </div>
-          <div class="range-meta"><span>6 mois</span></div>
-        </div>
-        <!-- Mini result -->
-        <div style="background:var(--teal-l);border:1px solid rgba(11,90,78,.2);border-radius:var(--r-lg);padding:16px 20px;margin-top:4px;display:flex;justify-content:space-between;align-items:center">
-          <span style="font-size:.85rem;color:var(--teal-d);font-weight:600" data-i18n="lbl-mensualite-estimee">Mensualité estimée</span>
-          <span style="font-family:var(--ffs);font-size:1.5rem;color:var(--teal)" id="wMonthly">454 €/mois</span>
-        </div>
-      </div>
-      <div class="wizard-nav">
-        <button class="btn-back" onclick="wBack(1)" data-i18n="btn-retour">Retour</button>
-        <button class="btn-next" onclick="wNext(3)" data-i18n="btn-suivant">Suivant</button>
-      </div>
-    </div>
-
-    <!-- STEP 3: personal info -->
-    <div id="step3" class="wizard-body" style="display:none">
-      <!-- Récap simulation (affiché si venu de la page résultats) -->
-      <div id="wSimRecap" style="display:none;background:var(--teal-l);border:1px solid rgba(11,90,78,.2);border-radius:var(--r-lg);padding:14px 16px;margin-bottom:16px">
-        <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--teal);margin-bottom:8px" data-i18n="wizard-recap-title">Votre simulation</div>
-        <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <div><div style="font-size:.68rem;color:var(--slate)" data-i18n="lbl-projet">Projet</div><div style="font-size:.88rem;font-weight:700;color:var(--ink)" id="wRecapType">—</div></div>
-          <div><div style="font-size:.68rem;color:var(--slate)" data-i18n="lbl-montant">Montant</div><div style="font-size:.88rem;font-weight:700;color:var(--ink)" id="wRecapAmt">—</div></div>
-          <div><div style="font-size:.68rem;color:var(--slate)" data-i18n="lbl-duree">Durée</div><div style="font-size:.88rem;font-weight:700;color:var(--ink)" id="wRecapDur">—</div></div>
-          <div><div style="font-size:.68rem;color:var(--slate)" data-i18n="lbl-mensualite">Mensualité</div><div style="font-size:.88rem;font-weight:700;color:var(--teal)" id="wRecapMonthly">—</div></div>
-        </div>
-      </div>
-      <div class="w-card">
-        <div class="wizard-section-title" data-i18n="wizard-section3">Vos coordonnées</div>
-        <div class="field-row">
-          <div class="field-group"><label class="field-label" data-i18n-html="lbl-nom">Nom <span>*</span></label><input class="field-input" id="fLn" placeholder="Dupont" autocomplete="off" required oninput="wClearErr('fLn')"><span class="w-field-error" id="err-fLn"></span></div>
-          <div class="field-group"><label class="field-label" data-i18n-html="lbl-prenom">Prénom <span>*</span></label><input class="field-input" id="fFn" placeholder="Jean" autocomplete="off" required oninput="wClearErr('fFn')"><span class="w-field-error" id="err-fFn"></span></div>
-        </div>
-        <div class="field-row">
-          <div class="field-group"><label class="field-label" data-i18n-html="lbl-email">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com" autocomplete="off" required oninput="wClearErr('fEm')"><span class="w-field-error" id="err-fEm"></span></div>
-          <div class="field-group"><label class="field-label" data-i18n-html="lbl-telephone">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00" autocomplete="off" required oninput="wClearErr('fPh')"><span class="w-field-error" id="err-fPh"></span></div>
-        </div>
-      </div>
-      <div class="wizard-nav">
-        <button class="btn-back" onclick="wBack(2)" data-i18n="btn-retour">Retour</button>
-        <button class="btn-next" onclick="wSubmit()" data-i18n="btn-envoyer-demande">Envoyer ma demande</button>
-      </div>
-      <p style="font-size:.7rem;color:var(--mist);text-align:center;margin-top:12px;line-height:1.5;padding:0 8px">En soumettant ce formulaire, vous acceptez notre <a href="javascript:void(0)" style="color:var(--teal)">Politique de confidentialité</a>. Vos données ne sont jamais cédées à des tiers.</p>
-    </div>
-
-    <!-- STEP 4: success -->
-    <div id="step4" class="wizard-body" style="display:none">
-      <div class="success-card">
-        <div class="success-icon">✓</div>
-        <h2 data-i18n="success-title">Demande enregistrée !</h2>
-        <p data-i18n-html="success-body">Votre demande a bien été reçue. Un conseiller Lendovia analysera votre dossier et vous contactera sous <strong>48 heures ouvrées</strong> par email ou téléphone.</p>
-        <button class="btn-coral" onclick="go('home')" style="margin-top:24px;padding:14px 32px;border-radius:var(--r);display:inline-block;width:auto" data-i18n="btn-retour-accueil">Retour à l'accueil</button>
-      </div>
+  <!-- STEP 5 : Success -->
+  <div id="simStep5" style="display:none;padding:32px 16px;max-width:560px;margin:0 auto">
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h2 data-i18n="success-title">Demande enregistrée !</h2>
+      <p data-i18n-html="success-body">Votre demande a bien été reçue. Un conseiller Lendovia analysera votre dossier et vous contactera sous <strong>48 heures ouvrées</strong> par email ou téléphone.</p>
+      <button class="btn-coral" onclick="go('home')" style="margin-top:24px;padding:14px 32px;border-radius:var(--r);display:inline-block;width:auto" data-i18n="btn-retour-accueil">Retour à l'accueil</button>
     </div>
   </div>
+
 </div>
 
 <!-- ═══════════════════════════════
@@ -7954,25 +7879,7 @@ function toggleSrEdit(){
   const sticky=document.getElementById('sr3StickyCta');
   if(sticky)sticky.style.display=isOpen?'block':'none';
 }
-function goApplyFromSimulator(){
-  var proj=simProjLabel||'';
-  var sAmtEl=document.getElementById('sAmt');
-  var sDurEl=document.getElementById('sDur');
-  var amt=sAmtEl?+sAmtEl.value||1000:1000;
-  var dur=(typeof sim3Durations!=='undefined'&&sim3Durations[sim3SelIdx])||( sDurEl?+sDurEl.value||12:12);
-  wProjSelected=proj;
-  var wAmtEl=document.getElementById('wAmt');
-  var wDurEl=document.getElementById('wDur');
-  var wAmtNum=document.getElementById('wAmtNum');
-  var wDurNum=document.getElementById('wDurNum');
-  if(wAmtEl){wAmtEl.value=amt;pct(wAmtEl);}
-  if(wDurEl){wDurEl.value=dur;pct(wDurEl);}
-  if(wAmtNum)wAmtNum.value=amt;
-  if(wDurNum)wDurNum.value=dur;
-  go('apply');
-  wFromSimulator=true;
-  wNext(3);
-}
+function goApplyFromSimulator(){simGoStep(4);}
 function goApplyFromSim(){
   var _set=document.getElementById('srEditType');
   const type=(_set&&_set.value)||'';
@@ -7980,32 +7887,15 @@ function goApplyFromSim(){
   const amt=+(_sea&&_sea.value||25000);
   var _sed=document.getElementById('srEditDur');
   const dur=typeof sr3Durations!=='undefined'?sr3Durations[sr3SelIdx]:+(_sed&&_sed.value||60);
-  wProjSelected=type;
-  const wAmtEl=document.getElementById('wAmt');
-  const wDurEl=document.getElementById('wDur');
-  if(wAmtEl){wAmtEl.value=amt;pct(wAmtEl);}
-  if(wDurEl){wDurEl.value=dur;pct(wDurEl);}
-  go('apply');
-  wFromSimulator=true;
-  wNext(3);
+  var sAmtEl=document.getElementById('sAmt');
+  var sDurEl=document.getElementById('sDur');
+  if(sAmtEl)sAmtEl.value=amt;
+  if(sDurEl)sDurEl.value=dur;
+  simProjLabel=type;
+  go('simulator');
+  setTimeout(function(){simGoStep(4);},50);
 }
-
-function goToApply(projName){
-  go('apply');
-  setTimeout(function(){
-    document.querySelectorAll('.w-proj-card').forEach(function(card){
-      const lbl=card.querySelector('.lbl');
-      if(lbl&&lbl.textContent.trim()===projName){
-        wSelectProj(card,projName);
-      }
-    });
-    setTimeout(function(){
-      if(document.getElementById('btnNext1')&&!document.getElementById('btnNext1').disabled){
-        wNext(2);
-      }
-    },120);
-  },80);
-}
+function goToApply(projName){go('simulator');}
 
 /* ── SIMULATOR ── */
 function pct(inp){
@@ -8197,20 +8087,23 @@ function sim3UpdateResult(){
 }
 
 function simGoStep(n){
-  [1,2].forEach(function(i){
-    document.getElementById('simStep'+i).style.display=i===n?'block':'none';
+  [1,2,3,4,5].forEach(function(i){
+    var el=document.getElementById('simStep'+i);
+    if(el)el.style.display=i===n?'block':'none';
   });
-  document.getElementById('simStep3').style.display=n===3?'block':'none';
   var panel=document.getElementById('simPanel');
-  if(panel)panel.style.display=n===3?'none':'block';
+  if(panel)panel.style.display=(n===3||n===4||n===5)?'none':'block';
   var simBodyEl=document.querySelector('#p-simulator .sim-body');
-  if(simBodyEl){if(n===3)simBodyEl.style.setProperty('display','none','important');else simBodyEl.style.removeProperty('display');}
+  if(simBodyEl){
+    if(n===3||n===4||n===5)simBodyEl.style.setProperty('display','none','important');
+    else simBodyEl.style.removeProperty('display');
+  }
   var simHdr=document.querySelector('#p-simulator .sim-page-header');
-  if(simHdr)simHdr.style.display=n===3?'none':'';
+  if(simHdr)simHdr.style.display=(n===3||n===4||n===5)?'none':'';
   var sticky=document.getElementById('sim3StickyCta');
   if(sticky)sticky.style.display=n===3?'block':'none';
   var backHdr=document.getElementById('sim3BackHeader');
-  if(backHdr)backHdr.style.display=n===3?'block':'none';
+  if(backHdr)backHdr.style.display=(n===3||n===4)?'block':'none';
   /* Stepper 4 étapes */
   var steps=['sstep1','sstep2','sstep3','sstep4'];
   var stepLines=['sline1','sline2','sline3'];
@@ -8223,22 +8116,48 @@ function simGoStep(n){
     } else if(n===3){
       if(idx===0)el.classList.add('sim-step-done');
       if(idx===1)el.classList.add('sim-step-active');
+    } else if(n===4){
+      if(idx<=1)el.classList.add('sim-step-done');
+      if(idx===2)el.classList.add('sim-step-active');
+    } else if(n===5){
+      steps.forEach(function(s2,i2){var e2=document.getElementById(s2);if(e2)e2.classList.add('sim-step-done');});
     }
   });
   stepLines.forEach(function(id,idx){
     var el=document.getElementById(id);
     if(!el)return;
     el.classList.remove('done');
-    if(n===3&&idx===0)el.classList.add('done');
+    if((n===3&&idx===0)||(n===4&&idx<=1)||(n===5))el.classList.add('done');
   });
   var simPage=document.getElementById('p-simulator');
-  if(simPage)simPage.style.background=n===3?'var(--teal-l)':'';
+  if(simPage)simPage.style.background=(n===3)?'var(--teal-l)':'';
   if(n===3){
     var a=+document.getElementById('sAmt').value||1000;
     var d=+document.getElementById('sDur').value||12;
     sim3Init(a,d);
   }
+  if(n===4){
+    /* Populate recap from current simulation */
+    var a4=+(document.getElementById('sAmt')||{}).value||1000;
+    var d4=(typeof sim3Durations!=='undefined'&&sim3Durations[sim3SelIdx])||(+(document.getElementById('sDur')||{}).value||12);
+    var r4=calcLoan(a4,d4);
+    var recap=document.getElementById('wSimRecap');
+    if(recap){
+      recap.style.display='block';
+      var lang=currentLang;
+      var dict=T[lang]||T['fr'];
+      var proj=simProjLabel||(dict['lbl-non-precise']||T['fr']['lbl-non-precise']||'Non précisé');
+      document.getElementById('wRecapType').textContent=proj;
+      document.getElementById('wRecapAmt').textContent=eur(a4);
+      document.getElementById('wRecapDur').textContent=d4+' '+(dict['lbl-mois']||T['fr']['lbl-mois']||'mois');
+      document.getElementById('wRecapMonthly').textContent=eur(r4.mo)+'/mois';
+    }
+  }
   window.scrollTo({top:0,behavior:'smooth'});
+}
+function sim3BackNav(){
+  var s4=document.getElementById('simStep4');
+  if(s4&&s4.style.display==='block'){simGoStep(3);}else{simGoStep(1);}
 }
 
 function toggleSimFaq(btn){
