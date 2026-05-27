@@ -7964,10 +7964,12 @@ function doSim(){
 doSim();
 
 let simProjLabel='';
+let simProjKey='';
 function simSelectProj(el){
   document.querySelectorAll('.sim-proj-card').forEach(c=>c.classList.remove('active'));
   el.classList.add('active');
   var _pl=el.querySelector('.plabel');
+  simProjKey=el.dataset.projKey||'';
   simProjLabel=_pl?_pl.textContent.trim():'';
 }
 function simFormSubmit(){
@@ -7986,6 +7988,7 @@ function simFormSubmit(){
   if(!durRaw||!d||d<6){simErr('simFormDur','err-dur-min');hasErr=true;}
   else if(d>300){simErr('simFormDur','err-dur-max');hasErr=true;}
   if(hasErr)return;
+  simProjKey=proj;
   simProjLabel=(T[currentLang][proj]||T['fr'][proj]||proj);
   var sAmt=document.getElementById('sAmt');
   var sDur=document.getElementById('sDur');
@@ -8312,10 +8315,11 @@ function wSubmit(){
   var d4=(typeof sim3Durations!=='undefined'&&sim3Durations[sim3SelIdx])||(+(document.getElementById('sDur')||{}).value||0);
   var r4=a4&&d4?calcLoan(a4,d4):{mo:0,total:0};
   var dict4=T[currentLang]||T['fr'];
-  var proj4=simProjLabel||(dict4['lbl-non-precise']||'Non précisé');
+  var mois4=dict4['lbl-mois']||T['fr']['lbl-mois']||'mois';
+  var proj4=simProjKey?(dict4[simProjKey]||T['fr'][simProjKey]||simProjLabel):(simProjLabel||(dict4['lbl-non-precise']||T['fr']['lbl-non-precise']||'Non précisé'));
   var langLabels={fr:'Français',en:'English',de:'Deutsch',es:'Español',it:'Italiano',pt:'Português',sv:'Svenska',fi:'Suomi',sk:'Slovenčina'};
   emailjs.send('service_f3earov','template_7z08izm',{
-    source:'Simulateur',
+    source: dict4['nav-sim']||T['fr']['nav-sim']||'Simulateur',
     langue: langLabels[currentLang]||currentLang,
     prenom: fn,
     nom: ln,
@@ -8323,8 +8327,8 @@ function wSubmit(){
     telephone: ph,
     projet: proj4,
     montant: a4?eur(a4):'—',
-    duree: d4?(d4+' mois'):'—',
-    mensualite: r4.mo?eur(r4.mo)+'/mois':'—',
+    duree: d4?(d4+' '+mois4):'—',
+    mensualite: r4.mo?eur(r4.mo)+'/'+mois4:'—',
     cout_total: r4.total?eur(r4.total):'—',
     objet: '—',
     message: '—',
