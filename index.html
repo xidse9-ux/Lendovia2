@@ -3634,7 +3634,7 @@ input[type=range]::-moz-range-thumb{
       </div>
       <div class="field-row">
         <div class="field-group"><label class="field-label" data-i18n-html="lbl-email">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com" autocomplete="off" required oninput="wClearErr('fEm')"><span class="w-field-error" id="err-fEm"></span></div>
-        <div class="field-group"><label class="field-label" data-i18n-html="lbl-telephone">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00" autocomplete="off" required oninput="wClearErr('fPh')"><span class="w-field-error" id="err-fPh"></span></div>
+        <div class="field-group"><label class="field-label" data-i18n-html="lbl-telephone">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00" data-i18n-ph="ph-w-tel" autocomplete="off" required oninput="wClearErr('fPh')"><span class="w-field-error" id="err-fPh"></span></div>
       </div>
     </div>
     <div class="wizard-nav">
@@ -10587,6 +10587,18 @@ sk:{
   'err-w-phone-fmt':'Neplatné telefónne číslo pre vašu krajinu.'
 }
 };for(var l in extWErr){if(T[l])for(var k in extWErr[l])T[l][k]=extWErr[l][k];}})();
+
+(function(){var extPhPH={
+fr:{'ph-w-tel':'+33 6 00 00 00 00'},
+en:{'ph-w-tel':'+44 7700 000000'},
+de:{'ph-w-tel':'+49 160 0000000'},
+es:{'ph-w-tel':'+34 600 000 000'},
+it:{'ph-w-tel':'+39 333 0000000'},
+pt:{'ph-w-tel':'+351 900 000 000'},
+sv:{'ph-w-tel':'+46 70 000 00 00'},
+fi:{'ph-w-tel':'+358 40 000 0000'},
+sk:{'ph-w-tel':'+421 900 000 000'}
+};for(var l in extPhPH){if(T[l])for(var k in extPhPH[l])T[l][k]=extPhPH[l][k];}})();
 
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
