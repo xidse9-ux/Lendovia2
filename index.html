@@ -178,6 +178,7 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
   background:var(--warn-bg);
   border-bottom:1px solid #f0d9b8;
   padding:9px 20px;
+  padding-top:calc(9px + env(safe-area-inset-top, 0px));
   text-align:center;
   font-size:.75rem;
   color:var(--warn-text);
@@ -10746,6 +10747,7 @@ document.addEventListener('click',function(e){
     if(pg)a.href=buildURL(lang,pg);
   });
   document.body.style.visibility='visible';
+  window.scrollTo(0,0);
 })();
 
 /* ── NAV SCROLL EFFECT ── */
