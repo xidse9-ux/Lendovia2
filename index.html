@@ -60,12 +60,8 @@
 <!-- ── ICONS ── -->
 <link rel="icon" type="image/png" href="Favicon.png">
 <link rel="apple-touch-icon" href="Favicon.png">
-<!-- ── PRELOAD critical images ── -->
-<link rel="preload" as="image" href="logo-dark.png?v=3">
-<link rel="preload" as="image" href="IMMOBILIER.JPG">
-<link rel="preload" as="image" href="MOBILIT%C3%89.JPG">
-<link rel="preload" as="image" href="travaux.webp">
-<link rel="preload" as="image" href="projets%20de%20vie.jpeg">
+<!-- ── PRELOAD critical image (logo only – project images are lazy on hidden pages) ── -->
+<link rel="preload" as="image" href="logo-dark.png?v=3" fetchpriority="high">
 
 <!-- ── JSON-LD STRUCTURED DATA ── -->
 <script type="application/ld+json">
@@ -129,7 +125,9 @@
 <!-- ── FONTS ── -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Async font loading: does not block first paint -->
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
 <style>
 /* ─── TOKENS ─── */
 :root{
@@ -174,8 +172,8 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}
 
 /* ─── PAGE ROUTER ─── */
-.page{display:none}
-.page.active{display:block}
+.page{display:none;content-visibility:auto}
+.page.active{display:block;content-visibility:visible}
 .page.active{animation:none}
 
 /* ─── LEGAL BANNER ─── */
@@ -2985,10 +2983,8 @@ input[type=range]::-moz-range-thumb{
   .pj-section{margin-bottom:44px;padding-bottom:40px}
 }
 </style>
-<style>body{visibility:hidden}</style>
 </head>
 <noscript>
-  <style>body{visibility:visible}</style>
   <div style="font-family:sans-serif;max-width:720px;margin:60px auto;padding:0 24px;text-align:center">
     <h1>Lendovia – Crédit Personnel en Europe</h1>
     <p>Plateforme européenne de crédit personnel à taux fixe 3,5 %. Simulation gratuite en 2 minutes, réponse en 24h. Disponible en français, anglais, allemand, espagnol, italien, portugais, suédois, finnois et slovaque.</p>
@@ -3060,6 +3056,23 @@ input[type=range]::-moz-range-thumb{
     <button class="btn-coral" style="width:100%;padding:14px 20px;border-radius:14px;font-size:.94rem;font-weight:700;letter-spacing:-.01em" onclick="closeDrawer(true);go('simulator')" data-i18n="drw-btn">Simuler mon prêt</button>
   </div>
 </div>
+
+<!-- Early routing: hide home page immediately if the URL points to another page.
+     This runs before most of the HTML is parsed, preventing a flash of the home page
+     for users who land on a deep link (e.g. #fr/simulateur). -->
+<script>
+(function(){
+  var h=location.hash.replace(/^#/,'').replace(/\/+$/,'');
+  var p=h?h.split('/'):[];
+  var langs=['fr','en','de','es','it','pt','sv','fi','sk'];
+  /* Only act when there's a slug (non-home page) */
+  if(p.length<2||!p[1])return;
+  if(p[0]&&langs.indexOf(p[0])===-1)return;
+  /* Hide home page immediately — full routing runs when all JS loads */
+  var hp=document.getElementById('p-home');
+  if(hp){hp.classList.remove('active');hp.style.display='none';}
+})();
+</script>
 
 <!-- ═══════════════════════════════
      PAGE : HOME
@@ -10749,7 +10762,6 @@ document.addEventListener('click',function(e){
     var pg=a.getAttribute('data-ft-page');
     if(pg)a.href=buildURL(lang,pg);
   });
-  document.body.style.visibility='visible';
   window.scrollTo(0,0);
 })();
 
