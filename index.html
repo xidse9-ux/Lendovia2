@@ -156,8 +156,8 @@
   --sh-card:0 4px 20px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.03);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:clip;width:100%;overscroll-behavior-y:none}
-body{font-family:var(--ff);font-size:16px;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:clip;width:100%;line-height:1.6;-webkit-user-select:none;-moz-user-select:none;user-select:none;touch-action:manipulation;overscroll-behavior-y:none}
+html{scroll-behavior:smooth;overflow-x:clip;width:100%;background:#0B5A4E}
+body{font-family:var(--ff);font-size:16px;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:clip;width:100%;line-height:1.6;-webkit-user-select:none;-moz-user-select:none;user-select:none;touch-action:manipulation}
 input,textarea,select,[contenteditable]{-webkit-user-select:text;-moz-user-select:text;user-select:text}
 h1,h2,h3,h4,h5,h6{font-family:var(--ffs);font-weight:800;line-height:1.2;letter-spacing:-.01em}
 p{line-height:1.65}
@@ -7589,6 +7589,8 @@ function go(id,push){
     /* Fire again after any iOS position:fixed scroll-restoration settles */
     setTimeout(scrollToTop,50);
   }
+  /* Sync html background with page top colour so iOS overscroll gap is invisible */
+  document.documentElement.style.background=(id==='home')?'#0B5A4E':'#fff';
   if(id==='simulator'){doSim();simGoStep(1);}
   if(id==='blog')setTimeout(function(){if(typeof renderBlog==='function')renderBlog();},10);
 if(id!=='simulator'){var s=document.getElementById('sim3StickyCta');if(s)s.style.display='none';}
