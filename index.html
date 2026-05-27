@@ -1530,6 +1530,9 @@ input[type=range]::-moz-range-thumb{
 }
 .field-group{display:flex;flex-direction:column;gap:8px}
 .field-label{font-size:.63rem;font-weight:700;color:#8a9ab0;text-transform:uppercase;letter-spacing:.12em}
+.w-field-error{display:none;color:#dc2626;font-size:.7rem;font-weight:500;margin-top:-4px;line-height:1.4}
+.field-input.w-err{border-color:#dc2626!important;background:#fff8f8}
+.field-input.w-err:focus{box-shadow:0 0 0 3px rgba(220,38,38,.12)!important}
 .field-label span{color:var(--coral)}
 .field-input,.field-select,.field-textarea{
   padding:14px 16px;border:1.5px solid rgba(0,0,0,.09);border-radius:12px;
@@ -3701,12 +3704,12 @@ input[type=range]::-moz-range-thumb{
       <div class="w-card">
         <div class="wizard-section-title" data-i18n="wizard-section3">Vos coordonnées</div>
         <div class="field-row">
-          <div class="field-group"><label class="field-label" data-i18n-html="lbl-nom">Nom <span>*</span></label><input class="field-input" id="fLn" placeholder="Dupont" autocomplete="off" required></div>
-          <div class="field-group"><label class="field-label" data-i18n-html="lbl-prenom">Prénom <span>*</span></label><input class="field-input" id="fFn" placeholder="Jean" autocomplete="off" required></div>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-nom">Nom <span>*</span></label><input class="field-input" id="fLn" placeholder="Dupont" autocomplete="off" required oninput="wClearErr('fLn')"><span class="w-field-error" id="err-fLn"></span></div>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-prenom">Prénom <span>*</span></label><input class="field-input" id="fFn" placeholder="Jean" autocomplete="off" required oninput="wClearErr('fFn')"><span class="w-field-error" id="err-fFn"></span></div>
         </div>
         <div class="field-row">
-          <div class="field-group"><label class="field-label" data-i18n-html="lbl-email">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com" autocomplete="off" required></div>
-          <div class="field-group"><label class="field-label" data-i18n-html="lbl-telephone">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00" autocomplete="off" required></div>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-email">Email <span>*</span></label><input class="field-input" type="email" id="fEm" placeholder="jean@email.com" autocomplete="off" required oninput="wClearErr('fEm')"><span class="w-field-error" id="err-fEm"></span></div>
+          <div class="field-group"><label class="field-label" data-i18n-html="lbl-telephone">Téléphone <span>*</span></label><input class="field-input" type="tel" id="fPh" placeholder="+33 6 00 00 00 00" autocomplete="off" required oninput="wClearErr('fPh')"><span class="w-field-error" id="err-fPh"></span></div>
         </div>
       </div>
       <div class="wizard-nav">
@@ -8313,9 +8316,108 @@ function wNext(step){
 }
 var wFromSimulator=false;
 function wBack(step){if(wFromSimulator){goBack();}else{wNext(step);}}
+/* ── INLINE FIELD VALIDATION (wizard step 3) ── */
+function wSetErr(id,msg){
+  var inp=document.getElementById(id);
+  var err=document.getElementById('err-'+id);
+  if(inp){inp.classList.add('w-err');}
+  if(err){err.textContent=msg;err.style.display='block';}
+}
+function wClearErr(id){
+  var inp=document.getElementById(id);
+  var err=document.getElementById('err-'+id);
+  if(inp){inp.classList.remove('w-err');}
+  if(err){err.textContent='';err.style.display='none';}
+}
+function wGetErr(key){
+  var dict=T[currentLang]||T['fr'];
+  var fr=T['fr'];
+  return(dict[key]!==undefined?dict[key]:fr[key])||key;
+}
+function isFakeName(val){
+  var v=val.toLowerCase().trim();
+  if(!v)return false;
+  // all same character (aaa, zzz, ...)
+  if(/^(.)\1+$/.test(v))return true;
+  // blacklist
+  var bl=['test','toto','tata','titi','tutu','asdf','qwerty','qsdf','azerty','frf','xxx','yyy','zzz','abc','abcd','abcde','nom','prenom','name','first','last','fname','lname','foo','bar','baz','nope','hello','world','azer','uiop','hjkl','zxcv','bnm','vvvv','fake','faux','inconnu','unknown'];
+  if(bl.indexOf(v)>-1)return true;
+  // repeated patterns like "abab" or "ababab"
+  if(v.length>=4&&/^(.{1,3})\1+$/.test(v))return true;
+  return false;
+}
+function isPlaceholderName(id,val){
+  var v=val.toLowerCase().trim();
+  if(id==='fLn'&&(v==='dupont'||v==='doe'||v==='smith'||v==='mustermann'||v==='garcia'||v==='rossi'||v==='silva'))return true;
+  if(id==='fFn'&&(v==='jean'||v==='john'||v==='max'||v==='maria'||v==='mario'||v==='anna'||v==='anna'))return true;
+  return false;
+}
+function isFakeEmail(val){
+  var v=val.toLowerCase().trim();
+  // fake locals
+  var fakeLocals=['test','toto','tata','foo','bar','nope','fake','aaa','bbb','xxx','noreply','no-reply','admin1','user1'];
+  var local=v.split('@')[0]||'';
+  if(fakeLocals.indexOf(local)>-1)return true;
+  if(/^(.)\1{2,}@/.test(v))return true;
+  // fake / example domains
+  var fakeDomains=['test.com','example.com','exemple.com','fake.com','noemail.com','noemail.fr','nomail.com','mail.com','email.com','test.fr','test.de','test.es','invalid.com','nowhere.com','mailinator.com','guerrillamail.com','trashmail.com','yopmail.com','sharklasers.com','throwam.com','dispostable.com','spamgourmet.com'];
+  var domain=v.split('@')[1]||'';
+  if(fakeDomains.indexOf(domain)>-1)return true;
+  return false;
+}
+function isValidPhone(val,lang){
+  var v=val.replace(/[\s\-\.\(\)]/g,'');
+  if(!v)return false;
+  // Country-specific patterns by language
+  var patterns={
+    fr:/^(\+33|0033|0)[67]\d{8}$/,        // France mobile: 06/07
+    de:/^(\+49|0049|0)[1-9]\d{8,11}$/,    // Germany
+    es:/^(\+34|0034)?\s?[6789]\d{8}$/,    // Spain
+    it:/^(\+39|0039)?3\d{8,9}$/,          // Italy mobile
+    pt:/^(\+351|00351)?9[1236]\d{7}$/,    // Portugal
+    sv:/^(\+46|0046|0)[1-9]\d{7,9}$/,     // Sweden
+    fi:/^(\+358|00358|0)[1-9]\d{6,8}$/,   // Finland
+    sk:/^(\+421|00421|0)[1-9]\d{8}$/,     // Slovakia
+    en:/^(\+[1-9]\d{6,14}|0[1-9]\d{8,10})$/ // Generic international
+  };
+  var pat=patterns[lang]||patterns['en'];
+  // Also accept any valid E.164 format as fallback (+XX...)
+  var e164=/^\+[1-9]\d{7,14}$/.test(v);
+  return pat.test(v)||e164;
+}
 function wSubmit(){
-  const req=['fLn','fFn','fEm','fPh'];
-  if(req.some(function(id){var e=document.getElementById(id);return !e||!e.value.trim();})){showToast('Veuillez remplir tous les champs obligatoires.');return;}
+  var ok=true;
+  // Nom
+  var ln=(document.getElementById('fLn')||{}).value||'';ln=ln.trim();
+  wClearErr('fLn');
+  if(!ln){wSetErr('fLn',wGetErr('err-w-req'));ok=false;}
+  else if(ln.length<2){wSetErr('fLn',wGetErr('err-w-name-min'));ok=false;}
+  else if(/\d/.test(ln)){wSetErr('fLn',wGetErr('err-w-name-num'));ok=false;}
+  else if(isFakeName(ln)||isPlaceholderName('fLn',ln)){wSetErr('fLn',wGetErr('err-w-name-fake'));ok=false;}
+  // Prénom
+  var fn=(document.getElementById('fFn')||{}).value||'';fn=fn.trim();
+  wClearErr('fFn');
+  if(!fn){wSetErr('fFn',wGetErr('err-w-req'));ok=false;}
+  else if(fn.length<2){wSetErr('fFn',wGetErr('err-w-name-min'));ok=false;}
+  else if(/\d/.test(fn)){wSetErr('fFn',wGetErr('err-w-name-num'));ok=false;}
+  else if(isFakeName(fn)||isPlaceholderName('fFn',fn)){wSetErr('fFn',wGetErr('err-w-name-fake'));ok=false;}
+  // Email
+  var em=(document.getElementById('fEm')||{}).value||'';em=em.trim();
+  wClearErr('fEm');
+  if(!em){wSetErr('fEm',wGetErr('err-w-req'));ok=false;}
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){wSetErr('fEm',wGetErr('err-w-email-fmt'));ok=false;}
+  else if(isFakeEmail(em)){wSetErr('fEm',wGetErr('err-w-email-fmt'));ok=false;}
+  // Téléphone
+  var ph=(document.getElementById('fPh')||{}).value||'';ph=ph.trim();
+  wClearErr('fPh');
+  if(!ph){wSetErr('fPh',wGetErr('err-w-req'));ok=false;}
+  else if(!isValidPhone(ph,currentLang)){wSetErr('fPh',wGetErr('err-w-phone-fmt'));ok=false;}
+  if(!ok){
+    // scroll to first error
+    var firstErr=document.querySelector('#p-wizard .w-err');
+    if(firstErr)firstErr.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
   wNext(4);
 }
 
@@ -10552,6 +10654,81 @@ sk:{
 'chat-status':'● Online','chat-greeting':'👋 Dobrý deň! Ako vám môžem dnes pomôcť?','chat-q1':'Simulovať úver','chat-q2':'Kontaktovať poradcu','chat-q3':'Zobraziť FAQ'
 }
 };for(var l in extFeat){if(T[l])for(var k in extFeat[l])T[l][k]=extFeat[l][k];}})();
+
+(function(){var extWErr={
+fr:{
+  'err-w-req':'Ce champ est obligatoire.',
+  'err-w-name-min':'Minimum 2 caractères.',
+  'err-w-name-num':'Ce champ ne doit pas contenir de chiffres.',
+  'err-w-name-fake':'Veuillez entrer votre vrai nom.',
+  'err-w-email-fmt':'Adresse e-mail invalide.',
+  'err-w-phone-fmt':'Numéro de téléphone invalide pour votre pays.'
+},
+en:{
+  'err-w-req':'This field is required.',
+  'err-w-name-min':'Minimum 2 characters.',
+  'err-w-name-num':'This field must not contain numbers.',
+  'err-w-name-fake':'Please enter your real name.',
+  'err-w-email-fmt':'Invalid email address.',
+  'err-w-phone-fmt':'Invalid phone number for your country.'
+},
+de:{
+  'err-w-req':'Dieses Feld ist erforderlich.',
+  'err-w-name-min':'Mindestens 2 Zeichen.',
+  'err-w-name-num':'Dieses Feld darf keine Zahlen enthalten.',
+  'err-w-name-fake':'Bitte geben Sie Ihren richtigen Namen ein.',
+  'err-w-email-fmt':'Ungültige E-Mail-Adresse.',
+  'err-w-phone-fmt':'Ungültige Telefonnummer für Ihr Land.'
+},
+es:{
+  'err-w-req':'Este campo es obligatorio.',
+  'err-w-name-min':'Mínimo 2 caracteres.',
+  'err-w-name-num':'Este campo no debe contener números.',
+  'err-w-name-fake':'Por favor, introduzca su nombre real.',
+  'err-w-email-fmt':'Dirección de correo electrónico no válida.',
+  'err-w-phone-fmt':'Número de teléfono no válido para su país.'
+},
+it:{
+  'err-w-req':'Questo campo è obbligatorio.',
+  'err-w-name-min':'Minimo 2 caratteri.',
+  'err-w-name-num':'Questo campo non deve contenere numeri.',
+  'err-w-name-fake':'Inserisca il suo nome reale.',
+  'err-w-email-fmt':'Indirizzo e-mail non valido.',
+  'err-w-phone-fmt':'Numero di telefono non valido per il suo paese.'
+},
+pt:{
+  'err-w-req':'Este campo é obrigatório.',
+  'err-w-name-min':'Mínimo 2 caracteres.',
+  'err-w-name-num':'Este campo não deve conter números.',
+  'err-w-name-fake':'Por favor, introduza o seu nome real.',
+  'err-w-email-fmt':'Endereço de e-mail inválido.',
+  'err-w-phone-fmt':'Número de telefone inválido para o seu país.'
+},
+sv:{
+  'err-w-req':'Det här fältet är obligatoriskt.',
+  'err-w-name-min':'Minst 2 tecken.',
+  'err-w-name-num':'Det här fältet får inte innehålla siffror.',
+  'err-w-name-fake':'Ange ditt riktiga namn.',
+  'err-w-email-fmt':'Ogiltig e-postadress.',
+  'err-w-phone-fmt':'Ogiltigt telefonnummer för ditt land.'
+},
+fi:{
+  'err-w-req':'Tämä kenttä on pakollinen.',
+  'err-w-name-min':'Vähintään 2 merkkiä.',
+  'err-w-name-num':'Tämä kenttä ei saa sisältää numeroita.',
+  'err-w-name-fake':'Syötä oikea nimesi.',
+  'err-w-email-fmt':'Virheellinen sähköpostiosoite.',
+  'err-w-phone-fmt':'Virheellinen puhelinnumero maallesi.'
+},
+sk:{
+  'err-w-req':'Toto pole je povinné.',
+  'err-w-name-min':'Minimálne 2 znaky.',
+  'err-w-name-num':'Toto pole nesmie obsahovať čísla.',
+  'err-w-name-fake':'Zadajte svoje skutočné meno.',
+  'err-w-email-fmt':'Neplatná e-mailová adresa.',
+  'err-w-phone-fmt':'Neplatné telefónne číslo pre vašu krajinu.'
+}
+};for(var l in extWErr){if(T[l])for(var k in extWErr[l])T[l][k]=extWErr[l][k];}})();
 
 var currentLang='fr';
 var _SUPPORTED_LANGS=['fr','en','de','es','it','pt','sv','fi','sk'];
