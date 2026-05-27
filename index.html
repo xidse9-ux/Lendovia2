@@ -128,6 +128,18 @@
 <!-- Async font loading: does not block first paint -->
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"></noscript>
+<!-- Deep-link guard: runs in <head> before any painting.
+     On deep-link URLs (e.g. #fr/simulateur), hides body until SPA routing completes. -->
+<script>
+(function(){
+  var h=location.hash.replace(/^#/,'').replace(/\/+$/,'');
+  var p=h?h.split('/'):[];
+  var langs=['fr','en','de','es','it','pt','sv','fi','sk'];
+  if(p.length>=2&&p[1]&&(!p[0]||langs.indexOf(p[0])!==-1)){
+    document.documentElement.classList.add('lv-deep-link');
+  }
+})();
+</script>
 <style>
 /* ─── TOKENS ─── */
 :root{
@@ -175,7 +187,8 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
 .page{display:none;content-visibility:auto}
 .page.active{display:block;content-visibility:visible}
 .page.active{animation:none}
-/* Masque la home pendant le routage initial sur deep-link (ex: #fr/simulateur) */
+/* Deep-link guard: cache tout le body jusqu'à ce que le routage SPA soit prêt */
+html.lv-deep-link body{visibility:hidden}
 html.lv-deep-link #p-home{display:none!important}
 
 /* ─── LEGAL BANNER ─── */
@@ -3058,22 +3071,6 @@ input[type=range]::-moz-range-thumb{
     <button class="btn-coral" style="width:100%;padding:14px 20px;border-radius:14px;font-size:.94rem;font-weight:700;letter-spacing:-.01em" onclick="closeDrawer(true);go('simulator')" data-i18n="drw-btn">Simuler mon prêt</button>
   </div>
 </div>
-
-<!-- Early routing: hide home page if URL points to another page.
-     Uses a CSS class on <html> (CSS is already parsed) instead of getElementById
-     (p-home doesn't exist in the DOM yet at this point). -->
-<script>
-(function(){
-  var h=location.hash.replace(/^#/,'').replace(/\/+$/,'');
-  var p=h?h.split('/'):[];
-  var langs=['fr','en','de','es','it','pt','sv','fi','sk'];
-  if(p.length<2||!p[1])return;
-  if(p[0]&&langs.indexOf(p[0])===-1)return;
-  /* Add CSS class → html.lv-deep-link #p-home{display:none} hides the home page
-     without needing the element to be in the DOM yet */
-  document.documentElement.classList.add('lv-deep-link');
-})();
-</script>
 
 <!-- ═══════════════════════════════
      PAGE : HOME
