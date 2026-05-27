@@ -175,6 +175,8 @@ img{display:block;max-width:100%;-webkit-user-drag:none;user-drag:none;user-sele
 .page{display:none;content-visibility:auto}
 .page.active{display:block;content-visibility:visible}
 .page.active{animation:none}
+/* Masque la home pendant le routage initial sur deep-link (ex: #fr/simulateur) */
+html.lv-deep-link #p-home{display:none!important}
 
 /* ─── LEGAL BANNER ─── */
 .legal-banner{
@@ -3057,20 +3059,19 @@ input[type=range]::-moz-range-thumb{
   </div>
 </div>
 
-<!-- Early routing: hide home page immediately if the URL points to another page.
-     This runs before most of the HTML is parsed, preventing a flash of the home page
-     for users who land on a deep link (e.g. #fr/simulateur). -->
+<!-- Early routing: hide home page if URL points to another page.
+     Uses a CSS class on <html> (CSS is already parsed) instead of getElementById
+     (p-home doesn't exist in the DOM yet at this point). -->
 <script>
 (function(){
   var h=location.hash.replace(/^#/,'').replace(/\/+$/,'');
   var p=h?h.split('/'):[];
   var langs=['fr','en','de','es','it','pt','sv','fi','sk'];
-  /* Only act when there's a slug (non-home page) */
   if(p.length<2||!p[1])return;
   if(p[0]&&langs.indexOf(p[0])===-1)return;
-  /* Hide home page immediately — full routing runs when all JS loads */
-  var hp=document.getElementById('p-home');
-  if(hp){hp.classList.remove('active');hp.style.display='none';}
+  /* Add CSS class → html.lv-deep-link #p-home{display:none} hides the home page
+     without needing the element to be in the DOM yet */
+  document.documentElement.classList.add('lv-deep-link');
 })();
 </script>
 
@@ -10767,6 +10768,8 @@ document.addEventListener('click',function(e){
   updateLangPickers(lang);
   updateMeta(lang);
   go(pageId,false);
+  /* Remove deep-link class now that routing is complete */
+  document.documentElement.classList.remove('lv-deep-link');
   /* Update footer hrefs for initial lang */
   document.querySelectorAll('a[data-ft-page]').forEach(function(a){
     var pg=a.getAttribute('data-ft-page');
