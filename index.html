@@ -3016,9 +3016,6 @@ input[type=range]::-moz-range-thumb{
   .pj-section{margin-bottom:44px;padding-bottom:40px}
 }
 </style>
-<!-- EmailJS SDK -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<script>emailjs.init('oZiWNC5z2M4rydJCT');</script>
 </head>
 <noscript>
   <div style="font-family:sans-serif;max-width:720px;margin:60px auto;padding:0 24px;text-align:center">
@@ -7774,25 +7771,6 @@ function cfSubmit(){
     return;
   }
   var dict=T[currentLang]||T['fr'];
-  /* ── EMAILJS : envoyer le contact ── */
-  var langLabels={fr:'Français',en:'English',de:'Deutsch',es:'Español',it:'Italiano',pt:'Português',sv:'Svenska',fi:'Suomi',sk:'Slovenčina'};
-  emailjs.send('service_f3earov','template_7z08izm',{
-    type: 'contact',
-    source:'Contact',
-    langue: langLabels[currentLang]||currentLang,
-    prenom: '',
-    nom: nom,
-    email: email,
-    telephone: tel,
-    projet: '',
-    montant: '',
-    duree: '',
-    mensualite: '',
-    cout_total: '',
-    objet: objet,
-    message: msg,
-    date: new Date().toLocaleString('fr-FR')
-  }).catch(function(){/* silencieux si erreur réseau */});
   showToast(dict['toast-cf-sent']||'Message envoyé. Nous vous répondrons sous 24 h.');
   ['cfNom','cfEmail','cfTel','cfObjet','cfMsg'].forEach(function(id){
     var el=document.getElementById(id);if(el)el.value='';
@@ -8315,27 +8293,6 @@ function wSubmit(){
   var a4=+(document.getElementById('sAmt')||{}).value||0;
   var d4=(typeof sim3Durations!=='undefined'&&sim3Durations[sim3SelIdx])||(+(document.getElementById('sDur')||{}).value||0);
   var r4=a4&&d4?calcLoan(a4,d4):{mo:0,total:0};
-  var dict4=T[currentLang]||T['fr'];
-  var mois4=dict4['lbl-mois']||T['fr']['lbl-mois']||'mois';
-  var proj4=simProjKey?(dict4[simProjKey]||T['fr'][simProjKey]||simProjLabel):(simProjLabel||(dict4['lbl-non-precise']||T['fr']['lbl-non-precise']||'Non précisé'));
-  var langLabels={fr:'Français',en:'English',de:'Deutsch',es:'Español',it:'Italiano',pt:'Português',sv:'Svenska',fi:'Suomi',sk:'Slovenčina'};
-  emailjs.send('service_f3earov','template_7z08izm',{
-    type: 'simulation',
-    source: dict4['nav-sim']||T['fr']['nav-sim']||'Simulateur',
-    langue: langLabels[currentLang]||currentLang,
-    prenom: fn,
-    nom: ln,
-    email: em,
-    telephone: ph,
-    projet: proj4,
-    montant: a4?eur(a4):'',
-    duree: d4?(d4+' '+mois4):'',
-    mensualite: r4.mo?eur(r4.mo)+'/'+mois4:'',
-    cout_total: r4.total?eur(r4.total):'',
-    objet: '',
-    message: '',
-    date: new Date().toLocaleString('fr-FR')
-  }).catch(function(){/* silencieux si erreur réseau */});
   simGoStep(5);
 }
 
