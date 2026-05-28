@@ -2482,14 +2482,14 @@ input[type=range]::-moz-range-thumb{
   .sim-card{
     width:100%;flex:none;border-radius:22px;
     box-shadow:0 16px 56px rgba(15,23,42,.24),0 4px 16px rgba(15,23,42,.08);
-    border:1px solid rgba(255,255,255,.92);
+    border:1px solid #fff;
     transition:box-shadow .3s var(--ease),transform .3s var(--ease);
     position:relative;overflow:hidden
   }
   .sim-card::before{
     content:'';position:absolute;top:0;left:0;right:0;height:3px;
     background:linear-gradient(90deg,var(--teal-d) 0%,var(--teal-m) 50%,var(--gold) 100%);
-    z-index:1;border-radius:22px 22px 0 0
+    z-index:1
   }
   .sim-card:hover{
     box-shadow:0 28px 80px rgba(15,23,42,.28),0 8px 24px rgba(15,23,42,.10);
