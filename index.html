@@ -10657,6 +10657,7 @@ function pickLang(lang){
     if(pg)a.href=buildURL(lang,pg);
   });
   document.querySelectorAll('.lang-picker').forEach(function(p){p.classList.remove('open');});
+  closeDrawer();
   history.replaceState({page:getActivePage(),lang:lang},'',buildURL(lang,getActivePage()));
 }
 function setLang(lang){pickLang(lang);}
