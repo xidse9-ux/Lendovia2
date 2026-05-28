@@ -2250,22 +2250,13 @@ input[type=range]::-moz-range-thumb{
   position:relative;z-index:1
 }
 .footer-bottom>span{font-size:.7rem;color:rgba(255,255,255,.38);letter-spacing:.01em}
-/* Footer lang picker — dropdown opens upward */
-.lp-footer-wrap{position:relative}
-.lp-footer-wrap .lang-picker-drop{top:auto;bottom:calc(100% + 10px);right:auto;left:0}
-.lp-footer-wrap .lang-picker-btn{
-  background:rgba(255,255,255,.05);
-  border-color:rgba(255,255,255,.07);
-  color:rgba(255,255,255,.45);
-  box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none
-}
-.lp-footer-wrap .lang-picker-btn:hover{
-  background:rgba(255,255,255,.09);
-  border-color:rgba(255,255,255,.12);
-  box-shadow:none;color:rgba(255,255,255,.7)
-}
-.lp-footer-wrap .lp-btn-code{color:rgba(255,255,255,.5)}
-.lp-footer-wrap .lp-chevron{color:rgba(255,255,255,.3);opacity:1}
+/* Nav lang picker — desktop only */
+.nav-lp{display:none}
+@media(min-width:768px){.nav-lp{display:inline-flex;align-items:center;margin-right:6px}}
+/* Drawer lang picker */
+.drw-lang-sep{height:1px;background:rgba(11,90,78,.1);margin:8px 20px}
+.drw-lang-wrap{padding:10px 20px 6px;display:flex;align-items:center}
+.drw-lang-wrap .lang-picker-drop{top:auto;bottom:calc(100% + 8px);left:0;right:auto}
 /* ── Footer responsive ── */
 @media(min-width:768px){
   .footer-acc-toggle{cursor:default;padding:0;margin-bottom:14px}
@@ -3053,6 +3044,24 @@ input[type=range]::-moz-range-thumb{
     </div>
     <div class="nav-right">
       <button class="nav-cta-btn" onclick="go('simulator')"><span data-i18n="nav-cta">Simuler →</span></button>
+      <div class="lang-picker nav-lp" id="lpNav">
+        <button class="lang-picker-btn" onclick="toggleLangPicker('lpNav',event)" aria-label="Choisir la langue">
+          <img class="lp-flag-img lp-btn-flag-img" src="https://flagcdn.com/20x15/fr.png" width="18" height="13" alt="Drapeau France" aria-hidden="true">
+          <span class="lp-btn-code lp-btn-code-val">FR</span>
+          <svg class="lp-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 6L5 0l5 6z" fill="currentColor"/></svg>
+        </button>
+        <div class="lang-picker-drop">
+          <button class="lang-picker-opt active" onclick="pickLang('fr')" aria-label="Français"><img class="lp-flag-img" src="https://flagcdn.com/20x15/fr.png" width="18" height="13" alt="Drapeau France" aria-hidden="true"><span class="lp-name">Français</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('en')" aria-label="English"><img class="lp-flag-img" src="https://flagcdn.com/20x15/gb.png" width="18" height="13" alt="Drapeau Royaume-Uni" aria-hidden="true"><span class="lp-name">English</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('de')" aria-label="Deutsch"><img class="lp-flag-img" src="https://flagcdn.com/20x15/de.png" width="18" height="13" alt="Drapeau Allemagne" aria-hidden="true"><span class="lp-name">Deutsch</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('es')" aria-label="Español"><img class="lp-flag-img" src="https://flagcdn.com/20x15/es.png" width="18" height="13" alt="Drapeau Espagne" aria-hidden="true"><span class="lp-name">Español</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('it')" aria-label="Italiano"><img class="lp-flag-img" src="https://flagcdn.com/20x15/it.png" width="18" height="13" alt="Drapeau Italie" aria-hidden="true"><span class="lp-name">Italiano</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('pt')" aria-label="Português"><img class="lp-flag-img" src="https://flagcdn.com/20x15/pt.png" width="18" height="13" alt="Drapeau Portugal" aria-hidden="true"><span class="lp-name">Português</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('sv')" aria-label="Svenska"><img class="lp-flag-img" src="https://flagcdn.com/20x15/se.png" width="18" height="13" alt="Drapeau Suède" aria-hidden="true"><span class="lp-name">Svenska</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('fi')" aria-label="Suomi"><img class="lp-flag-img" src="https://flagcdn.com/20x15/fi.png" width="18" height="13" alt="Drapeau Finlande" aria-hidden="true"><span class="lp-name">Suomi</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('sk')" aria-label="Slovenčina"><img class="lp-flag-img" src="https://flagcdn.com/20x15/sk.png" width="18" height="13" alt="Drapeau Slovaquie" aria-hidden="true"><span class="lp-name">Slovenčina</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
       <div class="nav-icon-btn menu-icon hamburger" id="hb" onclick="toggleDrawer()">
         <span></span><span></span><span></span>
       </div>
@@ -3073,6 +3082,28 @@ input[type=range]::-moz-range-thumb{
     <a class="drawer-link" href="#fr/faq" data-ft-page="faq" data-i18n="nav-faq">FAQ<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
     <a class="drawer-link" href="#fr/contact" data-ft-page="contact" data-i18n="nav-contact2">Contact<svg class="drw-link-arrow" width="8" height="14" viewBox="0 0 8 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,1 7,7 1,13"/></svg></a>
 
+
+    <div class="drw-lang-sep"></div>
+    <div class="drw-lang-wrap">
+      <div class="lang-picker" id="lpDrawer">
+        <button class="lang-picker-btn" onclick="toggleLangPicker('lpDrawer',event)" aria-label="Choisir la langue">
+          <img class="lp-flag-img lp-btn-flag-img" src="https://flagcdn.com/20x15/fr.png" width="18" height="13" alt="Drapeau France" aria-hidden="true">
+          <span class="lp-btn-code lp-btn-code-val">FR</span>
+          <svg class="lp-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 6L5 0l5 6z" fill="currentColor"/></svg>
+        </button>
+        <div class="lang-picker-drop">
+          <button class="lang-picker-opt active" onclick="pickLang('fr')" aria-label="Français"><img class="lp-flag-img" src="https://flagcdn.com/20x15/fr.png" width="18" height="13" alt="Drapeau France" aria-hidden="true"><span class="lp-name">Français</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('en')" aria-label="English"><img class="lp-flag-img" src="https://flagcdn.com/20x15/gb.png" width="18" height="13" alt="Drapeau Royaume-Uni" aria-hidden="true"><span class="lp-name">English</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('de')" aria-label="Deutsch"><img class="lp-flag-img" src="https://flagcdn.com/20x15/de.png" width="18" height="13" alt="Drapeau Allemagne" aria-hidden="true"><span class="lp-name">Deutsch</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('es')" aria-label="Español"><img class="lp-flag-img" src="https://flagcdn.com/20x15/es.png" width="18" height="13" alt="Drapeau Espagne" aria-hidden="true"><span class="lp-name">Español</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('it')" aria-label="Italiano"><img class="lp-flag-img" src="https://flagcdn.com/20x15/it.png" width="18" height="13" alt="Drapeau Italie" aria-hidden="true"><span class="lp-name">Italiano</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('pt')" aria-label="Português"><img class="lp-flag-img" src="https://flagcdn.com/20x15/pt.png" width="18" height="13" alt="Drapeau Portugal" aria-hidden="true"><span class="lp-name">Português</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('sv')" aria-label="Svenska"><img class="lp-flag-img" src="https://flagcdn.com/20x15/se.png" width="18" height="13" alt="Drapeau Suède" aria-hidden="true"><span class="lp-name">Svenska</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('fi')" aria-label="Suomi"><img class="lp-flag-img" src="https://flagcdn.com/20x15/fi.png" width="18" height="13" alt="Drapeau Finlande" aria-hidden="true"><span class="lp-name">Suomi</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <button class="lang-picker-opt" onclick="pickLang('sk')" aria-label="Slovenčina"><img class="lp-flag-img" src="https://flagcdn.com/20x15/sk.png" width="18" height="13" alt="Drapeau Slovaquie" aria-hidden="true"><span class="lp-name">Slovenčina</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
   </div>
   <!-- CTA sticky -->
   <div class="drawer-cta-wrap">
@@ -7435,26 +7466,7 @@ input[type=range]::-moz-range-thumb{
 
   <!-- Bottom bar -->
   <div class="footer-bottom">
-    <div class="lp-footer-wrap">
-      <div class="lang-picker" id="lpFooter">
-        <button class="lang-picker-btn" onclick="toggleLangPicker('lpFooter',event)" aria-label="Choisir la langue">
-          <img class="lp-flag-img lp-btn-flag-img" src="https://flagcdn.com/20x15/fr.png" width="18" height="13" alt="Drapeau France" aria-hidden="true">
-          <span class="lp-btn-code lp-btn-code-val">FR</span>
-          <svg class="lp-chevron" width="10" height="6" viewBox="0 0 10 6" aria-hidden="true"><path d="M0 6L5 0l5 6z" fill="currentColor"/></svg>
-        </button>
-        <div class="lang-picker-drop">
-          <button class="lang-picker-opt active" onclick="pickLang('fr')" aria-label="Français"><img class="lp-flag-img" src="https://flagcdn.com/20x15/fr.png" width="18" height="13" alt="Drapeau France" aria-hidden="true"><span class="lp-name">Français</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('en')" aria-label="English"><img class="lp-flag-img" src="https://flagcdn.com/20x15/gb.png" width="18" height="13" alt="Drapeau Royaume-Uni" aria-hidden="true"><span class="lp-name">English</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('de')" aria-label="Deutsch"><img class="lp-flag-img" src="https://flagcdn.com/20x15/de.png" width="18" height="13" alt="Drapeau Allemagne" aria-hidden="true"><span class="lp-name">Deutsch</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('es')" aria-label="Español"><img class="lp-flag-img" src="https://flagcdn.com/20x15/es.png" width="18" height="13" alt="Drapeau Espagne" aria-hidden="true"><span class="lp-name">Español</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('it')" aria-label="Italiano"><img class="lp-flag-img" src="https://flagcdn.com/20x15/it.png" width="18" height="13" alt="Drapeau Italie" aria-hidden="true"><span class="lp-name">Italiano</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('pt')" aria-label="Português"><img class="lp-flag-img" src="https://flagcdn.com/20x15/pt.png" width="18" height="13" alt="Drapeau Portugal" aria-hidden="true"><span class="lp-name">Português</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('sv')" aria-label="Svenska"><img class="lp-flag-img" src="https://flagcdn.com/20x15/se.png" width="18" height="13" alt="Drapeau Suède" aria-hidden="true"><span class="lp-name">Svenska</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('fi')" aria-label="Suomi"><img class="lp-flag-img" src="https://flagcdn.com/20x15/fi.png" width="18" height="13" alt="Drapeau Finlande" aria-hidden="true"><span class="lp-name">Suomi</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <button class="lang-picker-opt" onclick="pickLang('sk')" aria-label="Slovenčina"><img class="lp-flag-img" src="https://flagcdn.com/20x15/sk.png" width="18" height="13" alt="Drapeau Slovaquie" aria-hidden="true"><span class="lp-name">Slovenčina</span><svg class="lp-check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8l3.5 3.5L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        </div>
-      </div>
-    </div>
+  </div>
   </div>
 </footer>
 </main>
